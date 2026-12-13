@@ -16,6 +16,7 @@ COPY api/ api/
 COPY app/ app/
 COPY data/*.json data/
 COPY --from=web /build/dist/ frontend/dist/
+LABEL org.opencontainers.image.source="https://github.com/assumcaonerd/biblelingo"
 USER 10001:10001
 EXPOSE 8080
 CMD ["sh", "-c", "exec uvicorn api.web:app --host 0.0.0.0 --port \"$PORT\" --no-access-log"]
