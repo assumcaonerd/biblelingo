@@ -1,9 +1,12 @@
+import { lazy, Suspense } from "react";
 import { Navigate, NavLink, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./auth";
 import { AuthPage } from "./pages/AuthPage";
 import { Dashboard } from "./pages/Dashboard";
 import { Reader } from "./pages/Reader";
 import { Review } from "./pages/Review";
+
+const Sanctuary = lazy(() => import("./sanctuary/Sanctuary"));
 
 function Protected({ children }: { children: React.ReactNode }) {
   const { token, ready } = useAuth();
@@ -47,6 +50,7 @@ function Shell() {
           ) : (
             <NavLink to="/auth">Entrar</NavLink>
           )}
+          <NavLink to="/santuario">Santuário</NavLink>
         </div>
       </nav>
 
@@ -91,7 +95,17 @@ function Shell() {
 export default function App() {
   return (
     <AuthProvider>
-      <Shell />
+      <Routes>
+        <Route
+          path="/santuario"
+          element={
+            <Suspense fallback={<p className="app-shell">Abrindo o Santuário…</p>}>
+              <Sanctuary />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<Shell />} />
+      </Routes>
     </AuthProvider>
   );
 }

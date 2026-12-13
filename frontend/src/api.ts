@@ -11,6 +11,7 @@ import type {
   Progress,
   ReviewAnswerRequest,
   ReviewAnswerResponse,
+  SeedChapterRequest,
   SeedChapterResponse,
   StudySessionResponse,
   TokenResponse,
@@ -130,11 +131,16 @@ export const api = {
     );
   },
 
-  seedChapter(token: string, book: string, chapter: number) {
+  seedChapter(
+    token: string,
+    book: string,
+    chapter: number,
+    selection?: Pick<SeedChapterRequest, "words" | "verse_number">
+  ) {
     return fetch(`${API_BASE}/v1/vocabulary/seed`, {
       method: "POST",
       headers: authHeaders(token),
-      body: JSON.stringify({ book, chapter }),
+      body: JSON.stringify({ book, chapter, ...selection }),
     }).then((r) => handle<SeedChapterResponse>(r));
   },
 

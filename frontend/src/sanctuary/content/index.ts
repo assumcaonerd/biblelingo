@@ -1,0 +1,38 @@
+import { genesis } from "./genesis";
+import { psalms } from "./psalms";
+import type { ChapterInsights, WordInsight } from "./word";
+
+export type { WordInsight } from "./word";
+
+const chapters = { psalms, genesis };
+type Book = keyof typeof chapters;
+
+// Verse numbers are one-based. Each entry corresponds to a whitespace-delimited
+// token, including contractions like “name’s”, in the selected edition.
+export function insights(book: Book, version: keyof ChapterInsights, verse: number): WordInsight[] {
+  return chapters[book][version][verse - 1] ?? [];
+}
+
+// Portuguese study renderings, shared by the English editions.
+export const translations: Record<Book, string[]> = {
+  psalms: [
+    "O Senhor é meu pastor. Nada me faltará.",
+    "Ele me faz deitar em pastos verdejantes e me conduz junto a águas tranquilas.",
+    "Ele restaura a minha alma e me guia por caminhos de justiça por amor ao seu nome.",
+    "Mesmo que eu atravesse o vale da sombra da morte, não temerei mal algum, pois tu estás comigo. A tua vara e o teu cajado me consolam.",
+    "Preparas uma mesa diante de mim, à vista dos meus inimigos. Unges minha cabeça com óleo. Meu cálice transborda.",
+    "Certamente a bondade e o amor fiel me acompanharão todos os dias da minha vida, e habitarei na casa do Senhor para sempre.",
+  ],
+  genesis: [
+    "No princípio, Deus criou os céus e a terra.",
+    "A terra era sem forma e vazia. Havia escuridão sobre o abismo, e o Espírito de Deus pairava sobre as águas.",
+    "Deus disse “Haja luz”, e houve luz.",
+    "Deus viu que a luz era boa e separou a luz da escuridão.",
+    "Deus chamou a luz de dia e a escuridão de noite. Veio a tarde e depois a manhã. Foi o primeiro dia.",
+    "Deus disse “Haja uma extensão no meio das águas, separando as águas umas das outras”.",
+    "Deus fez a extensão e separou as águas que estavam abaixo dela das que estavam acima. E assim foi.",
+    "Deus chamou a extensão de céu. Veio a tarde e depois a manhã. Foi o segundo dia.",
+    "Deus disse “Que as águas debaixo do céu se juntem num só lugar e apareça a terra seca”. E assim foi.",
+    "Deus chamou a parte seca de terra e as águas reunidas de mares. Deus viu que isso era bom.",
+  ],
+};

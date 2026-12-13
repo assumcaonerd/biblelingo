@@ -152,6 +152,7 @@ export type SeedChapterRequest = {
   book: string;
   chapter: number;
   words?: string[] | null;
+  verse_number?: number;
 };
 
 export type SeedChapterResponse = {

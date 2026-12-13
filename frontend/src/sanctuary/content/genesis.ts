@@ -1,0 +1,140 @@
+import { grammar, word, type ChapterInsights } from "./word";
+
+// Formas de dicionário do hebraico, exceto quando a expressão inteira é relevante.
+// Algumas construções do inglês, como “there was”, funcionam como uma unidade.
+
+const the = grammar("o", "O artigo definido em inglês permanece igual nos dois gêneros.", "/ðə/");
+const theF = grammar("a", "O artigo definido em inglês permanece igual nos dois gêneros.", "/ðə/");
+const theVowel = grammar("a", "Antes de um som de vogal, costuma-se dizer “the” com som de i.", "/ði/");
+const theWaters = grammar("as", "O artigo “the” também acompanha nomes no plural, como “waters”.", "/ðə/");
+const and = word("e", "A repetição de “and” dá ritmo à sequência de acontecimentos.", "וְ", "ve", "e", "/ænd/");
+const of = grammar("de", "Liga dois nomes. Leia a expressão inteira para entender a relação entre eles.", "/əv/");
+const he = grammar("ele", "O pronome retoma “God”, mesmo quando o objeto vem antes do sujeito.", "/hiː/");
+const inTime = word("em", "A expressão “in the beginning” equivale a “no princípio”.", "בְּ", "be", "em, no", "/ɪn/");
+const beginning = word("princípio", "Observe a sílaba forte no meio de “beginning”. A palavra vem do verbo “begin”, começar.", "רֵאשִׁית", "reshit", "começo, primeira parte", "/bɪˈɡɪnɪŋ/");
+const god = word("Deus", "Aqui “God” é nome próprio e leva inicial maiúscula. O verbo no hebraico está no singular.", "אֱלֹהִים", "elohim", "Deus, neste contexto", "/ɡɑd/");
+const created = word("criou", "Passado de “create”. Depois do som de t, a terminação “-ed” forma uma sílaba.", "בָּרָא", "bara", "criar", "/kriˈeɪtɪd/");
+const heavens = word("céus", "Em “the heavens and the earth”, os dois extremos evocam toda a criação.", "שָׁמַיִם", "shamayim", "céu, céus", "/ˈhɛvənz/");
+const earth = word("terra", "Para o som final de “earth”, deixe a ponta da língua entre os dentes e solte o ar.", "אֶרֶץ", "erets", "terra, território", "/ɝθ/");
+const theEarth = [theVowel, earth];
+const wasState = word("era", "“Was” é o passado de “be” com sujeito singular, aqui “the earth”.", "הָיָה", "hayah", "ser, estar, tornar-se", "/wʌz/");
+const formless = word("sem forma", "O sufixo “-less” expressa ausência. A KJV usa duas palavras, “without form”.", "תֹהוּ", "tohu", "desolação, algo sem forma", "/ˈfɔrmləs/");
+const empty = word("vazia", "Na expressão “formless and empty”, o segundo adjetivo descreve a terra ainda vazia.", "בֹּהוּ", "bohu", "vazio, ausência de conteúdo", "/ˈɛmpti/");
+const darkness = word("escuridão", "O sufixo “-ness” transforma o adjetivo “dark”, escuro, em substantivo.", "חֹשֶׁךְ", "choshekh", "escuridão, trevas", "/ˈdɑrknəs/");
+const wasLocation = grammar("estava", "Aqui “was” situa a escuridão em relação às águas. O hebraico dispensa o verbo nessa frase.", "/wʌz/");
+const on = word("sobre", "“On the surface” indica a posição da escuridão sobre o abismo.", "עַל", "al", "sobre, acima de", "/ɑn/");
+const surface = word("superfície", "A WEB traduz por “surface” a imagem de uma face voltada para cima.", "פָּנִים", "panim", "face, superfície", "/ˈsɝfəs/");
+const deep = word("abismo", "Com o artigo “the”, “deep” vira um substantivo que evoca a imensidão das águas.", "תְּהוֹם", "tehom", "profundeza, abismo de águas", "/diːp/");
+const gods = { ...god, meaning: "de Deus", note: "A terminação “’s” indica de quem é o Espírito. A KJV expressa a mesma relação com “of God”.", ipa: "/ɡɑdz/" };
+const spirit = word("Espírito", "Na expressão “God’s Spirit”, a inicial maiúscula marca a referência ao Espírito de Deus.", "רוּחַ", "ruach", "vento, sopro ou espírito, conforme o contexto", "/ˈspɪrɪt/");
+const wasHovering = grammar("estava", "O auxiliar “was” seguido de “hovering” apresenta uma ação em andamento no passado.", "/wʌz/");
+const hovering = word("pairando", "“Hover” descreve o movimento de se manter no ar sobre algo.", "רָחַף", "rachaf", "pairar, adejar", "/ˈhʌvərɪŋ/");
+const over = word("sobre", "Em “hovering over”, a posição fica acima das águas.", "עַל", "al", "sobre, acima de", "/ˈoʊvɚ/");
+const waters = word("águas", "“Water” costuma ser incontável. O plural “waters” evoca aqui uma grande extensão de água.", "מַיִם", "mayim", "água, águas", "/ˈwɔtɚz/");
+const theWatersPhrase = [theWaters, waters];
+const said = word("disse", "O passado de “say” tem o mesmo som de vogal que “bed”.", "אָמַר", "amar", "dizer, falar", "/sɛd/");
+const letThere = grammar("que haja", "“Let there be” introduz uma ordem para que algo passe a existir.", "/lɛt/");
+const thereBe = grammar("haja", "Aqui “there” faz parte da construção de existência “let there be” e não indica lugar.", "/ðɛr/");
+const be = word("haja", "O verbo “be” fica na forma básica após “let”. Em hebraico, “yehi” concentra a ordem inteira.", "יְהִי", "yehi", "que haja, que exista", "/biː/");
+const letThereBe = [letThere, thereBe, be];
+const light = word("luz", "Em “let there be light”, “light” aparece sem artigo e designa a própria luz.", "אוֹר", "or", "luz, claridade", "/laɪt/");
+const thereWas = [
+  grammar("houve", "O inglês usa “there was” para anunciar que algo surgiu ou aconteceu.", "/ðɛr/"),
+  word("houve", "“There was” equivale a “houve” nesta narrativa.", "וַיְהִי", "vayehi", "e houve, e aconteceu", "/wʌz/"),
+];
+const saw = word("viu", "“Saw” é o passado irregular de “see”, ver.", "רָאָה", "ra'ah", "ver, perceber", "/sɔ/");
+const that = word("que", "Introduz aquilo que Deus percebeu, na oração “that it was good”.", "כִּי", "ki", "que, aqui introduzindo uma afirmação", "/ðæt/");
+const itLight = grammar("ela", "“It” retoma “the light”. No inglês, o pronome para a luz é neutro.", "/ɪt/");
+const itGood = grammar("isso", "O pronome “it” retoma o que Deus acabou de fazer.", "/ɪt/");
+const wasGood = grammar("era", "Aqui “was” liga o sujeito à qualidade “good”. Essa ligação fica implícita no hebraico.", "/wʌz/");
+const good = word("bom", "Deus avalia o que acabou de criar. “Good” permanece igual para nomes masculinos e femininos.", "טוֹב", "tov", "bom, adequado", "/ɡʊd/");
+const seeLight = [god, saw, theF, light];
+const assessLight = [that, itLight, wasGood, { ...good, meaning: "boa" }];
+const divided = word("separou", "“Divided A from B” indica que duas coisas foram separadas uma da outra.", "בָּדַל", "badal", "separar, distinguir", "/dɪˈvaɪdɪd/");
+const from = grammar("de", "Depois de “divide”, “from” introduz a outra parte da separação.", "/frʌm/");
+const divideLight = [god, divided, theF, light, from, theF, darkness];
+const called = word("chamou", "Em “called the light Day”, o objeto vem logo antes do nome que recebeu.", "קָרָא", "qara", "chamar, dar nome", "/kɔld/");
+const day = word("dia", "Neste relato, “day” designa tanto o período de luz quanto um ciclo completo.", "יוֹם", "yom", "dia, período de tempo", "/deɪ/");
+const night = word("noite", "As letras “gh” ficam em silêncio, como em “light”.", "לַיְלָה", "laylah", "noite", "/naɪt/");
+const nameLight = [god, called, theF, light, day, and, theF, darkness, he, called, night];
+const evening = word("tarde", "“Evening” é a transição entre o fim do dia e o início da noite.", "עֶרֶב", "erev", "entardecer", "/ˈiːvnɪŋ/");
+const morning = word("manhã", "“Evening” e “morning” formam o refrão que encerra cada dia da criação.", "בֹּקֶר", "boqer", "manhã, amanhecer", "/ˈmɔrnɪŋ/");
+const cycle = [...thereWas, evening, and, ...thereWas, morning];
+const first = word("primeiro", "O inglês usa o ordinal “first”. O hebraico emprega literalmente “dia um”.", "אֶחָד", "echad", "um", "/fɝst/");
+const an = grammar("uma", "“An” substitui “a” antes do som de vogal de “expanse”.", "/ən/");
+const expanse = word("extensão", "“Expanse” sugere um espaço amplo que se estende entre as águas.", "רָקִיעַ", "raqia", "extensão, firmamento", "/ɪkˈspæns/");
+const inPlace = word("em", "Em “in the middle of”, a preposição indica posição.", "בְּ", "be", "em, dentro de", "/ɪn/");
+const middle = word("meio", "Leia “in the middle of” como uma expressão só, com o sentido de “no meio de”.", "תָּוֶךְ", "tavekh", "meio, interior", "/ˈmɪdəl/");
+const letCommand = grammar("que", "A ordem segue o padrão “let” + sujeito da ação + verbo sem “to”.", "/lɛt/");
+const itExpanse = grammar("ela", "“It” retoma “an expanse”, a extensão que separa as águas.", "/ɪt/");
+const divide = { ...divided, meaning: "separe", note: "Depois de “let it”, o verbo aparece sem “to” e sem a terminação “-s”.", ipa: "/dɪˈvaɪd/" };
+const separateWaters = [divide, ...theWatersPhrase, from, ...theWatersPhrase];
+const made = word("fez", "“Made” é o passado irregular de “make”, fazer.", "עָשָׂה", "asah", "fazer, realizar", "/meɪd/");
+const which = word("que", "O pronome “which” introduz a descrição que distingue um grupo de águas do outro.", "אֲשֶׁר", "asher", "que, o qual", "/wɪtʃ/");
+const were = grammar("estavam", "“Were” concorda com o plural “waters”. O hebraico indica a posição sem usar um verbo separado.", "/wɝ/");
+const under = word("debaixo de", "“Under” indica uma posição inferior em relação ao que vem em seguida.", "תַּחַת", "tachat", "debaixo de, abaixo", "/ˈʌndɚ/");
+const above = word("acima de", "“Above” contrasta com “under” na descrição das águas.", "מַעַל", "ma'al", "parte superior, acima", "/əˈbʌv/");
+const lowerWaters = [...theWatersPhrase, which, were, under];
+const upperWaters = [...theWatersPhrase, which, were, above];
+const so = word("assim", "A frase “and it was so” confirma que se realizou o que Deus ordenou.", "כֵּן", "ken", "assim, dessa maneira", "/soʊ/");
+const fulfilled = [and, grammar("isso", "O inglês pede um sujeito em “it was so”. Em português basta “assim foi”.", "/ɪt/"), word("foi", "Aqui “was” expressa a realização de uma ordem.", "הָיָה", "hayah", "ser, acontecer", "/wʌz/"), so];
+const sky = { ...heavens, meaning: "céu", note: "“Sky” é o céu que vemos acima de nós. A KJV usa “heaven” para a mesma palavra hebraica.", ipa: "/skaɪ/" };
+const a = grammar("um", "O artigo indefinido “a” vem antes de um som de consoante.", "/ə/");
+const second = word("segundo", "O ordinal “second” vem de uma base diferente do numeral “two”.", "שֵׁנִי", "sheni", "segundo", "/ˈsɛkənd/");
+const beGathered = grammar("sejam", "“Be” e o particípio “gathered” formam a voz passiva. São as águas que se reúnem.", "/biː/");
+const gathered = word("reunidas", "Em “be gathered together”, as águas convergem para um mesmo lugar.", "קָוָה", "qavah", "reunir-se, juntar-se", "/ˈɡæðɚd/");
+const together = grammar("juntas", "“Together” reforça a ideia de união já presente em “gather”.", "/təˈɡɛðɚ/");
+const to = word("para", "“To” introduz o destino das águas.", "אֶל", "el", "para, em direção a", "/tuː/");
+const one = { ...first, meaning: "um só", note: "A ênfase de “one place” está na reunião das águas em um lugar único.", ipa: "/wʌn/" };
+const place = word("lugar", "“Place” designa o local para onde as águas se reúnem.", "מָקוֹם", "maqom", "lugar, local", "/pleɪs/");
+const dry = word("seca", "Em “dry land”, o adjetivo vem antes do nome. O hebraico expressa os dois em uma palavra.", "יַבָּשָׁה", "yabbashah", "terra seca, solo firme", "/draɪ/");
+const land = { ...dry, meaning: "terra", note: "A expressão “dry land” designa a parte que emerge das águas.", ipa: "/lænd/" };
+const dryLand = [theF, dry, land];
+const appear = word("apareça", "Em “let the dry land appear”, “appear” significa tornar-se visível.", "רָאָה", "ra'ah", "na forma usada aqui, ser visto, aparecer", "/əˈpɪr/");
+const emerge = [one, place, and, letCommand, ...dryLand, appear, ...fulfilled];
+const gathering = word("ajuntamento", "Após o artigo “the”, a forma em “-ing” funciona como nome para o conjunto das águas.", "מִקְוֶה", "miqveh", "acúmulo de água, reservatório", "/ˈɡæðərɪŋ/");
+const nameLand = [god, called, ...dryLand, earth, and, the, gathering, { ...together, meaning: "em conjunto" }, of, ...theWatersPhrase];
+const seas = word("mares", "“Seas” é o plural de “sea”. O “s” final tem som de z.", "יַמִּים", "yamim", "mares, plural de “yam”", "/siːz/");
+const assessCreation = [god, saw, that, itGood, wasGood, good];
+
+// Escolhas específicas da King James Version.
+const heaven = { ...heavens, meaning: "céu", note: "A KJV usa o singular “heaven” onde a WEB usa “heavens”.", ipa: "/ˈhɛvən/" };
+const without = grammar("sem", "“Without form” corresponde a “formless” na WEB. Uma palavra hebraica expressa a ideia toda.", "/wɪˈðaʊt/");
+const form = { ...formless, meaning: "forma", note: "Em “without form”, o substantivo “form” descreve a forma que a terra ainda não tinha.", ipa: "/fɔrm/" };
+const voidWord = { ...empty, note: "“Void” aqui é adjetivo. A WEB prefere a palavra mais corrente “empty”.", ipa: "/vɔɪd/" };
+const upon = { ...on, note: "A preposição “upon” tem registro mais formal que “on”.", ipa: "/əˈpɑn/" };
+const face = { ...surface, note: "“Face” evoca aqui a superfície de algo, como em “the face of the earth”.", ipa: "/feɪs/" };
+const uponFace = [upon, theF, face, of];
+const moved = { ...hovering, meaning: "movia-se", note: "A KJV realça o movimento. Na WEB, “was hovering” sugere o ato de pairar.", ipa: "/muːvd/" };
+const kjvCycle = [and, theVowel, evening, and, theF, morning, grammar("foram", "“Were” está no plural porque “the evening and the morning” formam um sujeito composto.", "/wɝ/"), the];
+const firmament = { ...expanse, meaning: "firmamento", note: "Palavra de uso literário para a extensão do céu. A WEB prefere “expanse”.", ipa: "/ˈfɝməmənt/" };
+const midst = { ...middle, note: "“In the midst of” é uma maneira mais solene de dizer “in the middle of”.", ipa: "/mɪdst/" };
+const kjvSky = { ...heaven, note: "Aqui “heaven” nomeia o céu visível. A WEB emprega “sky”." };
+const unto = { ...to, note: "“Unto” é uma forma antiga de indicar destino. Em inglês atual, use “to”.", ipa: "/ˈʌntuː/" };
+
+export const genesis: ChapterInsights = {
+  web: [
+    [inTime, the, beginning, god, created, { ...the, meaning: "os" }, heavens, and, ...theEarth],
+    [...theEarth, wasState, formless, and, empty, darkness, wasLocation, on, theF, surface, of, the, deep, and, gods, spirit, wasHovering, hovering, over, theF, surface, of, ...theWatersPhrase],
+    [god, said, ...letThereBe, light, and, ...thereWas, light],
+    [...seeLight, and, saw, ...assessLight, ...divideLight],
+    [...nameLight, ...cycle, the, first, day],
+    [god, said, ...letThereBe, an, expanse, inPlace, the, middle, of, ...theWatersPhrase, and, letCommand, itExpanse, ...separateWaters],
+    [god, made, theVowel, expanse, and, divided, ...lowerWaters, theVowel, expanse, from, ...upperWaters, theVowel, expanse, ...fulfilled],
+    [god, called, theVowel, expanse, sky, ...cycle, a, second, day],
+    [god, said, letCommand, ...theWatersPhrase, under, the, sky, beGathered, gathered, together, to, ...emerge],
+    [...nameLand, he, called, seas, ...assessCreation],
+  ],
+  kjv: [
+    [inTime, the, beginning, god, created, the, heaven, and, ...theEarth],
+    [and, ...theEarth, wasState, without, form, and, voidWord, and, darkness, wasLocation, ...uponFace, the, deep, and, the, { ...spirit, note: "“The Spirit of God” corresponde a “God’s Spirit” na WEB." }, of, god, moved, ...uponFace, ...theWatersPhrase],
+    [and, god, said, ...letThereBe, light, and, ...thereWas, light],
+    [and, ...seeLight, ...assessLight, and, ...divideLight],
+    [and, ...nameLight, ...kjvCycle, first, day],
+    [and, god, said, ...letThereBe, a, firmament, { ...inPlace, note: "A expressão “in the midst of” situa algo no meio de outra coisa." }, the, midst, of, ...theWatersPhrase, and, letCommand, grammar("ele", "O pronome retoma “a firmament”, o firmamento.", "/ɪt/"), ...separateWaters],
+    [and, god, made, the, firmament, and, divided, ...lowerWaters, the, firmament, from, ...upperWaters, the, firmament, ...fulfilled],
+    [and, god, called, the, firmament, kjvSky, ...kjvCycle, second, day],
+    [and, god, said, letCommand, ...theWatersPhrase, under, the, kjvSky, beGathered, gathered, together, unto, ...emerge],
+    [and, ...nameLand, { ...called, note: "A inversão literária “called he” equivale à ordem atual “he called”." }, he, seas, and, ...assessCreation],
+  ],
+};

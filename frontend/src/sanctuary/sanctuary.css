@@ -1,0 +1,414 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("./");
+
+@font-face {
+  font-family: LingoSans;
+  font-weight: 100 1000;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-standard-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: LingoSerif;
+  font-weight: 200 900;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: LingoSerif;
+  font-weight: 200 900;
+  font-style: italic;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-italic.woff2") format("woff2");
+  font-display: swap;
+}
+
+.sanctuary {
+  --gold: #f5cf87;
+  --light: #fffaf1;
+  --haze: #dcdee2;
+  --night: #071a29;
+  --glass: #10202de8;
+  --edge: #fff5df38;
+  --serif: LingoSerif, Georgia, serif;
+  --bar: clamp(72px, 9.5svh, 94px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  min-height: 100svh;
+  background: var(--night);
+  font: 450 16px/1.5 LingoSans, sans-serif;
+  color: var(--light);
+  color-scheme: dark;
+}
+.sanctuary[data-theme="genesis"] {
+  --night: #100e20;
+  --glass: #231f35eb;
+  --haze: #e7deee;
+  --gold: #ffc490;
+}
+.sanctuary .landscape {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-size: 100% 100%;
+  background-position: center bottom;
+}
+.sanctuary::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #030d1a5c, transparent 30%, transparent 71%, #030a13c9);
+}
+.sanctuary button {
+  padding: 0;
+  border-radius: 8px;
+  font: inherit;
+  background: none;
+  color: inherit;
+  transition: color .2s, background .2s, transform .2s;
+}
+.sanctuary button:enabled:hover, .sanctuary button[aria-pressed=true] { color: var(--gold); }
+.sanctuary :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.sanctuary .lucide { stroke-width: 1.65; flex-shrink: 0; }
+.sanctuary header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 4vw;
+  height: var(--bar);
+  border-bottom: 1px solid #fffbec24;
+  background: #050e181c;
+}
+.sanctuary .brand { gap: 11px; font: 550 27px/1 var(--serif); letter-spacing: -.04em; }
+.sanctuary .brand svg { color: var(--gold); }
+.sanctuary nav { gap: clamp(19px, 3vw, 52px); height: 100%; }
+.sanctuary nav button {
+  gap: 10px;
+  height: 100%;
+  border-radius: 0;
+  color: var(--haze);
+  font-size: 15px;
+  font-weight: 500;
+  position: relative;
+}
+.sanctuary header .lucide, .sanctuary .reading-tools .lucide { width: 20px; height: 20px; }
+.sanctuary nav button[aria-current] { color: var(--gold); }
+.sanctuary nav button[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto -5px -1px;
+  height: 2px;
+  background: var(--gold);
+  box-shadow: 0 -2px 12px #ffd6874a;
+}
+.sanctuary .tools { justify-self: end; gap: 18px; }
+.sanctuary .tools button { width: 36px; height: 38px; }
+.sanctuary .typeface { font: 490 23px/1 var(--serif); }
+.sanctuary .tools .profile {
+  border-radius: 50%;
+  border: 1px solid #edce985c;
+  color: var(--gold);
+  width: 39px;
+  height: 39px;
+  background: #f5c57a12;
+}
+.sanctuary .rule { width: 1px; height: 23px; background: var(--edge); margin: 0 4px; }
+
+.sanctuary main {
+  padding: clamp(38px, 8.2svh, 118px) 0 clamp(74px, 15svh, 220px);
+  text-align: center;
+  outline: none;
+}
+.sanctuary .completion {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 68%, #ffdc8c59, transparent 65%);
+}
+.sanctuary .reference {
+  gap: 8px;
+  height: 40px;
+  color: var(--gold);
+  font-weight: 650;
+  font-size: 14px;
+  letter-spacing: .21em;
+  text-transform: uppercase;
+}
+.sanctuary .reference::before, .sanctuary .reference::after {
+  content: "";
+  width: 75px;
+  height: 8px;
+  margin: 0 9px;
+  background: linear-gradient(90deg, transparent, var(--gold)) left center / calc(100% - 5px) 1px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right / 8px 8px no-repeat;
+  clip-path: polygon(0 0, calc(100% - 8px) 50%, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, calc(100% - 8px) 50%, 0 100%);
+}
+.sanctuary .reference::after { transform: rotate(180deg); }
+.sanctuary .passage {
+  position: relative;
+  width: min(86%, 1230px);
+  padding: 0 78px;
+  margin: clamp(12px, 2.2svh, 32px) auto 0;
+}
+.sanctuary .arrow {
+  position: absolute;
+  top: 43%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--edge);
+  background: #f1f1ff0b;
+  backdrop-filter: blur(10px);
+}
+.sanctuary .previous { left: 0; }
+.sanctuary .next { right: 0; }
+.sanctuary .arrow:hover:enabled { background: #fff2da1a; }
+.sanctuary h1 {
+  font: 420 calc(var(--scale) * clamp(44px,min(5vw,7.8svh),82px))/1.13 var(--serif);
+  text-wrap: balance;
+  margin: 0 auto;
+  max-width: 15em;
+  letter-spacing: -.025em;
+  text-shadow: 0 2px 20px #0307128f;
+}
+.sanctuary h1 button {
+  display: inline;
+  letter-spacing: inherit;
+  text-shadow: inherit;
+  border-radius: 2px;
+}
+.sanctuary h1 button[data-focus=true] {
+  font-style: italic;
+  color: var(--gold);
+  text-decoration: underline dotted #ffda8d94 1.6px;
+  text-underline-offset: .14em;
+}
+.sanctuary h1 button:hover { text-decoration: underline solid 1px; text-underline-offset: .13em; }
+.sanctuary h1 button[data-lit=true] { color: var(--gold); text-shadow: 0 0 24px #ffc96973; }
+.sanctuary .translation {
+  color: var(--haze);
+  font: italic 390 calc(var(--scale) * clamp(21px, 2.8svh, 30px))/1.38 var(--serif);
+  text-wrap: balance;
+  text-shadow: 0 2px 7px #081321;
+  max-width: 34em;
+  margin: clamp(16px, 2.8svh, 39px) auto 0;
+}
+.sanctuary:is([data-density=medium],[data-density=long]) main { padding-top: 5svh; }
+.sanctuary[data-density=medium] h1 { font-size: calc(var(--scale) * clamp(32px, min(4.2vw,5.9svh),64px)); max-width: 18em; }
+.sanctuary[data-density=long] h1 { font-size: calc(var(--scale) * clamp(27px, min(3.5vw,4.9svh),55px)); max-width: 22em; }
+.sanctuary[data-density=long] .translation { font-size: calc(var(--scale) * clamp(18px, 2.3svh, 24px)); }
+.sanctuary .reading-tools {
+  gap: 10px;
+  margin: clamp(19px, 3.5svh, 45px) auto 0;
+  filter: drop-shadow(0 1px 5px #030c17a1);
+}
+.sanctuary .reading-tools > button { height: 40px; width: 36px; }
+.sanctuary .reading-tools .rule { margin: 0 8px 0 15px; }
+.sanctuary .versions {
+  border: 1px solid #f2f2ff47;
+  background: #0a142448;
+  border-radius: 30px;
+  padding: 3px;
+}
+.sanctuary .versions button {
+  width: 59px;
+  height: 30px;
+  color: #dddfe4;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: inherit;
+  letter-spacing: .04em;
+}
+.sanctuary .versions button[aria-pressed=true] { background: var(--gold); color: #261f19; }
+.sanctuary .bottom {
+  margin: auto auto 0;
+  width: min(89%, 810px);
+  padding-bottom: clamp(16px, 3.8svh, 60px);
+}
+.sanctuary .player {
+  padding: 14px 26px 14px 17px;
+  gap: 20px;
+  background: linear-gradient(110deg,#18212cc7, #0b141fbf);
+  border: 1px solid #fff0cd4d;
+  backdrop-filter: blur(28px) saturate(1.2);
+  border-radius: 60px;
+  box-shadow: 0 10px 40px #02050b54, inset 0 1px #ffeedc0a;
+}
+.sanctuary .player button { min-height: 40px; }
+.sanctuary .play {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  color: var(--night);
+  background: linear-gradient(140deg,#fff0c5, var(--gold) 70%);
+  box-shadow: 0 1px 22px #ffc0662e;
+  border-radius: 50%;
+}
+.sanctuary .play:hover:enabled { color: var(--night); transform: scale(1.05); }
+.sanctuary .play .lucide-play { margin-left: 3px; }
+.sanctuary .timeline { gap: 14px; font-size: 13px; font-variant-numeric: tabular-nums; flex: 1; }
+.sanctuary .scrubber { flex: 1; display: grid; align-items: center; height: 44px; }
+.sanctuary .sound-wave { height: 35px; width: 100%; }
+.sanctuary .sound-wave i { width: max(1px,.55%); border-radius: 3px; background: #ece7de90; }
+.sanctuary .sound-wave i[data-played=true] { background: var(--gold); }
+.sanctuary .scrubber input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; opacity: 0; }
+.sanctuary .scrubber:focus-within { outline: 1px dotted var(--gold); outline-offset: 3px; }
+.sanctuary .speed { min-width: 42px; font-size: 15px; font-weight: 600; }
+.sanctuary .atmosphere { font-size: 14px; gap: 9px; }
+.sanctuary .hint { margin: 2.4svh auto 0; font-size: 13px; color: #f5f2eac9; text-shadow: 0 1px 4px #000; }
+
+.sanctuary dialog {
+  border: none;
+  border-radius: 24px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  width: min(450px, calc(100% - 32px));
+  max-height: 89svh;
+  box-shadow: 0 20px 90px #0006;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+.sanctuary dialog::backdrop { background: #01071472; backdrop-filter: blur(6px); }
+.sanctuary .panel {
+  position: relative;
+  padding: 33px;
+  background: linear-gradient(155deg,#ffffff0c,transparent 80%), var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  overflow-wrap: anywhere;
+}
+.sanctuary .close { position: absolute; right: 16px; top: 16px; height: 36px; width: 36px; }
+.sanctuary .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; font-weight: 600; }
+.sanctuary h2 { font: 480 34px/1.2 var(--serif); margin: 8px 0 20px; letter-spacing: -.025em; }
+.sanctuary h3 { font: 520 25px/1.2 var(--serif); margin: 18px 0 7px; }
+.sanctuary .panel p { color: var(--haze); font-size: 15px; margin: 0 0 18px; line-height: 1.6; }
+.sanctuary small { font: 400 13px/1.4 LingoSans, sans-serif; color: var(--haze); }
+.sanctuary h2 small { font-size: 18px; letter-spacing: normal; }
+.sanctuary .panel > small { margin-top: 12px; display: block; text-align: center; }
+.sanctuary .panel button { min-height: 38px; }
+.sanctuary .pronounce { background: #ffffff0c; padding: 5px 8px 5px 16px; border-radius: 12px; color: var(--gold); }
+.sanctuary .pronounce .sound-wave { height: 24px; }
+.sanctuary .pronounce .sound-wave i { width: 1.2%; }
+.sanctuary .hebrew { border-top: 1px solid var(--edge); padding: 16px 0 22px; }
+.sanctuary .hebrew b { font-size: 30px; font-weight: normal; }
+.sanctuary .hebrew em { color: var(--gold); font: italic 21px var(--serif); }
+.sanctuary .hebrew > span:last-child { font-size: 14px; color: var(--haze); }
+.sanctuary .panel a { display: flex; justify-content: center; padding: 12px; color: var(--gold); }
+.sanctuary .panel .primary, .sanctuary .panel .primary:hover:enabled {
+  background: var(--gold); color: var(--night); font-size: 15px; font-weight: 650;
+  min-height: 46px; opacity: 1; border-radius: 13px;
+}
+.sanctuary .panel blockquote { font: 400 21px/1.4 var(--serif); margin: 6px 0 20px; }
+.sanctuary .panel label { margin: 24px 0 12px; color: var(--haze); }
+.sanctuary .panel input { accent-color: var(--gold); padding: 0; height: 24px; cursor: pointer; }
+.sanctuary .collection + .collection { margin-top: 24px; }
+.sanctuary .collection > button { text-align: left; gap: 14px; font: 500 23px var(--serif); margin-bottom: 12px; }
+.sanctuary .collection img { width: 100px; height: 60px; border-radius: 9px; }
+.sanctuary .collection small { display: block; }
+.sanctuary .collection div button { width: 40px; background: #ffffff09; }
+.sanctuary .sound-options button, .sanctuary .setting { background: #ffffff09; padding: 10px; gap: 10px; }
+.sanctuary .panel button[aria-pressed=true] { background: #ffd09214; box-shadow: inset 0 0 0 1px #ffd19361; }
+.sanctuary .entry { border-top: 1px solid var(--edge); padding: 15px 0; }
+.sanctuary .entry strong { color: var(--gold); font-weight: 500; font-style: italic; }
+.sanctuary .entry button { color: var(--gold); font-size: 14px; }
+.sanctuary .entry .meaning { padding: 0 12px; width: 100%; background: #ffffff0c; margin-bottom: 10px; }
+
+.sanctuary[data-theme="psalms"] .landscape { background-image: url(/sanctuary/psalms.webp); }
+.sanctuary[data-theme="genesis"] .landscape { background-image: url(/sanctuary/genesis.webp); }
+
+@media (max-width: 960px) {
+  .sanctuary header { padding-inline: 3vw; }
+  .sanctuary .brand { font-size: 22px; gap: 6px; }
+  .sanctuary .brand svg { width: 34px; }
+  .sanctuary nav { gap: 22px; }
+  .sanctuary nav button { font-size: 14px; gap: 7px; }
+  .sanctuary .tools { gap: 9px; }
+  .sanctuary .passage { width: 94%; padding: 0 60px; }
+  .sanctuary .bottom { width: 92%; }
+  .sanctuary .player { gap: 14px; }
+}
+@media (max-aspect-ratio: 5/4) {
+  .sanctuary .landscape { background-size: auto 100%; background-position: 77% 100%; }
+  .sanctuary[data-theme="genesis"] .landscape { background-position: 52% 100%; }
+}
+@media (max-aspect-ratio: 9/10) {
+  .sanctuary[data-theme="psalms"] .landscape {
+    background-image: url(/sanctuary/psalms-portrait.webp);
+    background-size: 100% 100%;
+  }
+}
+@media (max-width: 760px) {
+  .sanctuary { --bar: 110px; }
+  .sanctuary header {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 60px 1fr;
+    padding-inline: 5vw;
+    background: #06101e20;
+  }
+  .sanctuary .brand { font-size: clamp(19px,5.4vw,24px); }
+  .sanctuary .brand svg { width: 30px; height: 30px; }
+  .sanctuary nav { grid-area: 2/1/3/3; justify-content: space-around; gap: 0; }
+  .sanctuary nav button { font-size: clamp(12px,3.35vw,15px); gap: 6px; }
+  .sanctuary .tools { gap: 6px; }
+  .sanctuary .tools .profile { width: 33px; height: 33px; margin-left: 6px; }
+  .sanctuary header .lucide { width: 17px; height: 17px; }
+  .sanctuary .tools .rule { display: none; }
+  .sanctuary .typeface { font-size: 20px; }
+  .sanctuary main { padding: 6.4svh 0 19svh; }
+  .sanctuary .reference { font-size: 12px; letter-spacing: .17em; }
+  .sanctuary .reference::before, .sanctuary .reference::after { width: 34px; margin-inline: 4px; }
+  .sanctuary .passage { width: min(92%,600px); padding: 0; margin-top: 3svh; }
+  .sanctuary .arrow { top: calc(-3svh - 20px); width: 38px; height: 38px; }
+  .sanctuary .arrow .lucide { width: 19px; }
+  .sanctuary h1 { font-size: calc(var(--scale) * clamp(28px,9.7vw,54px)); line-height: 1.22; }
+  .sanctuary .translation { font-size: calc(var(--scale) * clamp(17px,4.7vw,22px)); }
+  .sanctuary .reading-tools { margin-top: 3.6svh; gap: 8px; }
+  .sanctuary .reading-tools .rule { margin: 0 3px 0 10px; }
+  .sanctuary .versions button { width: 51px; font-size: 12px; }
+  .sanctuary:is([data-density=long],[data-density=medium]) main { padding: 3svh 0 12svh; }
+  .sanctuary[data-density=medium] h1 { font-size: calc(var(--scale) * clamp(25px, 7.7vw,40px)); }
+  .sanctuary[data-density=long] h1 { font-size: calc(var(--scale) * clamp(21px, 6.4vw,33px)); }
+  .sanctuary[data-density=long] .translation { font-size: calc(var(--scale) * clamp(16px, 4.2vw,21px)); }
+  .sanctuary .player { gap: 10px; padding: 8px 15px 8px 9px; }
+  .sanctuary .play { width: 44px; height: 44px; }
+  .sanctuary .play .lucide { width: 19px; }
+  .sanctuary .timeline { gap: 8px; font-size: 12px; }
+  .sanctuary .timeline .sound-wave { height: 26px; }
+  .sanctuary .timeline .sound-wave i { width: 1.05%; }
+  .sanctuary .timeline .sound-wave i:nth-child(even) { display: none; }
+  .sanctuary .scrubber { min-width: 0; }
+  .sanctuary .atmosphere :is(span,.lucide-chevron-up), .sanctuary .player .rule { display: none; }
+  .sanctuary .player button:not(.play) { font-size: 13px; min-width: 29px; }
+  .sanctuary .bottom { padding-bottom: max(2.3svh, env(safe-area-inset-bottom)); }
+  .sanctuary .hint { font-size: 12px; margin-top: 1.5svh; }
+  .sanctuary .panel { padding: 26px 22px; }
+}
+@media (max-height: 740px) and (max-width: 760px) {
+  .sanctuary main { padding-top: 4svh; }
+  .sanctuary .hint { font-size: 11px; }
+  .sanctuary .reading-tools { margin-top: 2svh; }
+  .sanctuary .bottom { padding-bottom: 10px; }
+  .sanctuary .passage { margin-top: 12px; }
+  .sanctuary .arrow { top: -32px; }
+  .sanctuary .translation { margin-top: 12px; }
+}
+@media (max-width: 355px) {
+  .sanctuary .reference::before, .sanctuary .reference::after { width: 20px; }
+  .sanctuary .timeline .sound-wave i:not(:nth-child(4n+1)) { display: none; }
+  .sanctuary .timeline .sound-wave i { min-width: 1px; }
+  .sanctuary h1 { font-size: calc(var(--scale) * 9vw); }
+}
+@media (max-height: 570px) {
+  .sanctuary main { padding-top: 20px; padding-bottom: 85px; }
+  @media (min-width: 761px) { .sanctuary header { --bar: 62px; } }
+  .sanctuary .player { padding-block: 9px; }
+  .sanctuary h1 { font-size: calc(var(--scale) * min(34px, 9vw)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sanctuary .completion { display: none; }
+  .sanctuary * { transition: none !important; }
+}

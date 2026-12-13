@@ -1,0 +1,138 @@
+import { useEffect, useRef, type ReactNode } from "react";
+import { motion } from "framer-motion";
+import { Check, CloudRain, Music2, VolumeX, Wind, X } from "lucide-react";
+import { books, editions, reference, themes, versions, type Library, type Place } from "./library";
+import type { useAmbience } from "./useAmbience";
+
+export function Panel({ children, close }: { children: ReactNode; close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby="panel-title"
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === dialog.current) close();
+      }}
+    >
+      <motion.div
+        className="panel"
+        initial={{ y: 10, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.22 }}
+      >
+        <button className="close" aria-label="Fechar" onClick={close}>
+          <X size={20} />
+        </button>
+        {children}
+      </motion.div>
+    </dialog>
+  );
+}
+
+export function Collection({
+  place,
+  library,
+  go,
+}: {
+  place: Place;
+  library: Library;
+  go: (place: Place) => void;
+}) {
+  return (
+    <>
+      <span className="eyebrow">Antigo Testamento</span>
+      <h2 id="panel-title">Biblioteca</h2>
+      {books.map((book) => {
+        const theme = themes[book];
+        return (
+          <section key={book} className="collection">
+            <button onClick={() => go({ ...place, book, verse: 1 })}>
+              <img src={`/sanctuary/${book}.webp`} alt="" />
+              <span>
+                {theme.title} {theme.chapter}
+                <small>
+                  {theme.subtitle}
+                  {book === "genesis" && " · Amostra 1–10"}
+                </small>
+              </span>
+            </button>
+            <div className="flex flex-wrap gap-1">
+              {library[book].web.text.map((_, i) => (
+                <button
+                  key={i}
+                  aria-pressed={place.book === book && place.verse === i + 1}
+                  aria-label={reference({ ...place, book, verse: i + 1 })}
+                  onClick={() => go({ ...place, book, verse: i + 1 })}
+                >
+                  {i + 1}
+                </button>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
+export function Comparison({ place, library }: { place: Place; library: Library }) {
+  const theme = themes[place.book];
+  return (
+    <>
+      <span className="eyebrow">{reference(place)}</span>
+      <h2 id="panel-title">Notas de leitura</h2>
+      {versions.map((v) => (
+        <section key={v}>
+          <span className="eyebrow">{editions[v]}</span>
+          <blockquote lang="en">{library[place.book][v].text[place.verse - 1]}</blockquote>
+        </section>
+      ))}
+      <p>{theme.comparison[place.verse - 1]}</p>
+      <h3>Contexto histórico</h3>
+      <p>{theme.history}</p>
+    </>
+  );
+}
+
+export function Sounds({ ambience }: { ambience: ReturnType<typeof useAmbience> }) {
+  const options = { Silêncio: VolumeX, Vento: Wind, Chuva: CloudRain, Harpa: Music2 };
+  return (
+    <>
+      <span className="eyebrow">Santuário</span>
+      <h2 id="panel-title">Sons de ambiente</h2>
+      <div className="sound-options grid grid-cols-2 gap-2">
+        {(Object.keys(options) as (keyof typeof options)[]).map((name) => {
+          const Icon = options[name];
+          return (
+            <button
+              key={name}
+              aria-pressed={name === ambience.name}
+              onClick={() => ambience.select(name)}
+            >
+              <Icon size={19} />
+              {name}
+              {name === ambience.name && <Check size={15} />}
+            </button>
+          );
+        })}
+      </div>
+      <label>
+        Volume
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.01}
+          value={ambience.level}
+          onChange={(e) => ambience.volume(+e.target.value)}
+        />
+      </label>
+    </>
+  );
+}
