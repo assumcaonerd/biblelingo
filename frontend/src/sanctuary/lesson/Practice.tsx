@@ -158,6 +158,7 @@ function Study({ place, library, onRead, item, lesson, saved, busy, setBusy }: S
   const [answer, setAnswer] = useState("");
   const [retry, setRetry] = useState<{ attempt: Attempt; eventId: string; reason: string }>();
   const blocked = busy || !!retry;
+  const freePractice = stepFor(item) === "scheduled" && step === "pronounce" && !correct;
 
   function proceed(next: Step) {
     setCorrect(undefined);
@@ -247,16 +248,18 @@ function Study({ place, library, onRead, item, lesson, saved, busy, setBusy }: S
       )}
       {step === "pronounce" && (
         <>
+          {freePractice && <small>Treino livre. Sua próxima revisão continua marcada.</small>}
           <Coach
             key={idOf(place)}
             place={place}
             text={verse}
             track={track}
             onAssessed={(score) => {
-              if (!blocked && !correct) void grade({ kind: "pronounce", evidence: { score } });
+              if (!blocked && !correct && !freePractice)
+                void grade({ kind: "pronounce", evidence: { score } });
             }}
           />
-          {correct && (
+          {(correct || freePractice) && (
             <button className="primary w-full" onClick={() => proceed("scheduled")}>
               Ver próxima revisão <ArrowRight size={16} />
             </button>
@@ -301,6 +304,9 @@ function Study({ place, library, onRead, item, lesson, saved, busy, setBusy }: S
               ? "Você se lembrou de todo o versículo. Volte para reforçar a memória."
               : "Pronúncia concluída. Na próxima revisão, escreva o versículo de memória."}
           </p>
+          <button className="return-reading" onClick={() => proceed("pronounce")}>
+            <Mic size={16} /> Treinar a voz novamente
+          </button>
         </section>
       )}
       {correct === false && !retry && (

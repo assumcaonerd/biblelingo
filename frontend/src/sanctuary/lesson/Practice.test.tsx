@@ -76,6 +76,11 @@ it("leva um erro ao Altar, permite retomada, exige espera e faz recuperação se
   fireEvent.click(await get("Concluir treino"));
   fireEvent.click(await get("Ver próxima revisão"));
   const pending = (await loadPractice(null)).progress[0];
+  fireEvent.click(await get("Treinar a voz novamente"));
+  expect(await screen.findByText(/Treino livre/)).toBeVisible();
+  fireEvent.click(await get("Concluir treino"));
+  fireEvent.click(await get("Ver próxima revisão"));
+  expect((await loadPractice(null)).progress[0]).toEqual(pending);
   expect(pending).toMatchObject({
     stage: "pronounced",
     due: false,
