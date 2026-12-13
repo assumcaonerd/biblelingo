@@ -1,8 +1,9 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { MotionConfig, motion } from "framer-motion";
 import {
   BookOpen,
+  AudioLines,
   Bookmark,
   ChevronDown,
   ChevronLeft,
@@ -30,6 +31,8 @@ import {
 } from "./library";
 import { translations } from "./content";
 import { useNarration } from "./useNarration";
+import { Practice } from "./lesson/Practice";
+import { recordListen } from "./lesson/progress";
 import { useAmbience } from "./useAmbience";
 import { Player } from "./Player";
 import { useJournal } from "./useJournal";
@@ -37,7 +40,7 @@ import { Journal, WordCard } from "./Journal";
 import { Collection, Comparison, Panel, Sounds } from "./Panels";
 import "./sanctuary.css";
 
-type Menu = "library" | "settings" | "account" | "journal" | "notes" | "ambience" | number;
+type Menu = "practice" | "library" | "settings" | "account" | "journal" | "notes" | "ambience" | number;
 
 function Brand() {
   return (
@@ -68,14 +71,32 @@ function Brand() {
 }
 
 function Reader({ library }: { library: Library }) {
-  const { user, logout } = useAuth();
-  const n = useNarration(library);
+  const { user, token, logout } = useAuth();
+  const [syncError, setSyncError] = useState(false);
+  // Reader is keyed by account. Repeating a verse needs only one successful sync.
+  const heard = useRef(new Set<string>());
+  const n = useNarration(library, (passage, fraction) => {
+    const key = idOf(passage);
+    if (fraction < 0.9 || heard.current.has(key)) return;
+    heard.current.add(key);
+    void recordListen(passage, token, fraction)
+      .then(() => setSyncError(false))
+      .catch(() => {
+        heard.current.delete(key);
+        setSyncError(true);
+      });
+  });
   const ambience = useAmbience();
+  const { mute } = ambience;
   const diary = useJournal(library);
   const place = n.place;
   const { book, version, verse } = place;
   const current = themes[book];
   const [menu, setMenu] = useState<Menu | null>(null);
+  useEffect(() => {
+    if (menu === "practice") return mute();
+  }, [menu, mute]);
+
   const [size, setSize] = useState(1);
   const [translated, setTranslated] = useState(true);
   const [full, setFull] = useState(false);
@@ -152,6 +173,10 @@ function Reader({ library }: { library: Library }) {
             >
               <BookOpen />
               <span>Santuário</span>
+            </button>
+            <button aria-label="Prática" onClick={() => show("practice")}>
+              <AudioLines />
+              <span>Prática</span>
             </button>
             <button aria-label="Diário" onClick={() => show("journal")}>
               <NotebookPen />
@@ -277,6 +302,7 @@ function Reader({ library }: { library: Library }) {
               <Bookmark fill={marked ? "currentColor" : "none"} />
             </button>
           </div>
+          {syncError && <p role="alert">Não foi possível salvar a escuta. Abra Prática para tentar de novo.</p>}
           {diary.localError && (
             <p role="alert">Armazenamento indisponível. O diário só ficará nesta sessão.</p>
           )}
@@ -299,7 +325,8 @@ function Reader({ library }: { library: Library }) {
           )}
         </div>
         {menu !== null && (
-          <Panel key={menu} close={() => setMenu(null)}>
+          <Panel key={menu} wide={menu === "practice"} close={() => setMenu(null)}>
+            {menu === "practice" && <Practice place={place} library={library} onRead={open} />}
             {menu === "library" && <Collection {...{ library, place, go: open }} />}
             {menu === "notes" && <Comparison {...{ library, place }} />}
             {menu === "ambience" && <Sounds ambience={ambience} />}

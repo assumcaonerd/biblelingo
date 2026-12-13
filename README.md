@@ -6,12 +6,31 @@ Aprenda inglês lendo, ouvindo e praticando a **World English Bible (WEB)**. Com
 
 Licença: **[MIT](LICENSE)** · Conteúdo bíblico: WEB (domínio público)
 
+## Santuário e inteligência pedagógica
+
+[Abrir o Santuário](https://biblelingo-production.up.railway.app/santuario) · [Operação no Railway](PRODUCTION_RUNBOOK.md)
+
+Escolha o Salmo 23 completo ou os dez primeiros versículos de Gênesis 1. Alterne entre WEB e KJV, toque em uma palavra e explore o significado no contexto. As 16 passagens têm narração sintética sincronizada e exercícios nas duas edições.
+
+Em **Prática**, cada edição tem seu próprio progresso.
+
+| Marco | Atividade |
+| --- | --- |
+| Ouvido | Ouça pelo menos 90% do versículo. A narração na tela de leitura também conta. |
+| Compreendido | Identifique o sentido da expressão destacada na pergunta. |
+| Pronunciado | Repita uma frase, depois grave o versículo completo. A meta experimental é 70 de 100 em semelhança acústica. |
+| Memorizado | Após 24 horas, escreva o versículo de memória. As próximas revisões ocorrem em 3, 7, 14 e 30 dias. |
+
+O **Altar de revisão** reúne erros e revisões vencidas sem descontar pontos. Visitantes guardam o progresso neste navegador. Com uma conta, novas tentativas ficam disponíveis em outros dispositivos pela API. A gravação é processada localmente e descartada ao repetir ou sair do treino. Só a nota da gravação pode ser enviada à API.
+
+O [modelo de comparação de voz](frontend/src/sanctuary/coach/README.md) foi treinado com vozes sintéticas. As sugestões por palavra são experimentais e precisam de validação com falantes reais. O treino requer HTTPS ou localhost, permissão para o microfone e suporte a MediaRecorder e Web Audio.
+
 ## Estrutura do monorepo
 
 | Pasta | Função | Detalhes |
 | --- | --- | --- |
-| [`frontend/`](frontend/README.md) | UI React 18 + Vite 5 + TypeScript | Login, leitura, áudio, quiz, dashboard |
-| [`api/`](api/README.md) | FastAPI + JWT + SQLite | HTTP, auth, persistência |
+| [`frontend/`](frontend/README.md) | React 18 + Vite 8 + TypeScript | Santuário, prática, áudio, quiz e painel |
+| [`api/`](api/README.md) | FastAPI + JWT + PostgreSQL ou SQLite | HTTP, autenticação e persistência |
 | [`app/domain/`](app/domain/) | Domínio puro em Python | Progresso, vocabulário, quiz (sem I/O) |
 | [`tests/`](tests/) | `unittest` | API, integração do fluxo, dashboard |
 | [`data/`](data/) | WEB samples + dicionários | JSON versionado (leve) |
@@ -25,7 +44,7 @@ Licença: **[MIT](LICENSE)** · Conteúdo bíblico: WEB (domínio público)
 **Opção B — nativo**
 
 - **Python** >= 3.12
-- **Node.js** >= 18
+- **Node.js** 22.12+ ou 24
 
 ## Subir com Docker (um comando)
 

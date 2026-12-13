@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type Ambience = "Silêncio" | "Vento" | "Chuva" | "Harpa";
 
@@ -70,7 +70,13 @@ export function useAmbience() {
   const [level, setLevel] = useState(0.35);
   const sound = useRef<ReturnType<typeof soundscape> | null>(null);
   useEffect(() => () => sound.current?.stop(), []);
+  const mute = useCallback(() => {
+    const active = sound.current;
+    active?.volume(0);
+    return () => { active?.volume(level); };
+  }, [level]);
   return {
+    mute,
     name,
     level,
     select(value: Ambience) {

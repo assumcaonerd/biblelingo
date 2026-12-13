@@ -1,0 +1,174 @@
+.sanctuary dialog.wide:has(.recall)::backdrop { background: #071420fb; }
+.sanctuary .practice .milestones {
+  display: grid;
+  grid-template-columns: .76fr 1.16fr 1fr 1.05fr;
+  list-style: none;
+  padding: 0;
+  margin: 0 -5px 24px;
+  color: #b0b8c1;
+}
+.sanctuary .milestones li {
+  position: relative;
+  text-align: center;
+  font-size: clamp(10px, 2.82vw, 13px);
+}
+.sanctuary .milestones li > span:first-child {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--edge);
+  margin: 0 auto 7px;
+}
+.sanctuary .milestones li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: calc(50% + 24px);
+  width: calc(100% - 48px);
+  height: 1px;
+  background: var(--edge);
+}
+.sanctuary .milestones li:first-child::after { width: calc(126% - 48px); }
+.sanctuary .milestones li:nth-child(2)::after { width: calc(93% - 48px); }
+.sanctuary .milestones li[aria-current] { color: var(--gold); }
+.sanctuary .milestones li[aria-current] > span:first-child {
+  background: #ffd09214;
+  border-color: var(--gold);
+  box-shadow: 0 0 12px #ffd09229;
+}
+.sanctuary .milestones li[data-done=true] { color: #a7e7cf; }
+.sanctuary .milestones li[data-done=true] > span:first-child {
+  background: #91e8be1a;
+  border-color: #91e8be80;
+}
+.sanctuary .practice blockquote {
+  font-size: clamp(20px, 4.9vw, 24px);
+  border-left: 2px solid var(--gold);
+  padding-left: 16px;
+}
+.sanctuary .practice .practice-listen {
+  display: flex;
+  gap: 15px;
+  padding: 13px 16px;
+  width: 100%;
+  color: var(--gold);
+  background: #ffffff0d;
+  border-radius: 14px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sanctuary .practice-listen .sound-wave { height: 30px; min-width: 0; }
+.sanctuary .practice-listen .sound-wave i { width: .65%; }
+.sanctuary .practice .choices { display: grid; gap: 8px; margin-bottom: 12px; }
+.sanctuary .practice .choices button {
+  text-align: left;
+  justify-content: flex-start;
+  border: 1px solid #ffffff21;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #ffffff08;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.sanctuary .practice .choices button > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid var(--edge);
+}
+@media (hover: hover) {
+  .sanctuary .practice .choices button:hover:enabled { background: #ffffff10; }
+}
+.sanctuary .practice .choices button[aria-pressed=true] {
+  background: #ffd0920c;
+  border-color: #ffd09280;
+  color: var(--gold);
+  opacity: 1;
+}
+.sanctuary .practice .choices button[data-correct=true] {
+  color: #a7e7cf;
+  border-color: #a7e7cf88;
+  background: #91e8be0f;
+}
+.sanctuary .practice .practice-notice {
+  font-size: 14px;
+  color: var(--gold);
+  padding: 11px 15px;
+  margin: 14px 0 0;
+  background: #ffd0920c;
+  border-radius: 10px;
+}
+.sanctuary .practice .practice-notice p { margin: 0; }
+.sanctuary .practice .review-link,
+.sanctuary .practice .return-reading {
+  color: var(--haze);
+  width: 100%;
+  margin-top: 10px;
+  font-size: 14px;
+  gap: 9px;
+}
+.sanctuary .practice .review-link {
+  color: var(--gold);
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  padding-top: 14px;
+}
+.sanctuary .practice .review-link > span {
+  background: #f5cf871c;
+  padding: 1px 8px;
+  border-radius: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.sanctuary .practice .guest {
+  margin: 12px auto 0;
+  text-align: center;
+  color: #bfc8d3;
+  font-size: 12px;
+  display: block;
+}
+.sanctuary .practice .review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  text-align: left;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ffffff0d;
+  margin: 8px 0;
+}
+.sanctuary .review-row small { display: block; }
+.sanctuary .review-row svg, .sanctuary .practice-schedule svg { color: var(--gold); }
+.sanctuary .practice .recall label { margin: 0; gap: 12px; color: var(--light); }
+.sanctuary .practice .recall textarea {
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  width: 100%;
+  resize: vertical;
+  font: 420 20px/1.42 var(--serif);
+  color: var(--light);
+  background: #0002;
+  padding: 12px 14px;
+}
+.sanctuary .practice .practice-schedule {
+  text-align: center;
+  padding: 22px;
+  background: #ffffff08;
+  border-radius: 14px;
+}
+.sanctuary .practice .practice-schedule h3 { margin-top: 6px; }
+.sanctuary .practice .practice-schedule p { margin: 0; }
+
+@media (max-width: 360px) {
+  .sanctuary dialog:has(.practice) .panel { padding-inline: 14px; }
+  .sanctuary .practice .milestones { margin-inline: -10px; }
+  .sanctuary .practice .milestones li { font-size: 9.5px; }
+  .sanctuary .practice h2 { font-size: 28px; }
+}

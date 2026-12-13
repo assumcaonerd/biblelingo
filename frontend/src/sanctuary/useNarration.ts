@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { coverage } from "./lesson/progress";
 import { audioRoot, type Library, type Place } from "./library";
 
 export const trackUrl = ({ book, version, verse }: Place) =>
@@ -6,7 +7,10 @@ export const trackUrl = ({ book, version, verse }: Place) =>
 
 const firstVerse: Place = { book: "psalms", verse: 1, version: "web" };
 
-export function useNarration(library: Library) {
+export function useNarration(
+  library: Library,
+  onListen: (place: Place, fraction: number) => void,
+) {
   const [place, setPlace] = useState<Place>(firstVerse);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -80,6 +84,8 @@ export function useNarration(library: Library) {
   }
 
   function end() {
+    // Read played ranges before changing src; seeking past a word does not count as listening.
+    if (ref.current) onListen(place, coverage(ref.current));
     if (repeat) go(place, true);
     else if (verse < tracks.length) go({ ...place, verse: verse + 1 }, true);
     else setTime(track.duration);

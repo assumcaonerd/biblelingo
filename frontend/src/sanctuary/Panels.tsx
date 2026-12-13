@@ -4,7 +4,7 @@ import { Check, CloudRain, Music2, VolumeX, Wind, X } from "lucide-react";
 import { books, editions, reference, themes, versions, type Library, type Place } from "./library";
 import type { useAmbience } from "./useAmbience";
 
-export function Panel({ children, close }: { children: ReactNode; close: () => void }) {
+export function Panel({ children, close, wide }: { children: ReactNode; close: () => void; wide?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = dialog.current!;
@@ -14,6 +14,7 @@ export function Panel({ children, close }: { children: ReactNode; close: () => v
   return (
     <dialog
       ref={dialog}
+      className={wide ? "wide" : undefined}
       aria-labelledby="panel-title"
       onCancel={close}
       onClick={(e) => {
