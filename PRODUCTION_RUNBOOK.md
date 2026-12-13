@@ -17,6 +17,12 @@ O [Dockerfile da raiz](Dockerfile) compila o React com Node 22 e executa o FastA
 
 O PostgreSQL usa um volume persistente e a rede privada. O processo inicializa as tabelas na abertura e falha se o banco não estiver disponível. Para testar alterações no esquema, aponte `BIBLELINGO_TEST_POSTGRES_URL` para um banco descartável antes de rodar os testes do Python. Os testes criam e removem seus próprios esquemas.
 
+### Deploy automático a partir do GitHub
+
+Para receber os envios de `production/santuario`, o Railway App precisa de acesso ao repositório `assumcaonerd/biblelingo`. Em **GitHub → Settings → Applications → Installed GitHub Apps → Railway App → Configure**, verifique se o BibleLingo aparece na lista de repositórios selecionados. Preserve as outras seleções da conta.
+
+Em **Railway → BibleLingo → Settings → Source**, confira o repositório, a branch e o deploy automático. Para testar a integração, envie uma alteração pequena e compare o commit no GitHub com o que aparecer em **Deployments** antes de iniciar qualquer publicação manual. O GitHub Actions executa os testes e as auditorias separadamente.
+
 ### Verificação e recuperação
 
 1. Compare o SHA de `git rev-parse origin/production/santuario` após o fetch com o último deploy bem-sucedido no Railway. Verifique a branch configurada em **Settings → Source** se o push não aparecer.
