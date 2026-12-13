@@ -96,7 +96,7 @@ class SeedRepository:
                     if word not in discovered:
                         discovered[word] = (origin, text)
 
-        connection = self.progress_repo.transaction()
+        connection = self.progress_repo.transaction(user_id)
         try:
             vocabulary = self.vocabulary_repo.load(connection, user_id)
             words_new = 0

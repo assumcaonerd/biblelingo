@@ -64,11 +64,7 @@ function Shell() {
         <Route path="/auth" element={<AuthPage />} />
         <Route
           path="/"
-          element={
-            <Protected>
-              <Dashboard />
-            </Protected>
-          }
+          element={token ? <Dashboard /> : <Navigate to="/santuario" replace />}
         />
         <Route
           path="/read"

@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import json
-import sqlite3
 import uuid
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
-from api.database import DEFAULT_USER_ID, connect_readonly
+from api.database import DEFAULT_USER_ID, Row, connect_readonly
 from api.schemas.progress import LevelProgress, ProgressResponse
 from app.domain.progress import Progress
 from app.domain.quiz import generate_quiz
@@ -84,7 +83,7 @@ class ReviewRepository:
         limit = max(1, min(int(limit), 20))
         dictionary = load_dictionary()
 
-        connection = self.progress_repo.transaction()
+        connection = self.progress_repo.transaction(user_id)
         try:
             vocabulary = self.vocabulary_repo.load(connection, user_id)
             due_words = vocabulary.get_due_words(limit=limit * 2, today=review_date)
@@ -199,7 +198,7 @@ class ReviewRepository:
         if not qid:
             raise ReviewInputError("question_id must not be empty")
 
-        connection = self.progress_repo.transaction()
+        connection = self.progress_repo.transaction(user_id)
         try:
             existing = connection.execute(
                 """
@@ -351,7 +350,7 @@ class ReviewRepository:
 
     def _response_from_row(
         self,
-        row: sqlite3.Row,
+        row: Row,
         progress: Progress,
         *,
         already_processed: bool,

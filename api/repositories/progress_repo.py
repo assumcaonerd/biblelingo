@@ -1,14 +1,13 @@
-"""Repositório SQLite de progresso com compatibilidade de migração JSON."""
+"""Repositório de progresso com compatibilidade de migração JSON."""
 
 from __future__ import annotations
 
 import json
-import sqlite3
 from pathlib import Path
 
 from app.domain.progress import Progress
 
-from api.database import DEFAULT_USER_ID, connect, database_path, initialize_database
+from api.database import DEFAULT_USER_ID, Connection, Row, connect, begin_write, initialize_database
 
 
 class ProgressRepository:
@@ -19,19 +18,21 @@ class ProgressRepository:
         db_path: str | Path | None = None,
         legacy_path: str | Path = "progress.json",
     ):
-        self.db_path = database_path(db_path)
+        self.db_path = db_path
         self.legacy_path = Path(legacy_path)
-        initialize_database(self.db_path)
+        # A inicialização normal ocorre no startup da API.
+        if db_path is not None:
+            initialize_database(self.db_path)
 
     def load(self, user_id: str = DEFAULT_USER_ID) -> Progress:
-        """Carrega o progresso do SQLite e migra JSON legado quando necessário."""
+        """Carrega o progresso e migra JSON legado quando necessário."""
         with connect(self.db_path) as connection:
             row = connection.execute(
                 "SELECT * FROM progress WHERE user_id = ?",
                 (user_id,),
             ).fetchone()
             if row is None:
-                progress = self._load_legacy()
+                progress = self._load_legacy() if user_id == DEFAULT_USER_ID else Progress()
                 if progress.to_dict() != Progress().to_dict():
                     self._upsert(connection, user_id, progress)
                 return progress
@@ -39,26 +40,28 @@ class ProgressRepository:
 
     def save(self, progress: Progress, user_id: str = DEFAULT_USER_ID) -> None:
         """Salva o estado atual usando uma transação curta."""
-        with connect(self.db_path) as connection:
-            connection.execute("BEGIN IMMEDIATE")
+        with self.transaction(user_id) as connection:
             self._upsert(connection, user_id, progress)
-            connection.commit()
 
-    def transaction(self) -> sqlite3.Connection:
+    def transaction(self, user_id: str = DEFAULT_USER_ID) -> Connection:
         """Abre uma conexão para uma operação atômica entre repositórios."""
         connection = connect(self.db_path)
-        connection.execute("BEGIN IMMEDIATE")
-        return connection
+        try:
+            begin_write(connection, user_id)
+            return connection
+        except Exception:
+            connection.close()
+            raise
 
     @staticmethod
-    def _from_row(row: sqlite3.Row) -> Progress:
+    def _from_row(row: Row) -> Progress:
         progress = Progress()
         progress.from_dict(dict(row))
         return progress
 
     @staticmethod
     def _upsert(
-        connection: sqlite3.Connection,
+        connection: Connection,
         user_id: str,
         progress: Progress,
     ) -> None:
@@ -101,7 +104,7 @@ class ProgressRepository:
 
     @staticmethod
     def from_connection(
-        connection: sqlite3.Connection,
+        connection: Connection,
         user_id: str = DEFAULT_USER_ID,
     ) -> Progress:
         row = connection.execute(
@@ -115,7 +118,7 @@ class ProgressRepository:
 
     @staticmethod
     def save_connection(
-        connection: sqlite3.Connection,
+        connection: Connection,
         progress: Progress,
         user_id: str = DEFAULT_USER_ID,
     ) -> None:

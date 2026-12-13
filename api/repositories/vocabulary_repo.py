@@ -1,20 +1,19 @@
-"""Repositório SQLite para palavras e estado de revisão."""
+"""Repositório para palavras e estado de revisão."""
 
 from __future__ import annotations
 
 import json
-import sqlite3
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 from app.domain.vocabulary import Vocabulary
 
-from api.database import DEFAULT_USER_ID
+from api.database import DEFAULT_USER_ID, Connection, Row
 
 
 class VocabularyRepository:
-    """Converte linhas SQLite para o contrato ``Vocabulary`` do domínio."""
+    """Converte linhas do banco para o contrato ``Vocabulary`` do domínio."""
 
     FIELDS = (
         "word",
@@ -34,7 +33,7 @@ class VocabularyRepository:
 
     def load(
         self,
-        connection: sqlite3.Connection,
+        connection: Connection,
         user_id: str = DEFAULT_USER_ID,
         *,
         migrate_legacy: bool = True,
@@ -46,7 +45,7 @@ class VocabularyRepository:
         if rows:
             return self._from_rows(rows)
 
-        if not migrate_legacy:
+        if not migrate_legacy or user_id != DEFAULT_USER_ID:
             return Vocabulary()
 
         vocabulary = self._load_legacy()
@@ -55,7 +54,7 @@ class VocabularyRepository:
 
     def save(
         self,
-        connection: sqlite3.Connection,
+        connection: Connection,
         vocabulary: Vocabulary,
         user_id: str = DEFAULT_USER_ID,
     ) -> None:
@@ -96,7 +95,7 @@ class VocabularyRepository:
 
     def ensure_word(
         self,
-        connection: sqlite3.Connection,
+        connection: Connection,
         vocabulary: Vocabulary,
         word: str,
         user_id: str = DEFAULT_USER_ID,
@@ -109,7 +108,7 @@ class VocabularyRepository:
             return True
         return False
 
-    def _from_rows(self, rows: list[sqlite3.Row]) -> Vocabulary:
+    def _from_rows(self, rows: list[Row]) -> Vocabulary:
         data: dict[str, dict[str, Any]] = {}
         for row in rows:
             data[row["word"]] = {

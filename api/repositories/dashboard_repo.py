@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from api.database import DEFAULT_USER_ID, connect, database_path, initialize_database
+from api.database import DEFAULT_USER_ID, connect_readonly
 from api.schemas.progress import LevelProgress, ProgressResponse
 from .progress_repo import ProgressRepository
 from .vocabulary_repo import VocabularyRepository
@@ -13,8 +13,7 @@ from .vocabulary_repo import VocabularyRepository
 
 class DashboardRepository:
     def __init__(self, db_path: str | None = None):
-        self.db_path = database_path(db_path)
-        initialize_database(self.db_path)
+        self.db_path = db_path
         self.progress_repo = ProgressRepository(db_path=self.db_path)
         self.vocabulary_repo = VocabularyRepository()
 
@@ -29,7 +28,7 @@ class DashboardRepository:
         reference = today or date.today()
         daily_goal = max(1, min(int(daily_goal), 50))
 
-        with connect(self.db_path) as connection:
+        with connect_readonly(self.db_path) as connection:
             progress = ProgressRepository.from_connection(connection, user_id)
             vocabulary = self.vocabulary_repo.load(
                 connection, user_id, migrate_legacy=False

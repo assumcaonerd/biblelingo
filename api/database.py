@@ -1,10 +1,14 @@
-"""Infraestrutura SQLite compartilhada pela API do BibleLingo."""
+"""Infraestrutura SQLite e PostgreSQL compartilhada pela API do BibleLingo."""
 
 from __future__ import annotations
 
 import os
 import sqlite3
 from pathlib import Path
+from typing import Any
+
+import psycopg
+from psycopg.rows import dict_row
 
 
 DEFAULT_USER_ID = "default"
@@ -75,18 +79,79 @@ CREATE TABLE IF NOT EXISTS study_questions (
 
 CREATE INDEX IF NOT EXISTS idx_study_questions_user
     ON study_questions (user_id, answered);
+
+CREATE TABLE IF NOT EXISTS verse_mastery (
+    user_id TEXT NOT NULL,
+    book TEXT NOT NULL,
+    chapter INTEGER NOT NULL,
+    verse INTEGER NOT NULL,
+    version TEXT NOT NULL,
+    stage TEXT NOT NULL,
+    review_count INTEGER NOT NULL,
+    needs_review INTEGER NOT NULL,
+    next_review TEXT,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, book, chapter, verse, version)
+);
+
+CREATE TABLE IF NOT EXISTS mastery_events (
+    user_id TEXT NOT NULL,
+    event_id TEXT NOT NULL,
+    fingerprint TEXT NOT NULL,
+    result_json TEXT NOT NULL,
+    PRIMARY KEY (user_id, event_id)
+);
 """
+
+
+class PostgresConnection(psycopg.Connection):
+    """Aceita os mesmos marcadores dos repositórios. Valores nunca entram no SQL."""
+
+    def execute(self, query, params=None, **kwargs):
+        # As consultas parametrizadas são fixas e reservam "?" para parâmetros.
+        if isinstance(query, str) and params is not None:
+            query = query.replace("?", "%s")
+        return super().execute(query, params, **kwargs)
+
+
+Connection = sqlite3.Connection | PostgresConnection
+Row = sqlite3.Row | dict[str, Any]
+
+
+def _postgres_url() -> str | None:
+    url = os.getenv("DATABASE_URL", "").strip()
+    if url:
+        if not url.startswith(("postgres://", "postgresql://")):
+            raise RuntimeError("DATABASE_URL deve ser uma URL do PostgreSQL")
+        return url
+    if (os.getenv("RAILWAY_ENVIRONMENT_ID") or os.getenv("RAILWAY_PROJECT_ID")
+            or os.getenv("BIBLELINGO_REQUIRE_POSTGRES") == "1"):
+        raise RuntimeError("DATABASE_URL obrigatória para usar PostgreSQL")
+    return None
+
+
+def begin_write(connection: Connection, user_id: str) -> None:
+    """Serializa leituras seguidas de atualização, inclusive antes do primeiro INSERT."""
+    if isinstance(connection, PostgresConnection):
+        # O primeiro comando abre a transação. O lock é liberado no commit/rollback.
+        connection.execute("SELECT pg_advisory_xact_lock(hashtextextended(?, 0))", (user_id,))
+    else:
+        connection.execute("BEGIN IMMEDIATE")
 
 
 def database_path(path: str | Path | None = None) -> Path:
     """Resolve o banco explicitamente ou pela variável de ambiente."""
     if path is not None:
         return Path(path)
+    if _postgres_url():
+        raise RuntimeError("O backup de arquivo SQLite não se aplica ao PostgreSQL")
     return Path(os.getenv("BIBLELINGO_DB_PATH", str(DEFAULT_DATABASE_PATH)))
 
 
-def connect(path: str | Path | None = None) -> sqlite3.Connection:
-    """Abre uma conexão configurada para uso seguro pela API."""
+def connect(path: str | Path | None = None) -> Connection:
+    """O caminho explícito é reservado para arquivos SQLite locais."""
+    if path is None and (url := _postgres_url()):
+        return PostgresConnection.connect(url, row_factory=dict_row, connect_timeout=5)
     resolved = database_path(path)
     resolved.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(
@@ -102,8 +167,12 @@ def connect(path: str | Path | None = None) -> sqlite3.Connection:
     return connection
 
 
-def connect_readonly(path: str | Path | None = None) -> sqlite3.Connection:
+def connect_readonly(path: str | Path | None = None) -> Connection:
     """Conexão somente leitura (sem migração WAL forçada na abertura)."""
+    if path is None and (url := _postgres_url()):
+        connection = PostgresConnection.connect(url, row_factory=dict_row, connect_timeout=5)
+        connection.read_only = True
+        return connection
     resolved = database_path(path)
     if not resolved.exists():
         # Cria arquivo vazio via conexão normal para path inexistente em dev/test
@@ -125,6 +194,12 @@ def connect_readonly(path: str | Path | None = None) -> sqlite3.Connection:
 def initialize_database(path: str | Path | None = None) -> None:
     """Cria as tabelas caso ainda não existam e aplica migrações leves."""
     with connect(path) as connection:
+        if isinstance(connection, PostgresConnection):
+            # Evita corrida entre réplicas na criação de tabelas e índices.
+            connection.execute("SELECT pg_advisory_xact_lock(19302, 1)")
+            connection.execute(SCHEMA)
+            connection.execute("ALTER TABLE review_events ADD COLUMN IF NOT EXISTS question_id TEXT")
+            return
         connection.executescript(SCHEMA)
         _migrate_review_events_question_id(connection)
 

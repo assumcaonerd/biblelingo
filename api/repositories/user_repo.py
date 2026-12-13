@@ -7,12 +7,12 @@ from datetime import datetime, timezone
 from typing import Any
 
 from api.auth import hash_password, verify_password
-from api.database import connect, database_path
+from api.database import begin_write, connect
 
 
 class UserRepository:
     def __init__(self, path: str | None = None):
-        self.path = database_path(path)
+        self.path = path
 
     def create(
         self,
@@ -26,34 +26,24 @@ class UserRepository:
         password_hash = hash_password(password)
 
         with connect(self.path) as conn:
-            conn.execute("BEGIN")
-            try:
-                existing = conn.execute(
-                    "SELECT id FROM users WHERE email = ?",
-                    (email,),
-                ).fetchone()
-                if existing:
-                    raise ValueError("Email already registered")
-
-                conn.execute(
-                    """
-                    INSERT INTO users (id, email, password_hash, native_language, created_at)
-                    VALUES (?, ?, ?, ?, ?)
-                    """,
-                    (user_id, email, password_hash, native_language, created_at),
-                )
-                # Progresso inicial vazio
-                conn.execute(
-                    """
-                    INSERT OR IGNORE INTO progress (user_id, xp, level, current_streak, longest_streak)
-                    VALUES (?, 0, 1, 0, 0)
-                    """,
-                    (user_id,),
-                )
-                conn.execute("COMMIT")
-            except Exception:
-                conn.execute("ROLLBACK")
-                raise
+            begin_write(conn, user_id)
+            created = conn.execute(
+                """
+                INSERT INTO users (id, email, password_hash, native_language, created_at)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(email) DO NOTHING
+                """,
+                (user_id, email, password_hash, native_language, created_at),
+            )
+            if not created.rowcount:
+                raise ValueError("Email already registered")
+            conn.execute(
+                """
+                INSERT INTO progress (user_id, xp, level, current_streak, longest_streak)
+                VALUES (?, 0, 1, 0, 0)
+                """,
+                (user_id,),
+            )
 
         return {
             "id": user_id,
