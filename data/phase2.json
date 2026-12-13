@@ -1,0 +1,450 @@
+[
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 1,
+    "version": "web",
+    "question": "O que o salmista expressa com “I shall lack nothing”?",
+    "options": [
+      "Nada me deterá.",
+      "Nada esquecerei.",
+      "Nada me faltará."
+    ],
+    "answer": "Nada me faltará.",
+    "text": "Yahweh is my shepherd: I shall lack nothing."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 2,
+    "version": "web",
+    "question": "Que imagem a expressão “still waters” descreve?",
+    "options": [
+      "Águas tranquilas",
+      "Águas profundas",
+      "Águas correntes"
+    ],
+    "answer": "Águas tranquilas",
+    "text": "He makes me lie down in green pastures. He leads me beside still waters."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 3,
+    "version": "web",
+    "question": "Em “He guides me”, quem conduz e quem segue?",
+    "options": [
+      "O salmista conduz o pastor.",
+      "O pastor conduz o salmista.",
+      "O salmista caminha sozinho."
+    ],
+    "answer": "O pastor conduz o salmista.",
+    "text": "He restores my soul. He guides me in the paths of righteousness for his name’s sake."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 4,
+    "version": "web",
+    "question": "Em “for you are with me”, que sentido tem “for”?",
+    "options": [
+      "Pois",
+      "Embora",
+      "Até que"
+    ],
+    "answer": "Pois",
+    "text": "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 5,
+    "version": "web",
+    "question": "O que acontece com o cálice em “My cup runs over”?",
+    "options": [
+      "Esvazia-se.",
+      "Vira de lado.",
+      "Transborda."
+    ],
+    "answer": "Transborda.",
+    "text": "You prepare a table before me in the presence of my enemies. You anoint my head with oil. My cup runs over."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 6,
+    "version": "web",
+    "question": "Em “I will dwell”, o que o salmista diz que fará?",
+    "options": [
+      "Voltarei.",
+      "Habitarei.",
+      "Descansarei."
+    ],
+    "answer": "Habitarei.",
+    "text": "Surely goodness and loving kindness shall follow me all the days of my life, and I will dwell in Yahweh’s house forever."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 1,
+    "version": "kjv",
+    "question": "Que sentido antigo de “want” aparece em “I shall not want”?",
+    "options": [
+      "Desejar algo",
+      "Pedir algo",
+      "Sentir falta de algo"
+    ],
+    "answer": "Sentir falta de algo",
+    "text": "The LORD is my shepherd; I shall not want."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 2,
+    "version": "kjv",
+    "question": "Como se diz “he leadeth me” em inglês atual?",
+    "options": [
+      "He led me.",
+      "He leads me.",
+      "He will lead me."
+    ],
+    "answer": "He leads me.",
+    "text": "He maketh me to lie down in green pastures: he leadeth me beside the still waters."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 3,
+    "version": "kjv",
+    "question": "Em “He restoreth my soul”, qual verbo mantém o tempo e o sentido de “restoreth”?",
+    "options": [
+      "Restores",
+      "Will restore",
+      "Restored"
+    ],
+    "answer": "Restores",
+    "text": "He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 4,
+    "version": "kjv",
+    "question": "Qual é a forma atual de “thou art with me”?",
+    "options": [
+      "I am with you.",
+      "You were with me.",
+      "You are with me."
+    ],
+    "answer": "You are with me.",
+    "text": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 5,
+    "version": "kjv",
+    "question": "Qual é o equivalente atual de “mine” em “mine enemies”?",
+    "options": [
+      "Your",
+      "My",
+      "Their"
+    ],
+    "answer": "My",
+    "text": "Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over."
+  },
+  {
+    "book": "psalms",
+    "chapter": 23,
+    "verse": 6,
+    "version": "kjv",
+    "question": "Como se escreve hoje, em uma só palavra, a expressão “for ever”?",
+    "options": [
+      "However",
+      "Forever",
+      "Whenever"
+    ],
+    "answer": "Forever",
+    "text": "Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 1,
+    "version": "web",
+    "question": "Qual expressão indica quando Deus criou os céus e a terra?",
+    "options": [
+      "In the beginning",
+      "The heavens",
+      "The earth"
+    ],
+    "answer": "In the beginning",
+    "text": "In the beginning, God created the heavens and the earth."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 2,
+    "version": "web",
+    "question": "Que movimento descreve “was hovering over”?",
+    "options": [
+      "Mergulhava em",
+      "Pairava sobre",
+      "Emergia de"
+    ],
+    "answer": "Pairava sobre",
+    "text": "The earth was formless and empty. Darkness was on the surface of the deep and God’s Spirit was hovering over the surface of the waters."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 3,
+    "version": "web",
+    "question": "Como traduzir a ordem “Let there be light”?",
+    "options": [
+      "Haja luz.",
+      "Havia luz.",
+      "Haverá luz."
+    ],
+    "answer": "Haja luz.",
+    "text": "God said, “Let there be light,” and there was light."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 4,
+    "version": "web",
+    "question": "Em “it was good”, a que se refere “it”?",
+    "options": [
+      "À escuridão",
+      "À terra",
+      "À luz"
+    ],
+    "answer": "À luz",
+    "text": "God saw the light, and saw that it was good. God divided the light from the darkness."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 5,
+    "version": "web",
+    "question": "Que ação “called” expressa em “God called the light”?",
+    "options": [
+      "Chamar para perto",
+      "Fazer surgir",
+      "Dar um nome"
+    ],
+    "answer": "Dar um nome",
+    "text": "God called the light “day”, and the darkness he called “night”. There was evening and there was morning, the first day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 6,
+    "version": "web",
+    "question": "Onde fica a extensão, segundo “in the middle of the waters”?",
+    "options": [
+      "No meio das águas",
+      "Acima de todas as águas",
+      "À margem das águas"
+    ],
+    "answer": "No meio das águas",
+    "text": "God said, “Let there be an expanse in the middle of the waters, and let it divide the waters from the waters.”"
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 7,
+    "version": "web",
+    "question": "Como se traduz o contraste entre “under” e “above”?",
+    "options": [
+      "Dentro e fora",
+      "Abaixo e acima",
+      "Perto e longe"
+    ],
+    "answer": "Abaixo e acima",
+    "text": "God made the expanse, and divided the waters which were under the expanse from the waters which were above the expanse; and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 8,
+    "version": "web",
+    "question": "A que parte do dia se refere “evening”?",
+    "options": [
+      "Ao anoitecer",
+      "Ao amanhecer",
+      "Ao meio-dia"
+    ],
+    "answer": "Ao anoitecer",
+    "text": "God called the expanse “sky”. There was evening and there was morning, a second day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 9,
+    "version": "web",
+    "question": "O que deve acontecer com as águas em “be gathered together”?",
+    "options": [
+      "Devem se espalhar.",
+      "Devem se reunir.",
+      "Devem desaparecer."
+    ],
+    "answer": "Devem se reunir.",
+    "text": "God said, “Let the waters under the sky be gathered together to one place, and let the dry land appear;” and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 10,
+    "version": "web",
+    "question": "Que parte da criação recebe o nome “earth”?",
+    "options": [
+      "The waters",
+      "The dry land",
+      "The seas"
+    ],
+    "answer": "The dry land",
+    "text": "God called the dry land “earth”, and the gathering together of the waters he called “seas”. God saw that it was good."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 1,
+    "version": "kjv",
+    "question": "Em “the heaven and the earth”, como traduzir “heaven” neste contexto?",
+    "options": [
+      "Mar",
+      "Abismo",
+      "Céu"
+    ],
+    "answer": "Céu",
+    "text": "In the beginning God created the heaven and the earth."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 2,
+    "version": "kjv",
+    "question": "Na descrição “without form, and void”, que sentido tem “void”?",
+    "options": [
+      "Vazia",
+      "Escura",
+      "Distante"
+    ],
+    "answer": "Vazia",
+    "text": "And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 3,
+    "version": "kjv",
+    "question": "Depois da ordem divina, que frase indica o resultado?",
+    "options": [
+      "Let there be light.",
+      "And God said.",
+      "And there was light."
+    ],
+    "answer": "And there was light.",
+    "text": "And God said, Let there be light: and there was light."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 4,
+    "version": "kjv",
+    "question": "Em “divided the light from the darkness”, o que indica “from”?",
+    "options": [
+      "Separação",
+      "Origem",
+      "Duração"
+    ],
+    "answer": "Separação",
+    "text": "And God saw the light, that it was good: and God divided the light from the darkness."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 5,
+    "version": "kjv",
+    "question": "Em “the evening and the morning were the first day”, por que se usa “were”?",
+    "options": [
+      "A frase está no futuro.",
+      "A palavra “day” está no plural.",
+      "O sujeito reúne dois elementos."
+    ],
+    "answer": "O sujeito reúne dois elementos.",
+    "text": "And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 6,
+    "version": "kjv",
+    "question": "Qual expressão atual equivale a “in the midst of”?",
+    "options": [
+      "In the middle of",
+      "At the end of",
+      "At the edge of"
+    ],
+    "answer": "In the middle of",
+    "text": "And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 7,
+    "version": "kjv",
+    "question": "Que palavra nomeia a estrutura que separa as águas?",
+    "options": [
+      "Firmament",
+      "Waters",
+      "Above"
+    ],
+    "answer": "Firmament",
+    "text": "And God made the firmament, and divided the waters which were under the firmament from the waters which were above the firmament: and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 8,
+    "version": "kjv",
+    "question": "Que palavra indica a posição do dia na sequência da criação?",
+    "options": [
+      "Morning",
+      "Evening",
+      "Second"
+    ],
+    "answer": "Second",
+    "text": "And God called the firmament Heaven. And the evening and the morning were the second day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 9,
+    "version": "kjv",
+    "question": "Qual preposição atual pode substituir “unto” em “unto one place”?",
+    "options": [
+      "To",
+      "From",
+      "Through"
+    ],
+    "answer": "To",
+    "text": "And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 10,
+    "version": "kjv",
+    "question": "Na construção “called he Seas”, como fica a ordem usual de sujeito e verbo hoje?",
+    "options": [
+      "He was called",
+      "He called",
+      "He calls"
+    ],
+    "answer": "He called",
+    "text": "And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good."
+  }
+]

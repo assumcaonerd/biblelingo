@@ -1,0 +1,183 @@
+import json
+import os
+import tempfile
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from unittest.mock import patch
+from uuid import uuid4
+
+from fastapi.testclient import TestClient
+
+from api.main import app
+from api.repositories.mastery_repo import passages, practice
+from api.schemas.mastery import AnswerEvent, ListenEvent, PronounceEvent
+from app.domain.mastery import InvalidPractice, Mastery, matches_verse
+
+
+PLACE = {"book": "psalms", "chapter": 23, "verse": 1, "version": "web"}
+TEXT = "Yahweh is my shepherd: I shall lack nothing."
+ANSWER = "Nada me faltará."
+
+
+def attempt(kind: str, **evidence):
+    return {**PLACE, "event_id": uuid4().hex, "kind": kind, "evidence": evidence}
+
+
+class MasteryTests(unittest.TestCase):
+    def test_review_intervals_preserve_previous_achievements(self):
+        now = datetime(2026, 1, 2, tzinfo=UTC)
+        state = Mastery()
+        for kind in ["listen", "understand", "pronounce"]:
+            state = state.advance(kind, True, now)
+        for number, days in enumerate([1, 3, 7, 14, 30, 30]):
+            self.assertEqual(state.review_count, number)
+            self.assertFalse(state.due(now))
+            self.assertEqual(state.next_review, now + timedelta(days=days))
+            with self.assertRaises(InvalidPractice):
+                state.advance("recall", True, state.next_review - timedelta(seconds=1))
+            now = state.next_review
+            self.assertTrue(state.due(now))
+            state = state.advance("recall", True, now)
+            self.assertEqual(state.stage, "memorized")
+
+        missed = state.advance("recall", False, state.next_review)
+        self.assertTrue(missed.needs_review)
+        self.assertEqual(missed.stage, "memorized")
+        self.assertEqual(missed.review_count, 0)
+        self.assertEqual(missed.advance("listen", True, state.next_review), missed)
+
+    def test_recall_normalizes_punctuation_but_requires_word_order(self):
+        self.assertTrue(matches_verse("God's  spirit.", "God’s Spirit"))
+        self.assertTrue(matches_verse("GODS SPIRIT", "God’s Spirit"))
+        self.assertFalse(matches_verse("Spirit God’s", "God’s Spirit"))
+        self.assertFalse(matches_verse("Yahweh is my shepherd.", TEXT))
+
+
+class MasteryApiTests(unittest.TestCase):
+    def setUp(self):
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(
+            patch.dict(
+                os.environ,
+                BIBLELINGO_DB_PATH=str(Path(folder) / "practice.db"),
+                DATABASE_URL="",
+            )
+        )
+        self.client = self.enterContext(TestClient(app))
+
+    def register(self):
+        response = self.client.post(
+            "/v1/auth/register",
+            json={"email": f"{uuid4().hex}@example.com", "password": "secret123"},
+        )
+        self.assertEqual(response.status_code, 201)
+        return {"Authorization": "Bearer " + response.json()["access_token"]}
+
+    def test_public_cards_match_both_editions(self):
+        response = self.client.get("/v1/mastery/lessons")
+        self.assertEqual(response.status_code, 200)
+        cards = response.json()["items"]
+        self.assertEqual(len(cards), 32)
+        self.assertEqual(sum(c["version"] == "kjv" for c in cards), 16)
+        for card in cards:
+            self.assertEqual(len(set(card["options"])), 3)
+            self.assertIn(card["answer"], card["options"])
+            self.assertNotIn("text", card)
+
+        for book, chapter in (("psalms", 23), ("genesis", 1)):
+            kjv_file = Path(f"frontend/src/sanctuary/content/{book}-kjv.json")
+            kjv = json.loads(kjv_file.read_text(encoding="utf-8"))
+            web = self.client.get(f"/v1/chapters/{book}/{chapter}").json()["verses"]
+            for i, item in enumerate(web, 1):
+                self.assertEqual(passages()[book, chapter, i, "web"].text, item["text"])
+                self.assertEqual(passages()[book, chapter, i, "kjv"].text, kjv[i - 1])
+
+    def test_auth_evidence_and_prerequisites(self):
+        url = "/v1/mastery"
+        self.assertEqual(self.client.get(url).status_code, 401)
+        listening = attempt("listen", coverage=0.95)
+        self.assertEqual(self.client.post(url, json=listening).status_code, 401)
+        headers = self.register()
+        for payload in [
+            attempt("listen", coverage=True),
+            attempt("listen", coverage=1.1),
+            attempt("listen", coverage=1, audio="extraneous"),
+            attempt("listen", score=100),
+            dict(listening, verse=7),
+            dict(listening, chapter=22),
+            dict(listening, user_id="other"),
+            attempt("understand", answer=ANSWER),
+            attempt("pronounce", score=100),
+            attempt("recall", answer=TEXT),
+        ]:
+            with self.subTest(payload=payload):
+                self.assertEqual(
+                    self.client.post(url, json=payload, headers=headers).status_code, 422
+                )
+        self.assertEqual(self.client.get(url, headers=headers).json()["items"], [])
+
+    def test_altar_grace_replay_and_edition_and_user_isolation(self):
+        headers = self.register()
+        url = "/v1/mastery"
+
+        def send(payload, status=200):
+            response = self.client.post(url, headers=headers, json=payload)
+            self.assertEqual(response.status_code, status, response.text)
+            return response.json()
+
+        self.assertEqual(send(attempt("listen", coverage=0.85))["item"]["stage"], "new")
+        listening = attempt("listen", coverage=0.9)
+        heard = send(listening)
+        self.assertEqual(heard["item"]["stage"], "heard")
+        self.assertFalse(heard["item"]["due"])
+        send(dict(listening, evidence={"coverage": 0.2}), 409)
+        send(attempt("understand", answer="Not an option"), 422)
+        failed = send(attempt("understand", answer="Nada esquecerei."))["item"]
+        self.assertTrue(failed["needs_review"])
+        self.assertTrue(failed["due"])
+        self.assertEqual(send(attempt("listen", coverage=1))["item"], failed)
+        self.assertTrue(send(listening)["already_processed"])
+        self.assertEqual(self.client.get(url, headers=headers).json()["items"], [failed])
+
+        success = send(attempt("understand", answer=ANSWER))["item"]
+        self.assertEqual(success["stage"], "understood")
+        self.assertFalse(success["due"])
+        self.assertTrue(send(attempt("pronounce", score=69))["item"]["needs_review"])
+        pronounced = send(attempt("pronounce", score=70))["item"]
+        self.assertEqual(pronounced["stage"], "pronounced")
+        self.assertFalse(pronounced["due"])
+        self.assertEqual(send(attempt("pronounce", score=88))["item"], pronounced)
+        send(attempt("recall", answer=TEXT), 422)
+        send(dict(attempt("listen", coverage=1), version="kjv"))
+        items = self.client.get(url, headers=headers).json()["items"]
+        self.assertEqual(
+            {i["version"]: i["stage"] for i in items}, {"web": "pronounced", "kjv": "heard"}
+        )
+        self.assertEqual(self.client.get("/v1/progress", headers=headers).json()["xp"], 0)
+        self.assertEqual(self.client.get(url, headers=self.register()).json()["items"], [])
+
+    def test_simultaneous_recall_counts_once(self):
+        user = uuid4().hex
+        start = datetime(2026, 1, 2, tzinfo=UTC)
+        for event in (
+            ListenEvent(**attempt("listen", coverage=1)),
+            AnswerEvent(**attempt("understand", answer=ANSWER)),
+            PronounceEvent(**attempt("pronounce", score=100)),
+        ):
+            practice(user, event, now=start)
+        due = start + timedelta(days=1)
+        miss = AnswerEvent(**attempt("recall", answer="Yahweh is my shepherd"))
+        self.assertTrue(practice(user, miss, now=due).item.needs_review)
+        recall = AnswerEvent(**attempt("recall", answer=TEXT.upper()))
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(lambda _: practice(user, recall, now=due), range(4)))
+        self.assertEqual(sum(r.already_processed for r in results), 3)
+        for result in results:
+            self.assertTrue(result.correct)
+            self.assertEqual(result.item.stage, "memorized")
+            self.assertEqual(result.item.review_count, 1)
+            self.assertEqual(result.item.next_review, due + timedelta(days=3))
+            self.assertFalse(result.item.due)
