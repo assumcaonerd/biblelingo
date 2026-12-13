@@ -5,18 +5,37 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from app.bible_loader import get_chapter, get_verse_text, load_book
 from app.domain.quiz import get_translation
-from app.parser import extract_words
+from app.parser import clean_word, extract_words
 from app.quiz import load_dictionary
 
 from api.database import DEFAULT_USER_ID
+from .content_repo import ContentNotFoundError, ContentRepository
 from .progress_repo import ProgressRepository
 from .vocabulary_repo import VocabularyRepository
 
 
 class SeedInputError(ValueError):
-    """Capítulo ou livro inválido."""
+    """Livro, capítulo ou versículo inexistente."""
+
+
+class VerseWordError(ValueError):
+    """A seleção não corresponde ao versículo."""
+
+
+def _token(word: str) -> str:
+    return word.strip().lower().replace("’", "'").strip('.,;:!?"“”')
+
+
+def _selected_words(text: str, words: list[str] | None) -> list[str]:
+    if not words:
+        raise VerseWordError("verse_number requires a non-empty words list")
+    tokens = {_token(word) for word in text.split()}
+    selected = [_token(word) for word in words]
+    if not all(word and word in tokens for word in selected):
+        raise VerseWordError("Selected words must occur in this WEB verse")
+    # O aluno pode selecionar até artigos e pronomes curtos, como "a" e "I".
+    return [clean_word(word) or word for word in selected]
 
 
 class SeedRepository:
@@ -30,6 +49,7 @@ class SeedRepository:
         user_id: str = DEFAULT_USER_ID,
         book: str,
         chapter: int,
+        verse_number: int | None = None,
         words: list[str] | None = None,
         native_lang: str = "pt",
         today: date | None = None,
@@ -41,11 +61,10 @@ class SeedRepository:
             raise SeedInputError("chapter must be >= 1")
 
         try:
-            book_data = load_book(book_key)
-        except FileNotFoundError as exc:
+            verses = ContentRepository().get_chapter(book_key, chapter)["verses"]
+        except (ContentNotFoundError, FileNotFoundError) as exc:
             raise SeedInputError(str(exc)) from exc
 
-        verses = get_chapter(book_data, chapter)
         if not verses:
             raise SeedInputError(f"No verses found for {book_key} chapter {chapter}")
 
@@ -56,15 +75,22 @@ class SeedRepository:
         # Mapa palavra -> (origin, context) da primeira ocorrência útil
         discovered: dict[str, tuple[str, str]] = {}
 
-        if words:
+        if verse_number is not None:
+            origin = f"{book_title} {chapter}:{verse_number}"
+            text = " ".join(v["text"] for v in verses if v["verse_number"] == verse_number)
+            if not text:
+                raise SeedInputError(f"Verse not found: {origin}")
+            for word in _selected_words(text, words):
+                discovered[word] = (origin, text)
+        elif words:
             for raw in words:
                 normalized = str(raw).strip().lower()
                 if normalized and normalized not in discovered:
                     discovered[normalized] = (f"{book_title} {chapter}", "")
         else:
             for item in verses:
-                verse_num = item.get("verseNumber", 0)
-                text = get_verse_text(item)
+                verse_num = item["verse_number"]
+                text = item["text"]
                 origin = f"{book_title} {chapter}:{verse_num}"
                 for word in extract_words(text):
                     if word not in discovered:
@@ -82,6 +108,10 @@ class SeedRepository:
                 if get_translation(word, dictionary, native_lang):
                     with_translation += 1
 
+                # O seed antigo com words trazia uma referência sem o texto.
+                existing = vocabulary.words.get(word)
+                if verse_number is not None and existing and not existing.get("context"):
+                    existing["origin"] = origin
                 was_new = vocabulary.add_word(word, origin, context=context)
                 if was_new:
                     words_new += 1

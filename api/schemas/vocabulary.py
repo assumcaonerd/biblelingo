@@ -10,6 +10,12 @@ from pydantic import BaseModel, Field
 class SeedChapterRequest(BaseModel):
     book: str = Field(min_length=1, max_length=64, examples=["genesis"])
     chapter: int = Field(ge=1, le=200)
+    verse_number: int | None = Field(
+        default=None,
+        ge=1,
+        strict=True,
+        description="Versículo WEB de origem. Requer words com palavras deste versículo.",
+    )
     words: Optional[List[str]] = Field(
         default=None,
         description="Lista opcional; se omitida, o servidor extrai do texto do capítulo.",

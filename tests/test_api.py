@@ -120,6 +120,61 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(body["words"], [])
         self.assertNotIn("questions", body)
 
+    def test_seed_selected_words_uses_the_first_saved_web_verse(self):
+        auth = self._register("verse@example.com")
+        headers = self._auth_header(auth["access_token"])
+        route = "/v1/vocabulary/seed"
+        selection = {"book": "genesis", "chapter": 1}
+        for verse, word, new in [(2, "God’s", 1), (2, "GOD'S", 0), (1, "God", 0)]:
+            payload = {**selection, "verse_number": verse, "words": [word]}
+            result = self.client.post(route, json=payload, headers=headers)
+            self.assertEqual(result.status_code, 200, result.text)
+            self.assertEqual(result.json()["words_new"], new)
+        due = self.client.get("/v1/reviews/due", headers=headers).json()
+        self.assertEqual(due["count"], 1)
+        word = due["words"][0]
+        self.assertEqual(word["word"], "god")
+        self.assertEqual(word["origin"], "Genesis 1:2")
+        chapter = self.client.get("/v1/chapters/genesis/1").json()
+        self.assertEqual(word["context"], chapter["verses"][1]["text"])
+
+    def test_seed_selection_fills_missing_context_and_accepts_short_words(self):
+        auth = self._register("context@example.com")
+        headers = self._auth_header(auth["access_token"])
+        route = "/v1/vocabulary/seed"
+        payload = {"book": "psalms", "chapter": 23, "words": ["shepherd"]}
+        legacy = self.client.post(route, json=payload, headers=headers)
+        self.assertEqual(legacy.json()["words_new"], 1)
+        payload.update(verse_number=1, words=["shepherd:", "I", "my", "shepherd"])
+        selected = self.client.post(route, json=payload, headers=headers)
+        self.assertEqual(selected.status_code, 200, selected.text)
+        self.assertEqual(selected.json()["words_existing"], 1)
+        due = self.client.get("/v1/reviews/due", headers=headers).json()
+        self.assertEqual({item["word"] for item in due["words"]}, {"shepherd", "my", "i"})
+        for item in due["words"]:
+            self.assertEqual(item["origin"], "Psalms 23:1")
+            self.assertEqual(item["context"], "Yahweh is my shepherd: I shall lack nothing.")
+
+    def test_seed_invalid_selections_do_not_create_any_vocabulary(self):
+        auth = self._register("invalid-selection@example.com")
+        headers = self._auth_header(auth["access_token"])
+        verse = {"book": "psalms", "chapter": 23, "verse_number": 1}
+        for options, status in [
+            ({}, 422),
+            ({"words": []}, 422),
+            ({"words": ["shepherd", "pastures"]}, 422),
+            ({"words": ["my shepherd"]}, 422),
+            ({"words": ["shepherd"], "verse_number": 0}, 422),
+            ({"words": ["shepherd"], "verse_number": 7}, 404),
+        ]:
+            with self.subTest(options=options):
+                result = self.client.post(
+                    "/v1/vocabulary/seed", json={**verse, **options}, headers=headers
+                )
+                self.assertEqual(result.status_code, status, result.text)
+        due = self.client.get("/v1/reviews/due", headers=headers).json()
+        self.assertEqual(due["count"], 0)
+
     def test_study_session_emits_questions_without_correct(self):
         auth = self._register("session@example.com")
         headers = self._auth_header(auth["access_token"])

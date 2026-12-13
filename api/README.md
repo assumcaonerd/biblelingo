@@ -57,6 +57,18 @@ Veja [`.env.example`](../.env.example) na raiz. Principais:
 | POST | `/v1/reviews/answer` | JWT |
 | GET | `/v1/chapters/{book}/{chapter}` | público |
 
+## Salvar palavras com contexto
+
+Para guardar uma palavra da WEB, envie a referência junto com a seleção em `POST /v1/vocabulary/seed` com o token de acesso.
+
+```json
+{"book":"psalms","chapter":23,"verse_number":1,"words":["shepherd"]}
+```
+
+Com `verse_number`, o servidor exige pelo menos uma palavra, valida toda a lista contra o texto da WEB e obtém o contexto do próprio capítulo. O versículo ausente gera HTTP 404 e uma seleção inválida gera HTTP 422, sem gravação parcial. O vocabulário mantém o primeiro contexto de cada palavra por usuário. Repetir a operação preserva as revisões. Entradas antigas sem contexto podem receber o texto e a referência completa.
+
+Sem `verse_number`, continua disponível o fluxo por capítulo, com lista de palavras opcional.
+
 ## Testes
 
 Na raiz, com o venv ativo:
