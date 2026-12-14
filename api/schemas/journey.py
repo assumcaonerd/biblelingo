@@ -7,6 +7,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validat
 
 MISSIONS = 16
 GUARDIAN_STAGES = 9
+RIVER_ROUTES = 3
 MAX_DAYS = 365
 MAX_WORDS = 66
 
@@ -37,6 +38,14 @@ class Sky(BaseModel):
     charts: dict[Day, Annotated[int, Field(ge=0, le=5)]] = Field(max_length=MAX_DAYS)
 
 
+class RiverRecord(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    hits: int = Field(ge=0, le=6)
+    pearls: int = Field(ge=0, le=18)
+    score: int = Field(ge=0, le=10_000)
+
+
 class Journey(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
@@ -49,6 +58,14 @@ class Journey(BaseModel):
         min_length=GUARDIAN_STAGES,
         max_length=GUARDIAN_STAGES,
         exclude_if=lambda scores: not any(scores),
+    )
+    river: list[RiverRecord] = Field(
+        default_factory=lambda: [
+            RiverRecord(hits=0, pearls=0, score=0) for _ in range(RIVER_ROUTES)
+        ],
+        min_length=RIVER_ROUTES,
+        max_length=RIVER_ROUTES,
+        exclude_if=lambda routes: not any(r.hits or r.pearls or r.score for r in routes),
     )
 
     @field_validator("stars", "guardians")

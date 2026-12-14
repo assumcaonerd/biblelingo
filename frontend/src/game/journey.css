@@ -433,6 +433,53 @@
 .j-bonus .shake {
   animation: j-shake 2s infinite;
 }
+/* Keep tall artwork from expanding the two portals into the path. */
+.j-portal span {
+  contain: size;
+}
+.j-map .j-portal.j-river {
+  left: clamp(12px, 3.8vw, 76px);
+  right: auto;
+}
+.j-river span {
+  border-color: #aafcf7;
+  background: radial-gradient(circle at 50% 20%, #b0fcff, #06abb7 60%, #085983);
+  box-shadow:
+    0 3px 0 #085678,
+    0 4px 11px #08213596;
+}
+.j-river span img {
+  height: 124%;
+  margin-top: -21%;
+  object-fit: contain;
+  border-radius: 0;
+  filter: drop-shadow(0 2px 2px #00395f80);
+}
+.j-river b {
+  position: relative;
+  color: #adfff7;
+  border-color: #89f3f2;
+}
+@container (width < 470px) or (aspect-ratio < 3 / 4) {
+  .j-map .j-portal:not(.j-river) {
+    top: 21%;
+  }
+}
+@container (width < 470px) and (height < 480px) {
+  .j-map .j-portal:not(.j-river) {
+    top: 18%;
+  }
+  .j-map .j-portal span {
+    width: 44px;
+  }
+}
+@container (width < 470px) {
+  .j-map .j-portal.j-river {
+    left: auto;
+    right: 7px;
+    top: 54%;
+  }
+}
 .j-start {
   bottom: clamp(14px, 2.5cqh, 32px);
   left: 50%;

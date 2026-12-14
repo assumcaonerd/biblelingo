@@ -1,7 +1,7 @@
 """Sincronização dos recordes pessoais enviados pelos dispositivos do jogador."""
 
 from api.database import Connection, begin_write, connect, connect_readonly
-from api.schemas.journey import MAX_DAYS, MAX_WORDS, MISSIONS, Journey, Sky
+from api.schemas.journey import MAX_DAYS, MAX_WORDS, MISSIONS, Journey, RiverRecord, Sky
 
 
 def _read(conn: Connection, user_id: str) -> Journey:
@@ -48,6 +48,14 @@ def merge_journey(user_id: str, incoming: Journey) -> Journey:
             days=sorted(set(saved.days).union(incoming.days))[-MAX_DAYS:],
             sky=_merge_sky(saved.sky, incoming.sky),
             guardians=list(map(max, saved.guardians, incoming.guardians)),
+            river=[
+                RiverRecord(
+                    hits=max(old.hits, new.hits),
+                    pearls=max(old.pearls, new.pearls),
+                    score=max(old.score, new.score),
+                )
+                for old, new in zip(saved.river, incoming.river, strict=True)
+            ],
         )
         if result != saved:
             conn.execute(

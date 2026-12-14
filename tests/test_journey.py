@@ -14,6 +14,7 @@ from api.web import build_app
 
 URL = "/api/v1/journey"
 EMPTY = {"stars": [0] * 16, "best": 0, "days": []}
+EMPTY_ROUTE = {"hits": 0, "pearls": 0, "score": 0}
 
 
 class JourneyTests(unittest.TestCase):
@@ -117,6 +118,46 @@ class JourneyTests(unittest.TestCase):
         ]:
             with self.subTest(guardians=invalid):
                 payload = dict(EMPTY, guardians=invalid, best=777)
+                response = self.client.post(URL, json=payload, headers=self.headers)
+                self.assertEqual(response.status_code, 422)
+        self.assertEqual(self.client.get(URL, headers=self.headers).json(), full)
+
+    def test_river_records_keep_independent_bests_and_survive_older_clients(self):
+        previous = dict(
+            EMPTY,
+            guardians=[2, 1] + [0] * 7,
+            sky={"words": {"light": {"at": 100, "box": 3}}, "charts": {"2024-04-01": 2}},
+        )
+        self.assertEqual(self.sync(previous), previous)
+        empty_river = dict(EMPTY, river=[EMPTY_ROUTE] * 3)
+        self.assertEqual(self.sync(empty_river), previous)
+
+        first = [EMPTY_ROUTE, dict(EMPTY_ROUTE, pearls=5), {"hits": 6, "pearls": 8, "score": 450}]
+        second = [
+            dict(EMPTY_ROUTE, score=100),
+            EMPTY_ROUTE,
+            {"hits": 2, "pearls": 18, "score": 380},
+        ]
+        self.assertEqual(self.sync(dict(EMPTY, river=first)), dict(previous, river=first))
+        expected = dict(previous, river=[second[0], first[1], dict(first[2], pearls=18)])
+        for payload in (dict(EMPTY, river=second), dict(EMPTY, river=first), previous, empty_river):
+            self.assertEqual(self.sync(payload), expected)
+        self.assertEqual(self.client.get(URL, headers=self.headers).json(), expected)
+        self.assertEqual(self.client.get(URL, headers=self.register()).json(), EMPTY)
+        self.assertEqual(self.client.get("/api/v1/progress", headers=self.headers).json()["xp"], 0)
+
+    def test_invalid_river_records_cannot_modify_a_saved_journey(self):
+        full = dict(EMPTY, river=[{"hits": 6, "pearls": 18, "score": 10_000}] * 3)
+        self.assertEqual(self.sync(full), full)
+        invalid = [None, [], [EMPTY_ROUTE] * 2, [EMPTY_ROUTE] * 4]
+        for route in (None, {}, {"hits": 0, "pearls": 0}, dict(EMPTY_ROUTE, extra=1)):
+            invalid.append([EMPTY_ROUTE, route, EMPTY_ROUTE])
+        for field, maximum in full["river"][0].items():
+            for value in (-1, maximum + 1, True, "1", 1.5, 1.0, None):
+                invalid.append([EMPTY_ROUTE, {**EMPTY_ROUTE, field: value}, EMPTY_ROUTE])
+        for river in invalid:
+            with self.subTest(river=river):
+                payload = dict(EMPTY, best=80, river=river)
                 response = self.client.post(URL, json=payload, headers=self.headers)
                 self.assertEqual(response.status_code, 422)
         self.assertEqual(self.client.get(URL, headers=self.headers).json(), full)

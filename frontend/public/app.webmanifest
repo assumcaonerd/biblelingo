@@ -14,6 +14,7 @@
     { "src": "/game/lumi-512.png", "sizes": "512x512", "type": "image/png" }
   ],
   "shortcuts": [
+    {"name": "Rio de Luz", "url": "/jogar?modo=rio"},
     {"name": "Guardiões", "url": "/jogar?modo=guardioes"},
     {"name": "Céu de Lumi", "url": "/jogar?modo=estrelas"},
     {"name": "Corrida de Lumi", "url": "/jogar?modo=corrida"},

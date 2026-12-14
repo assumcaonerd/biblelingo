@@ -38,6 +38,8 @@ import GuardianGame from "./GuardianGame";
 import { forms, guardianArt, lumiArt } from "./guardians";
 import SkyGame from "./SkyGame";
 import { isDue, remember } from "./sky";
+import RiverGame from "./RiverGame";
+import { riverXP } from "./river";
 import Quest from "./Quest";
 import Race from "./Race";
 import "./journey.css";
@@ -49,12 +51,20 @@ type Page =
   | "race"
   | "chest"
   | "guardians"
+  | "river"
   | "settings"
   | "sky"
   | "stats"
   | "quest"
   | "locked"
   | "card";
+function entryPage(mode: string | null): Page {
+  if (mode === "corrida") return "race";
+  if (mode === "estrelas") return "sky";
+  if (mode === "guardioes") return "guardians";
+  if (mode === "rio") return "river";
+  return "map";
+}
 const asset = (name: string) => "/game/" + name + ".webp";
 const stops = [
   [48, 79],
@@ -136,15 +146,7 @@ function Game() {
   const { save, update, sync, retry, loading } = useSave(token, user?.id);
   const [sound, setSound] = useState(() => pref("audio") !== "off");
   const [query, changeQuery] = useSearchParams();
-  const [page, setPage] = useState<Page>(
-    query.get("modo") === "corrida"
-      ? "race"
-      : query.get("modo") === "estrelas"
-        ? "sky"
-        : query.get("modo") === "guardioes"
-          ? "guardians"
-          : "map",
-  );
+  const [page, setPage] = useState<Page>(() => entryPage(query.get("modo")));
   const [selected, select] = useState<number | null>(null);
   const [inspect, look] = useState(0);
   const [skin, setSkin] = useState(() => Number(pref("lumi")) || 0);
@@ -177,6 +179,7 @@ function Game() {
     if (sound) chime("tap");
     if (name === "sky") changeQuery({ modo: "estrelas" }, { replace: true });
     if (name === "guardians") changeQuery({ modo: "guardioes" }, { replace: true });
+    if (name === "river") changeQuery({ modo: "rio" }, { replace: true });
     setPage(name);
   };
   const close = () => {
@@ -209,7 +212,7 @@ function Game() {
     update((old) => remember(old, word, false, at));
   }
   const due = Object.values(save.sky?.words ?? {}).filter((w) => isDue(w, Date.now())).length;
-  const mapView = page !== "race" && page !== "quest" && page !== "sky" && page !== "guardians";
+  const mapView = !["race", "quest", "sky", "guardians", "river"].includes(page);
   return (
     <div
       className="bl-game"
@@ -379,6 +382,12 @@ function Game() {
               </span>
               <b>Guardiões</b>
             </button>
+            <button className="j-portal j-river" aria-label="Jogar Rio de Luz" onClick={() => open("river")}>
+              <span>
+                <img alt="" src="/game/river/boat.webp" />
+              </span>
+              <b>Rio de Luz</b>
+            </button>
             <div className="j-start">
               <img src={story(current)} alt="" />
               <div>
@@ -409,6 +418,21 @@ function Game() {
             form={form}
             wear={wear}
             exit={close}
+          />
+        ))}
+      {page === "river" &&
+        (loading ? (
+          <div className="j-loading" role="status">
+            Preparando a travessia…
+          </div>
+        ) : (
+          <RiverGame
+            save={save}
+            update={update}
+            sound={sound}
+            toggle={toggle}
+            exit={close}
+            onSky={() => open("sky")}
           />
         ))}
       {page === "sky" &&
@@ -463,6 +487,15 @@ function Game() {
         sheet(
           "Sua jornada",
           <div className="j-areas">
+            <button onClick={() => open("river")}>
+              <img alt="" src="/game/river/route-0.webp" />
+              <div>
+                <small>3 trechos</small>
+                <strong>Rio de Luz</strong>
+                {save.river?.reduce((sum, r) => sum + r.pearls, 0) ?? 0} / 54 pérolas
+              </div>
+              <ChevronRight />
+            </button>
             <button onClick={() => open("guardians")}>
               <img alt="" src="/game/realm-0.webp" />
               <div>
@@ -568,8 +601,8 @@ function Game() {
             </div>
             <h3>{started ? "Meta de hoje cumprida!" : "Meta de hoje"}</h3>
             <p>
-              Complete uma fase, uma corrida cronometrada, a constelação do dia ou um selo dos Guardiões para
-              manter sua sequência.
+              Mantenha sua sequência completando uma fase, uma corrida cronometrada, a constelação do dia, uma
+              etapa dos Guardiões ou uma partida no Rio de Luz.
             </p>
             <p>
               Ganhe 20 XP por fase e 10 por estrela. Uma fase completa vale uma estrela. Até dois erros rendem
@@ -578,6 +611,13 @@ function Game() {
             <p>Nos Guardiões, cada etapa vale 20 XP, ou 60 XP se for um chefe, mais 10 por estrela.</p>
             <button className="j-row" onClick={() => open("guardians")}>
               Guardiões <b>{guardianCount(save)} / 9 etapas</b>
+            </button>
+            <p>
+              No Rio de Luz, cada acerto vale 10 XP e cada trio de pérolas vale 5 XP. Contam os recordes de
+              acertos e de pérolas de cada trecho.
+            </p>
+            <button className="j-row" onClick={() => open("river")}>
+              Rio de Luz <b>{riverXP(save.river)} / 270 XP</b>
             </button>
             <p>Recorde na corrida · {save.best} pontos</p>
             <button className="j-row" onClick={() => open("sky")}>
