@@ -1,5 +1,6 @@
 """Distribuição de produção em um só domínio. A API isolada continua em api.main."""
 
+import mimetypes
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -21,6 +22,9 @@ async def lifespan(_app: FastAPI):
 
 
 def build_app(directory: Path) -> FastAPI:
+    # A imagem slim de produção pode não ter a tabela de tipos MIME do sistema.
+    mimetypes.add_type("image/webp", ".webp")
+    mimetypes.add_type("application/manifest+json", ".webmanifest")
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.include_router(api_router, prefix="/api")
     app.include_router(health_router)

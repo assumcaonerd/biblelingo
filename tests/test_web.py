@@ -14,7 +14,7 @@ class WebTests(TestCase):
             (root / "index.html").write_text("BibleLingo", encoding="utf-8")
             (root / "clip.mp3").write_bytes(b"abcdef")
             client = TestClient(build_app(root))
-            for path in ("/", "/santuario", "/auth", "/review", "/read"):
+            for path in ("/", "/jogar?modo=estrelas", "/santuario", "/auth", "/review", "/read"):
                 response = client.get(path)
                 self.assertEqual(response.text, "BibleLingo")
                 self.assertIn("microphone=(self)", response.headers["permissions-policy"])
@@ -26,3 +26,18 @@ class WebTests(TestCase):
             response = client.get("/clip.mp3", headers={"Range": "bytes=1-3"})
             self.assertEqual(response.status_code, 206)
             self.assertEqual(response.content, b"bcd")
+
+    def test_game_assets_have_explicit_media_types(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "game").mkdir()
+            (root / "game/night.webp").write_bytes(b"RIFF")
+            (root / "app.webmanifest").write_text("{}", encoding="utf-8")
+            client = TestClient(build_app(root))
+            for path, expected in (
+                ("/game/night.webp", "image/webp"),
+                ("/app.webmanifest", "application/manifest+json"),
+            ):
+                response = client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.headers["content-type"], expected)
