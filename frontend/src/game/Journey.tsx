@@ -32,12 +32,14 @@ import {
   xp,
 } from "./progress";
 import { chime } from "./sound";
+import SkyGame from "./SkyGame";
+import { isDue, remember } from "./sky";
 import Quest from "./Quest";
 import Race from "./Race";
 import "./journey.css";
 
 type Page =
-  "map" | "album" | "worlds" | "race" | "chest" | "settings" | "stats" | "quest" | "locked" | "card";
+  "map" | "album" | "worlds" | "race" | "chest" | "settings" | "sky" | "stats" | "quest" | "locked" | "card";
 const asset = (name: string) => "/game/" + name + ".webp";
 const stops = [
   [48, 79],
@@ -116,10 +118,12 @@ export default function Journey() {
 }
 function Game() {
   const { user, token } = useAuth();
-  const { save, update, sync, retry } = useSave(token, user?.id);
+  const { save, update, sync, retry, loading } = useSave(token, user?.id);
   const [sound, setSound] = useState(() => pref("audio") !== "off");
   const [query, changeQuery] = useSearchParams();
-  const [page, setPage] = useState<Page>(query.get("modo") === "corrida" ? "race" : "map");
+  const [page, setPage] = useState<Page>(
+    query.get("modo") === "corrida" ? "race" : query.get("modo") === "estrelas" ? "sky" : "map",
+  );
   const [selected, select] = useState<number | null>(null);
   const [inspect, look] = useState(0);
   const [skin, setSkin] = useState(() => Number(pref("lumi")) || 0);
@@ -136,6 +140,7 @@ function Game() {
   const started = save.days.includes(dateKey());
   const open = (name: Page) => {
     if (sound) chime("tap");
+    if (name === "sky") changeQuery({ modo: "estrelas" }, { replace: true });
     setPage(name);
   };
   const close = () => {
@@ -163,7 +168,12 @@ function Game() {
   const avatar = variants[outfit].filter;
   const nextReward = variants.find((v) => v.cost > stars);
   const unequipped = variants.some((v, i) => i > outfit && stars >= v.cost);
-  const mapView = page !== "race" && page !== "quest";
+  function missed(word: string) {
+    const at = Date.now();
+    update((old) => remember(old, word, false, at));
+  }
+  const due = Object.values(save.sky?.words ?? {}).filter((w) => isDue(w, Date.now())).length;
+  const mapView = page !== "race" && page !== "quest" && page !== "sky";
   return (
     <div
       className="bl-game"
@@ -190,6 +200,11 @@ function Game() {
               <button onClick={() => open("race")}>
                 <img src={asset("trophy")} alt="" />
                 Corrida
+              </button>
+              <button className="j-sky" aria-label="Céu de Lumi" onClick={() => open("sky")}>
+                <img src={asset("star")} alt="" />
+                Céu
+                {due > 0 ? <b>{due}</b> : save.sky?.charts[dateKey()] === undefined ? <i /> : null}
               </button>
               <button onClick={() => open("album")}>
                 <img src={asset("chest")} alt="" />
@@ -338,9 +353,19 @@ function Game() {
           </main>
         </>
       )}
+      {page === "sky" &&
+        (loading ? (
+          <div className="j-loading" role="status">
+            Buscando sua constelação…
+          </div>
+        ) : (
+          <SkyGame save={save} id={user?.id} update={update} sound={sound} toggle={toggle} exit={close} />
+        ))}
       {page === "race" && (
         <div className="j-arcade">
           <Race
+            onMiss={missed}
+            onSky={() => open("sky")}
             best={save.best}
             onExit={close}
             sound={sound}
@@ -353,6 +378,7 @@ function Game() {
         <Quest
           key={current}
           level={current}
+          onMiss={missed}
           sound={sound}
           toggle={toggle}
           save={save}
@@ -472,12 +498,17 @@ function Game() {
               ))}
             </div>
             <h3>{started ? "Meta de hoje cumprida!" : "Meta de hoje"}</h3>
-            <p>Conclua uma fase ou uma corrida cronometrada por dia para manter sua sequência.</p>
+            <p>
+              Complete uma fase, uma corrida cronometrada ou a constelação do dia para manter sua sequência.
+            </p>
             <p>
               Ganhe 20 XP por fase e 10 por estrela. Uma fase completa vale uma estrela. Até dois erros rendem
               duas e uma rodada perfeita rende três. Seu melhor resultado fica salvo.
             </p>
             <p>Recorde na corrida · {save.best} pontos</p>
+            <button className="j-row" onClick={() => open("sky")}>
+              Céu de Lumi <b>{due ? due + " para revisar" : "Desafio do dia"}</b>
+            </button>
             <button className="j-gold" onClick={() => start(next)}>
               Jogar fase {next + 1}
             </button>

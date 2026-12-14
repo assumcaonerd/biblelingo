@@ -4,7 +4,7 @@
 
 Aprenda inglês em uma aventura por Salmos e Gênesis com a **World English Bible (WEB)**.
 
-[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Pesquisa e decisões de jogo](JORNADA.md)
+[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
 
 ## Como jogar
 
@@ -12,7 +12,11 @@ Toque em **Jogar** para guiar Lumi por 16 fases em três mundos. Cada fase tem c
 
 Na **Corrida**, escolha a pista com a tradução certa antes de a placa chegar a Lumi. Use o toque ou as teclas 1, 2 e 3. A tecla P pausa a partida. O treino sem tempo permite experimentar à vontade. Apenas o modo cronometrado registra recordes.
 
-O progresso de visitante fica neste navegador. Depois de entrar em uma conta, use **Opções do jogo → Trazer conquistas de visitante deste aparelho** se quiser levar esses resultados para a conta. A API combina as melhores marcas de cada aparelho. Os pontos de jogo são pessoais, independentes da maestria de leitura e dos pontos de estudo.
+No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. Palavras que você errou na jornada ou na corrida e palavras resolvidas com dica têm prioridade nas próximas rodadas. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
+
+No iPhone, abra o jogo no Safari e escolha **Compartilhar → Adicionar à Tela de Início**. O jogo precisa de conexão. Uma partida do Céu em andamento pode ser retomada no mesmo navegador durante o dia, a partir da última palavra concluída.
+
+O progresso de visitante fica neste navegador. Depois de entrar em uma conta, use **Opções do jogo → Trazer conquistas de visitante deste aparelho** se quiser levar esses resultados para a conta. A API combina as melhores marcas de cada aparelho e guarda a tentativa mais recente de cada palavra do Céu. Os pontos de jogo são pessoais, independentes da maestria de leitura e dos pontos de estudo.
 
 Licença: **[MIT](LICENSE)** · Conteúdo bíblico: WEB (domínio público)
 

@@ -4,13 +4,17 @@ from __future__ import annotations
 
 import os
 import tempfile
+import time
 import unittest
+from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from api.database import initialize_database
+from api.database import connect, initialize_database
 from api.main import app
+from api.repositories.dashboard_repo import DashboardRepository
 
 
 class DashboardTests(unittest.TestCase):
@@ -98,6 +102,40 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(
             body["recent_activity"][0]["is_correct"], answer_body["is_correct"]
         )
+
+    @unittest.skipUnless(hasattr(time, "tzset"), "Requer mudança de fuso do processo")
+    def test_reviews_cover_exactly_the_local_day(self) -> None:
+        events = [
+            "2024-03-01T00:00:00+00:00",
+            "2024-03-01T02:59:59.999999+00:00",
+            "2024-03-01T03:00:00+00:00",
+            "2024-03-02T00:00:00+00:00",
+            "2024-03-02T03:00:00+00:00",
+        ]
+        with connect(self.db_path) as conn:
+            for stamp in events:
+                conn.execute(
+                    """
+                    INSERT INTO review_events (
+                        user_id, idempotency_key, word, selected, correct_answer,
+                        is_correct, xp_awarded, next_review, review_streak, created_at
+                    ) VALUES ('reader', ?, 'day', 'dia', 'dia', 1, 10, '2024-03-03', 1, ?)
+                    """,
+                    (stamp, stamp),
+                )
+        repository = DashboardRepository(db_path=str(self.db_path))
+        try:
+            for tz, expected in (("UTC0", 3), ("BRT3", 2)):
+                with self.subTest(tz=tz), patch.dict(os.environ, TZ=tz):
+                    time.tzset()
+                    result = repository.summary(
+                        user_id="reader", today=date(2024, 3, 1), daily_goal=3
+                    )
+                    self.assertEqual(result["reviews_today"], expected)
+                    self.assertEqual(result["goal_met"], expected >= 3)
+                    self.assertEqual(len(result["recent_activity"]), len(events))
+        finally:
+            time.tzset()
 
     def test_dashboard_isolation(self) -> None:
         alice = self._register("alice-dash@example.com")

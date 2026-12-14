@@ -1,0 +1,21 @@
+{
+  "id": "/jogar",
+  "name": "BibleLingo",
+  "short_name": "BibleLingo",
+  "description": "Aprenda inglês com Lumi em aventuras por Salmos e Gênesis.",
+  "start_url": "/jogar",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "pt-BR",
+  "background_color": "#0b2942",
+  "theme_color": "#0b2942",
+  "icons": [
+    { "src": "/game/lumi-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/game/lumi-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "shortcuts": [
+    {"name": "Céu de Lumi", "url": "/jogar?modo=estrelas"},
+    {"name": "Corrida de Lumi", "url": "/jogar?modo=corrida"},
+    {"name": "Santuário", "url": "/santuario"}
+  ]
+}

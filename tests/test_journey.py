@@ -85,6 +85,83 @@ class JourneyTests(unittest.TestCase):
         merged = self.sync(dict(EMPTY, days=days[-1:]))
         self.assertEqual(merged["days"], days[1:])
 
+    def test_constellations_merge_without_changing_legacy_snapshots(self):
+        previous = dict(EMPTY, best=145, stars=[3] + [0] * 15, days=["2024-04-09"])
+        self.assertEqual(self.sync(previous), previous)
+        self.assertEqual(self.sync(dict(EMPTY, sky={"words": {}, "charts": {}})), previous)
+        first = {
+            "words": {
+                "shepherd": {"at": 40, "box": 5},
+                "green": {"at": 15, "box": 1},
+                "pastures": {"at": 20, "box": 4},
+            },
+            "charts": {"2024-04-01": 0, "2024-04-05": 2, "2024-04-09": 4},
+        }
+        second = {
+            "words": {
+                "shepherd": {"at": 50, "box": 0},
+                "green": {"at": 14, "box": 5},
+                "pastures": {"at": 20, "box": 2},
+                "nothing": {"at": 99, "box": 3},
+            },
+            "charts": {"2024-04-10": 0, "2024-04-05": 3, "2024-04-09": 1},
+        }
+        self.assertEqual(self.sync(dict(EMPTY, sky=first)), dict(previous, sky=first))
+        expected = dict(
+            previous,
+            sky={
+                "words": dict(second["words"], green=first["words"]["green"]),
+                "charts": {"2024-04-01": 0, "2024-04-05": 3, "2024-04-09": 4, "2024-04-10": 0},
+            },
+        )
+        for payload in (dict(EMPTY, sky=second), dict(EMPTY, sky=first), previous, EMPTY):
+            self.assertEqual(self.sync(payload), expected)
+        self.assertEqual(self.client.get(URL, headers=self.headers).json(), expected)
+        self.assertEqual(self.client.get(URL, headers=self.register()).json(), EMPTY)
+        self.assertEqual(self.client.get("/api/v1/progress", headers=self.headers).json()["xp"], 0)
+
+    def test_constellation_bounds_at_validation_and_after_merge(self):
+        days = [(date(2024, 1, 1) + timedelta(days=i)).isoformat() for i in range(366)]
+        words = {chr(97 + i // 26) + chr(97 + i % 26): {"at": i + 1, "box": 3} for i in range(49)}
+        sky = {"words": words, "charts": dict.fromkeys(days, 0)}
+        for invalid in (dict(sky, charts={}), dict(sky, words={})):
+            response = self.client.post(URL, headers=self.headers, json=dict(EMPTY, sky=invalid))
+            self.assertEqual(response.status_code, 422)
+        latest = {"words": dict(list(words.items())[1:]), "charts": dict.fromkeys(days[1:], 0)}
+        initial = {"words": dict(list(words.items())[:-1]), "charts": dict.fromkeys(days[:-1], 0)}
+        self.sync(dict(EMPTY, sky=initial))
+        newest = {"words": {"bw": words["bw"]}, "charts": {days[-1]: 0}}
+        self.assertEqual(self.sync(dict(EMPTY, sky=newest))["sky"], latest)
+        oldest = {"words": {"aa": words["aa"]}, "charts": {days[0]: 5}}
+        self.assertEqual(self.sync(dict(EMPTY, sky=oldest))["sky"], latest)
+
+    def test_invalid_constellation_state_cannot_replace_saved_progress(self):
+        valid = {"words": {"day": {"at": 1, "box": 0}}, "charts": {"2024-02-29": 5}}
+        saved = self.sync(dict(EMPTY, sky=valid))
+        for sky in [
+            {"words": {}},
+            {"charts": {}},
+            dict(valid, xp=200),
+            *(dict(valid, words={k: valid["words"]["day"]}) for k in ("", "A", "a2", "a" * 25)),
+            *(
+                dict(valid, words={"day": {"at": at, "box": 1}})
+                for at in (0, -1, True, "10", 1.2, 10**13)
+            ),
+            *(
+                dict(valid, words={"day": {"at": 2, "box": box}})
+                for box in (-1, 6, False, 1.5, "1")
+            ),
+            *(
+                dict(valid, charts={day: 0})
+                for day in ("2023-02-29", "2024-2-3", "9999-12-31", "today")
+            ),
+            *(dict(valid, charts={"2024-02-29": value}) for value in (-1, 6, True, 2.1, "2")),
+        ]:
+            with self.subTest(sky=sky):
+                response = self.client.post(URL, json=dict(EMPTY, sky=sky), headers=self.headers)
+                self.assertEqual(response.status_code, 422)
+        self.assertEqual(self.client.get(URL, headers=self.headers).json(), saved)
+
     def test_concurrent_first_sync(self):
         snapshots = [
             dict(EMPTY, stars=[3] + [0] * 15, days=["2024-02-29"]),

@@ -21,6 +21,8 @@ type Props = {
   onFinish: (score: number) => void;
   onExit: () => void;
   sound: boolean;
+  onMiss: (word: string) => void;
+  onSky: () => void;
 };
 
 const rounds = 10;
@@ -82,7 +84,7 @@ function duration(run: RaceState) {
   return run.stage === "done" ? Infinity : 630;
 }
 
-export default function Race({ pairs, best, onFinish, onExit, sound }: Props) {
+export default function Race({ pairs, best, onFinish, onExit, sound, onMiss, onSky }: Props) {
   const [run, setRun] = useState<RaceState | null>(null);
   const ping = useCallback(
     (tone: "tap" | "hit" | "miss" | "win") => {
@@ -133,6 +135,7 @@ export default function Race({ pairs, best, onFinish, onExit, sound }: Props) {
       ) {
         deck[retry] = turn(target, pairs);
       }
+      if (!correct) onMiss(target.en);
       ping(correct ? "hit" : "miss");
       setRun({
         ...run,
@@ -148,7 +151,7 @@ export default function Race({ pairs, best, onFinish, onExit, sound }: Props) {
         score: run.score + points,
       });
     },
-    [run, pairs, ping],
+    [run, pairs, ping, onMiss],
   );
 
   const advance = useCallback(() => {
@@ -397,6 +400,12 @@ export default function Race({ pairs, best, onFinish, onExit, sound }: Props) {
                     </>
                   )}
                 </button>
+                {run.results.some((n) => n === 0) && (
+                  <button className="run-back run-sky" onClick={onSky}>
+                    <Star size={18} />
+                    Praticar no Céu de Lumi
+                  </button>
+                )}
                 <button className="run-back" onClick={onExit}>
                   Voltar ao mapa
                 </button>

@@ -1,7 +1,7 @@
 """Sincronização dos recordes pessoais enviados pelos dispositivos do jogador."""
 
 from api.database import Connection, begin_write, connect, connect_readonly
-from api.schemas.journey import MAX_DAYS, MISSIONS, Journey
+from api.schemas.journey import MAX_DAYS, MAX_WORDS, MISSIONS, Journey, Sky
 
 
 def _read(conn: Connection, user_id: str) -> Journey:
@@ -18,6 +18,25 @@ def load_journey(user_id: str) -> Journey:
         return _read(conn, user_id)
 
 
+def _merge_sky(saved: Sky | None, incoming: Sky | None) -> Sky | None:
+    if incoming is None or not (incoming.words or incoming.charts):
+        return saved
+    words = saved.words.copy() if saved else {}
+    for word, review in incoming.words.items():
+        old = words.get(word)
+        # A última tentativa pode exigir mais prática, mesmo com um nível anterior maior.
+        if old is None or (review.at, -review.box) > (old.at, -old.box):
+            words[word] = review
+    if len(words) > MAX_WORDS:
+        latest = sorted(words, key=lambda w: (-words[w].at, w))[:MAX_WORDS]
+        words = {word: words[word] for word in latest}
+
+    charts = saved.charts.copy() if saved else {}
+    for day, score in incoming.charts.items():
+        charts[day] = max(charts.get(day, 0), score)
+    return Sky(words=words, charts={day: charts[day] for day in sorted(charts)[-MAX_DAYS:]})
+
+
 def merge_journey(user_id: str, incoming: Journey) -> Journey:
     with connect() as conn:
         # Serializa a primeira gravação também, quando ainda não há uma linha para bloquear.
@@ -27,6 +46,7 @@ def merge_journey(user_id: str, incoming: Journey) -> Journey:
             stars=list(map(max, saved.stars, incoming.stars)),
             best=max(saved.best, incoming.best),
             days=sorted(set(saved.days).union(incoming.days))[-MAX_DAYS:],
+            sky=_merge_sky(saved.sky, incoming.sky),
         )
         if result != saved:
             conn.execute(

@@ -1,0 +1,36 @@
+.bl-constellation {
+  display: block;
+  pointer-events: none;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bl-constellation .cs-trace {
+    animation: cs-ignite 0.35s ease-out;
+  }
+  .bl-constellation .cs-lit .cs-spark {
+    animation: cs-twinkle 0.62s ease-in-out;
+    transform-origin: 0 0;
+  }
+  .bl-constellation .cs-lit g:nth-child(even) .cs-spark {
+    animation-delay: 0.08s;
+  }
+}
+@keyframes cs-ignite {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cs-twinkle {
+  0% {
+    transform: scale(0.64);
+  }
+  42% {
+    transform: scale(1.44);
+  }
+  77% {
+    transform: scale(0.93);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

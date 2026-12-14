@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { missions } from "./missions";
+import { mergeSky, type Sky } from "./sky";
 
-export type Save = { stars: number[]; best: number; days: string[] };
+export type Save = { stars: number[]; best: number; days: string[]; sky?: Sky };
 export const empty = (): Save => ({ stars: missions.map(() => 0), best: 0, days: [] });
 export const worlds = [
   { name: "Vale do Pastor", image: "vale", chapter: "Salmos 23", first: 0, size: 6 },
@@ -38,6 +39,7 @@ export function merge(a: Save, b: Save): Save {
     stars: a.stars.map((x, i) => Math.max(x, b.stars[i])),
     days: [...new Set([...a.days, ...b.days])].sort().slice(-365),
     best: Math.max(a.best, b.best),
+    ...(a.sky || b.sky ? { sky: mergeSky(a.sky, b.sky) } : {}),
   };
 }
 export function reward(save: Save, level: number, stars: number, best = 0): Save {
@@ -77,6 +79,7 @@ export function readSave(id?: string): Save {
 export function useSave(token: string | null, id?: string) {
   const [save, update] = useState(() => readSave(id));
   const [sync, setSync] = useState(token ? "Sincronizando…" : "Visitante · salvo neste navegador");
+  const [loading, setLoading] = useState(Boolean(token));
   const [round, retry] = useState(0);
   useEffect(() => {
     const key = saveKey(id);
@@ -97,7 +100,7 @@ export function useSave(token: string | null, id?: string) {
     }
     if (!token) return;
     let alive = true;
-    const anyProgress = save.days.length || save.best || count(save);
+    const anyProgress = save.days.length || save.best || count(save) || save.sky;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10000);
     const run = async () => {
@@ -120,6 +123,7 @@ export function useSave(token: string | null, id?: string) {
         if (alive) setSync(cached ? "Salvo aqui · sincronização pendente" : "Não foi possível salvar");
       } finally {
         clearTimeout(timeout);
+        if (alive) setLoading(false);
       }
     };
     void run();
@@ -129,5 +133,5 @@ export function useSave(token: string | null, id?: string) {
       controller.abort();
     };
   }, [payload, token, id, round, save]);
-  return { save, update, sync, retry: () => retry((n) => n + 1) };
+  return { save, update, sync, loading, retry: () => retry((n) => n + 1) };
 }

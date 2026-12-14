@@ -39,8 +39,8 @@ export function useVoice() {
         const clip = (await bank())[word.toLowerCase()];
         if (ticket !== sequence.current) return;
         el.currentTime = clip.start;
-        await el.play();
-        if (ticket !== sequence.current) return;
+        // WebKit can advance the shared recording before play() resolves after a seek.
+        const playback = el.play();
         setFailed(false);
         setSpeaking(true);
         function loop() {
@@ -48,7 +48,8 @@ export function useVoice() {
           if (el.paused || el.currentTime >= clip.end) stop();
           else raf.current = requestAnimationFrame(loop);
         }
-        loop();
+        raf.current = requestAnimationFrame(loop);
+        await playback;
       } catch {
         if (ticket === sequence.current) {
           stop();

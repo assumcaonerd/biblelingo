@@ -16,6 +16,7 @@ type Props = {
   onNext: () => void;
   onRace: () => void;
   onExit: () => void;
+  onMiss: (word: string) => void;
 };
 function shuffle<T>(items: T[]) {
   const a = items.slice();
@@ -46,7 +47,17 @@ function makeDeck(n: number) {
     puzzle,
   };
 }
-export default function Quest({ level, sound, toggle, save, onAward, onNext, onRace, onExit }: Props) {
+export default function Quest({
+  level,
+  sound,
+  toggle,
+  save,
+  onAward,
+  onNext,
+  onRace,
+  onExit,
+  onMiss,
+}: Props) {
   const m = missions[level];
   const [focus, spoken] = m.pairs;
   const [deck] = useState(() => makeDeck(level));
@@ -126,8 +137,10 @@ export default function Quest({ level, sound, toggle, save, onAward, onNext, onR
     );
     return () => clearTimeout(timer);
   }, [good, stage, showExit]);
-  function fail(message: string) {
+  function fail(message: string, word?: string) {
     if (good) return;
+    const target = word ?? (stage === 1 ? spoken.en : stage === 4 ? deck.terms[picked.length] : focus.en);
+    if (target) onMiss(target);
     setCombo(0);
     setErrors((e) => e + 1);
     setTip(message);
@@ -173,7 +186,7 @@ export default function Quest({ level, sound, toggle, save, onAward, onNext, onR
         return;
       }
       choose(undefined);
-      fail(word + " = " + m.pairs.find((p) => p.en === word)!.pt + ". Tente esse par.");
+      fail(word + " = " + m.pairs.find((p) => p.en === word)!.pt + ". Tente esse par.", word);
       return;
     }
     choose(undefined);

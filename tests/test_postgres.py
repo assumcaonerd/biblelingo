@@ -97,6 +97,11 @@ class PostgresTests(unittest.TestCase):
             stars = [1] * 4 + [0] * 12
             stars[index] = 3
             data = {"stars": stars, "days": [f"2024-01-0{index + 1}"], "best": index}
+            if index:
+                data["sky"] = {
+                    "words": {"day": {"at": index, "box": 4 - index}},
+                    "charts": {"2024-01-01": index, data["days"][0]: 0},
+                }
             response = self.client.post("/v1/journey", json=data, headers=headers)
             self.assertEqual(response.status_code, 200, response.text)
 
@@ -106,6 +111,11 @@ class PostgresTests(unittest.TestCase):
         self.assertEqual(merged["stars"], [3] * 4 + [0] * 12)
         self.assertEqual(merged["days"], [f"2024-01-0{i}" for i in range(1, 5)])
         self.assertEqual(merged["best"], 3)
+        self.assertEqual(merged["sky"]["words"], {"day": {"at": 3, "box": 1}})
+        self.assertEqual(
+            merged["sky"]["charts"],
+            {"2024-01-01": 3, "2024-01-02": 0, "2024-01-03": 0, "2024-01-04": 0},
+        )
 
     def test_auth_and_concurrent_reviews_remain_isolated(self):
         user = {"email": "study@example.com", "password": "secret123"}

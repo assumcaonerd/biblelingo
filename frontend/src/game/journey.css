@@ -1214,3 +1214,96 @@
     --disc: clamp(47px, 15cqh, 59px);
   }
 }
+
+.j-sky b,
+.j-sky i {
+  position: absolute;
+  top: 3%;
+  left: 32px;
+  font-weight: 1000;
+  font-size: 11px;
+  color: white;
+  background: #c34737;
+  border-radius: 20px;
+  box-shadow: 0 0 0 2px #122f46;
+  line-height: 1.1;
+}
+.j-sky b {
+  min-width: 17px;
+  padding: 2px 4px;
+}
+.j-sky i {
+  width: 9px;
+  height: 9px;
+  background: #52f8dc;
+}
+.j-loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: #091539;
+}
+@media (min-width: 951px) and (max-width: 1270px) {
+  .j-hud nav {
+    gap: 2px;
+  }
+  .j-hud nav > * {
+    padding-inline: 9px;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .j-utils {
+    gap: 8px;
+  }
+  .j-logo {
+    font-size: 22px;
+  }
+}
+@media (min-width: 951px) and (max-width: 1050px) {
+  .j-hud nav > * {
+    padding-inline: 6px;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .j-logo {
+    font-size: 20px;
+  }
+  .j-utils .j-meter {
+    font-size: 15px;
+  }
+}
+@media (max-width: 950px) and (min-height: 501px) {
+  .j-hud nav > * {
+    width: 20%;
+    font-size: clamp(11px, 3.18vw, 14px);
+  }
+  .j-sky b,
+  .j-sky i {
+    left: calc(50% + 9px);
+    top: 8%;
+  }
+  .j-hud .j-meter,
+  .j-hud .j-cog {
+    position: relative;
+  }
+  .j-hud .j-meter::before,
+  .j-hud .j-cog::before {
+    content: "";
+    position: absolute;
+    inset: -7px -3px;
+  }
+  .j-hud .j-cog::before {
+    inset: 0 -5px;
+  }
+}
+@media (max-height: 500px) {
+  .j-sky b,
+  .j-sky i {
+    display: none;
+  }
+}
+@media (max-height: 500px) and (max-width: 620px) {
+  .j-hud .j-logo {
+    display: none;
+  }
+}

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Any
 
 from api.database import DEFAULT_USER_ID, connect_readonly
@@ -60,13 +60,17 @@ class DashboardRepository:
                 else 0.0
             )
 
-            today_prefix = reference.isoformat()
+            # O progresso usa a data local do servidor. Os eventos guardam a hora em UTC.
+            # Converta as duas meias-noites separadamente caso o fuso mude durante o dia.
+            midnight = datetime.combine(reference, time.min)
+            start = midnight.astimezone(UTC).isoformat()
+            end = (midnight + timedelta(days=1)).astimezone(UTC).isoformat()
             reviews_today_row = connection.execute(
                 """
                 SELECT COUNT(*) AS c FROM review_events
-                WHERE user_id = ? AND created_at LIKE ?
+                WHERE user_id = ? AND created_at >= ? AND created_at < ?
                 """,
-                (user_id, f"{today_prefix}%"),
+                (user_id, start, end),
             ).fetchone()
             reviews_today = int(reviews_today_row["c"] if reviews_today_row else 0)
 
