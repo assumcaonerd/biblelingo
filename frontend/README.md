@@ -74,16 +74,26 @@ src/
 
 ## Jornada
 
-O [catálogo](../CATALOGO.md) distribui 34 fases por nove mundos.
+O [catálogo](../CATALOGO.md) distribui 37 fases por dez mundos.
+
+### Colina da Colheita
+
+Abra `/jogar?modo=colheita` para conferir Gênesis 1:29–31. Em `/jogar?modo=seisdias`, a partida começa direto na fase 37.
+
+1. Em **Cesta da provisão**, ouça *seed*, *tree*, *fruit* e *food*. Toque na tradução de cada palavra. A cesta deve ir até a coluna escolhida e receber uma peça a cada acerto. Verifique se cada pronúncia termina sozinha.
+2. Em **Rotas da vida**, siga as linhas do bezerro, da arara e do lagarto. Toque na folha no fim da trilha do animal indicado. Complete *every ___ herb* com *green*.
+3. Em **Os seis dias**, toque nas cenas embaralhadas para ouvir as palavras e anote as posições. Toque em **Virar cartas**. Encontre *light*, *sky*, *seed*, *stars*, *birds* e *man*, nessa ordem. Erre uma posição e use **Rever cartas**. Confirme que as posições e os acertos se mantêm. Ao final, confira se as cartas aparecem em ordem, de 1 a 6, e aceitam toques para repetir a pronúncia. Toque em **Continuar** e complete os cinco exercícios.
+4. Repita com o som desligado e em tela horizontal. Como visitante sem progresso, confira se os erros do treino entram na revisão sem alterar as estrelas, o XP e a sequência de dias. O primeiro atalho abre a Jornada a partir de 34 fases concluídas e o segundo a partir de 36.
+5. Retome um registro de 34 fases. Confira a abertura da fase 35, o desbloqueio de **Lumi da Colheita** com 103 estrelas e o máximo de 111 estrelas. Recarregue a página e confira as conquistas e as datas de revisão.
 
 ### Vale dos Reflexos
 
 Para conferir Gênesis 1:26–28, abra `/jogar?modo=reflexos` em uma tela de celular.
 
-1. Em **Prisma de luz**, arraste a luz do cristal até “imagem”. Toque nas traduções seguintes e verifique se os quatro raios permanecem acesos ao completar o desafio. Confira se cada pronúncia termina após a palavra em destaque.
+1. Em **Prisma de luz**, arraste a luz do cristal até “imagem”. Para *our*, tente “domínio” e depois arraste a partir da linha de luz até “nossa”. Toque nas traduções seguintes e verifique se os quatro raios permanecem acesos ao completar o desafio. Confira se cada pronúncia termina após a palavra em destaque.
 2. Em **Vitral da criação**, arraste *his* para o vitral e toque em *own*. Complete os dois trechos seguintes com *him* e *them*. Repita a fase com o som desligado.
 3. Em **A bênção**, associe os comandos às ações em português e observe as mudanças no vale. No **Eco da bênção**, use a lâmpada para obter uma pista. Toque em *fruitful*, *multiply*, *fill* e *subdue* nessa ordem.
-4. Sem progresso anterior, confirme que o treino preserva estrelas, XP e sequência de dias. Com 31 fases concluídas, entre na fase 32 da Jornada. Verifique o desbloqueio de Lumi de Cristal com 94 estrelas e o limite de 102 estrelas. Recarregue a página e confira as conquistas anteriores.
+4. Sem progresso anterior, confirme que o treino preserva estrelas, XP e sequência de dias. Com 31 fases concluídas, entre na fase 32 da Jornada. Verifique o desbloqueio de Lumi de Cristal com 94 estrelas. Recarregue a página e confira as conquistas anteriores.
 
 ### Savana das Pegadas
 
@@ -115,21 +125,24 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 
 1. Em Salmos 23, toque em **shepherd**. Ouça a palavra, alterne a velocidade e abra o diário depois de salvar.
 2. Toque em **KJV** e em **Notas de leitura** para explorar a mudança de “lack nothing” para “not want”.
-3. Inicie o áudio. Teste a repetição do versículo, a busca na onda e os sons opcionais. A narração sintética avança até o fim do capítulo ou da amostra.
-4. Abra **Biblioteca** e escolha Gênesis 1:1–28. A arte e a paleta mudam. **Aa** ajusta o tamanho da fonte e a tradução de apoio em português.
+3. Inicie o áudio. Teste a repetição do versículo, a busca na onda e os sons opcionais. Com a repetição desligada, a narração avança até o fim do capítulo.
+4. Abra **Biblioteca** e confira se Gênesis 1 oferece os 31 versículos sem o rótulo de amostra. A arte e a paleta mudam. **Aa** ajusta o tamanho da fonte e a tradução de apoio em português.
 5. Abra `/santuario?livro=genesis&verso=20` e compare *let birds fly* com *fowl that may fly*. No versículo 21, confira o destaque de **creatures** na WEB e **whales** na KJV.
 6. No versículo 22, toque nas duas ocorrências de *multiply* e confira o sentido de cada uma. No versículo 23, compare os ensaios de voz de *a fifth day* na WEB e *the fifth day* na KJV.
 7. Abra `/santuario?livro=genesis&verso=24` e compare *livestock* na WEB com *cattle* na KJV. Avance ao versículo 25 e ouça *creeps on the ground* e *creepeth upon the earth* na prática de voz de cada edição.
 8. Abra `/santuario?livro=genesis&verso=26`, toque em **image** e compare *Let’s make* na WEB com *Let us make* na KJV. No versículo 27, toque em **him** e ouça *he created him* e *created he him*. No versículo 28, confira o destaque de **fill** na WEB e **replenish** na KJV.
+9. Abra `/santuario?livro=genesis&verso=29`. Compare *food* e *meat* e ouça *I have given you*. No versículo 30, confira a tradução de *green* e os ensaios de *every green herb for food* e *every green herb for meat*.
+10. Em 1:31, compare *a sixth day* e *the sixth day*. Teste as duas edições até o fim da narração. O leitor deve exibir **Capítulo concluído**, manter o último versículo e desativar **Próximo versículo**. Toque em **Ouvir narração** para voltar a 1:1 na edição escolhida.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 
 ### Dados e limites
 
-- A WEB é obtida de `GET /v1/chapters`. A amostra KJV e os cartões editoriais ficam em `src/sanctuary/content/`. As notas em português são de estudo. O hebraico mostra um lema, uma forma ou uma expressão do texto de origem. Nem toda palavra gramatical inglesa possui equivalente isolado.
-- O áudio e suas marcações são locais. Consulte o [contrato das faixas](public/sanctuary/audio/README.md). Ao editar uma edição, confira a ordem das palavras, revise os cartões e gere o áudio e os tempos novamente. O teste `content.test.ts` confere a estrutura com as amostras de `../data`.
+- A WEB é obtida de `GET /v1/chapters`. Os textos da KJV e os cartões editoriais ficam em `src/sanctuary/content/`. As notas em português são de estudo. O hebraico mostra um lema, uma forma ou uma expressão do texto de origem. Nem toda palavra gramatical inglesa possui equivalente isolado.
+- O áudio e suas marcações são locais. Consulte o [contrato das faixas](public/sanctuary/audio/README.md). Ao editar uma edição, confira a ordem das palavras, revise os cartões e gere o áudio e os tempos novamente. O teste `content.test.ts` confere a estrutura com os textos de `../data`.
 - O diário guarda referências à edição, ao versículo e à posição da palavra no navegador. Há listas separadas para o visitante e para cada conta. A remoção afeta só o diário local. Uma palavra WEB salva com login também entra no vocabulário via `/v1/vocabulary/seed`. A API preserva o primeiro contexto existente e só cria perguntas para palavras com tradução no dicionário. A KJV fica no dispositivo.
-- Antes da oferta comercial, validar hebraico, IPA, narração e sincronização com revisores humanos e conferir os direitos territoriais de distribuição da KJV, especialmente no Reino Unido.
+- Antes de incluir Gênesis 2:1–3, acrescente o capítulo a `Place`, `idOf`, aos dados da biblioteca, aos índices e endereços de áudio e aos links da Jornada. Teste a [migração dos registros antigos](../CATALOGO.md#antes-de-abrir-gênesis-2) sem mesclar Gênesis 1:1 e 2:1.
+- Faltam a escuta humana das narrações e a validação em iPhone físico, inclusive com o microfone. Antes da oferta comercial, valide hebraico, IPA e sincronização com revisores e confira os direitos territoriais de distribuição da KJV, especialmente no Reino Unido.
 
 ### Decisão de produto
 

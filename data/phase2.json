@@ -562,6 +562,48 @@
   {
     "book": "genesis",
     "chapter": 1,
+    "verse": 29,
+    "version": "web",
+    "question": "O que Deus oferece como alimento às pessoas em “It will be your food”?",
+    "options": [
+      "Os peixes e as aves",
+      "As plantas que dão sementes e as árvores frutíferas",
+      "Os animais que rastejam"
+    ],
+    "answer": "As plantas que dão sementes e as árvores frutíferas",
+    "text": "God said, “Behold, I have given you every herb yielding seed, which is on the surface of all the earth, and every tree, which bears fruit yielding seed. It will be your food."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 30,
+    "version": "web",
+    "question": "O que os animais recebem para comer em “I have given every green herb for food”?",
+    "options": [
+      "Toda planta verde",
+      "Todo fruto de árvore",
+      "Toda ave do céu"
+    ],
+    "answer": "Toda planta verde",
+    "text": "To every animal of the earth, and to every bird of the sky, and to everything that creeps on the earth, in which there is life, I have given every green herb for food;” and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 31,
+    "version": "web",
+    "question": "Como se traduz “it was very good” no fim do sexto dia?",
+    "options": [
+      "Tudo estava quase bom.",
+      "Tudo seria bom.",
+      "Tudo era muito bom."
+    ],
+    "answer": "Tudo era muito bom.",
+    "text": "God saw everything that he had made, and, behold, it was very good. There was evening and there was morning, a sixth day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
     "verse": 1,
     "version": "kjv",
     "question": "Em “the heaven and the earth”, como traduzir “heaven” neste contexto?",
@@ -950,5 +992,47 @@
     ],
     "answer": "Encham a terra",
     "text": "And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 29,
+    "version": "kjv",
+    "question": "Em “to you it shall be for meat”, o que “meat” significa no inglês da KJV?",
+    "options": [
+      "Semente",
+      "Alimento",
+      "Carne de animais"
+    ],
+    "answer": "Alimento",
+    "text": "And God said, Behold, I have given you every herb bearing seed, which is upon the face of all the earth, and every tree, in the which is the fruit of a tree yielding seed; to you it shall be for meat."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 30,
+    "version": "kjv",
+    "question": "Como se diz “wherein there is life” em inglês atual?",
+    "options": [
+      "Where life began",
+      "Without life",
+      "In which there is life"
+    ],
+    "answer": "In which there is life",
+    "text": "And to every beast of the earth, and to every fowl of the air, and to every thing that creepeth upon the earth, wherein there is life, I have given every green herb for meat: and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 31,
+    "version": "kjv",
+    "question": "A que se refere “he had made” em “God saw every thing that he had made”?",
+    "options": [
+      "Ao que Deus já havia feito quando olhou",
+      "Ao que Deus ainda faria",
+      "Ao que Deus estava fazendo naquele instante"
+    ],
+    "answer": "Ao que Deus já havia feito quando olhou",
+    "text": "And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day."
   }
 ]

@@ -107,6 +107,15 @@ const hints: Record<Book, Line[]> = {
       web: ["fill the earth", "Use a vogal curta de “sit” em “fill”. Ligue o som de i de “the” ao início de “earth”."],
       kjv: ["replenish the earth", "Acentue “re-PLEN-ish”. Passe do som de sh ao th de “the” e termine com “earth”."],
     },
+    ["I have given you", "Diga “have” de leve. Acentue a primeira sílaba de “GIV-en” e ligue o n final a “you”."],
+    {
+      web: ["every green herb for food", "Alongue a vogal de “green”. Ligue o n à vogal de “herb”, que começa com h mudo no inglês americano."],
+      kjv: ["every green herb for meat", "Diga “for” de leve. Repita em “meat” a vogal longa de “green” e termine com um t curto."],
+    },
+    {
+      web: ["a sixth day", "Diga “six” e solte o ar entre os dentes no th de “sixth”. Passe direto ao d de “day”."],
+      kjv: ["the sixth day", "Use a voz no th de “the”. No th final de “sixth”, deixe passar só o ar antes do d de “day”."],
+    },
   ],
 };
 

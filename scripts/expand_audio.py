@@ -71,6 +71,7 @@ CLIPS = {
     "male": ("mˈAl.", 0.95),
     "our": ("ˈWəɹ.", 0.95),
     "us": ("ɡˈɑd, ˈʌs.", 0.84),
+    "had": (".hˈæd.", 0.95),
 }
 # Nas tomadas com “God,” remova a palavra de apoio e preserve o início do cartão.
 CLIP_STARTS = {"set": 0.840, "let’s": 0.835, "us": 0.910}
@@ -90,6 +91,8 @@ EXCERPTS = {
     "air": ("genesis-kjv-26.mp3", 10.035, 10.540),
     "fish": ("genesis-web-26.mp3", 6.780, 7.190),
     "image": ("genesis-web-26.mp3", 2.420, 3.010),
+    "meat": ("genesis-kjv-30.mp3", 11.755, 12.245),
+    "sixth": ("genesis-web-31.mp3", 7.515, 8.065),
 }
 
 

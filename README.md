@@ -4,11 +4,11 @@
 
 Aprenda inglês em uma aventura por Salmos e Gênesis com a **World English Bible (WEB)**.
 
-[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Vale dos Reflexos](https://biblelingo-production.up.railway.app/jogar?modo=reflexos) · [Savana das Pegadas](https://biblelingo-production.up.railway.app/jogar?modo=savana) · [Arquipélago da Vida](https://biblelingo-production.up.railway.app/jogar?modo=arquipelago) · [Vale da Aurora](https://biblelingo-production.up.railway.app/jogar?modo=aurora) · [Céu dos Luminares](https://biblelingo-production.up.railway.app/jogar?modo=luminares) · [Jardim da Criação](https://biblelingo-production.up.railway.app/jogar?modo=jardim) · [Rio de Luz](https://biblelingo-production.up.railway.app/jogar?modo=rio) · [Guardiões](https://biblelingo-production.up.railway.app/jogar?modo=guardioes) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
+[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Colina da Colheita](https://biblelingo-production.up.railway.app/jogar?modo=colheita) · [Os seis dias](https://biblelingo-production.up.railway.app/jogar?modo=seisdias) · [Vale dos Reflexos](https://biblelingo-production.up.railway.app/jogar?modo=reflexos) · [Savana das Pegadas](https://biblelingo-production.up.railway.app/jogar?modo=savana) · [Arquipélago da Vida](https://biblelingo-production.up.railway.app/jogar?modo=arquipelago) · [Vale da Aurora](https://biblelingo-production.up.railway.app/jogar?modo=aurora) · [Céu dos Luminares](https://biblelingo-production.up.railway.app/jogar?modo=luminares) · [Jardim da Criação](https://biblelingo-production.up.railway.app/jogar?modo=jardim) · [Rio de Luz](https://biblelingo-production.up.railway.app/jogar?modo=rio) · [Guardiões](https://biblelingo-production.up.railway.app/jogar?modo=guardioes) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
 
 ## Como jogar
 
-Toque em **Jogar** para guiar Lumi por 34 fases em nove mundos. Cada fase tem pelo menos cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Em seis fases, as cartas viram um jogo de memória. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12, 32, 49, 58, 67, 76, 88 e 94 estrelas. A meta máxima é de 102 estrelas.
+Toque em **Jogar** para guiar Lumi por 37 fases em dez mundos. Cada fase tem pelo menos cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Seis fases incluem a ponte da memória e a fase 37 reúne os seis dias da criação. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12, 32, 49, 58, 67, 76, 88, 94 e 103 estrelas. A meta máxima é de 111 estrelas.
 
 No **Jardim da Criação**, ouça as palavras e toque ou arraste os cartões para plantar, colher e organizar os três dias. Cada fase começa com três ações que mudam a cena. O [atalho do Jardim](https://biblelingo-production.up.railway.app/jogar?modo=jardim) abre a fase 17. Se você ainda não concluiu a fase 16, pode experimentar as três fases em treino. Os erros entram na revisão e o mapa, o XP e as estrelas ficam como estavam.
 
@@ -22,9 +22,13 @@ Na [Savana das Pegadas](https://biblelingo-production.up.railway.app/jogar?modo=
 
 No [Vale dos Reflexos](https://biblelingo-production.up.railway.app/jogar?modo=reflexos), arraste a luz do prisma até a tradução certa ou toque nela. Depois, restaure o vitral escolhendo as palavras que faltam em cada trecho. Na última fase, siga os comandos para fazer o vale florescer. Em **Eco da bênção**, toque nas quatro palavras em inglês na ordem em que apareceram. O atalho abre o treino das três fases se você ainda não concluiu a fase 31. A 94ª estrela libera **Lumi de Cristal** no baú.
 
+Na [Colina da Colheita](https://biblelingo-production.up.railway.app/jogar?modo=colheita), ouça a palavra em inglês e toque na tradução para mover a cesta até a peça que vai cair. Depois, siga a trilha de cada animal, toque na folha que ele alcança e complete *every green herb*. A 103ª estrela da Jornada libera **Lumi da Colheita**.
+
+No mapa, toque em **Escolher mundo** e abra o desafio [Os seis dias](https://biblelingo-production.up.railway.app/jogar?modo=seisdias). Toque em cada cena para ouvir a palavra em inglês e memorizar a posição. Escolha **Virar cartas** e encontre as cenas na ordem dos dias, de *first* a *sixth*. Se precisar, use **Rever cartas** sem perder os acertos. Depois do sexto acerto, as cartas aparecem na ordem da criação. Toque em cada uma para ouvir a palavra e rever o sentido. Se a fase ainda estiver bloqueada no seu mapa, o atalho abre o treino.
+
 Toque no barco para jogar **Rio de Luz**. Ouça o comando em inglês, deslize pela água para pegar pérolas e toque no portal que traduz a última palavra. Escolher um portal encerra a coleta daquela rodada. Três acertos seguidos acendem o rastro dourado e aumentam o alcance da coleta. Acerte pelo menos quatro de seis para avançar. Em **Sem pressa**, a correnteza leva as pérolas, mas os portais ficam abertos até você responder. No teclado, mova o barco com as setas, escolha com 1 ou 2 e pause com P.
 
-No **Diário de bordo**, ouça as frases da partida e abra as palavras no Santuário. As instruções do jogo são originais. As passagens no Santuário vêm da WEB.
+No **Diário de bordo**, ouça as frases da partida e abra as palavras no Santuário. As instruções do jogo são originais. O Santuário permite comparar as passagens da WEB e da KJV.
 
 No mapa, toque no leão para entrar em **Guardiões**. Comece pelos **Cristais** e escolha a tradução. No **Eco**, veja e ouça uma sequência de palavras e repita a ordem tocando nos botões. Para vencer o chefe, monte três trechos bíblicos em inglês. Toque em **Ouvir trecho** para ouvir cada frase ou em **Dica de luz** para acender a resposta certa. Você pode repetir uma etapa para melhorar seu placar.
 
@@ -38,7 +42,7 @@ Toque no nível da Lumi no canto superior direito para trocar de forma sem perde
 
 Na **Corrida**, escolha a pista com a tradução certa antes de a placa chegar a Lumi. Use o toque ou as teclas 1, 2 e 3. A tecla P pausa a partida. O treino sem tempo permite experimentar à vontade. Apenas o modo cronometrado registra recordes.
 
-No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. O jogo escolhe entre 112 palavras. Ganham prioridade as que você errou na Jornada, na Corrida, em Guardiões ou no Rio de Luz e as que exigiram dicas de letras. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
+No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. O jogo escolhe entre 122 palavras. Ganham prioridade as que você errou na Jornada, na Corrida, em Guardiões ou no Rio de Luz e as que exigiram dicas de letras. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
 
 No iPhone, abra o jogo no Safari e escolha **Compartilhar → Adicionar à Tela de Início**. O jogo precisa de conexão. Uma partida do Céu em andamento pode ser retomada no mesmo navegador durante o dia, a partir da última palavra concluída.
 
@@ -50,7 +54,9 @@ Licença: **[MIT](LICENSE)** · Conteúdo bíblico: WEB (domínio público)
 
 [Abrir o Santuário](https://biblelingo-production.up.railway.app/santuario) · [Operação no Railway](PRODUCTION_RUNBOOK.md)
 
-Escolha o Salmo 23 completo ou Gênesis 1:1–28. Para estudar a criação do ser humano, abra [Gênesis 1:26](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=26). Alterne entre WEB e KJV, toque em uma palavra e explore o significado no contexto. As 34 passagens oferecem 68 leituras com narração sintética sincronizada e exercícios nas duas edições.
+Gênesis 1 e Salmo 23 estão completos. As 37 passagens oferecem 74 leituras com narração sintética sincronizada e exercícios na World English Bible (WEB) e na King James Version (KJV).
+
+Abra [Gênesis 1:29](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=29) e toque em *food*. Troque para a KJV e procure *meat*. Aqui as duas palavras significam “alimento”. Ao fim da narração de [Gênesis 1:31](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=31), o leitor mostra **Capítulo concluído**.
 
 Em **Prática**, cada edição tem seu próprio progresso.
 
@@ -146,7 +152,7 @@ Variáveis: [`.env.example`](.env.example), [`api/.env.example`](api/.env.exampl
 
 | Lição | Conteúdo |
 | --- | --- |
-| Gênesis 1:1–28 | WEB e KJV, com dicionário e narrações nas duas edições |
+| Gênesis 1:1–31 | Capítulo completo em WEB e KJV, com dicionário e narrações nas duas edições |
 | Salmos 23:1–6 | Capítulo completo em WEB e KJV |
 
 Traduções: português, espanhol, inglês, árabe e hebraico.

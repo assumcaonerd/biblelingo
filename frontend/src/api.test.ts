@@ -42,10 +42,13 @@ describe("api client", () => {
     expect(dash.vocabulary.accuracy_rate).toBe(83.3);
   });
 
-  it("chapter carrega amostra de Gênesis", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(mockChapter));
+  it.each([
+    { label: "Gênesis 1", verse_range: "1-31", complete: true },
+    { label: "Gênesis 1:1-10 (amostra)", verse_range: "1-10", complete: false },
+  ])("chapter preserva o intervalo e a conclusão de $label", async (metadata) => {
+    fetchMock.mockResolvedValueOnce(jsonResponse({ ...mockChapter, ...metadata }));
     const chapter = await api.chapter("genesis", 1);
-    expect(chapter.complete).toBe(false);
+    expect(chapter).toMatchObject(metadata);
   });
 
   it("dueReviews retorna words sem questions", async () => {

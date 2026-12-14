@@ -60,6 +60,13 @@ export const worlds = [
     first: 31,
     practice: "Treinar no Vale dos Reflexos",
   },
+  {
+    name: "Colina da Colheita",
+    image: "colheita",
+    chapter: "Gênesis 1",
+    first: 34,
+    practice: "Treinar na Colina da Colheita",
+  },
 ].map((area, i, list) => ({ ...area, size: (list[i + 1]?.first ?? missions.length) - area.first }));
 // Only worlds with a practice button allow guest entry ahead of the unlocked path.
 export const practiceWorld = (mode: string | null) => worlds.find((w) => w.practice && w.image === mode);

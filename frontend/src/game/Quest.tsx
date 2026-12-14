@@ -5,6 +5,8 @@ import { missions, type Mission } from "./missions";
 import { linkTo, passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
+import HarvestGame from "./HarvestGame";
+import { harvestFor } from "./harvest";
 import MirrorGame from "./MirrorGame";
 import { mirrorFor } from "./mirror";
 import SavannaGame from "./SavannaGame";
@@ -37,6 +39,13 @@ type Props = {
 const captions = ["Descoberta", "Escuta", "Conexões", "Palavra perdida", "Frase final"];
 // Keep each opening's progress label, layout and component together.
 function openingFor(m: Mission) {
+  const harvest = harvestFor(m);
+  if (harvest)
+    return {
+      name: harvest.name,
+      layout: "hv-quest",
+      render: (props: OpeningProps) => <HarvestGame game={harvest} {...props} />,
+    };
   const mirror = mirrorFor(m);
   if (mirror)
     return {
@@ -638,13 +647,15 @@ export default function Quest({
           <h1>
             {training
               ? "Treino concluído!"
-              : last
-                ? "Jornada completa!"
-                : region(level) !== region(level + 1)
-                  ? "Mundo completo!"
-                  : errors
-                    ? "Fase concluída!"
-                    : "Rodada perfeita!"}
+              : m.book === "genesis" && m.verse === 31
+                ? "Gênesis 1 completo!"
+                : last
+                  ? "Jornada completa!"
+                  : region(level) !== region(level + 1)
+                    ? "Mundo completo!"
+                    : errors
+                      ? "Fase concluída!"
+                      : "Rodada perfeita!"}
           </h1>
           <p>
             {training ? (

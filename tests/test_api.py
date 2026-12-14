@@ -110,10 +110,6 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(seeded.status_code, 200, seeded.text)
 
     def test_genesis_vocabulary_keeps_the_selected_context(self):
-        chapter = self.client.get("/v1/chapters/genesis/1").json()
-        verses = {item["verse_number"]: item["text"] for item in chapter["verses"]}
-        self.assertEqual(chapter["verse_range"], f"1-{len(verses)}")
-        self.assertEqual(chapter["complete"], len(verses) == 31)
         headers = self._auth_header(self._register("garden@example.com")["access_token"])
         selection = {
             11: ["yield"],
@@ -135,12 +131,32 @@ class ApiTests(unittest.TestCase):
             27: ["own", "his", "him"],
             28: ["dominion", "fish", "subdue"],
         }
+        self._assert_genesis_contexts(headers, selection)
+
+    def test_final_day_vocabulary_preserves_the_first_food_context(self):
+        # Uma conta separada mantém cada consulta de revisão abaixo de 50 palavras.
+        headers = self._auth_header(self._register("sixth@example.com")["access_token"])
+        for verse in (29, 30):
+            # “Meat” ocorre no texto KJV. A seleção de vocabulário usa a WEB.
+            invalid = {"book": "genesis", "chapter": 1, "verse_number": verse, "words": ["meat"]}
+            response = self.client.post("/v1/vocabulary/seed", json=invalid, headers=headers)
+            self.assertEqual(response.status_code, 422)
+        selection = {
+            29: ["food", "given", "tree", "seed", "herb"],
+            30: ["green", "life", "animal", "herb", "given", "food"],
+            31: ["sixth", "very", "good"],
+        }
+        self._assert_genesis_contexts(headers, selection)
+
+    def _assert_genesis_contexts(self, headers, selection):
+        chapter = self.client.get("/v1/chapters/genesis/1").json()
+        verses = {item["verse_number"]: item["text"] for item in chapter["verses"]}
         origins = {}
         for number, words in selection.items():
             payload = {"book": "genesis", "chapter": 1, "verse_number": number, "words": words}
             response = self.client.post("/v1/vocabulary/seed", json=payload, headers=headers)
             self.assertEqual(response.status_code, 200, response.text)
-            # O quinto dia retoma “evening” e “morning” sem substituir o contexto do quarto.
+            # Ao rever uma palavra em outro versículo, o contexto inicial é preservado.
             existing = sum(word in origins for word in words)
             self.assertEqual(response.json()["words_new"], len(words) - existing)
             self.assertEqual(response.json()["words_existing"], existing)

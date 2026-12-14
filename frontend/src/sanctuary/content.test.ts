@@ -219,3 +219,30 @@ it.each(versions)("distingue quem cria, quem recebe a ação e a bênção em G�
     expect(cards(verse, "fish")).toMatchObject([{ meaning: "peixes", hebrew: "דָּגָה" }]);
   }
 });
+
+it.each(versions)("distingue o alimento, a vida e a conclusão do sexto dia em Gênesis 1:29–31 na %s", (version) => {
+  const { lessons, cards } = genesisLessons(version, 29, 31);
+  const web = version === "web";
+  const food = web ? "food" : "meat";
+  expect(lessons.map(focusWord)).toEqual([food, "green", "sixth"]);
+  expect(lessons[0].text).not.toContain("¶");
+  for (const verse of [29, 30]) {
+    expect(cards(verse, food)).toMatchObject([{ meaning: "alimento", hebrew: "אָכְלָה", ipa: web ? "/fuːd/" : "/miːt/" }]);
+    expect(cards(verse, "given")).toMatchObject([{ meaning: "dado" }]);
+    expect(cards(verse, "herb")).toMatchObject([{ meaning: "erva", hebrew: "עֵשֶׂב", ipa: "/ɝb/" }]);
+  }
+  expect(cards(29, "seed").map((c) => c.meaning)).toEqual(["semente", "semente"]);
+  expect(cards(29, "tree").map((c) => c.meaning)).toEqual(web ? ["árvore"] : ["árvore", "árvore"]);
+  expect(cards(29, "you").map((c) => c.meaning)).toEqual(web ? ["a vocês"] : ["a vocês", "vocês"]);
+  expect(cards(29, "given")[0].hebrew).toBe("נָתַן");
+  expect(cards(30, "given")[0].hebrew).toBeUndefined();
+  expect(cards(30, web ? "animal" : "beast")).toMatchObject([{ meaning: "animal" }]);
+  expect(cards(30, web ? "bird" : "fowl")).toMatchObject([{ meaning: "ave" }]);
+  expect(cards(30, "life")).toMatchObject([{ meaning: "vida", hebrew: "נֶפֶשׁ חַיָּה" }]);
+  expect(cards(30, "green")).toMatchObject([{ meaning: "verde", hebrew: "יֶרֶק" }]);
+  expect(cards(31, "made")).toMatchObject([{ meaning: "feito" }]);
+  expect(cards(31, "very")).toMatchObject([{ meaning: "muito", hebrew: "מְאֹד" }]);
+  expect(cards(31, "good")).toMatchObject([{ meaning: "bom", ipa: "/ɡʊd/" }]);
+  expect(cards(31, "sixth")).toMatchObject([{ meaning: "sexto", hebrew: "שִׁשִּׁי", ipa: "/sɪksθ/" }]);
+  expect(lessons[2].text).toMatch(web ? /a sixth day\.$/ : /the sixth day\.$/);
+});

@@ -52,7 +52,11 @@ class FullLearningFlowTests(unittest.TestCase):
 
         chapter = self.client.get("/v1/chapters/genesis/1")
         self.assertEqual(chapter.status_code, 200, chapter.text)
-        self.assertFalse(chapter.json().get("complete", True))
+        body = chapter.json()
+        self.assertTrue(body["complete"])
+        self.assertEqual(body["label"], "Gênesis 1")
+        self.assertEqual(body["verse_range"], "1-31")
+        self.assertEqual([v["verse_number"] for v in body["verses"]], list(range(1, 32)))
 
         progress0 = self.client.get("/v1/progress", headers=headers).json()
         self.assertEqual(progress0["xp"], 0)

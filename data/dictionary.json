@@ -929,5 +929,145 @@
     "ar": "املؤوا",
     "he": "מלאו",
     "en": "an older use meaning to fill"
+  },
+  "behold": {
+    "pt": "vejam",
+    "es": "miren",
+    "ar": "انظروا",
+    "he": "הנה",
+    "en": "a call to pay attention to what comes next"
+  },
+  "i": {
+    "pt": "eu",
+    "es": "yo",
+    "ar": "أنا",
+    "he": "אני",
+    "en": "a pronoun for the person speaking"
+  },
+  "given": {
+    "pt": "dado",
+    "es": "dado",
+    "ar": "أعطى",
+    "he": "נתן",
+    "en": "the past participle of give"
+  },
+  "you": {
+    "pt": "a vocês",
+    "es": "a ustedes",
+    "ar": "لكم",
+    "he": "לכם",
+    "en": "the people receiving the gift in this passage"
+  },
+  "herb": {
+    "pt": "erva",
+    "es": "hierba",
+    "ar": "عشب",
+    "he": "עשב",
+    "en": "a plant, especially one with a soft stem"
+  },
+  "all": {
+    "pt": "toda",
+    "es": "toda",
+    "ar": "كل",
+    "he": "כל",
+    "en": "the whole of something"
+  },
+  "tree": {
+    "pt": "árvore",
+    "es": "árbol",
+    "ar": "شجرة",
+    "he": "עץ",
+    "en": "a tall plant with a woody trunk and branches"
+  },
+  "bears": {
+    "pt": "dá",
+    "es": "da",
+    "ar": "يثمر",
+    "he": "מניב",
+    "en": "produces fruit, as a tree does"
+  },
+  "will": {
+    "pt": "vai",
+    "es": "va a",
+    "ar": "سوف",
+    "he": "עתיד",
+    "en": "a helping verb that points to the future"
+  },
+  "your": {
+    "pt": "de vocês",
+    "es": "de ustedes",
+    "ar": "لكم",
+    "he": "שלכם",
+    "en": "belonging to the people being addressed"
+  },
+  "food": {
+    "pt": "alimento",
+    "es": "alimento",
+    "ar": "طعام",
+    "he": "מזון",
+    "en": "what people or animals eat"
+  },
+  "animal": {
+    "pt": "animal",
+    "es": "animal",
+    "ar": "حيوان",
+    "he": "חיה",
+    "en": "a living creature, here one that lives on land"
+  },
+  "green": {
+    "pt": "verde",
+    "es": "verde",
+    "ar": "أخضر",
+    "he": "ירוק",
+    "en": "having the color of grass"
+  },
+  "had": {
+    "pt": "havia",
+    "es": "había",
+    "ar": "كان قد",
+    "he": "כבר",
+    "en": "a helping verb marking an action completed before another past event"
+  },
+  "very": {
+    "pt": "muito",
+    "es": "muy",
+    "ar": "جدًّا",
+    "he": "מאוד",
+    "en": "to a high degree"
+  },
+  "sixth": {
+    "pt": "sexto",
+    "es": "sexto",
+    "ar": "سادس",
+    "he": "שישי",
+    "en": "in position six, after the fifth"
+  },
+  "face": {
+    "pt": "superfície",
+    "es": "superficie",
+    "ar": "سطح",
+    "he": "פני",
+    "en": "the outer surface of something, here the earth"
+  },
+  "shall": {
+    "pt": "será, em “shall be”",
+    "es": "será, en “shall be”",
+    "ar": "سيكون",
+    "he": "יהיה",
+    "en": "a formal helping verb used here to express the future"
+  },
+  "meat": {
+    "pt": "alimento",
+    "es": "alimento",
+    "ar": "طعام",
+    "he": "מזון",
+    "en": "an older term for food in general"
+  },
+  "wherein": {
+    "pt": "em que",
+    "es": "en que",
+    "ar": "الذي فيه",
+    "he": "אשר בו",
+    "en": "an older way of saying in which"
   }
 }

@@ -44,6 +44,7 @@ export const themes: Record<Book, ChapterTheme> = {
       "fly", { web: "creatures", kjv: "whales" }, "fill", "fifth",
       { web: "produce", kjv: "cattle" }, { web: "creeps", kjv: "creepeth" },
       "image", "him", { web: "fill", kjv: "replenish" },
+      { web: "food", kjv: "meat" }, "green", "sixth",
     ],
     history:
       "A abertura de Gênesis descreve a criação por meio de separações. Luz e trevas, águas e terra ganham nomes. No antigo Oriente Próximo, a imagem de águas primordiais também aparece em outros relatos da criação.",
@@ -76,6 +77,9 @@ export const themes: Record<Book, ChapterTheme> = {
       "A WEB contrai “Let us” em “Let’s”. Diga “Let us make” e depois “Let’s make”. As duas formas significam “façamos”. Nas duas edições, “our” acompanha tanto “image” quanto “likeness”.",
       "A KJV traz “created he him” e a WEB, “he created him”. Em ambas, “he” retoma Deus. “Him” retoma o ser humano no singular e “them” se refere ao homem e à mulher juntos.",
       "A WEB diz “fill the earth” e a KJV, “replenish the earth”. Neste uso antigo, “replenish” significa “encher”. Hoje é comum usá-lo no sentido de repor o que foi consumido.",
+      "A WEB diz “your food”. A KJV usa “for meat”, expressão em que “meat” ainda significa alimento em geral. Que plantas o texto menciona antes dessa expressão?",
+      "Em “wherein there is life”, a KJV reúne em “wherein” o que a WEB expressa com “in which”. As duas formas significam “em que”. Procure nas duas versões o que Deus dá aos animais.",
+      "Compare “it was good”, no versículo 25, com “it was very good”, no 31. “Very” intensifica a avaliação. Ouça o final nas duas edições e observe “a sixth day” na WEB e “the sixth day” na KJV.",
     ],
   },
 };

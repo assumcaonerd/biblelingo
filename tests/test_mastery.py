@@ -108,7 +108,7 @@ class MasteryApiTests(unittest.TestCase):
     def test_genesis_stores_each_edition_and_verse_independently(self):
         headers = self.register()
         expected = []
-        for verse in range(11, 29):
+        for verse in range(1, 32):
             for version in ("web", "kjv"):
                 card = passages()["genesis", 1, verse, version]
                 expected.append((verse, version, "understood"))
@@ -127,7 +127,7 @@ class MasteryApiTests(unittest.TestCase):
         start = datetime(2026, 1, 2, tzinfo=UTC)
         due = start + timedelta(days=1)
         user = uuid4().hex
-        for verse in range(14, 29):
+        for verse in range(1, 32):
             for version, other in (("web", "kjv"), ("kjv", "web")):
                 with self.subTest(verse=verse, version=version):
                     place = {"book": "genesis", "chapter": 1, "verse": verse, "version": version}

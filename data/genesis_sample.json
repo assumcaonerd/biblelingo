@@ -242,5 +242,35 @@
   },
   {
     "type": "paragraph end"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 29,
+    "sectionNumber": 1,
+    "value": "God said, “Behold, I have given you every herb yielding seed, which is on the surface of all the earth, and every tree, which bears fruit yielding seed. It will be your food."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 30,
+    "sectionNumber": 1,
+    "value": "To every animal of the earth, and to every bird of the sky, and to everything that creeps on the earth, in which there is life, I have given every green herb for food;” and it was so."
+  },
+  {
+    "type": "paragraph end"
+  },
+  {
+    "type": "paragraph start"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 31,
+    "sectionNumber": 1,
+    "value": "God saw everything that he had made, and, behold, it was very good. There was evening and there was morning, a sixth day."
+  },
+  {
+    "type": "paragraph end"
   }
 ]

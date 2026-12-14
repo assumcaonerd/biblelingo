@@ -67,6 +67,7 @@ function entryPage(mode: string | null): Page {
   return "map";
 }
 const maxStars = missions.length * 3;
+const sixDays = missions.findIndex((m) => m.book === "genesis" && m.verse === 31);
 const asset = (name: string) => "/game/" + name + ".webp";
 const mainPath = {
   stops: [
@@ -119,6 +120,17 @@ const shortPath = {
 const illustratedPaths: Partial<Record<string, typeof mainPath>> = {
   arquipelago: islandPath,
   savana: savannaPath,
+  colheita: {
+    stops: [
+      [49, 74],
+      [58, 45],
+      [50.5, 29],
+    ],
+    curves: [
+      "M49 74 C48 66 27 65 27 57 C27 50 52 47 58 45",
+      "M58 45 C65 41 57 39 52 37 C46 35 51 32 50.5 29",
+    ],
+  },
   reflexos: {
     stops: shortPath.stops,
     curves: ["M46 74 C44 68 25 65 27 57 C28 49 51 50 58 45", "M58 45 C61 39 48 36 48 32 C48 29 50 29 50 26"],
@@ -164,6 +176,12 @@ const variants = [
     cost: practiceWorld("reflexos")!.first * 3 + 1,
     filter:
       "hue-rotate(205deg) saturate(1.6) brightness(1.12) drop-shadow(0 0 5px #fffdbd) drop-shadow(0 0 13px #acf9ff)",
+  },
+  {
+    name: "Lumi da Colheita",
+    cost: practiceWorld("colheita")!.first * 3 + 1,
+    filter:
+      "sepia(.5) saturate(2.3) hue-rotate(-26deg) drop-shadow(0 0 5px #fff5a0) drop-shadow(0 0 12px #ff8235)",
   },
 ];
 function sheet(title: string, content: ReactNode, onClose: () => void) {
@@ -226,9 +244,10 @@ function Game() {
   const [sound, setSound] = useState(() => pref("audio") !== "off");
   const [query, changeQuery] = useSearchParams();
   const mode = query.get("modo");
-  const shortcut = practiceWorld(mode);
+  const finale = mode === "seisdias";
+  const shortcut = practiceWorld(finale ? "colheita" : mode);
   const [page, setPage] = useState<Page>(() => (shortcut ? "quest" : entryPage(mode)));
-  const [selected, select] = useState<number | null>(() => shortcut?.first ?? null);
+  const [selected, select] = useState<number | null>(() => (finale ? sixDays : (shortcut?.first ?? null)));
   const [inspect, look] = useState(0);
   const [skin, setSkin] = useState(() => Number(pref("lumi")) || 0);
 
@@ -598,6 +617,21 @@ function Game() {
                 <small>3 regiões</small>
                 <strong>Guardiões</strong>
                 {guardianCount(save)} / 9 etapas
+              </div>
+              <ChevronRight />
+            </button>
+            <button
+              onClick={() => {
+                changeQuery({ modo: "seisdias" }, { replace: true });
+                select(sixDays);
+                open("quest");
+              }}
+            >
+              <img alt="" src={story(sixDays)} />
+              <div>
+                <small>Memória · Gênesis 1</small>
+                <strong>Os seis dias</strong>
+                {done < sixDays ? "Treino sem XP ou estrelas" : "Jogar a fase " + (sixDays + 1)}
               </div>
               <ChevronRight />
             </button>

@@ -403,6 +403,79 @@ const overLiving = [
   relative,
 ];
 
+// Gênesis 1:29–31. Alimento para as pessoas e os animais, e o encerramento do sexto dia.
+const behold = word("vejam", "“Behold” chama a atenção de quem ouve. Em inglês atual, experimente dizer “Look!” antes do que vem a seguir.", "הִנֵּה", "hinneh", "eis, vejam", "/bɪˈhoʊld/");
+const giver = grammar("eu", "Em “I have given”, quem fala é Deus. Em inglês, o pronome “I” se escreve sempre com maiúscula.", "/aɪ/");
+const haveGiven = grammar("auxiliar de “given”", "“Have” se junta ao particípio “given”. Leia os três termos juntos, “I have given”, como “eu dei”.", "/hæv/");
+const given = word("dado", "“Given” é o particípio de “give”. Compare “I gave” e “I have given”. A segunda forma destaca a relação do que foi dado com o presente.", "נָתַן", "natan", "dar, entregar", "/ˈɡɪvən/");
+const you = word("a vocês", "Em “I have given you”, o pronome indica quem recebe. Deus fala ao homem e à mulher do versículo anterior.", "לָכֶם", "lakhem", "a vocês", "/juː/");
+const gift = [god, said, behold, giver, haveGiven, given, you, every];
+const plant = { ...herb, note: "Aqui “herb” abrange as plantas que servem de alimento. Na pronúncia americana, comece pela vogal e deixe o h mudo." };
+const yieldingSeed = { ...yielding, meaning: "que produz", note: "Em “yielding seed”, a forma “yielding” descreve algo que produz semente. Compare com “yielded”, o verbo no passado em 1:12." };
+const plantLocation = [
+  seed, { ...which, note: "“Which” retoma “every herb” e introduz a parte que diz onde a planta se encontra." },
+  grammar("está", "O verbo fica no singular porque “every herb” se refere a cada planta.", "/ɪz/"),
+];
+const fruitTree = [
+  { ...every, meaning: "toda", note: "“All the earth” abrange a terra inteira. Compare com “every tree”, que considera cada árvore.", ipa: "/ɔl/" },
+  ...theEarth, and, every, { ...tree, note: "Depois de “every”, diga “tree” no singular. Compare “every tree”, cada árvore, com “trees”, árvores." },
+];
+const produceFood = [
+  { ...which, note: "O segundo “which” retoma “every tree” e introduz o que a árvore produz." },
+  grammar("dá", "Em “a tree which bears fruit”, o verbo “bear” recebe s porque “tree” está no singular.", "/bɛrz/"),
+  { ...fruit, note: "“Bears fruit” significa “dá fruto”. A palavra “fruit” também pode designar os frutos em conjunto." },
+];
+const food = word("alimento", "“Food” designa aquilo que se come. Alongue a vogal de “food” e compare com a vogal curta de “good” no fim do capítulo.", "אָכְלָה", "okhlah", "alimento, comida", "/fuːd/");
+const meat = { ...food, note: "A KJV usa “meat” no sentido antigo de alimento em geral. O texto fala de plantas. Hoje, “meat” costuma significar carne.", ipa: "/miːt/" };
+const itFood = grammar("isso", "O pronome “it” retoma em conjunto o que Deus acaba de oferecer como alimento.", "/ɪt/");
+const willBe = grammar("vai", "“Will” indica futuro. Leia “it will be” como “isso será” ou “isso vai ser”.", "/wɪl/");
+const futureBe = word("ser", "O verbo “be” aparece na forma básica depois de “will” na WEB e de “shall” na KJV.", "יִהְיֶה", "yihyeh", "será", "/biː/");
+const forFood = { ...forTime, meaning: "como", note: "A preposição “for” indica a finalidade. O que foi dado serve como alimento." };
+const fruitOfTree = [
+  grammar("em", "Em “in the which”, a preposição liga o fruto à árvore em que ele se encontra.", "/ɪn/"),
+  grammar("a", "Na expressão antiga “in the which”, o inglês de hoje costuma omitir “the”.", "/ðə/"),
+  { ...which, meaning: "qual", note: "“In the which” corresponde a “in which”, na qual. Aqui “which” retoma “tree”." },
+  grammar("está", "Em “in the which is the fruit”, o verbo vem antes do sujeito “the fruit”.", "/ɪz/"),
+  the, { ...fruit, note: "Em “the fruit of a tree”, leia “of” como “de”. O trecho significa “o fruto de uma árvore”." },
+  of, { ...a, meaning: "uma" }, { ...tree, note: "Na segunda ocorrência, “a tree yielding seed” descreve uma árvore que produz semente." },
+];
+const toYou = [
+  grammar("a", "“To you” aparece no início da oração para destacar os destinatários.", "/tə/"),
+  { ...you, meaning: "vocês", note: "A KJV repete “you” em “to you”. Nesse ponto a WEB usa o possessivo “your”." },
+];
+
+const recipient = word("a", "A preposição “to” indica quem recebe o alimento. A lista começa com os animais da terra e segue com as aves.", "לְ", "le", "a, para", "/tə/");
+const animal = { ...animals, meaning: "animal", note: "A WEB diz “every animal” onde a KJV diz “every beast”. Em “AN-i-mal”, destaque a primeira sílaba.", ipa: "/ˈænəməl/" };
+const toBird = [and, recipient, every];
+const toCrawlers = [and, recipient];
+const inWhich = [
+  grammar("em", "Leia “in which” em conjunto. Na KJV, uma palavra só, “wherein”, expressa a mesma relação.", "/ɪn/"),
+  { ...which, note: "A expressão “in which there is life” indica que esses seres têm vida." },
+];
+const wherein = word("em que", "“Wherein” equivale a “in which”. Experimente trocar uma forma pela outra antes de “there is life”.", "אֲשֶׁר בּוֹ", "asher bo", "em que, no qual", "/wɛrˈɪn/");
+const greenPlants = [
+  grammar("há", "“There” inicia a expressão “there is”, que indica existência. No fim do capítulo, ouça a forma passada “there was”.", "/ðɛr/"),
+  grammar("há", "Diga “there is life” para expressar “há vida”. O verbo fica no singular com “life”.", "/ɪz/"),
+  word("vida", "“Life” é o nome que indica vida. Compare com o adjetivo “living” em “living thing” no versículo 28.", "נֶפֶשׁ חַיָּה", "nefesh chayyah", "ser vivo, vida", "/laɪf/"),
+  { ...giver, note: "Depois da longa lista dos que recebem o alimento, o pronome “I” identifica de novo quem o dá." },
+  haveGiven, grammar("dado", "As duas edições retomam “I have given”. Em hebraico, essa ação fica subentendida a partir do versículo anterior.", "/ˈɡɪvən/"),
+  { ...every, meaning: "toda", note: "Leia “every green herb” como “toda erva verde”. “Every” acompanha o grupo inteiro." },
+  word("verde", "O adjetivo “green” vem antes do nome “herb”. Alongue a vogal de “green”, como em “seed”.", "יֶרֶק", "yereq", "verdor, vegetação verde", "/ɡriːn/"),
+  { ...plant, note: "Compare a ordem em “green herb” e “erva verde”. Em inglês o nome “herb” vem depois da cor." }, forFood,
+];
+
+const veryGood = [
+  { ...which, note: "“That” introduz a ação de Deus e retoma tudo o que ele fez.", ipa: "/ðæt/" },
+  { ...he, note: "O sujeito “he” retoma Deus em “he had made”." },
+  grammar("havia", "“Had” mais o particípio “made” indica uma ação anterior a “saw”. Primeiro Deus fez, depois viu o que havia feito.", "/hæd/"),
+  { ...made, meaning: "feito", note: "“Made” também é o particípio de “make”. Compare “God made”, Deus fez, com “he had made”, ele havia feito." },
+  and, { ...behold, meaning: "eis que", note: "“Behold” volta a chamar a atenção. Agora o destaque recai sobre a avaliação de tudo o que foi criado." },
+  { ...itGood, meaning: "tudo", note: "O pronome singular “it” retoma a criação inteira." },
+  wasGood, word("muito", "Coloque “very” antes do adjetivo que quer intensificar. Compare “good” com “very good”.", "מְאֹד", "me'od", "muito, intensamente", "/ˈvɛri/"),
+  { ...good, note: "No versículo 25, a avaliação era “good”. Aqui, Deus vê a criação inteira e o texto diz “very good”, muito bom." },
+];
+const sixth = word("sexto", "O número “six” indica quantidade. Em “sixth day”, o final th marca a posição do dia na sequência.", "שִׁשִּׁי", "shishi", "sexto", "/sɪksθ/");
+
 export const genesis: ChapterInsights = {
   web: [
     [inTime, the, beginning, god, created, { ...the, meaning: "os" }, heavens, and, ...theEarth],
@@ -442,6 +515,14 @@ export const genesis: ChapterInsights = {
     [...blessedThem, god, said, { ...to, meaning: "a", note: "Depois de “said”, “to” introduz as pessoas que ouvem as palavras de Deus." }, saidToThem,
       ...beFruitful, multiplyPeople, fillEarth, ...subdueIt, ...haveDominion, ...overBirds, ...overLiving,
       { ...moves, note: "Depois de “every living thing”, “moves” fica no singular. A KJV traz “moveth”." }, ...onEarth],
+    [...gift, plant, yieldingSeed, ...plantLocation, { ...on, note: "Leia “on the surface” como “sobre a superfície” da terra." },
+      theF, surface, of, ...fruitTree, ...produceFood, yieldingSeed, seed, itFood, willBe, futureBe,
+      { ...you, meaning: "de vocês", note: "O possessivo “your” liga o alimento às pessoas que o recebem. Leia “your food” como “o alimento de vocês”.", ipa: "/jʊr/" }, food],
+    [recipient, every, animal, of, ...theEarth, ...toBird, { ...bird, note: "Em “every bird”, a palavra “bird” fica no singular depois de “every”." },
+      of, the, { ...sky, note: "A expressão “bird of the sky” equivale a “fowl of the air” na KJV." },
+      ...toCrawlers, everything, relative, { ...creepsHere, note: "“Creeps” descreve o modo como esses seres se movem. O s acompanha o singular “everything”." },
+      ...onEarth, ...inWhich, ...greenPlants, food, ...fulfilled],
+    [god, saw, everything, ...veryGood, ...cycle, a, sixth, day],
   ],
   kjv: [
     [inTime, the, beginning, god, created, the, heaven, and, ...theEarth],
@@ -480,5 +561,13 @@ export const genesis: ChapterInsights = {
     [and, ...blessedThem, and, god, said, { ...unto, meaning: "a", note: "A KJV usa “said unto them” para indicar a quem Deus falou. Na WEB, leia “said to them”." }, saidToThem,
       ...beFruitful, and, multiplyPeople, and, replenish, ...subdueIt, and, ...haveDominion, and, ...overFowl, ...overLiving,
       { ...moveth, note: "O verbo “moveth” acompanha “every living thing”. Hoje, nessa posição, dizemos “moves”." }, ...uponEarth],
+    [and, ...gift, plant, { ...yieldingSeed, note: "“Bearing seed” descreve uma planta que produz semente. No mesmo ponto a WEB usa “yielding seed”.", ipa: "/ˈbɛrɪŋ/" },
+      ...plantLocation, ...uponFace, ...fruitTree, ...fruitOfTree, yieldingSeed, seed, ...toYou, itFood,
+      { ...willBe, note: "O auxiliar “shall” indica futuro em “it shall be”. A WEB usa “it will be”.", ipa: "/ʃæl/" }, futureBe, forFood, meat],
+    [and, recipient, every, ...landBeast, ...toBird, { ...fowl, meaning: "ave", note: "“Every fowl” significa “cada ave”. No mesmo ponto, a WEB diz “every bird”." },
+      of, { ...theVowel, meaning: "o" }, { ...heavens, meaning: "ar", note: "“Of the air” especifica as aves do céu.", ipa: "/ɛr/" },
+      ...toCrawlers, every, thing, relative, creepethHere, ...uponEarth, wherein, ...greenPlants, meat, ...fulfilled],
+    [and, god, saw, every, grammar("coisa", "A KJV escreve “every thing” em duas palavras. Aqui a expressão equivale a “everything”, tudo.", "/θɪŋ/"),
+      ...veryGood, ...kjvCycle, sixth, day],
   ],
 };

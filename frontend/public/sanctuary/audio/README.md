@@ -4,7 +4,7 @@ Protótipo com voz sintética em inglês americano, sem gravações comerciais o
 
 ## Fontes e preparação
 
-- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O recorte cobre Salmos 23 e Gênesis 1:1–28.
+- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O catálogo cobre Salmos 23 e Gênesis 1 completos nas duas edições.
 - Modelo [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0), arquivos [kokoro-v1.0.onnx e voices-v1.0.bin](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0), kokoro-onnx 0.6.1, ONNX Runtime 1.32.0. O estilo mistura os vetores de am_michael (70%) e am_onyx (30%).
 - Pronúncia com o léxico americano [Misaki](https://github.com/hexgrad/misaki) 0.9.4 e ajustes manuais de ênfase, flexão e palavras ausentes. O texto para síntese trata LORD como Lord e preserva uma unidade por palavra. Velocidade padrão de 0,80 nos versículos e 0,87 nas palavras isoladas. Na expansão, algumas palavras usam velocidades de 0,84 a 0,95. A tomada de “whose” usa apenas am_michael. Alguns períodos usam tomadas por frase a 0,79 para alongar as pausas.
 - Para obter os tempos no modelo ONNX indicado, exponha `/encoder/Gather_output_0` como segunda saída `duration` via Identity (int64). Use `create_timed` com fonemas, sem corte ou pausas adicionais. Agrupe os intervalos dos fonemas por palavra, antecipe a transição visual interna em cerca de 90 ms e compense os cortes de silêncio e a junção de frases. Confira se cada intervalo contém sinal. A nova síntese exige novos tempos e picos.
@@ -50,3 +50,7 @@ Os cartões de *creeps* e *creepeth* usam recortes das leituras de 1:25 na WEB e
 Gênesis 1:26–28 acrescenta seis leituras, 224 marcadores e 17 pronúncias individuais. Em 1:26, *Let’s* tem um marcador na WEB e *Let us* tem dois na KJV. Em 1:27, confira o /z/ do possessivo *God’s* na WEB e o contraste entre *him* e *them* nas duas versões. Os cartões usam `words/lets.mp3` e `words/gods.mp3` para as formas com apóstrofo. A gravação individual de *God’s* já fazia parte do catálogo.
 
 As tomadas de *let’s* e *us* usam velocidade 0,84 e a palavra de apoio *God*. Os cortes em `CLIP_STARTS`, a 0,835 s e 0,910 s, conservam apenas cada palavra do cartão. *Fish* e *image* vêm da leitura WEB de 1:26 e *air* da KJV de 1:26. Ao regenerar essas leituras, confira os três intervalos em `EXCERPTS`. As tomadas de *dominion*, *have*, *male* e *our* usam velocidade 0,95.
+
+Gênesis 1:29–31 conclui o capítulo com seis leituras e 200 marcadores, 94 na WEB e 106 na KJV. A palavra *everything* recebe um marcador na WEB e *every thing* recebe dois na KJV, tanto em 1:30 quanto em 1:31. As dez pronúncias novas completam o banco de 259 clipes. O desafio de memória reutiliza os arquivos de *light*, *sky*, *seed*, *stars*, *birds* e *man*.
+
+A tomada isolada de *had* usa velocidade 0,95 e uma pausa inicial em `CLIPS`. Os cartões de *meat* e *sixth* usam recortes da KJV em 1:30 e da WEB em 1:31, respectivamente. Se regenerar essas duas leituras, confira os limites de `EXCERPTS` para conservar o /t/ de *meat* e o final /ksθ/ de *sixth* sem incluir o início de *day*.

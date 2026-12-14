@@ -254,3 +254,63 @@ test("Gênesis 1:26–28 distingue a segunda ocorrência de image e compara fill
     },
   ]);
 });
+
+test("Gênesis 1:29–31 compara food e meat e acompanha a conclusão do sexto dia", async ({ page }) => {
+  await checkGenesis(page, [
+    {
+      verse: 29,
+      word: "food",
+      pt: "alimento",
+      kjvCard: { word: "meat", pt: "alimento" },
+      extraCard: { word: "given", pt: "dado" },
+      translation: "Vejam, eu lhes dei",
+      web: "It will be your food",
+      kjv: "to you it shall be for meat",
+    },
+    {
+      verse: 30,
+      word: "green",
+      pt: "verde",
+      extraCard: { word: "life", pt: "vida" },
+      translation: "toda erva verde como alimento",
+      web: "every green herb for food",
+      kjv: "every green herb for meat",
+    },
+    {
+      verse: 31,
+      word: "sixth",
+      pt: "sexto",
+      extraCard: { word: "very", pt: "muito" },
+      translation: "tudo era muito bom",
+      web: "morning, a sixth day",
+      kjv: "morning were the sixth day",
+    },
+  ]);
+});
+
+test("a biblioteca oferece os 31 versículos e a narração só recomeça quando o leitor pede", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto("/santuario");
+  await button(page, "Biblioteca").click();
+  const library = page.getByRole("dialog");
+  await expect(library.getByRole("button", { name: /^Gênesis 1:\d+$/ })).toHaveCount(31);
+  await expect(library).not.toContainText("Amostra");
+  await button(page, "Gênesis 1:31").click();
+
+  const track = page.locator("footer audio");
+  const editions = { web: "World English Bible", kjv: "King James Version" };
+  for (const version of ["web", "kjv"] as const) {
+    await button(page, version.toUpperCase()).click();
+    await expect(button(page, "Próximo versículo")).toBeDisabled();
+    await expect(track).toHaveAttribute("src", `/sanctuary/audio/genesis-${version}-31.mp3`);
+    await button(page, "Ouvir narração").click();
+    await expect(page.getByRole("status")).toHaveText(`Capítulo concluído · ${editions[version]}`, { timeout: 20000 });
+    await expect(track).toHaveJSProperty("ended", true);
+    await expect(button(page, "Escolher passagem, Gênesis 1:31")).toBeVisible();
+  }
+
+  await button(page, "Ouvir narração").click();
+  await expect(track).toHaveAttribute("src", "/sanctuary/audio/genesis-kjv-1.mp3");
+  await expect(button(page, "Versículo anterior")).toBeDisabled();
+  await button(page, "Pausar").click();
+});

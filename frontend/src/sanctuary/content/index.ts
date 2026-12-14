@@ -52,5 +52,8 @@ export const translations: Record<Book, string[]> = {
     "Deus disse “Façamos o ser humano à nossa imagem, conforme a nossa semelhança. Que os seres humanos tenham domínio sobre os peixes do mar, as aves do céu, o gado, toda a terra e todos os seres que rastejam sobre a terra”.",
     "Deus criou o ser humano à sua própria imagem. À imagem de Deus o criou. Homem e mulher os criou.",
     "Deus os abençoou e lhes disse “Sejam fecundos, multipliquem-se, encham a terra e sujeitem-na. Tenham domínio sobre os peixes do mar, as aves do céu e todos os seres vivos que se movem sobre a terra”.",
+    "Deus disse “Vejam, eu lhes dei toda erva que produz sementes na superfície da terra inteira e toda árvore que dá fruto com sementes. Isso será o alimento de vocês”.",
+    "“A cada animal da terra, a cada ave do céu e a tudo o que rasteja sobre a terra e tem vida, dei toda erva verde como alimento”. E assim foi.",
+    "Deus viu tudo o que havia feito e eis que tudo era muito bom. Veio a tarde e depois a manhã. Foi o sexto dia.",
   ],
 };
