@@ -250,6 +250,10 @@
   left: 21%;
   filter: var(--lumi-effect);
 }
+/* The original sprite has extra transparent space below its feet. */
+.rs-boat img[src$="/lumi.webp"] {
+  bottom: 9%;
+}
 .rs-boat svg {
   display: block;
   position: relative;
