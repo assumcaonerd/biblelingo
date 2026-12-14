@@ -178,11 +178,14 @@ class ApiTests(unittest.TestCase):
     def test_study_session_emits_questions_without_correct(self):
         auth = self._register("session@example.com")
         headers = self._auth_header(auth["access_token"])
-        self.client.post(
+        # Duas amostras aleatórias do capítulo podem não ter palavras em comum.
+        words = ["light", "earth", "darkness"]
+        seed = self.client.post(
             "/v1/vocabulary/seed",
-            json={"book": "genesis", "chapter": 1},
+            json={"book": "genesis", "chapter": 1, "words": words},
             headers=headers,
         )
+        self.assertEqual(seed.status_code, 200, seed.text)
 
         session = self.client.post(
             "/v1/study-sessions",
@@ -191,10 +194,11 @@ class ApiTests(unittest.TestCase):
         )
         self.assertEqual(session.status_code, 200, session.text)
         body = session.json()
-        self.assertGreaterEqual(body["count"], 1)
-        first = body["questions"][0]
-        self.assertIn("question_id", first)
-        self.assertNotIn("correct", first)
+        self.assertEqual(body["count"], len(words))
+        self.assertEqual({q["word"] for q in body["questions"]}, set(words))
+        for question in body["questions"]:
+            self.assertTrue(question["question_id"])
+            self.assertNotIn("correct", question)
 
         # Segunda emissão reutiliza os mesmos question_ids (anti-farming)
         again = self.client.post(
@@ -202,9 +206,8 @@ class ApiTests(unittest.TestCase):
             json={"limit": 3},
             headers=headers,
         )
-        ids1 = {q["question_id"] for q in body["questions"]}
-        ids2 = {q["question_id"] for q in again.json()["questions"]}
-        self.assertTrue(ids1 & ids2)
+        self.assertEqual(again.status_code, 200, again.text)
+        self.assertCountEqual(again.json()["questions"], body["questions"])
 
     def test_due_requires_auth(self):
         response = self.client.get("/v1/reviews/due")
