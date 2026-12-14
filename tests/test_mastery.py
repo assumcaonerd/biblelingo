@@ -108,7 +108,7 @@ class MasteryApiTests(unittest.TestCase):
     def test_genesis_stores_each_edition_and_verse_independently(self):
         headers = self.register()
         expected = []
-        for verse in range(11, 17):
+        for verse in range(11, 20):
             for version in ("web", "kjv"):
                 card = passages()["genesis", 1, verse, version]
                 expected.append((verse, version, "understood"))
@@ -127,7 +127,7 @@ class MasteryApiTests(unittest.TestCase):
         start = datetime(2026, 1, 2, tzinfo=UTC)
         due = start + timedelta(days=1)
         user = uuid4().hex
-        for verse in (14, 15, 16):
+        for verse in range(14, 20):
             for version, other in (("web", "kjv"), ("kjv", "web")):
                 with self.subTest(verse=verse, version=version):
                     place = {"book": "genesis", "chapter": 1, "verse": verse, "version": version}
@@ -139,9 +139,11 @@ class MasteryApiTests(unittest.TestCase):
                     practice(user, listen, now=start)
                     practice(user, answer, now=start)
                     self.assertEqual(practice(user, voice, now=start).item.next_review, due)
+                    correct = AnswerEvent(**attempt("recall", place=place, answer=card.text))
+                    with self.assertRaises(InvalidPractice):
+                        practice(user, correct, now=due - timedelta(seconds=1))
                     wrong = AnswerEvent(**attempt("recall", place=place, answer=other_text))
                     self.assertFalse(practice(user, wrong, now=due).correct)
-                    correct = AnswerEvent(**attempt("recall", place=place, answer=card.text))
                     result = practice(user, correct, now=due)
                     self.assertEqual(result.item.stage, "memorized")
                     self.assertEqual(result.item.next_review, due + timedelta(days=3))

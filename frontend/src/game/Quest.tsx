@@ -6,11 +6,13 @@ import { linkTo, passage, ranking, region, reward, story, xp, type Save } from "
 import { chime } from "./sound";
 import { wordAudio } from "../sanctuary/library";
 import { useVoice } from "./useVoice";
+import DawnGame from "./DawnGame";
+import { dawnFor } from "./dawn";
 import GardenGame from "./Garden";
 import { gardenFor } from "./garden";
 import { nightFor } from "./luminaries";
 import NightGame from "./NightGame";
-import type { OpeningProps } from "./opening";
+import { shuffle, type OpeningProps } from "./opening";
 import "./quest.css";
 
 type Props = {
@@ -27,14 +29,6 @@ type Props = {
   onExit: () => void;
   onMiss: (word: string) => void;
 };
-function shuffle<T>(items: T[]) {
-  const a = items.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 const captions = ["Descoberta", "Escuta", "Conexões", "Palavra perdida", "Frase final"];
 function makeDeck(n: number) {
   const m = missions[n];
@@ -79,7 +73,8 @@ export default function Quest({
   const [deck] = useState(() => makeDeck(level));
   const garden = gardenFor(m);
   const night = nightFor(m);
-  const opening = garden ?? night;
+  const dawn = dawnFor(m);
+  const opening = garden ?? night ?? dawn;
   const [stage, setStage] = useState(opening ? -1 : 0);
   const segments = opening ? [opening.name, ...captions] : captions;
   const inOpening = stage < 0;
@@ -250,7 +245,11 @@ export default function Quest({
     onComplete: finishOpening,
   };
   return (
-    <main className={inOpening ? (night ? "quest nc-quest" : "quest ga-quest") : "quest"}>
+    <main
+      className={
+        inOpening ? (dawn ? "quest da-quest" : night ? "quest nc-quest" : "quest ga-quest") : "quest"
+      }
+    >
       <audio ref={audio} preload="auto" src={wordAudio} />
       {!finished && (
         <>
@@ -291,7 +290,9 @@ export default function Quest({
               {sound ? <Volume2 /> : <VolumeX />}
             </button>
           </header>
-          {inOpening && night ? (
+          {inOpening && dawn ? (
+            <DawnGame game={dawn} {...common} />
+          ) : inOpening && night ? (
             <NightGame game={night} {...common} />
           ) : inOpening && garden ? (
             <GardenGame garden={garden} {...common} />

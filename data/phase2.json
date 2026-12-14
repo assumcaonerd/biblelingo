@@ -394,6 +394,48 @@
   {
     "book": "genesis",
     "chapter": 1,
+    "verse": 17,
+    "version": "web",
+    "question": "Que palavras do versículo anterior o pronome “them” retoma em “God set them”?",
+    "options": [
+      "A terra e o céu",
+      "As luzes e as estrelas",
+      "A tarde e a manhã"
+    ],
+    "answer": "As luzes e as estrelas",
+    "text": "God set them in the expanse of the sky to give light to the earth,"
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 18,
+    "version": "web",
+    "question": "O que significa “divide the light from the darkness”?",
+    "options": [
+      "Separar a luz da escuridão",
+      "Unir a luz e a escuridão",
+      "Esconder a luz na escuridão"
+    ],
+    "answer": "Separar a luz da escuridão",
+    "text": "and to rule over the day and over the night, and to divide the light from the darkness. God saw that it was good."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 19,
+    "version": "web",
+    "question": "Qual expressão indica a posição de um dia na sequência?",
+    "options": [
+      "Four days",
+      "Four mornings",
+      "A fourth day"
+    ],
+    "answer": "A fourth day",
+    "text": "There was evening and there was morning, a fourth day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
     "verse": 1,
     "version": "kjv",
     "question": "Em “the heaven and the earth”, como traduzir “heaven” neste contexto?",
@@ -614,5 +656,47 @@
     ],
     "answer": "He also made the stars.",
     "text": "And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 17,
+    "version": "kjv",
+    "question": "Onde Deus colocou as luzes, segundo “in the firmament of the heaven”?",
+    "options": [
+      "Na superfície das águas",
+      "No meio da terra",
+      "No firmamento do céu"
+    ],
+    "answer": "No firmamento do céu",
+    "text": "And God set them in the firmament of the heaven to give light upon the earth,"
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 18,
+    "version": "kjv",
+    "question": "Em “to rule over the day and over the night”, o que as luzes devem governar?",
+    "options": [
+      "A terra e as águas",
+      "O dia e a noite",
+      "Os meses e os anos"
+    ],
+    "answer": "O dia e a noite",
+    "text": "And to rule over the day and over the night, and to divide the light from the darkness: and God saw that it was good."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 19,
+    "version": "kjv",
+    "question": "Por que a KJV usa “were” em “the evening and the morning were the fourth day”?",
+    "options": [
+      "O sujeito reúne “evening” e “morning”.",
+      "A palavra “day” está no plural.",
+      "O ordinal “fourth” exige um verbo no plural."
+    ],
+    "answer": "O sujeito reúne “evening” e “morning”.",
+    "text": "And the evening and the morning were the fourth day."
   }
 ]

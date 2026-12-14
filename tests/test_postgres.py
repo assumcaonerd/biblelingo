@@ -8,6 +8,7 @@ import tempfile
 import unittest
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -97,9 +98,9 @@ class PostgresTests(unittest.TestCase):
 
         def sync(index):
             # Conexões de clientes antigos e atuais disputam a primeira gravação.
-            stars = [1] * (16, 19, MISSIONS, 19)[index]
+            stars = [1] * (16, 19, 22, MISSIONS)[index]
             stars[index] = 3
-            if index == 2:
+            if len(stars) == MISSIONS:
                 stars[-1] = 2
             data = {"stars": stars, "days": [f"2024-01-0{index + 1}"], "best": index}
             if index:
@@ -139,47 +140,66 @@ class PostgresTests(unittest.TestCase):
             {"2024-01-01": 3, "2024-01-02": 0, "2024-01-03": 0, "2024-01-04": 0},
         )
 
-    def test_garden_account_retains_new_stars_and_reviews_after_delayed_sync(self):
+    def test_legacy_accounts_retain_new_stars_and_reviews_after_delayed_sync(self):
+        for width, word in ((16, "third"), (19, "lights"), (22, "fourth")):
+            with self.subTest(width=width):
+                self._check_delayed_sync(width, word)
+
+    def _check_delayed_sync(self, width, word):
         register = self.client.post(
             "/v1/auth/register",
-            json={"email": "garden@example.com", "password": "secret123"},
+            json={"email": f"legacy-{width}@example.com", "password": "secret123"},
         )
         headers = {"Authorization": f"Bearer {register.json()['access_token']}"}
         user_id = self.client.get("/v1/me", headers=headers).json()["id"]
         old = {
-            "stars": [2] * 19,
+            "stars": [2] * width,
             "days": ["2024-01-01"],
             "best": 897,
             "sky": {"words": {"light": {"at": 11, "box": 4}}, "charts": {}},
         }
+        last_verse = width - 6  # As seis primeiras fases são do Salmo 23.
+        last_review = datetime(2026, 1, 2, tzinfo=UTC)
+        next_review = last_review + timedelta(days=14)
         with connect() as conn:
             conn.execute(
                 "INSERT INTO game_journey (user_id, snapshot_json) VALUES (?, ?)",
                 (user_id, json.dumps(old)),
             )
+            conn.execute(
+                """INSERT INTO verse_mastery
+                   (user_id, book, chapter, verse, version, stage, review_count,
+                    needs_review, next_review, updated_at)
+                   VALUES (?, 'genesis', 1, ?, 'kjv', 'memorized', 3, 0, ?, ?)""",
+                (user_id, last_verse, next_review.isoformat(), last_review.isoformat()),
+            )
         url = "/v1/journey"
         expanded = self.client.get(url, headers=headers).json()
-        self.assertEqual(expanded, dict(old, stars=old["stars"] + [0] * (MISSIONS - 19)))
+        self.assertEqual(expanded, dict(old, stars=old["stars"] + [0] * (MISSIONS - width)))
         updated = {
-            "stars": [1] * 19 + [2, 3, 1] + [0] * (MISSIONS - 22),
+            "stars": [1] * width + [2, 3, 1] + [0] * (MISSIONS - width - 3),
             "days": ["2024-01-02"],
             "best": 101,
             "sky": {
-                "words": {"light": {"at": 13, "box": 0}, "lights": {"at": 14, "box": 1}},
+                "words": {"light": {"at": 13, "box": 0}, word: {"at": 14, "box": 1}},
                 "charts": {},
             },
         }
         result = self.client.post(url, headers=headers, json=updated)
         self.assertEqual(result.status_code, 200, result.text)
-        delayed = dict(old, stars=[2] * 18 + [3])
+        delayed = dict(old, stars=[2] * (width - 1) + [3])
         expected = dict(
             updated,
-            stars=delayed["stars"] + updated["stars"][19:],
+            stars=delayed["stars"] + updated["stars"][width:],
             best=old["best"],
             days=old["days"] + updated["days"],
         )
         self.assertEqual(self.client.post(url, headers=headers, json=delayed).json(), expected)
         self.assertEqual(self.client.get(url, headers=headers).json(), expected)
+        (mastery,) = self.client.get("/v1/mastery", headers=headers).json()["items"]
+        self.assertEqual((mastery["verse"], mastery["version"]), (last_verse, "kjv"))
+        self.assertEqual((mastery["stage"], mastery["review_count"]), ("memorized", 3))
+        self.assertEqual(datetime.fromisoformat(mastery["next_review"]), next_review)
 
     def test_auth_and_concurrent_reviews_remain_isolated(self):
         user = {"email": "study@example.com", "password": "secret123"}

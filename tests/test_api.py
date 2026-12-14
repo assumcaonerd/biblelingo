@@ -122,6 +122,9 @@ class ApiTests(unittest.TestCase):
             14: ["lights", "seasons", "years"],
             15: ["give", "light", "earth"],
             16: ["greater", "lesser", "stars"],
+            17: ["set", "them", "sky"],
+            18: ["rule", "divide", "darkness"],
+            19: ["fourth", "evening", "morning"],
         }
         for number, words in selection.items():
             payload = {"book": "genesis", "chapter": 1, "verse_number": number, "words": words}
@@ -129,8 +132,10 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200, response.text)
             self.assertEqual(response.json()["words_new"], len(words))
             self.assertEqual(response.json()["words_with_translation"], len(words))
-        due = self.client.get("/v1/reviews/due", headers=headers).json()
         origins = {word: number for number, words in selection.items() for word in words}
+        due = self.client.get(
+            "/v1/reviews/due", params={"limit": len(origins)}, headers=headers
+        ).json()
         self.assertCountEqual([item["word"] for item in due["words"]], origins)
         for item in due["words"]:
             number = origins[item["word"]]

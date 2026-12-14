@@ -52,12 +52,16 @@ it("distribui o catálogo inteiro em mundos de até seis fases e mantém as posi
   });
 });
 
-it("mantém o treino do Jardim separado das fases dos Luminares", () => {
+it("mantém o treino de cada mundo nas suas próprias fases", () => {
   expect(practiceWorld("jardim")).toBe(worlds[region(16)]);
   const sky = practiceWorld("luminares");
   expect(sky).toMatchObject({ first: 19, size: 3, name: "Céu dos Luminares" });
   expect([19, 20, 21].map(passage)).toEqual(["Gênesis 1:14", "Gênesis 1:15", "Gênesis 1:16"]);
   for (const n of [19, 20, 21]) expect(worlds[region(n)]).toBe(sky);
+  const dawn = practiceWorld("aurora");
+  expect(dawn).toMatchObject({ first: 22, size: 3, name: "Vale da Aurora" });
+  expect([22, 23, 24].map(passage)).toEqual(["Gênesis 1:17", "Gênesis 1:18", "Gênesis 1:19"]);
+  for (const n of [22, 23, 24]) expect(worlds[region(n)]).toBe(dawn);
   for (const mode of [null, "", "mar", "estrelas", "corrida", "inexistente"]) {
     expect(practiceWorld(mode)).toBeUndefined();
   }
@@ -72,7 +76,7 @@ it("aceita os mesmos tamanhos históricos do manifesto da API, sem aceitar lista
   }
 });
 
-it.each([16, 19])(
+it.each([16, 19, 22])(
   "migra os %i resultados locais sem tocar nos recordes, revisões e dias do visitante",
   (size) => {
     const legacy = {
@@ -102,7 +106,7 @@ it.each([16, 19])(
   },
 );
 
-it.each([16, 19])(
+it.each([16, 19, 22])(
   "sincroniza uma conta de %i fases sem sobrescrever novas estrelas com respostas antigas",
   async (size) => {
     const previous = { ...empty(), stars: Array(size).fill(2) };

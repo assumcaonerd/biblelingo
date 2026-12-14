@@ -182,11 +182,11 @@
     "en": "the central part of something"
   },
   "divide": {
-    "pt": "dividir",
-    "es": "dividir",
+    "pt": "separar",
+    "es": "separar",
     "ar": "يفصل",
     "he": "להבדיל",
-    "en": "to separate into parts"
+    "en": "to separate one thing from another"
   },
   "made": {
     "pt": "fez",
@@ -488,5 +488,40 @@
     "ar": "نجوم",
     "he": "כוכבים",
     "en": "bright points of light in the night sky"
+  },
+  "set": {
+    "pt": "colocou",
+    "es": "colocó",
+    "ar": "وَضَعَ",
+    "he": "נתן",
+    "en": "placed something in a particular position"
+  },
+  "them": {
+    "pt": "as",
+    "es": "las",
+    "ar": "ها",
+    "he": "אותם",
+    "en": "an object pronoun referring here to the lights and stars"
+  },
+  "over": {
+    "pt": "sobre",
+    "es": "sobre",
+    "ar": "على",
+    "he": "על",
+    "en": "in a higher position or, with the verb rule, indicating authority"
+  },
+  "from": {
+    "pt": "de",
+    "es": "de",
+    "ar": "من",
+    "he": "מן",
+    "en": "used to show a starting point or separation"
+  },
+  "fourth": {
+    "pt": "quarto",
+    "es": "cuarto",
+    "ar": "الرابع",
+    "he": "רביעי",
+    "en": "coming after the third and before the fifth"
   }
 }

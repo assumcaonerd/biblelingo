@@ -68,6 +68,12 @@ const hints: Record<Book, Line[]> = {
       web: ["the greater light", "Marque a primeira sílaba de “GREAT-er”. Termine “light” com o som de t."],
       kjv: ["the lesser light", "Dê força à primeira sílaba de “LESS-er” e repita o som de l em “light”."],
     },
+    ["God set them", "Destaque “set”. Passe do t ao th de “them” com a ponta da língua entre os dentes."],
+    ["to rule over the day", "Ligue o l de “rule” ao início de “over”. Termine com “day” bem marcado."],
+    {
+      web: ["a fourth day", "Diga “a” de leve. Solte o ar no fim de “fourth” antes do d de “day”."],
+      kjv: ["the fourth day", "Sinta a voz no th de “the”. No fim de “fourth”, deixe passar só o ar."],
+    },
   ],
 };
 

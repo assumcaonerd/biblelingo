@@ -124,7 +124,8 @@ const third = word("terceiro", "Para indicar posição, troque “three” por �
 // Gênesis 1:14–16. “Lights” designa os astros e “give light” descreve o que eles fazem.
 const lights = word("luzes", "O plural “lights” indica coisas que emitem luz. Ouça o t seguido do s no fim da palavra.", "מָאוֹר", "ma’or", "luminar, fonte de luz", "/laɪts/");
 const inSky = { ...inPlace, note: "A preposição “in” situa as luzes no céu." };
-const lightsInSky = [lights, inSky, theVowel, { ...expanse, note: "Em “the expanse of the sky”, a palavra indica a vastidão do céu." }, of, the, sky];
+const inExpanse = [inSky, theVowel, { ...expanse, note: "Em “the expanse of the sky”, a palavra indica a vastidão do céu." }, of, the, sky];
+const lightsInSky = [lights, ...inExpanse];
 const purpose = grammar("para", "O verbo depois de “to” indica uma finalidade. Experimente perguntar “para quê?” ao ler o trecho.", "/tə/");
 const dayAndNight = [
   purpose,
@@ -164,6 +165,22 @@ const theStars = [
 ];
 const also = grammar("também", "“Also” acrescenta as estrelas às duas grandes luzes já mencionadas.", "/ˈɔlsoʊ/");
 
+// Gênesis 1:17–19. A frase que começa no versículo 17 continua no 18.
+const setThem = [
+  god,
+  word("colocou", "O passado de “set” também se escreve “set”. Compare “God sets”, no presente, com “God set”, no passado.", "נָתַן", "natan", "dar, colocar", "/sɛt/"),
+  word("as", "“Them” retoma as luzes e as estrelas. Em inglês, o pronome vem depois do verbo em “God set them”. Em português dizemos “Deus as colocou”.", "אֹתָם", "otam", "pronome de objeto direto, masculino plural em hebraico", "/ðɛm/"),
+];
+const toEarth = word("a", "O primeiro “to” introduz a ação de dar luz. Este indica quem a recebe. Em português, “a” e o artigo de “a terra” formam “à terra”.", "עַל", "al", "sobre", "/tə/");
+const ruleOver = word("governar", "Compare “rule the day” no versículo 16 com “rule over the day” aqui. As duas formas significam “governar o dia”.", "מָשַׁל", "mashal", "governar, exercer domínio", "/ruːl/");
+const overTime = grammar("sobre", "Em “rule over”, a preposição liga o verbo àquilo que se governa. Ela se repete antes de “the day” e de “the night”.", "/ˈoʊvɚ/");
+const roles = [
+  and, purpose, ruleOver, overTime, the, day, and, overTime, theF, night, and, purpose,
+  { ...divide, meaning: "separar", note: "Em “divide the light from the darkness”, “divide” vem antes da luz e “from” introduz a escuridão." },
+  theF, { ...light, note: "Aqui “light” é a claridade que se distingue da escuridão. No versículo 16, cada “light” era um astro." }, from, theF, darkness,
+];
+const fourth = word("quarto", "Use “four days” para contar quatro dias e “fourth day” para indicar o quarto dia da sequência. Solte o ar entre os dentes no final de “fourth”.", "רְבִיעִי", "revi’i", "quarto", "/fɔrθ/");
+
 // Escolhas específicas da King James Version.
 const heaven = { ...heavens, meaning: "céu", note: "A KJV usa o singular “heaven” onde a WEB usa “heavens”.", ipa: "/ˈhɛvən/" };
 const without = grammar("sem", "“Without form” corresponde a “formless” na WEB. Uma palavra hebraica expressa a ideia toda.", "/wɪˈðaʊt/");
@@ -195,7 +212,8 @@ const withinItself = [
 const kjvHerb = [herb, { ...yielding, meaning: "que produz", note: "O trecho “herb yielding seed” descreve uma planta que produz semente." }, seed];
 const kjvFruit = [tree, { ...bearing, meaning: "que dá", note: "A KJV repete “yielding” para a erva e a árvore. A WEB usa “bearing” para a árvore.", ipa: "/ˈjiːldɪŋ/" }, fruit];
 
-const lightsInFirmament = [lights, inSky, the, firmament, of, the, kjvSky];
+const inFirmament = [inSky, the, firmament, of, the, kjvSky];
+const lightsInFirmament = [lights, ...inFirmament];
 const forTime = word("para", "A KJV repete “for” ao enumerar os períodos de tempo que as luzes ajudam a identificar.", "לְ", "le", "para", "/fɚ/");
 
 export const genesis: ChapterInsights = {
@@ -216,6 +234,9 @@ export const genesis: ChapterInsights = {
     [god, said, ...letThereBe, ...lightsInSky, ...dayAndNight, ...letThemBe, signs, purpose, mark, seasons, days, and, years],
     [...letThemBe, ...lightsInSky, ...giveLight, { ...on, note: "“On the earth” mostra onde chega a luz. A KJV usa “upon”." }, ...theEarth, ...fulfilled],
     [god, made, theLights, ...twoGreatLights, ...govern, he, also, made, ...theStars],
+    [...setThem, ...inExpanse, ...giveLight, toEarth, ...theEarth],
+    [...roles, ...assessCreation],
+    [...cycle, a, fourth, day],
   ],
   kjv: [
     [inTime, the, beginning, god, created, the, heaven, and, ...theEarth],
@@ -234,5 +255,8 @@ export const genesis: ChapterInsights = {
     [and, god, said, ...letThereBe, ...lightsInFirmament, ...dayAndNight, ...letThemBe, signs, and, forTime, seasons, and, forTime, days, and, years],
     [...letThemBe, ...lightsInFirmament, ...giveLight, upon, ...theEarth, ...fulfilled],
     [and, god, made, ...twoGreatLights, ...govern, he, made, ...theStars, also],
+    [and, ...setThem, ...inFirmament, ...giveLight, { ...upon, note: "A KJV conserva “upon the earth” do versículo 15. A WEB agora usa “to the earth” para indicar o destino da luz." }, ...theEarth],
+    [...roles, and, ...assessCreation],
+    [...kjvCycle, fourth, day],
   ],
 };

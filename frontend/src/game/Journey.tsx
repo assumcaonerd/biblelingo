@@ -115,6 +115,11 @@ const variants = [
     cost: practiceWorld("luminares")!.first * 3 + 1,
     filter: "hue-rotate(225deg) saturate(1.45) drop-shadow(0 0 4px #abffff) drop-shadow(0 0 11px #8978ff)",
   },
+  {
+    name: "Lumi da Aurora",
+    cost: practiceWorld("aurora")!.first * 3 + 1,
+    filter: "hue-rotate(-45deg) saturate(1.4) drop-shadow(0 0 5px #fff992) drop-shadow(0 0 12px #ff708b)",
+  },
 ];
 function sheet(title: string, content: ReactNode, onClose: () => void) {
   return (

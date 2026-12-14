@@ -38,7 +38,7 @@ export const themes: Record<Book, ChapterTheme> = {
     title: "Gênesis",
     chapter: 1,
     subtitle: "A criação",
-    focus: ["beginning", "deep", "light", "darkness", "day", "waters", "made", "called", "land", "seas", "grass", "fruit", "third", "seasons", "give", "greater"],
+    focus: ["beginning", "deep", "light", "darkness", "day", "waters", "made", "called", "land", "seas", "grass", "fruit", "third", "seasons", "give", "greater", "set", "rule", "fourth"],
     history:
       "A abertura de Gênesis descreve a criação por meio de separações. Luz e trevas, águas e terra ganham nomes. No antigo Oriente Próximo, a imagem de águas primordiais também aparece em outros relatos da criação.",
     comparison: [
@@ -58,6 +58,9 @@ export const themes: Record<Book, ChapterTheme> = {
       "A KJV repete “for” em “for signs, and for seasons, and for days”. Na WEB, o verbo “mark” explica como as luzes servem de sinais para marcar a passagem do tempo.",
       "A ordem do versículo anterior continua aqui. Compare “on the earth” na WEB e “upon the earth” na KJV. As duas formas significam “sobre a terra”.",
       "Na WEB, “also” vem antes do verbo em “He also made the stars”. Na KJV, aparece no fim de “he made the stars also”. Nos dois casos, significa “também”.",
+      "Em “to give light to the earth”, o primeiro “to” indica finalidade e o segundo indica destino. A KJV usa “upon the earth”, sobre a terra.",
+      "As duas edições repetem “over” em “to rule over the day and over the night”. Experimente dizer o trecho inteiro e marcar “day” e “night” com a voz.",
+      "A WEB diz “there was” duas vezes, uma para a tarde e outra para a manhã. A KJV junta as duas em um sujeito só e usa o plural “were”. Ouça “a fourth day” e “the fourth day”.",
     ],
   },
 };

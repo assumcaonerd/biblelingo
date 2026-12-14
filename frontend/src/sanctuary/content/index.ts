@@ -40,5 +40,8 @@ export const translations: Record<Book, string[]> = {
     "Deus disse “Haja luzes na extensão do céu para separar o dia da noite. Que elas sirvam de sinais para marcar as estações, os dias e os anos”.",
     "“E que elas sirvam de luzes na extensão do céu para iluminar a terra”. E assim foi.",
     "Deus fez as duas grandes luzes, a maior para governar o dia e a menor para governar a noite. Fez também as estrelas.",
+    "Deus as colocou na extensão do céu para dar luz à terra,",
+    "para governar o dia e a noite e separar a luz da escuridão. Deus viu que isso era bom.",
+    "Veio a tarde e depois a manhã. Foi o quarto dia.",
   ],
 };

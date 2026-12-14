@@ -47,9 +47,11 @@ CLIPS = {
     "stars": ("stˈɑɹz!", 0.9),
     "after": ("ˈæftəɹ.", 0.95),
     "forth": ("fˈɔɹθ.", 0.95),
+    "fourth": ("fˈɔɹθ.", 0.95),
     "herb": ("ˈɜɹb!", 0.95),
     "herbs": ("ˈɜɹbz.", 0.9),
     "seed": (".sˈid.", 0.95),
+    "set": ("ɡˈɑd, sˈɛt.", 0.88),
     "whose": ("hˈuz.", 0.95),
     "their": ("ðˈɛɹ.", 0.84),
     "tree": ("tɹˈi.", 0.84),
@@ -177,7 +179,9 @@ def render(model, voice, ph, speed):
 
 
 def verse(model, voice, ph, text, path):
-    data, timing = render(model, voice, ph, 0.8)
+    # Uma leitura ligeiramente mais lenta separa “day and over” na WEB.
+    speed = 0.79 if path.stem == "genesis-web-18" else 0.8
+    data, timing = render(model, voice, ph, speed)
     out, trim, first, last = prepare(data, 32, 80)
     edges = [
         (timing[m.start()].start, timing[m.end() - 1].end) for m in re.finditer(r"[^ .,;:]+", ph)
@@ -264,6 +268,16 @@ def sprite(model, voice, lexicon, words, folder, cache):
         else:
             speaker = model.voices["am_michael"] if key == "whose" else voice
             data, _ = render(model, speaker, sound, speed)
+            if key == "set":
+                # “God” dá contexto à consoante inicial. Recorte somente “set”.
+                data = data[round(0.840 * RATE) :].copy()
+                data[:240] *= np.linspace(0, 1, 240)
+                data = np.pad(data, (3600, 0))
+            if key == "fourth":
+                # Realce o /θ/ final para distinguir “fourth” de “four”.
+                tail = data[round(0.750 * RATE) :]
+                tail[:480] *= np.linspace(1, 1.5, 480)
+                tail[480:] *= 1.5
         out = prepare(data, 24, 30)[0]
         np.save(cache / f"{key}.npy", data)
         index[key] = dict(

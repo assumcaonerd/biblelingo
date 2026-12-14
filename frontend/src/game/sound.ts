@@ -1,6 +1,10 @@
 // Tiny original score. Share the context and schedule every beat on the audio clock.
 let context: AudioContext | undefined;
 const riffs = {
+  do: [392],
+  mi: [493.88],
+  sol: [587.33],
+  highDo: [784],
   tap: [520],
   hit: [587, 740, 880],
   win: [523, 659, 784, 1046, 988, 1175, 1568],

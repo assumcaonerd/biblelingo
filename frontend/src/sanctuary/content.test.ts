@@ -2,6 +2,7 @@ import { readFileSync, statSync } from "node:fs";
 import { expect, it } from "vitest";
 import { insights, translations } from "./content";
 import { audioRoot, books, plain, themes, versions, type Track } from "./library";
+import type { Lesson } from "./lesson/progress";
 import { trackUrl } from "./useNarration";
 
 type Sample = { type: string; value: string };
@@ -18,6 +19,7 @@ function hasWaveform(values: number[]) {
 
 it("alinha cada palavra WEB e KJV ao cartão, à narração e ao áudio isolado", () => {
   const audio = `public${audioRoot}`;
+  const lessons = json<(Lesson & { text: string })[]>("../data/phase2.json");
   const clips = json<Record<string, Clip>>(`${audio}words.json`);
   expect(statSync(`${audio}words.mp3`).size).toBeGreaterThan(0);
   let lastEnd = 0;
@@ -46,6 +48,9 @@ it("alinha cada palavra WEB e KJV ao cartão, à narração e ao áudio isolado"
         const ref = `${book} ${version} v${verse}`;
         const tokens = text.trim().split(/\s+/);
         const cards = insights(book, version, verse);
+        const lesson = lessons.find((l) => l.book === book && l.verse === verse && l.version === version);
+        expect(lesson?.text, ref).toBe(text.trim());
+        expect(tokens.map((token) => plain(token).toLowerCase()), ref).toContain(themes[book].focus[i]);
         const { starts, ends, duration, peaks } = tracks[i];
         const url = trackUrl({ book, version, verse });
         expect(statSync(`public${url}`).size, ref).toBeGreaterThan(0);
@@ -94,5 +99,22 @@ it("distingue as luzes do céu e a expressão que descreve sua função nas duas
     expect(cards(16, "greater")).toMatchObject([{ meaning: "maior" }]);
     expect(cards(16, "lesser")).toMatchObject([{ meaning: "menor" }]);
     expect(cards(16, "also")).toMatchObject([{ meaning: "também" }]);
+    expect(cards(17, "set")).toMatchObject([{ meaning: "colocou", hebrew: "נָתַן" }]);
+    expect(cards(17, "them")).toMatchObject([{ meaning: "as", hebrew: "אֹתָם" }]);
+    if (version === "web") {
+      expect(cards(17, "to").map((card) => card.meaning)).toEqual(["para", "a"]);
+      expect(cards(17, "sky")).toMatchObject([{ meaning: "céu" }]);
+    } else {
+      expect(cards(17, "upon")).toMatchObject([{ meaning: "sobre" }]);
+      expect(cards(17, "heaven")).toMatchObject([{ meaning: "céu" }]);
+    }
+    expect(cards(18, "rule")).toMatchObject([{ meaning: "governar", hebrew: "מָשַׁל" }]);
+    expect(cards(18, "over").map((card) => card.meaning)).toEqual(["sobre", "sobre"]);
+    expect(cards(18, "divide")).toMatchObject([{ meaning: "separar", hebrew: "בָּדַל" }]);
+    expect(cards(18, "light")).toMatchObject([{ meaning: "luz", hebrew: "אוֹר" }]);
+    expect(cards(18, "darkness")).toMatchObject([{ meaning: "escuridão" }]);
+    expect(cards(19, "evening")).toMatchObject([{ meaning: "tarde" }]);
+    expect(cards(19, "morning")).toMatchObject([{ meaning: "manhã" }]);
+    expect(cards(19, "fourth")).toMatchObject([{ meaning: "quarto", hebrew: "רְבִיעִי", ipa: "/fɔrθ/" }]);
   }
 });
