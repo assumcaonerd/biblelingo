@@ -376,5 +376,117 @@
     "ar": "مع",
     "he": "עם",
     "en": "having or accompanied by"
+  },
+  "let": {
+    "pt": "que / deixe",
+    "es": "que / deja que",
+    "ar": "لِيَكُنْ",
+    "he": "יהי",
+    "en": "used to introduce a command or request"
+  },
+  "there": {
+    "pt": "haja (em “let there be”)",
+    "es": "haya (en “let there be”)",
+    "ar": "ليكن",
+    "he": "יהי",
+    "en": "part of an expression that says something exists"
+  },
+  "lights": {
+    "pt": "luzes",
+    "es": "luces",
+    "ar": "أنوار",
+    "he": "מאורות",
+    "en": "objects in the sky that give light"
+  },
+  "signs": {
+    "pt": "sinais",
+    "es": "señales",
+    "ar": "علامات",
+    "he": "אותות",
+    "en": "things that indicate something else"
+  },
+  "mark": {
+    "pt": "marcar",
+    "es": "señalar",
+    "ar": "يُحدِّد",
+    "he": "לציין",
+    "en": "to indicate when something happens"
+  },
+  "seasons": {
+    "pt": "estações",
+    "es": "estaciones",
+    "ar": "فصول",
+    "he": "עונות",
+    "en": "recurring periods of the year"
+  },
+  "years": {
+    "pt": "anos",
+    "es": "años",
+    "ar": "سنوات",
+    "he": "שנים",
+    "en": "periods of twelve months"
+  },
+  "give": {
+    "pt": "dar",
+    "es": "dar",
+    "ar": "يعطي",
+    "he": "לתת",
+    "en": "to provide something, as in giving light"
+  },
+  "so": {
+    "pt": "assim",
+    "es": "así",
+    "ar": "هكذا",
+    "he": "כן",
+    "en": "in this way"
+  },
+  "two": {
+    "pt": "dois / duas",
+    "es": "dos",
+    "ar": "اثنان / اثنتان",
+    "he": "שניים / שתיים",
+    "en": "one more than one"
+  },
+  "great": {
+    "pt": "grandes",
+    "es": "grandes",
+    "ar": "عظيمة",
+    "he": "גדולים",
+    "en": "large or important"
+  },
+  "greater": {
+    "pt": "maior",
+    "es": "mayor",
+    "ar": "أكبر",
+    "he": "גדול יותר",
+    "en": "larger or more important than the other"
+  },
+  "rule": {
+    "pt": "governar",
+    "es": "gobernar",
+    "ar": "يحكم",
+    "he": "למשול",
+    "en": "to have authority over something"
+  },
+  "lesser": {
+    "pt": "menor",
+    "es": "menor",
+    "ar": "أصغر",
+    "he": "קטן יותר",
+    "en": "smaller or less important than the other"
+  },
+  "also": {
+    "pt": "também",
+    "es": "también",
+    "ar": "أيضًا",
+    "he": "גם",
+    "en": "in addition"
+  },
+  "stars": {
+    "pt": "estrelas",
+    "es": "estrellas",
+    "ar": "نجوم",
+    "he": "כוכבים",
+    "en": "bright points of light in the night sky"
   }
 }

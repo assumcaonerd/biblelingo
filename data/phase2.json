@@ -352,6 +352,48 @@
   {
     "book": "genesis",
     "chapter": 1,
+    "verse": 14,
+    "version": "web",
+    "question": "Em “to mark seasons, days, and years”, o que as luzes ajudam a identificar?",
+    "options": [
+      "A direção dos ventos",
+      "A passagem do tempo",
+      "O tamanho da terra"
+    ],
+    "answer": "A passagem do tempo",
+    "text": "God said, “Let there be lights in the expanse of the sky to divide the day from the night; and let them be for signs to mark seasons, days, and years;"
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 15,
+    "version": "web",
+    "question": "Que finalidade a expressão “to give light on the earth” indica?",
+    "options": [
+      "Iluminar a terra",
+      "Separar as águas",
+      "Reunir as estrelas"
+    ],
+    "answer": "Iluminar a terra",
+    "text": "and let them be for lights in the expanse of the sky to give light on the earth;” and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 16,
+    "version": "web",
+    "question": "Qual expressão designa a luz que governa o dia?",
+    "options": [
+      "The lesser light",
+      "The stars",
+      "The greater light"
+    ],
+    "answer": "The greater light",
+    "text": "God made the two great lights: the greater light to rule the day, and the lesser light to rule the night. He also made the stars."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
     "verse": 1,
     "version": "kjv",
     "question": "Em “the heaven and the earth”, como traduzir “heaven” neste contexto?",
@@ -530,5 +572,47 @@
     ],
     "answer": "A tarde e a manhã",
     "text": "And the evening and the morning were the third day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 14,
+    "version": "kjv",
+    "question": "Qual expressão significa “separar o dia da noite”?",
+    "options": [
+      "For signs, and for seasons",
+      "In the firmament of the heaven",
+      "To divide the day from the night"
+    ],
+    "answer": "To divide the day from the night",
+    "text": "And God said, Let there be lights in the firmament of the heaven to divide the day from the night; and let them be for signs, and for seasons, and for days, and years:"
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 15,
+    "version": "kjv",
+    "question": "Em “to give light upon the earth”, qual palavra da WEB equivale a “upon”?",
+    "options": [
+      "From",
+      "On",
+      "For"
+    ],
+    "answer": "On",
+    "text": "And let them be for lights in the firmament of the heaven to give light upon the earth: and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 16,
+    "version": "kjv",
+    "question": "Qual frase mantém o sentido de “he made the stars also” ao mudar a posição de “also”?",
+    "options": [
+      "He also made the stars.",
+      "He made only the stars.",
+      "He made the stars first."
+    ],
+    "answer": "He also made the stars.",
+    "text": "And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also."
   }
 ]

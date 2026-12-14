@@ -72,3 +72,27 @@ it("alinha cada palavra WEB e KJV ao cartão, à narração e ao áudio isolado"
     }
   }
 });
+
+it("distingue as luzes do céu e a expressão que descreve sua função nas duas edições", () => {
+  const web = json<Sample[]>("../data/genesis_sample.json")
+    .filter((row) => row.type === "paragraph text")
+    .map((row) => row.value);
+  const kjv = json<string[]>("src/sanctuary/content/genesis-kjv.json");
+  for (const version of versions) {
+    const verses = version === "web" ? web : kjv;
+    function cards(verse: number, word: string) {
+      const words = verses[verse - 1].trim().split(/\s+/).map(plain);
+      return insights("genesis", version, verse).filter((_, i) => words[i] === word);
+    }
+    for (const verse of [14, 15, 16]) {
+      expect(cards(verse, "lights")).toMatchObject([{ meaning: "luzes", hebrew: "מָאוֹר" }]);
+      expect(cards(verse, themes.genesis.focus[verse - 1])).toHaveLength(1);
+    }
+    expect(cards(15, "give")).toMatchObject([{ meaning: "dar", hebrew: "הֵאִיר" }]);
+    expect(cards(15, "light")).toMatchObject([{ meaning: "luz", hebrew: "הֵאִיר" }]);
+    expect(cards(16, "light").map((card) => card.hebrew)).toEqual(["מָאוֹר", "מָאוֹר"]);
+    expect(cards(16, "greater")).toMatchObject([{ meaning: "maior" }]);
+    expect(cards(16, "lesser")).toMatchObject([{ meaning: "menor" }]);
+    expect(cards(16, "also")).toMatchObject([{ meaning: "também" }]);
+  }
+});

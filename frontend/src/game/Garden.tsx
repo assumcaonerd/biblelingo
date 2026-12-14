@@ -4,20 +4,10 @@ import { Basket, Plant, Token } from "./GardenArt";
 import { genesisScene, type Garden, type GardenStep } from "./garden";
 import { story } from "./progress";
 import { chime } from "./sound";
+import type { OpeningProps } from "./opening";
 import "./garden.css";
 
-type Props = {
-  garden: Garden;
-  title: string;
-  paused: boolean;
-  sound: boolean;
-  say: (word: string) => Promise<void>;
-  speaking: boolean;
-  stop: () => void;
-  onMiss: (word: string) => void;
-  onComplete: () => void;
-  outfit?: string;
-};
+type Props = OpeningProps & { garden: Garden };
 function shuffle(items: GardenStep[]) {
   const deck = items.slice();
   for (let i = deck.length - 1; i > 0; --i) {

@@ -353,6 +353,29 @@
   box-shadow: 0 0 7px 3px #ffdf56;
   animation: j-glow 5s ease-in-out infinite both;
 }
+/* A starry trail across the night sky. */
+.j-map[data-world="luminares"] .j-path {
+  stroke: #fff5cb;
+  filter: drop-shadow(0 0 0.6px #64305a);
+}
+.j-map[data-world="luminares"] .j-path .lit {
+  stroke: #7fffed;
+}
+.j-map[data-world="luminares"] .j-mote {
+  background: #e5faff;
+  box-shadow: 0 0 9px 3px #80deff;
+}
+.j-map[data-world="luminares"] .j-mote:nth-child(odd)::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  background: white;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+.j-map[data-world="luminares"] :is(.j-world, .j-start) {
+  background: linear-gradient(140deg, #322766f7, #111843f5);
+  border-color: #c4ceff99;
+}
 .j-world,
 .j-start {
   position: absolute;
@@ -599,6 +622,7 @@
   margin: 0 auto 14px;
 }
 .j-preview {
+  flex: none;
   width: 48px;
   height: 42px;
   object-fit: cover;

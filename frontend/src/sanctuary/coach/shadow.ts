@@ -56,6 +56,18 @@ const hints: Record<Book, Line[]> = {
       web: ["a third day", "Diga “a” de leve e deixe o ar passar entre os dentes no início de “third”."],
       kjv: ["the third day", "Use a voz no início de “the”. Em “third”, deixe passar só o ar no som de th."],
     },
+    {
+      web: ["to mark seasons", "Diga “to” de leve. Marque “mark” e a primeira sílaba de “SEA-sons”."],
+      kjv: ["for seasons and for days", "Diga “for” de leve nas duas vezes. Dê mais força a “SEA-sons” e “days”."],
+    },
+    {
+      web: ["to give light on the earth", "Ligue o t final de “light” à vogal de “on”. Solte o ar no th final de “earth”."],
+      kjv: ["to give light upon the earth", "Junte “light” a “upon” e marque a segunda sílaba de “up-ON”."],
+    },
+    {
+      web: ["the greater light", "Marque a primeira sílaba de “GREAT-er”. Termine “light” com o som de t."],
+      kjv: ["the lesser light", "Dê força à primeira sílaba de “LESS-er” e repita o som de l em “light”."],
+    },
   ],
 };
 

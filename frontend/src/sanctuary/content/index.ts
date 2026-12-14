@@ -37,5 +37,8 @@ export const translations: Record<Book, string[]> = {
     "Deus disse “Que a terra produza relva, ervas que deem sementes e árvores frutíferas que deem frutos de acordo com sua espécie, com as sementes dentro dos frutos, sobre a terra”. E assim foi.",
     "A terra produziu relva, ervas que dão sementes de acordo com sua espécie e árvores que dão frutos com sementes dentro deles, cada uma conforme sua espécie. Deus viu que isso era bom.",
     "Veio a tarde e depois a manhã. Foi o terceiro dia.",
+    "Deus disse “Haja luzes na extensão do céu para separar o dia da noite. Que elas sirvam de sinais para marcar as estações, os dias e os anos”.",
+    "“E que elas sirvam de luzes na extensão do céu para iluminar a terra”. E assim foi.",
+    "Deus fez as duas grandes luzes, a maior para governar o dia e a menor para governar a noite. Fez também as estrelas.",
   ],
 };

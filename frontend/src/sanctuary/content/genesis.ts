@@ -121,6 +121,49 @@ const seedsWithin = [
 ];
 const third = word("terceiro", "Para indicar posição, troque “three” por “third”. Comece com a ponta da língua entre os dentes e deixe passar o ar.", "שְׁלִישִׁי", "shelishi", "terceiro", "/θɝd/");
 
+// Gênesis 1:14–16. “Lights” designa os astros e “give light” descreve o que eles fazem.
+const lights = word("luzes", "O plural “lights” indica coisas que emitem luz. Ouça o t seguido do s no fim da palavra.", "מָאוֹר", "ma’or", "luminar, fonte de luz", "/laɪts/");
+const inSky = { ...inPlace, note: "A preposição “in” situa as luzes no céu." };
+const lightsInSky = [lights, inSky, theVowel, { ...expanse, note: "Em “the expanse of the sky”, a palavra indica a vastidão do céu." }, of, the, sky];
+const purpose = grammar("para", "O verbo depois de “to” indica uma finalidade. Experimente perguntar “para quê?” ao ler o trecho.", "/tə/");
+const dayAndNight = [
+  purpose,
+  { ...divide, meaning: "separar", note: "Leia “divide A from B” como “separar A de B”. Aqui, as luzes separam o dia da noite." },
+  the, day, from, theF, night,
+];
+const letThemBe = [
+  and, letCommand,
+  grammar("elas", "Depois de “let”, use “them” para retomar “lights”. Em português dizemos “que elas”.", "/ðɛm/"),
+  word("sirvam", "Leia “let them be for” como “que elas sirvam de”. O verbo fica na forma básica depois de “let them”.", "הָיָה", "hayah", "ser, tornar-se", "/biː/"),
+  word("de", "A expressão “be for” apresenta a função das luzes.", "לְ", "le", "para, com a finalidade de", "/fɚ/"),
+];
+const signs = word("sinais", "Em “signs”, o g é mudo. O som da vogal é o mesmo de “light”.", "אוֹת", "ot", "sinal, marca", "/saɪnz/");
+const mark = grammar("marcar", "A WEB usa “mark” para explicar como as luzes ajudam a reconhecer períodos de tempo.", "/mɑrk/");
+const seasons = word("estações", "Além das estações do ano, “seasons” pode indicar épocas determinadas. A primeira sílaba é a mais forte.", "מוֹעֵד", "mo’ed", "tempo determinado, ocasião", "/ˈsiːzənz/");
+const days = { ...day, meaning: "dias", note: "Os dias aparecem entre as estações e os anos como unidades de tempo. O s final de “days” soa como z.", ipa: "/deɪz/" };
+const years = word("anos", "Comece “years” com o mesmo som de y de “yes”. O s do plural soa como z.", "שָׁנָה", "shanah", "ano", "/jɪrz/");
+const give = word("dar", "“Give light” significa dar luz ou iluminar. O hebraico expressa essa ação com um verbo.", "הֵאִיר", "he’ir", "iluminar, dar luz", "/ɡɪv/");
+const giveLight = [
+  purpose, give,
+  { ...give, meaning: "luz", note: "Em “give light”, “light” indica a claridade que as luzes do céu fornecem. Em hebraico, a expressão corresponde a um único verbo.", ipa: light.ipa },
+];
+const theLights = { ...theF, meaning: "as", note: "O artigo “the” acompanha o plural “lights”, mesmo com outras palavras entre eles." };
+const twoGreatLights = [
+  word("duas", "O w de “two” é mudo. Diga a palavra em uma única sílaba.", "שְׁנֵי", "shnei", "dois, antes do nome contado", "/tuː/"),
+  word("grandes", "O adjetivo inglês fica igual no singular e no plural. Compare “a great light” e “two great lights”.", "גָּדוֹל", "gadol", "grande", "/ɡreɪt/"),
+  lights,
+];
+const greater = word("maior", "Ao comparar as duas luzes, “great” ganha “-er”. Em português, “the greater light” é “a luz maior”.", "גָּדוֹל", "gadol", "grande, maior nesta comparação", "/ˈɡreɪtɚ/");
+const lesser = word("menor", "“The lesser light” é a menor das duas luzes mencionadas. Compare “greater” e “lesser”.", "קָטֹן", "qaton", "pequeno, menor nesta comparação", "/ˈlɛsɚ/");
+const luminary = { ...lights, meaning: "luz", note: "Aqui “light” designa uma das duas grandes luzes do céu. A palavra se refere ao próprio astro.", ipa: "/laɪt/" };
+const rule = word("governar", "O verbo “rule” indica a função de cada luz. A maior governa o dia e a menor governa a noite.", "מֶמְשָׁלָה", "memshalah", "governo, domínio", "/ruːl/");
+const govern = [theF, greater, luminary, purpose, rule, the, day, and, theF, lesser, luminary, purpose, rule, theF, night];
+const theStars = [
+  { ...theF, meaning: "as", note: "Em “the stars”, o artigo definido acompanha um nome plural." },
+  word("estrelas", "Comece “stars” pelo som de s e passe direto para o t. O final da palavra tem som de z.", "כּוֹכָב", "kokhav", "estrela", "/stɑrz/"),
+];
+const also = grammar("também", "“Also” acrescenta as estrelas às duas grandes luzes já mencionadas.", "/ˈɔlsoʊ/");
+
 // Escolhas específicas da King James Version.
 const heaven = { ...heavens, meaning: "céu", note: "A KJV usa o singular “heaven” onde a WEB usa “heavens”.", ipa: "/ˈhɛvən/" };
 const without = grammar("sem", "“Without form” corresponde a “formless” na WEB. Uma palavra hebraica expressa a ideia toda.", "/wɪˈðaʊt/");
@@ -152,6 +195,9 @@ const withinItself = [
 const kjvHerb = [herb, { ...yielding, meaning: "que produz", note: "O trecho “herb yielding seed” descreve uma planta que produz semente." }, seed];
 const kjvFruit = [tree, { ...bearing, meaning: "que dá", note: "A KJV repete “yielding” para a erva e a árvore. A WEB usa “bearing” para a árvore.", ipa: "/ˈjiːldɪŋ/" }, fruit];
 
+const lightsInFirmament = [lights, inSky, the, firmament, of, the, kjvSky];
+const forTime = word("para", "A KJV repete “for” ao enumerar os períodos de tempo que as luzes ajudam a identificar.", "לְ", "le", "para", "/fɚ/");
+
 export const genesis: ChapterInsights = {
   web: [
     [inTime, the, beginning, god, created, { ...the, meaning: "os" }, heavens, and, ...theEarth],
@@ -167,6 +213,9 @@ export const genesis: ChapterInsights = {
     [god, said, letCommand, ...theEarth, sprout, grass, herbs, yielding, seeds, and, fruitModifier, ...bearingFruit, ...accordingToKind, ...seedsWithin, { ...on, note: "“On the earth” localiza a vegetação na superfície da terra." }, ...theEarth, ...fulfilled],
     [...theEarth, yielded, grass, herbs, { ...yielding, note: "A forma “yielding” descreve as ervas. Já “yielded” informa o que a terra produziu." }, seed, ...accordingToKind, and, ...bearingFruit, ...seedsWithin, ...accordingToKind, and, ...assessCreation],
     [...cycle, a, third, day],
+    [god, said, ...letThereBe, ...lightsInSky, ...dayAndNight, ...letThemBe, signs, purpose, mark, seasons, days, and, years],
+    [...letThemBe, ...lightsInSky, ...giveLight, { ...on, note: "“On the earth” mostra onde chega a luz. A KJV usa “upon”." }, ...theEarth, ...fulfilled],
+    [god, made, theLights, ...twoGreatLights, ...govern, he, also, made, ...theStars],
   ],
   kjv: [
     [inTime, the, beginning, god, created, the, heaven, and, ...theEarth],
@@ -182,5 +231,8 @@ export const genesis: ChapterInsights = {
     [and, god, said, letCommand, ...theEarth, bring, forth, grass, { ...theVowel, meaning: "a" }, ...kjvHerb, and, theF, { ...fruitModifier, meaning: "frutífera", note: "A expressão “fruit tree” designa uma árvore que dá frutos." }, ...kjvFruit, ...hisKind, ...whoseSeed, grammar("está", "“Is” indica onde a semente se encontra. O verbo concorda com “seed”, no singular.", "/ɪz/"), ...withinItself, upon, ...theEarth, ...fulfilled],
     [and, ...theEarth, brought, forth, grass, and, ...kjvHerb, ...hisKind, and, theF, ...kjvFruit, ...whoseSeed, { ...wasLocation, note: "O passado “was” acompanha o relato do que aconteceu. No versículo anterior, a KJV emprega “is”." }, ...withinItself, ...hisKind, and, ...assessCreation],
     [...kjvCycle, third, day],
+    [and, god, said, ...letThereBe, ...lightsInFirmament, ...dayAndNight, ...letThemBe, signs, and, forTime, seasons, and, forTime, days, and, years],
+    [...letThemBe, ...lightsInFirmament, ...giveLight, upon, ...theEarth, ...fulfilled],
+    [and, god, made, ...twoGreatLights, ...govern, he, made, ...theStars, also],
   ],
 };

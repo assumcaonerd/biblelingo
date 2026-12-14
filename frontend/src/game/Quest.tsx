@@ -8,6 +8,9 @@ import { wordAudio } from "../sanctuary/library";
 import { useVoice } from "./useVoice";
 import GardenGame from "./Garden";
 import { gardenFor } from "./garden";
+import { nightFor } from "./luminaries";
+import NightGame from "./NightGame";
+import type { OpeningProps } from "./opening";
 import "./quest.css";
 
 type Props = {
@@ -75,10 +78,12 @@ export default function Quest({
   const [focus, spoken] = m.pairs;
   const [deck] = useState(() => makeDeck(level));
   const garden = gardenFor(m);
-  const [stage, setStage] = useState(garden ? -1 : 0);
-  const segments = garden ? [garden.name, ...captions] : captions;
-  const inGarden = stage < 0 && garden;
-  const finishGarden = useCallback(() => {
+  const night = nightFor(m);
+  const opening = garden ?? night;
+  const [stage, setStage] = useState(opening ? -1 : 0);
+  const segments = opening ? [opening.name, ...captions] : captions;
+  const inOpening = stage < 0;
+  const finishOpening = useCallback(() => {
     setStage(0);
     setCombo((c) => c + 1);
   }, []);
@@ -105,7 +110,7 @@ export default function Quest({
   const finished = stage === captions.length;
   const stars = ranking(errors);
   const progress = stage + (good ? 1 : 0);
-  const position = stage + Number(!!garden);
+  const position = stage + Number(!!opening);
   const title =
     stage === 0
       ? "O que significa esta palavra?"
@@ -229,8 +234,23 @@ export default function Quest({
     if (picked.length + 1 === deck.terms.length) succeed(m.phrase, word);
     else if (sound) chime("link");
   }
+  const common: OpeningProps = {
+    title: passage(level),
+    sound,
+    paused: showExit,
+    say,
+    stop,
+    speaking,
+    outfit,
+    onMiss(word) {
+      onMiss(word);
+      setCombo(0);
+      setErrors((e) => e + 1);
+    },
+    onComplete: finishOpening,
+  };
   return (
-    <main className={inGarden ? "quest ga-quest" : "quest"}>
+    <main className={inOpening ? (night ? "quest nc-quest" : "quest ga-quest") : "quest"}>
       <audio ref={audio} preload="auto" src={wordAudio} />
       {!finished && (
         <>
@@ -271,23 +291,10 @@ export default function Quest({
               {sound ? <Volume2 /> : <VolumeX />}
             </button>
           </header>
-          {inGarden ? (
-            <GardenGame
-              garden={inGarden}
-              title={passage(level)}
-              sound={sound}
-              paused={showExit}
-              say={say}
-              stop={stop}
-              speaking={speaking}
-              outfit={outfit}
-              onMiss={(word) => {
-                onMiss(word);
-                setCombo(0);
-                setErrors((e) => e + 1);
-              }}
-              onComplete={finishGarden}
-            />
+          {inOpening && night ? (
+            <NightGame game={night} {...common} />
+          ) : inOpening && garden ? (
+            <GardenGame garden={garden} {...common} />
           ) : (
             <div className="q-core">
               <div className="q-scene" aria-label={m.goal}>

@@ -109,22 +109,31 @@ class ApiTests(unittest.TestCase):
         )
         self.assertEqual(seeded.status_code, 200, seeded.text)
 
-    def test_genesis_garden_vocabulary_keeps_the_selected_context(self):
+    def test_genesis_vocabulary_keeps_the_selected_context(self):
         chapter = self.client.get("/v1/chapters/genesis/1").json()
         verses = {item["verse_number"]: item["text"] for item in chapter["verses"]}
         self.assertEqual(chapter["verse_range"], f"1-{len(verses)}")
         self.assertEqual(chapter["complete"], len(verses) == 31)
         headers = self._auth_header(self._register("garden@example.com")["access_token"])
-        selection = {"yield": 11, "yielded": 12, "third": 13}
-        for word, number in selection.items():
-            payload = {"book": "genesis", "chapter": 1, "verse_number": number, "words": [word]}
+        selection = {
+            11: ["yield"],
+            12: ["yielded"],
+            13: ["third"],
+            14: ["lights", "seasons", "years"],
+            15: ["give", "light", "earth"],
+            16: ["greater", "lesser", "stars"],
+        }
+        for number, words in selection.items():
+            payload = {"book": "genesis", "chapter": 1, "verse_number": number, "words": words}
             response = self.client.post("/v1/vocabulary/seed", json=payload, headers=headers)
             self.assertEqual(response.status_code, 200, response.text)
-            self.assertEqual(response.json()["words_new"], 1)
+            self.assertEqual(response.json()["words_new"], len(words))
+            self.assertEqual(response.json()["words_with_translation"], len(words))
         due = self.client.get("/v1/reviews/due", headers=headers).json()
-        self.assertEqual(due["count"], 3)
+        origins = {word: number for number, words in selection.items() for word in words}
+        self.assertCountEqual([item["word"] for item in due["words"]], origins)
         for item in due["words"]:
-            number = selection[item["word"]]
+            number = origins[item["word"]]
             self.assertEqual(item["origin"], f"Genesis 1:{number}")
             self.assertEqual(item["context"], verses[number])
 

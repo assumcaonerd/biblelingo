@@ -38,7 +38,7 @@ export const themes: Record<Book, ChapterTheme> = {
     title: "Gênesis",
     chapter: 1,
     subtitle: "A criação",
-    focus: ["beginning", "deep", "light", "darkness", "day", "waters", "made", "called", "land", "seas", "grass", "fruit", "third"],
+    focus: ["beginning", "deep", "light", "darkness", "day", "waters", "made", "called", "land", "seas", "grass", "fruit", "third", "seasons", "give", "greater"],
     history:
       "A abertura de Gênesis descreve a criação por meio de separações. Luz e trevas, águas e terra ganham nomes. No antigo Oriente Próximo, a imagem de águas primordiais também aparece em outros relatos da criação.",
     comparison: [
@@ -55,6 +55,9 @@ export const themes: Record<Book, ChapterTheme> = {
       "Depois de “Let the earth”, a WEB usa “yield” e a KJV usa “bring forth”. Nos dois casos, Deus ordena que a terra faça brotar a vegetação.",
       "A ordem do versículo anterior se cumpre. Na WEB, “yield” ganha a terminação “-ed” e se torna “yielded”. Na KJV, o passado de “bring forth” é “brought forth”.",
       "A WEB traz “a third day” e a KJV, “the third day”. Compare os artigos e ouça o som de th que inicia o ordinal “third”.",
+      "A KJV repete “for” em “for signs, and for seasons, and for days”. Na WEB, o verbo “mark” explica como as luzes servem de sinais para marcar a passagem do tempo.",
+      "A ordem do versículo anterior continua aqui. Compare “on the earth” na WEB e “upon the earth” na KJV. As duas formas significam “sobre a terra”.",
+      "Na WEB, “also” vem antes do verbo em “He also made the stars”. Na KJV, aparece no fim de “he made the stars also”. Nos dois casos, significa “também”.",
     ],
   },
 };

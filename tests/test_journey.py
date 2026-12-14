@@ -65,10 +65,15 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(mastery["items"], [])
 
     def test_existing_database_and_old_devices_keep_stars_during_expansion(self):
+        for width in JOURNEY_SIZES[:-1]:
+            with self.subTest(width=width):
+                self._check_saved_journey(width)
+
+    def _check_saved_journey(self, width):
         # Uma linha gravada antes da atualização não passa pelo novo POST.
         old = dict(
             EMPTY,
-            stars=[2] * 16,
+            stars=[2] * width,
             best=776,
             days=["2024-02-29"],
             sky={"words": {"light": {"box": 2, "at": 42}}, "charts": {"2024-02-29": 4}},
@@ -78,19 +83,21 @@ class JourneyTests(unittest.TestCase):
         user = self.client.get("/api/v1/me", headers=self.headers).json()["id"]
         with connect() as conn:
             conn.execute(
-                "INSERT INTO game_journey (user_id, snapshot_json) VALUES (?, ?)",
+                "INSERT INTO game_journey (user_id, snapshot_json) VALUES (?, ?) "
+                "ON CONFLICT(user_id) DO UPDATE SET snapshot_json=excluded.snapshot_json",
                 (user, json.dumps(old)),
             )
         expanded = dict(old, stars=ratings(*old["stars"]))
         self.assertEqual(self.client.get(URL, headers=self.headers).json(), expanded)
         self.assertEqual(self.sync(old), expanded)
 
-        # O dispositivo antigo ainda pode melhorar a primeira fase depois
-        # de o dispositivo novo concluir Gênesis 1:11–13.
-        latest = dict(EMPTY, stars=ratings(*([1] * 16), 3, 2, 3))
-        self.assertEqual(self.sync(latest), dict(old, stars=ratings(*old["stars"], 3, 2, 3)))
-        old_device = dict(EMPTY, stars=[3] + [0] * 15)
-        expected = dict(old, stars=ratings(3, *([2] * 15), 3, 2, 3))
+        # O aparelho antigo ainda pode melhorar a primeira fase sem apagar
+        # os mundos que só o aparelho atualizado conhece.
+        new_stars = [1 + i % 3 for i in range(MISSIONS - width)]
+        latest = dict(EMPTY, stars=[1] * width + new_stars)
+        self.assertEqual(self.sync(latest), dict(old, stars=old["stars"] + new_stars))
+        old_device = dict(EMPTY, stars=[3] + [0] * (width - 1))
+        expected = dict(old, stars=[3] + old["stars"][1:] + new_stars)
         self.assertEqual(self.sync(old_device), expected)
         self.assertEqual(self.sync(old), expected)
         with connect_readonly() as conn:
@@ -100,8 +107,7 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(json.loads(saved["snapshot_json"]), expected)
 
     def test_each_published_width_is_accepted_without_giving_away_stars(self):
-        self.assertIn(16, JOURNEY_SIZES)
-        self.assertGreaterEqual(MISSIONS, 19)
+        self.assertEqual(JOURNEY_SIZES[:3], (16, 19, 22))
         for width in JOURNEY_SIZES:
             with self.subTest(width=width):
                 stars = [3] * width

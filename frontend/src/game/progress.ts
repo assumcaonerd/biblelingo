@@ -18,8 +18,23 @@ export const worlds = [
   { name: "Vale do Pastor", image: "vale", chapter: "Salmos 23", first: 0 },
   { name: "A primeira luz", image: "luz", chapter: "Gênesis 1", first: 6 },
   { name: "Terra e mar", image: "mar", chapter: "Gênesis 1", first: 11 },
-  { name: "Jardim da Criação", image: "jardim", chapter: "Gênesis 1", first: 16 },
+  {
+    name: "Jardim da Criação",
+    image: "jardim",
+    chapter: "Gênesis 1",
+    first: 16,
+    practice: "Treinar no Jardim",
+  },
+  {
+    name: "Céu dos Luminares",
+    image: "luminares",
+    chapter: "Gênesis 1",
+    first: 19,
+    practice: "Treinar no Céu dos Luminares",
+  },
 ].map((area, i, list) => ({ ...area, size: (list[i + 1]?.first ?? missions.length) - area.first }));
+// Only worlds with a practice button allow guest entry ahead of the unlocked path.
+export const practiceWorld = (mode: string | null) => worlds.find((w) => w.practice && w.image === mode);
 export const region = (n: number) => worlds.findIndex((w) => n >= w.first && n < w.first + w.size);
 export const passage = (n: number) => worlds[region(n)].chapter + ":" + missions[n].verse;
 export const linkTo = (n: number) => "/santuario?livro=" + missions[n].book + "&verso=" + missions[n].verse;

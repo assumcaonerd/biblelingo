@@ -23,6 +23,7 @@ import {
   linkTo,
   merge,
   passage,
+  practiceWorld,
   readSave,
   region,
   reward,
@@ -63,10 +64,8 @@ function entryPage(mode: string | null): Page {
   if (mode === "estrelas") return "sky";
   if (mode === "guardioes") return "guardians";
   if (mode === "rio") return "river";
-  if (mode === "jardim") return "quest";
   return "map";
 }
-const garden = worlds.find((w) => w.image === "jardim")!;
 const maxStars = missions.length * 3;
 const asset = (name: string) => "/game/" + name + ".webp";
 const mainPath = {
@@ -86,13 +85,16 @@ const mainPath = {
     "M41.5 31 C41.5 26 59 26 57.5 21",
   ],
 };
-const gardenPath = {
+const shortPath = {
   stops: [
     [46, 74],
     [58, 45],
     [50, 26],
   ],
-  curves: ["M46 74 C40 67 14 66 23 56 C31 47 55 48 58 45", "M58 45 C70 36 29 33 50 26"],
+  curves: [
+    "M46 74 C40 67 14 66 23 56 C31 47 55 48 58 45",
+    "M58 45 C61 43 64 42 64 40 C64 36 42 33 42 30 C42 28 47 27 50 26",
+  ],
 };
 // Spread even short chapters across the illustrated path, from the shore to the summit.
 function mapStops(size: number, distance: number) {
@@ -105,8 +107,13 @@ const variants = [
   { name: "Lumi de ouro", cost: 32, filter: "drop-shadow(0 0 10px #ffe167) sepia(.8) saturate(2)" },
   {
     name: "Lumi do Jardim",
-    cost: garden.first * 3 + 1,
+    cost: practiceWorld("jardim")!.first * 3 + 1,
     filter: "hue-rotate(30deg) drop-shadow(0 0 5px #caff71) drop-shadow(0 0 11px #29e08b)",
+  },
+  {
+    name: "Lumi dos Astros",
+    cost: practiceWorld("luminares")!.first * 3 + 1,
+    filter: "hue-rotate(225deg) saturate(1.45) drop-shadow(0 0 4px #abffff) drop-shadow(0 0 11px #8978ff)",
   },
 ];
 function sheet(title: string, content: ReactNode, onClose: () => void) {
@@ -168,10 +175,10 @@ function Game() {
   const { save, update, sync, retry, loading } = useSave(token, user?.id);
   const [sound, setSound] = useState(() => pref("audio") !== "off");
   const [query, changeQuery] = useSearchParams();
-  const [page, setPage] = useState<Page>(() => entryPage(query.get("modo")));
-  const [selected, select] = useState<number | null>(() =>
-    query.get("modo") === "jardim" ? garden.first : null,
-  );
+  const mode = query.get("modo");
+  const shortcut = practiceWorld(mode);
+  const [page, setPage] = useState<Page>(() => (shortcut ? "quest" : entryPage(mode)));
+  const [selected, select] = useState<number | null>(() => shortcut?.first ?? null);
   const [inspect, look] = useState(0);
   const [skin, setSkin] = useState(() => Number(pref("lumi")) || 0);
 
@@ -195,7 +202,7 @@ function Game() {
   const current = selected ?? next;
   const world = region(current);
   const w = worlds[world];
-  const { stops, curves } = w === garden ? gardenPath : mainPath;
+  const { stops, curves } = w.size <= shortPath.stops.length ? shortPath : mainPath;
   const positions = mapStops(w.size, curves.length);
   const litUntil = positions[done - w.first] ?? (done > w.first ? curves.length : 0);
   const stars = total(save);
@@ -208,6 +215,7 @@ function Game() {
     if (name === "sky") changeQuery({ modo: "estrelas" }, { replace: true });
     if (name === "guardians") changeQuery({ modo: "guardioes" }, { replace: true });
     if (name === "river") changeQuery({ modo: "rio" }, { replace: true });
+    if (name === "album" && shortcut) changeQuery({}, { replace: true });
     setPage(name);
   };
   const close = () => {
@@ -224,6 +232,7 @@ function Game() {
       open("locked");
       return;
     }
+    if (shortcut && worlds[region(i)] !== shortcut) changeQuery({}, { replace: true });
     select(i);
     open("quest");
   };
@@ -237,6 +246,7 @@ function Game() {
   const atEnd = w.first + w.size - 1;
   const training = current > done;
   const exhibit = missions[inspect];
+  const destination = worlds[region(inspect)];
   const avatar = variants[outfit].filter;
   const nextReward = variants.find((v) => v.cost > stars);
   const unequipped = variants.some((v, i) => i > outfit && stars >= v.cost);
@@ -305,7 +315,7 @@ function Game() {
               </button>
             </div>
           </header>
-          <main className="j-map" aria-label={"Mundo " + (world + 1) + " · " + w.name}>
+          <main className="j-map" data-world={w.image} aria-label={"Mundo " + (world + 1) + " · " + w.name}>
             <div className="j-scenery" key={world}>
               <div className="j-art" />
               <svg aria-hidden="true" className="j-path" preserveAspectRatio="none" viewBox="0 0 100 100">
@@ -584,19 +594,19 @@ function Game() {
             <button className="j-gold" onClick={() => start(next)}>
               Jogar fase {next + 1}
             </button>
-            {inspect === garden.first && done < garden.first && (
+            {destination.practice && inspect === destination.first && done < destination.first && (
               <>
                 <p>No treino, o mapa fica como está e você não ganha estrelas nem XP.</p>
                 <button
                   className="j-row"
                   onClick={() => {
-                    changeQuery({ modo: "jardim" }, { replace: true });
-                    select(garden.first);
+                    changeQuery({ modo: destination.image }, { replace: true });
+                    select(destination.first);
                     open("quest");
                   }}
                 >
-                  <img src={story(garden.first)} className="j-preview" alt="" />
-                  Treinar no Jardim
+                  <img src={story(destination.first)} className="j-preview" alt="" />
+                  {destination.practice}
                   <ChevronRight />
                 </button>
               </>

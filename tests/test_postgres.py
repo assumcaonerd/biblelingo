@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import tempfile
 import unittest
@@ -96,7 +97,7 @@ class PostgresTests(unittest.TestCase):
 
         def sync(index):
             # Conexões de clientes antigos e atuais disputam a primeira gravação.
-            stars = [1] * (16 if index % 2 else MISSIONS)
+            stars = [1] * (16, 19, MISSIONS, 19)[index]
             stars[index] = 3
             if index == 2:
                 stars[-1] = 2
@@ -115,6 +116,7 @@ class PostgresTests(unittest.TestCase):
                 }
             response = self.client.post("/v1/journey", json=data, headers=headers)
             self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(len(response.json()["stars"]), MISSIONS)
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(sync, range(4)))
@@ -136,6 +138,48 @@ class PostgresTests(unittest.TestCase):
             merged["sky"]["charts"],
             {"2024-01-01": 3, "2024-01-02": 0, "2024-01-03": 0, "2024-01-04": 0},
         )
+
+    def test_garden_account_retains_new_stars_and_reviews_after_delayed_sync(self):
+        register = self.client.post(
+            "/v1/auth/register",
+            json={"email": "garden@example.com", "password": "secret123"},
+        )
+        headers = {"Authorization": f"Bearer {register.json()['access_token']}"}
+        user_id = self.client.get("/v1/me", headers=headers).json()["id"]
+        old = {
+            "stars": [2] * 19,
+            "days": ["2024-01-01"],
+            "best": 897,
+            "sky": {"words": {"light": {"at": 11, "box": 4}}, "charts": {}},
+        }
+        with connect() as conn:
+            conn.execute(
+                "INSERT INTO game_journey (user_id, snapshot_json) VALUES (?, ?)",
+                (user_id, json.dumps(old)),
+            )
+        url = "/v1/journey"
+        expanded = self.client.get(url, headers=headers).json()
+        self.assertEqual(expanded, dict(old, stars=old["stars"] + [0] * (MISSIONS - 19)))
+        updated = {
+            "stars": [1] * 19 + [2, 3, 1] + [0] * (MISSIONS - 22),
+            "days": ["2024-01-02"],
+            "best": 101,
+            "sky": {
+                "words": {"light": {"at": 13, "box": 0}, "lights": {"at": 14, "box": 1}},
+                "charts": {},
+            },
+        }
+        result = self.client.post(url, headers=headers, json=updated)
+        self.assertEqual(result.status_code, 200, result.text)
+        delayed = dict(old, stars=[2] * 18 + [3])
+        expected = dict(
+            updated,
+            stars=delayed["stars"] + updated["stars"][19:],
+            best=old["best"],
+            days=old["days"] + updated["days"],
+        )
+        self.assertEqual(self.client.post(url, headers=headers, json=delayed).json(), expected)
+        self.assertEqual(self.client.get(url, headers=headers).json(), expected)
 
     def test_auth_and_concurrent_reviews_remain_isolated(self):
         user = {"email": "study@example.com", "password": "secret123"}

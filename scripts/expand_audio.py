@@ -26,6 +26,7 @@ PHONES = {
     "seeds": "sˈidz",
     "yielded": "jˈildᵻd",
     "stars": "stˈɑɹz",
+    "days": "dˈAz",
     "years": "jˈɪɹz",
     "seasons": "sˈizᵊnz",
     "signs": "sˈInz",
@@ -43,6 +44,7 @@ PHONES = {
 }
 # Cada entrada é uma tomada da palavra isolada. Não altera os fonemas do versículo.
 CLIPS = {
+    "stars": ("stˈɑɹz!", 0.9),
     "after": ("ˈæftəɹ.", 0.95),
     "forth": ("fˈɔɹθ.", 0.95),
     "herb": ("ˈɜɹb!", 0.95),
@@ -55,9 +57,16 @@ CLIPS = {
 }
 # Recortes conferidos onde o sintetizador perdeu consoantes no modo isolado.
 EXCERPTS = {
+    "seasons": ("genesis-kjv-14.mp3", 8.910, 9.815),
+    "signs": ("genesis-kjv-14.mp3", 7.710, 8.555),
     "seeds": ("genesis-web-11.mp3", 4.365, 5.010),
     "fruit": ("genesis-web-11.mp3", 5.165, 5.535),
     "brought": ("genesis-kjv-12.mp3", 0.855, 1.165),
+}
+
+
+PLURAL_ENDINGS = {
+    "genesis-web-14": [(9.230, 9.330), (10.900, 11.065)],
 }
 
 
@@ -93,7 +102,11 @@ def sentence(lexicon, text, track):
         # Uma pequena pausa entre sujeito e verbo ajuda a distinguir earth e grass.
         if track in {"genesis-kjv-11", "genesis-kjv-12"} and token == "earth" and i < 10:
             value += ","
-        result.append(value + part[len(token) :])
+        punctuation = part[len(token) :]
+        # A pausa depois de “night” separa as duas orações da KJV.
+        if track == "genesis-kjv-16" and token == "night":
+            punctuation = "."
+        result.append(value + punctuation)
     return " ".join(result)
 
 
@@ -178,10 +191,30 @@ def verse(model, voice, ph, text, path):
         starts.append(sec(begin))
         ends.append(sec(end - trim - 0.04 if start - end > 0.12 else begin))
     ends.append(sec(last + 0.03))
+    # Dê relevo ao /z/ dos plurais no fim de cada grupo de sentido.
+    for start, end in PLURAL_ENDINGS.get(path.stem, ()):
+        tail = out[round(start * RATE) : round(end * RATE)]
+        gain = np.full(len(tail), 2.5)
+        gain[:240] = np.linspace(1, 2.5, 240)
+        gain[-240:] = np.linspace(2.5, 1, 240)
+        tail *= gain
+    if path.stem == "genesis-web-16":
+        # Use a mesma pronúncia de “stars” no fim da leitura e no cartão.
+        offset = 8.55
+        prefix = out[: round(offset * RATE)].copy()
+        prefix[-240:] *= np.linspace(1, 0, 240)
+        clip, _ = render(model, voice, *CLIPS["stars"])
+        final, _, onset, finish = prepare(clip, 24, 80)
+        out = np.concatenate([prefix, final])
+        ends[-2] = offset
+        starts[-1] = sec(offset + onset)
+        ends[-1] = sec(offset + finish + 0.03)
     encode(path, out)
     decoded = decode(path)
     previous = 0.0
-    if len(decoded) != len(out):
+    # FFmpeg pode deixar até 47 amostras de silêncio do último quadro MP3.
+    extra = len(decoded) - len(out)
+    if not 0 <= extra <= 47 or (extra and np.max(abs(decoded[-extra:])) >= 0.001):
         raise ValueError(f"Duração divergente em {path.stem}")
     for s, e in zip(starts, ends, strict=True):
         if (
@@ -190,7 +223,7 @@ def verse(model, voice, ph, text, path):
         ):
             raise ValueError(f"Sinal ou tempo inválido em {path.stem} no instante {s}")
         previous = e
-    return dict(duration=sec(len(out) / RATE), starts=starts, ends=ends, peaks=peaks(out, 100))
+    return dict(duration=sec(len(decoded) / RATE), starts=starts, ends=ends, peaks=peaks(out, 100))
 
 
 def sprite(model, voice, lexicon, words, folder, cache):

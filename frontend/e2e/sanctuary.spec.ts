@@ -116,3 +116,35 @@ test("Gênesis passa dos mares ao terceiro dia com notas e áudio nas duas ediç
   await expect(page.locator(".translation")).toContainText("terceiro dia");
   await expect(track).toHaveAttribute("src", /genesis-web-13\.mp3$/);
 });
+
+test("Gênesis 1:14–16 mantém texto, narração, cartões e prática na edição escolhida", async ({ page }) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/santuario?livro=genesis&verso=13");
+  const panel = page.getByRole("dialog");
+  const track = page.locator("footer audio");
+  const passages = [
+    { verse: 14, word: "seasons", pt: "estações", web: "expanse of the sky", kjv: "firmament of the heaven" },
+    { verse: 15, word: "give", pt: "dar", web: "give light on the earth", kjv: "give light upon the earth" },
+    { verse: 16, word: "stars", pt: "estrelas", web: "He also made the stars", kjv: "he made the stars also" },
+  ];
+  for (const passage of passages) {
+    await button(page, "Próximo versículo").click();
+    for (const version of ["web", "kjv"] as const) {
+      await button(page, version.toUpperCase()).click();
+      const src = `/sanctuary/audio/genesis-${version}-${passage.verse}.mp3`;
+      await expect(track).toHaveAttribute("src", src);
+      await expect(page.locator(".passage h1")).toContainText(passage[version]);
+      await button(page, "Ouvir narração").click();
+      await expect(page.locator(".passage button[data-lit=true]")).toBeVisible();
+      await button(page, passage.word).click();
+      await expect(track).toHaveJSProperty("paused", true);
+      await expect(panel.locator("h3")).toHaveText(passage.pt);
+      await button(page, "Fechar").click();
+      await button(page, "Prática").click();
+      await expect(panel.locator("blockquote")).toContainText(passage[version]);
+      await expect(panel.locator("audio")).toHaveAttribute("src", src);
+      await button(page, "Fechar").click();
+    }
+  }
+});

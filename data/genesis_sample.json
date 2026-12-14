@@ -113,5 +113,32 @@
   },
   {
     "type": "paragraph end"
+  },
+  {
+    "type": "paragraph start"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 14,
+    "sectionNumber": 1,
+    "value": "God said, “Let there be lights in the expanse of the sky to divide the day from the night; and let them be for signs to mark seasons, days, and years;"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 15,
+    "sectionNumber": 1,
+    "value": "and let them be for lights in the expanse of the sky to give light on the earth;” and it was so."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 16,
+    "sectionNumber": 1,
+    "value": "God made the two great lights: the greater light to rule the day, and the lesser light to rule the night. He also made the stars."
+  },
+  {
+    "type": "paragraph end"
   }
 ]

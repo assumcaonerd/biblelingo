@@ -8,6 +8,7 @@ import {
   empty,
   merge,
   passage,
+  practiceWorld,
   ranking,
   readSave,
   region,
@@ -42,13 +43,24 @@ it("distribui o catálogo inteiro em mundos de até seis fases e mantém as posi
     "Gênesis 1:12",
     "Gênesis 1:13",
   ]);
-  expect(worlds[region(16)]).toEqual({
+  expect(worlds[region(16)]).toMatchObject({
     name: "Jardim da Criação",
     image: "jardim",
     chapter: "Gênesis 1",
     first: 16,
     size: 3,
   });
+});
+
+it("mantém o treino do Jardim separado das fases dos Luminares", () => {
+  expect(practiceWorld("jardim")).toBe(worlds[region(16)]);
+  const sky = practiceWorld("luminares");
+  expect(sky).toMatchObject({ first: 19, size: 3, name: "Céu dos Luminares" });
+  expect([19, 20, 21].map(passage)).toEqual(["Gênesis 1:14", "Gênesis 1:15", "Gênesis 1:16"]);
+  for (const n of [19, 20, 21]) expect(worlds[region(n)]).toBe(sky);
+  for (const mode of [null, "", "mar", "estrelas", "corrida", "inexistente"]) {
+    expect(practiceWorld(mode)).toBeUndefined();
+  }
 });
 
 it("aceita os mesmos tamanhos históricos do manifesto da API, sem aceitar listas truncadas", () => {
@@ -60,47 +72,53 @@ it("aceita os mesmos tamanhos históricos do manifesto da API, sem aceitar lista
   }
 });
 
-it("migra os 16 resultados locais sem tocar nos recordes, revisões e dias do visitante", () => {
-  const legacy = {
-    stars: Array(16).fill(3),
-    days: ["2024-01-01", "2024-01-02"],
-    best: 2300,
-    guardians: [3, 2, 1, 0, 0, 0, 0, 0, 0],
-    sky: { words: { evening: { at: 1234, box: 2 } }, charts: { "2024-01-01": 4 } },
-    river: [
-      { hits: 6, score: 900, pearls: 4 },
-      { hits: 0, score: 0, pearls: 0 },
-      { hits: 0, score: 0, pearls: 0 },
-    ],
-  };
-  localStorage.setItem(saveKey(), JSON.stringify(legacy));
-  const { result } = renderHook(() => useSave(null));
-  const save = result.current.save;
-  expect(save).toEqual({ ...legacy, stars: [...legacy.stars, ...Array(missions.length - 16).fill(0)] });
-  expect(JSON.parse(localStorage.getItem(saveKey())!)).toEqual(save);
-  expect(xp(save)).toBe(xp(legacy));
-  expect(count(save)).toBe(16);
-  expect(reward(save, 17, 3).stars[17]).toBe(0);
-  const unlocked = reward(save, 16, 2);
-  expect(merge(legacy, unlocked)).toEqual(unlocked);
-  expect(merge(unlocked, legacy)).toEqual(unlocked);
-  expect(xp(unlocked)).toBe(xp(legacy) + 40);
-});
+it.each([16, 19])(
+  "migra os %i resultados locais sem tocar nos recordes, revisões e dias do visitante",
+  (size) => {
+    const legacy = {
+      stars: Array(size).fill(3),
+      days: ["2024-01-01", "2024-01-02"],
+      best: 2300,
+      guardians: [3, 2, 1, 0, 0, 0, 0, 0, 0],
+      sky: { words: { evening: { at: 1234, box: 2 } }, charts: { "2024-01-01": 4 } },
+      river: [
+        { hits: 6, score: 900, pearls: 4 },
+        { hits: 0, score: 0, pearls: 0 },
+        { hits: 0, score: 0, pearls: 0 },
+      ],
+    };
+    localStorage.setItem(saveKey(), JSON.stringify(legacy));
+    const { result } = renderHook(() => useSave(null));
+    const save = result.current.save;
+    expect(save).toEqual({ ...legacy, stars: [...legacy.stars, ...Array(missions.length - size).fill(0)] });
+    expect(JSON.parse(localStorage.getItem(saveKey())!)).toEqual(save);
+    expect(xp(save)).toBe(xp(legacy));
+    expect(count(save)).toBe(size);
+    expect(reward(save, size + 1, 3).stars[size + 1]).toBe(0);
+    const unlocked = reward(save, size, 2);
+    expect(merge(legacy, unlocked)).toEqual(unlocked);
+    expect(merge(unlocked, legacy)).toEqual(unlocked);
+    expect(xp(unlocked)).toBe(xp(legacy) + 40);
+  },
+);
 
-it("sincroniza uma conta de 16 fases sem sobrescrever novas estrelas com respostas antigas", async () => {
-  const previous = { ...empty(), stars: Array(16).fill(2) };
-  const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(Response.json(previous)));
-  vi.stubGlobal("fetch", fetchMock);
-  const { result } = renderHook(() => useSave("token", "conta"));
-  await waitFor(() => expect(count(result.current.save)).toBe(16));
-  act(() => result.current.update((s) => reward(s, 16, 3)));
-  await waitFor(() => expect(result.current.sync).toBe("Salvo na sua conta"));
-  expect(readSave("conta").stars[16]).toBe(3);
-  expect(fetchMock).toHaveBeenLastCalledWith(
-    expect.stringMatching(/\/v1\/journey$/),
-    expect.objectContaining({ method: "POST", body: JSON.stringify(readSave("conta")) }),
-  );
-});
+it.each([16, 19])(
+  "sincroniza uma conta de %i fases sem sobrescrever novas estrelas com respostas antigas",
+  async (size) => {
+    const previous = { ...empty(), stars: Array(size).fill(2) };
+    const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(Response.json(previous)));
+    vi.stubGlobal("fetch", fetchMock);
+    const { result } = renderHook(() => useSave("token", "conta"));
+    await waitFor(() => expect(count(result.current.save)).toBe(size));
+    act(() => result.current.update((s) => reward(s, size, 3)));
+    await waitFor(() => expect(result.current.sync).toBe("Salvo na sua conta"));
+    expect(readSave("conta").stars[size]).toBe(3);
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      expect.stringMatching(/\/v1\/journey$/),
+      expect.objectContaining({ method: "POST", body: JSON.stringify(readSave("conta")) }),
+    );
+  },
+);
 
 it("preserva o melhor resultado de cada fase e corrida ao combinar dispositivos", () => {
   const phone = { ...empty(), days: ["2024-02-28", "2024-02-29"], best: 1200 };

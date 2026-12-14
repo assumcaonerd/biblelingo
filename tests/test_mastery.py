@@ -23,8 +23,8 @@ TEXT = "Yahweh is my shepherd: I shall lack nothing."
 ANSWER = "Nada me faltará."
 
 
-def attempt(kind: str, **evidence):
-    return {**PLACE, "event_id": uuid4().hex, "kind": kind, "evidence": evidence}
+def attempt(kind: str, *, place: dict | None = None, **evidence):
+    return {**(place or PLACE), "event_id": uuid4().hex, "kind": kind, "evidence": evidence}
 
 
 class MasteryTests(unittest.TestCase):
@@ -105,22 +105,46 @@ class MasteryApiTests(unittest.TestCase):
             {(c["book"], c["chapter"], c["verse"], c["version"]) for c in cards}, expected
         )
 
-    def test_genesis_garden_stores_each_edition_and_verse_independently(self):
+    def test_genesis_stores_each_edition_and_verse_independently(self):
         headers = self.register()
-        for verse in (11, 12, 13):
+        expected = []
+        for verse in range(11, 17):
             for version in ("web", "kjv"):
                 card = passages()["genesis", 1, verse, version]
+                expected.append((verse, version, "understood"))
+                place = {"book": "genesis", "chapter": 1, "verse": verse, "version": version}
                 for event, stage in [
-                    (attempt("listen", coverage=1), "heard"),
-                    (attempt("understand", answer=card.answer), "understood"),
+                    (attempt("listen", place=place, coverage=1), "heard"),
+                    (attempt("understand", place=place, answer=card.answer), "understood"),
                 ]:
-                    event.update(book="genesis", chapter=1, verse=verse, version=version)
                     response = self.client.post("/v1/mastery", json=event, headers=headers)
                     self.assertEqual(response.status_code, 200, response.text)
                     self.assertEqual(response.json()["item"]["stage"], stage)
         saved = self.client.get("/v1/mastery", headers=headers).json()["items"]
-        self.assertEqual(len(saved), 6)
-        self.assertTrue(all(item["stage"] == "understood" for item in saved))
+        self.assertCountEqual([(v["verse"], v["version"], v["stage"]) for v in saved], expected)
+
+    def test_luminaries_memory_review_requires_the_studied_edition(self):
+        start = datetime(2026, 1, 2, tzinfo=UTC)
+        due = start + timedelta(days=1)
+        user = uuid4().hex
+        for verse in (14, 15, 16):
+            for version, other in (("web", "kjv"), ("kjv", "web")):
+                with self.subTest(verse=verse, version=version):
+                    place = {"book": "genesis", "chapter": 1, "verse": verse, "version": version}
+                    card = passages()["genesis", 1, verse, version]
+                    other_text = passages()["genesis", 1, verse, other].text
+                    listen = ListenEvent(**attempt("listen", place=place, coverage=1))
+                    answer = AnswerEvent(**attempt("understand", place=place, answer=card.answer))
+                    voice = PronounceEvent(**attempt("pronounce", place=place, score=92))
+                    practice(user, listen, now=start)
+                    practice(user, answer, now=start)
+                    self.assertEqual(practice(user, voice, now=start).item.next_review, due)
+                    wrong = AnswerEvent(**attempt("recall", place=place, answer=other_text))
+                    self.assertFalse(practice(user, wrong, now=due).correct)
+                    correct = AnswerEvent(**attempt("recall", place=place, answer=card.text))
+                    result = practice(user, correct, now=due)
+                    self.assertEqual(result.item.stage, "memorized")
+                    self.assertEqual(result.item.next_review, due + timedelta(days=3))
 
     def test_auth_evidence_and_prerequisites(self):
         url = "/v1/mastery"
