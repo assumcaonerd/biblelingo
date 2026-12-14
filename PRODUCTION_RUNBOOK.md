@@ -1,6 +1,11 @@
 # BibleLingo em produção
 
-## Santuário no Railway
+## Jornada e Santuário no Railway
+
+A entrada de visitantes leva a [/jogar](https://biblelingo-production.up.railway.app/jogar). O aplicativo serve o mapa, os áudios e as ilustrações no mesmo domínio. O GET e o POST autenticados de `/api/v1/journey` leem e combinam o progresso pessoal. A inicialização cria a tabela adicional `game_journey` quando necessário. Nenhuma migração dos dados de estudo é necessária.
+
+Para conferir a publicação, jogue uma fase como visitante, abra o baú e recarregue a página. Confira se o mapa libera a fase seguinte. Em **Corrida**, teste uma tradução e a pausa. Em **Coleção**, abra uma carta e siga para o respectivo versículo no Santuário.
+
 
 A aplicação pública fica em [biblelingo-production.up.railway.app/santuario](https://biblelingo-production.up.railway.app/santuario). O serviço BibleLingo acompanha `production/santuario` no GitHub. A branch `prototype/santuario` preserva a primeira versão da leitura. Mudanças em `main` são independentes.
 

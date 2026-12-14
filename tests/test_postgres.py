@@ -86,6 +86,27 @@ class PostgresTests(unittest.TestCase):
                     conn.execute("SELECT to_regclass(?) AS t", (table,)).fetchone()["t"]
                 )
 
+    def test_concurrent_first_sync_preserves_each_device_record(self):
+        register = self.client.post(
+            "/v1/auth/register",
+            json={"email": "journey@example.com", "password": "secret123"},
+        )
+        headers = {"Authorization": f"Bearer {register.json()['access_token']}"}
+
+        def sync(index):
+            stars = [1] * 4 + [0] * 12
+            stars[index] = 3
+            data = {"stars": stars, "days": [f"2024-01-0{index + 1}"], "best": index}
+            response = self.client.post("/v1/journey", json=data, headers=headers)
+            self.assertEqual(response.status_code, 200, response.text)
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(sync, range(4)))
+        merged = self.client.get("/v1/journey", headers=headers).json()
+        self.assertEqual(merged["stars"], [3] * 4 + [0] * 12)
+        self.assertEqual(merged["days"], [f"2024-01-0{i}" for i in range(1, 5)])
+        self.assertEqual(merged["best"], 3)
+
     def test_auth_and_concurrent_reviews_remain_isolated(self):
         user = {"email": "study@example.com", "password": "secret123"}
         client = self.client

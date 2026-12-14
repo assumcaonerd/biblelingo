@@ -6,6 +6,7 @@ import { Dashboard } from "./pages/Dashboard";
 import { Reader } from "./pages/Reader";
 import { Review } from "./pages/Review";
 
+const Journey = lazy(() => import("./game/Journey"));
 const Sanctuary = lazy(() => import("./sanctuary/Sanctuary"));
 
 function Protected({ children }: { children: React.ReactNode }) {
@@ -50,6 +51,7 @@ function Shell() {
           ) : (
             <NavLink to="/auth">Entrar</NavLink>
           )}
+          <NavLink to="/jogar">Jogar</NavLink>
           <NavLink to="/santuario">Santuário</NavLink>
         </div>
       </nav>
@@ -64,7 +66,7 @@ function Shell() {
         <Route path="/auth" element={<AuthPage />} />
         <Route
           path="/"
-          element={token ? <Dashboard /> : <Navigate to="/santuario" replace />}
+          element={token ? <Dashboard /> : <Navigate to="/jogar" replace />}
         />
         <Route
           path="/read"
@@ -100,6 +102,11 @@ export default function App() {
             </Suspense>
           }
         />
+        <Route path="/jogar" element={
+          <Suspense fallback={<p className="app-shell">Abrindo o mapa…</p>}>
+            <Journey />
+          </Suspense>
+        } />
         <Route path="*" element={<Shell />} />
       </Routes>
     </AuthProvider>

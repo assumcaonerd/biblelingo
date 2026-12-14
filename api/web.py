@@ -28,6 +28,7 @@ def build_app(directory: Path) -> FastAPI:
     @app.get("/")
     @app.get("/auth")
     @app.get("/santuario")
+    @app.get("/jogar")
     @app.get("/read")
     @app.get("/review")
     def index():

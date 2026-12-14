@@ -1,0 +1,574 @@
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  CircleHelp,
+  LockKeyhole,
+  Play,
+  Settings,
+  Volume2,
+  VolumeX,
+  X,
+  Zap,
+} from "lucide-react";
+import { useAuth } from "../auth";
+import { missions } from "./missions";
+import {
+  count,
+  dateKey,
+  linkTo,
+  merge,
+  passage,
+  readSave,
+  region,
+  reward,
+  story,
+  streak,
+  total,
+  useSave,
+  worlds,
+  xp,
+} from "./progress";
+import { chime } from "./sound";
+import Quest from "./Quest";
+import Race from "./Race";
+import "./journey.css";
+
+type Page =
+  "map" | "album" | "worlds" | "race" | "chest" | "settings" | "stats" | "quest" | "locked" | "card";
+const asset = (name: string) => "/game/" + name + ".webp";
+const stops = [
+  [48, 79],
+  [30.5, 65],
+  [44, 55],
+  [61, 45],
+  [41.5, 31],
+  [57.5, 21],
+];
+const curves = [
+  "M48 79 C38 74 31 74 30.5 65",
+  "M30.5 65 Q30 59 44 55",
+  "M44 55 Q61 51 61 45",
+  "M61 45 C61 38 41.5 37 41.5 31",
+  "M41.5 31 C41.5 26 59 26 57.5 21",
+];
+const variants = [
+  { name: "Lumi", cost: 0, filter: "none" },
+  { name: "Lumi do pôr do sol", cost: 3, filter: "sepia(.38) saturate(1.6) hue-rotate(-16deg)" },
+  { name: "Lumi das estrelas", cost: 12, filter: "drop-shadow(0 0 7px #cbd1ff) hue-rotate(35deg)" },
+  { name: "Lumi de ouro", cost: 32, filter: "drop-shadow(0 0 10px #ffe167) sepia(.8) saturate(2)" },
+];
+function sheet(title: string, content: ReactNode, onClose: () => void) {
+  return (
+    <Window title={title} onClose={onClose}>
+      {content}
+    </Window>
+  );
+}
+function Window({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) {
+  const box = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = box.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  return (
+    <dialog
+      className="j-window"
+      aria-label={title}
+      ref={box}
+      onCancel={onClose}
+      onClick={(e) => {
+        if (e.target === box.current) onClose();
+      }}
+    >
+      <div className="j-pane">
+        <header>
+          <h2>{title}</h2>
+          <button className="j-close" aria-label="Fechar" onClick={onClose}>
+            <X />
+          </button>
+        </header>
+        {children}
+      </div>
+    </dialog>
+  );
+}
+function pref(key: string) {
+  try {
+    return localStorage.getItem("biblelingo.game." + key);
+  } catch {
+    return null;
+  }
+}
+function store(key: string, value: string) {
+  try {
+    localStorage.setItem("biblelingo.game." + key, value);
+  } catch {
+    /* In-memory state still works. */
+  }
+}
+export default function Journey() {
+  const { user, ready } = useAuth();
+  return ready ? <Game key={user?.id || "guest"} /> : <p className="app-shell">Carregando sua jornada…</p>;
+}
+function Game() {
+  const { user, token } = useAuth();
+  const { save, update, sync, retry } = useSave(token, user?.id);
+  const [sound, setSound] = useState(() => pref("audio") !== "off");
+  const [query, changeQuery] = useSearchParams();
+  const [page, setPage] = useState<Page>(query.get("modo") === "corrida" ? "race" : "map");
+  const [selected, select] = useState<number | null>(null);
+  const [inspect, look] = useState(0);
+  const [skin, setSkin] = useState(() => Number(pref("lumi")) || 0);
+
+  const [guest] = useState(() => (user ? readSave() : null));
+  const done = count(save);
+  const next = Math.min(done, 15);
+  const current = selected ?? next;
+  const world = region(current);
+  const w = worlds[world];
+  const stars = total(save);
+  const outfit = variants[skin] && variants[skin].cost <= stars ? skin : 0;
+  const bg = asset(w.image);
+  const started = save.days.includes(dateKey());
+  const open = (name: Page) => {
+    if (sound) chime("tap");
+    setPage(name);
+  };
+  const close = () => {
+    if (query.has("modo")) changeQuery({}, { replace: true });
+    setPage("map");
+  };
+  const start = (i: number) => {
+    if (i > done) {
+      look(i);
+      open("locked");
+      return;
+    }
+    select(i);
+    open("quest");
+  };
+  const toggle = () => {
+    store("audio", sound ? "off" : "on");
+    if (!sound) chime("link");
+    setSound(!sound);
+  };
+  const here = missions[current];
+  const allPairs = missions.slice(0, Math.max(3, done)).flatMap((m) => m.pairs);
+  const atEnd = w.first + w.size - 1;
+  const exhibit = missions[inspect];
+  const avatar = variants[outfit].filter;
+  const nextReward = variants.find((v) => v.cost > stars);
+  const unequipped = variants.some((v, i) => i > outfit && stars >= v.cost);
+  const mapView = page !== "race" && page !== "quest";
+  return (
+    <div
+      className="bl-game"
+      style={{ "--lumi-effect": avatar, "--biome": "url(" + bg + ")" } as CSSProperties}
+    >
+      {mapView && (
+        <>
+          <header className="j-hud">
+            <button
+              className="j-logo"
+              aria-label="BibleLingo, voltar à fase atual"
+              onClick={() => select(null)}
+            >
+              <img src={asset("book")} alt="" />
+              <span>
+                Bible<b>Lingo</b>
+              </span>
+            </button>
+            <nav aria-label="Jogo">
+              <button aria-current="page" onClick={() => open("worlds")}>
+                <img src={asset("map")} alt="" />
+                Jornada
+              </button>
+              <button onClick={() => open("race")}>
+                <img src={asset("trophy")} alt="" />
+                Corrida
+              </button>
+              <button onClick={() => open("album")}>
+                <img src={asset("chest")} alt="" />
+                Coleção
+              </button>
+              <Link to={linkTo(current)}>
+                <img src={asset("book")} alt="" />
+                Santuário
+              </Link>
+            </nav>
+            <div className="j-utils">
+              <button
+                className="j-meter"
+                aria-label={"Sequência de " + streak(save.days) + " dias"}
+                onClick={() => open("stats")}
+              >
+                <img src={asset("fire")} alt="" />
+                {streak(save.days)}
+              </button>
+              <button className="j-meter" aria-label={xp(save) + " XP de jogo"} onClick={() => open("stats")}>
+                <Zap size={24} fill="currentColor" />
+                {xp(save)} XP
+              </button>
+              <button className="j-cog" aria-label="Opções do jogo" onClick={() => open("settings")}>
+                <Settings />
+              </button>
+            </div>
+          </header>
+          <main className="j-map" aria-label={"Mundo " + (world + 1) + " · " + w.name}>
+            <div className="j-scenery" key={world}>
+              <div className="j-art" />
+              <svg aria-hidden="true" className="j-path" preserveAspectRatio="none" viewBox="0 0 100 100">
+                {curves.map((d, i) => (
+                  <path
+                    key={d}
+                    d={d}
+                    className={w.first + (w.size === 5 && i >= 2 ? i - 1 : i) < done ? "lit" : ""}
+                  />
+                ))}
+              </svg>
+              {Array.from({ length: 24 }, (_, n) => (
+                <i
+                  key={n}
+                  aria-hidden="true"
+                  className="j-mote"
+                  style={{
+                    left: ((n * 37) % 99) + "%",
+                    top: 15 + ((n * 29) % 78) + "%",
+                    animationDelay: -(n % 12) * 0.43 + "s",
+                  }}
+                />
+              ))}
+              {missions.slice(w.first, w.first + w.size).map((m, idx) => {
+                const i = idx + w.first;
+                const [x, y] = stops[w.size === 5 && idx >= 2 ? idx + 1 : idx];
+                const active = i === current;
+                const locked = i > done;
+                return (
+                  <button
+                    className={"j-node " + (active ? "selected" : locked ? "locked" : "passed")}
+                    style={{ left: x + "%", top: y + "%" }}
+                    key={i}
+                    onClick={() => start(i)}
+                    aria-label={
+                      "Fase " +
+                      (i + 1) +
+                      ", " +
+                      m.title +
+                      (locked
+                        ? ", bloqueada"
+                        : save.stars[i]
+                          ? ", " + save.stars[i] + " estrelas"
+                          : ", jogar")
+                    }
+                  >
+                    {active && (
+                      <img
+                        src={asset("lumi")}
+                        alt=""
+                        className={
+                          "j-lamb" +
+                          (idx === 1 || (idx === 4 && w.size === 6) ? " reverse" : "") +
+                          (i === atEnd ? " summit" : "")
+                        }
+                      />
+                    )}
+                    <span className="j-platform">
+                      {active ? <Play fill="currentColor" /> : locked ? <LockKeyhole /> : <Check />}
+                    </span>
+                    {!active && <b className="j-num">{i + 1}</b>}
+                    {save.stars[i] > 0 && (
+                      <span className="j-stars">
+                        {[1, 2, 3].map((n) => (
+                          <img
+                            key={n}
+                            src={asset("star")}
+                            className={save.stars[i] < n ? "off" : ""}
+                            alt=""
+                          />
+                        ))}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+            <button className="j-world" aria-label="Escolher mundo" onClick={() => open("worlds")}>
+              <div>
+                <small>
+                  Mundo {world + 1} · {w.chapter}
+                </small>
+                <h1>{w.name}</h1>
+                <div className="j-pips">
+                  {save.stars.slice(w.first, atEnd + 1).map((v, i) => (
+                    <span key={i} className={v ? "full" : ""} />
+                  ))}
+                </div>
+              </div>
+              <ChevronDown />
+            </button>
+            <button
+              className="j-bonus"
+              onClick={() => open("chest")}
+              aria-label={"Tesouros de Lumi, " + stars + " estrelas"}
+            >
+              <img src={asset("chest")} alt="" className={unequipped ? "shake" : ""} />
+              <b>
+                <img src={asset("star")} alt="" />
+                {stars}
+                {nextReward ? " / " + nextReward.cost : ""}
+              </b>
+            </button>
+            <div className="j-start">
+              <img src={story(current)} alt="" />
+              <div>
+                <small>
+                  Fase {current + 1} · {passage(current)}
+                </small>
+                <h2>{here.title}</h2>
+              </div>
+              <button className="j-gold" onClick={() => start(current)}>
+                <Play fill="currentColor" />
+                {save.stars[current] ? "Rejogar" : "Jogar"}
+              </button>
+            </div>
+          </main>
+        </>
+      )}
+      {page === "race" && (
+        <div className="j-arcade">
+          <Race
+            best={save.best}
+            onExit={close}
+            sound={sound}
+            pairs={allPairs}
+            onFinish={(score) => update((old) => reward(old, -1, 0, score))}
+          />
+        </div>
+      )}
+      {page === "quest" && (
+        <Quest
+          key={current}
+          level={current}
+          sound={sound}
+          toggle={toggle}
+          save={save}
+          onAward={(value) => {
+            update((old) => reward(old, current, value));
+          }}
+          onRace={() => {
+            select(null);
+            open("race");
+          }}
+          onNext={() => {
+            if (current < 15) start(current + 1);
+            else open("album");
+          }}
+          onExit={() => {
+            select(null);
+            close();
+          }}
+        />
+      )}
+      {page === "worlds" &&
+        sheet(
+          "Sua jornada",
+          <div className="j-areas">
+            {worlds.map((area, n) => (
+              <button
+                key={n}
+                onClick={() => {
+                  if (done < area.first) {
+                    look(area.first);
+                    open("locked");
+                    return;
+                  }
+                  select(Math.min(done, area.first + area.size - 1));
+                  close();
+                }}
+              >
+                <img alt="" src={asset(area.image)} />
+                <div>
+                  <small>
+                    Mundo {n + 1} · {area.chapter}
+                  </small>
+                  <strong>{area.name}</strong>
+                  {area.first > done
+                    ? "Conclua a fase " + area.first
+                    : save.stars.slice(area.first, area.first + area.size).filter(Boolean).length +
+                      " / " +
+                      area.size +
+                      " fases"}
+                </div>
+                {done < area.first ? <LockKeyhole /> : <ChevronRight />}
+              </button>
+            ))}
+          </div>,
+          close,
+        )}
+      {page === "locked" &&
+        sheet(
+          "Caminho fechado",
+          <>
+            <img className="j-thinking" alt="" src={asset("pensar")} />
+            <h3>
+              Fase {inspect + 1} · {exhibit.title}
+            </h3>
+            <p>Complete a fase {inspect} para liberar esta parte do caminho.</p>
+            <button className="j-gold" onClick={() => start(next)}>
+              Jogar fase {next + 1}
+            </button>
+          </>,
+          close,
+        )}
+      {page === "settings" &&
+        sheet(
+          "Opções do jogo",
+          <>
+            <button className="j-row" onClick={toggle}>
+              {sound ? <Volume2 /> : <VolumeX />} Som do jogo <b>{sound ? "Ligado" : "Desligado"}</b>
+            </button>
+            <button className="j-row" onClick={() => open("stats")}>
+              <CircleHelp /> Como jogar e pontuar <ChevronRight />
+            </button>
+            <p>
+              {user?.email}
+              <br />
+              {sync}
+            </p>
+            {token && (
+              <button className="j-text" onClick={retry}>
+                Sincronizar agora
+              </button>
+            )}
+            {guest && JSON.stringify(merge(save, guest)) !== JSON.stringify(save) && (
+              <button className="j-row" onClick={() => update((old) => merge(old, guest))}>
+                Trazer conquistas de visitante deste aparelho
+              </button>
+            )}
+            <Link className="j-gold" to={user ? "/" : "/auth?de=jogo"}>
+              {user ? "Minha conta" : "Entrar ou criar conta"}
+            </Link>
+          </>,
+          close,
+        )}
+      {page === "stats" &&
+        sheet(
+          "Seu progresso",
+          <>
+            <div className="j-numbers">
+              {[
+                [stars, "Estrelas"],
+                [xp(save), "XP de jogo"],
+                [streak(save.days), "Dias seguidos"],
+              ].map(([v, t]) => (
+                <div key={t}>
+                  <strong>{v}</strong>
+                  {t}
+                </div>
+              ))}
+            </div>
+            <h3>{started ? "Meta de hoje cumprida!" : "Meta de hoje"}</h3>
+            <p>Conclua uma fase ou uma corrida cronometrada por dia para manter sua sequência.</p>
+            <p>
+              Ganhe 20 XP por fase e 10 por estrela. Uma fase completa vale uma estrela. Até dois erros rendem
+              duas e uma rodada perfeita rende três. Seu melhor resultado fica salvo.
+            </p>
+            <p>Recorde na corrida · {save.best} pontos</p>
+            <button className="j-gold" onClick={() => start(next)}>
+              Jogar fase {next + 1}
+            </button>
+          </>,
+          close,
+        )}
+      {page === "chest" &&
+        sheet(
+          "Tesouros de Lumi",
+          <>
+            <p>{stars} estrelas · Conquiste estrelas nas fases para mudar a aparência de Lumi.</p>
+            <div className="j-skins">
+              {variants.map((v, i) => (
+                <button
+                  key={i}
+                  aria-pressed={outfit === i}
+                  disabled={stars < v.cost}
+                  onClick={() => {
+                    setSkin(i);
+                    store("lumi", String(i));
+                    if (sound) chime("win");
+                  }}
+                >
+                  <img src={asset("lumi")} alt="" style={{ filter: v.filter }} />
+                  {v.name}
+                  <b>
+                    {stars < v.cost ? (
+                      <>
+                        <LockKeyhole size={13} />
+                        {v.cost} estrelas
+                      </>
+                    ) : outfit === i ? (
+                      "Em uso"
+                    ) : (
+                      "Usar"
+                    )}
+                  </b>
+                </button>
+              ))}
+            </div>
+          </>,
+          close,
+        )}
+      {page === "album" &&
+        sheet(
+          "Coleção de passagens",
+          <>
+            <p>
+              {done} de 16 cartas ·{" "}
+              {done < 16 ? "Conclua cada fase para revelar sua cena." : "Você completou os três mundos!"}
+            </p>
+            <div className="j-album">
+              {missions.map((m, i) => (
+                <button
+                  key={i}
+                  disabled={!save.stars[i]}
+                  aria-label={"Carta " + (i + 1) + ", " + m.title}
+                  onClick={() => {
+                    look(i);
+                    open("card");
+                  }}
+                >
+                  {save.stars[i] ? <img src={story(i)} alt="" /> : <LockKeyhole size={20} />}
+                  <b>{i + 1}</b>
+                </button>
+              ))}
+            </div>
+            {done === 0 && (
+              <button className="j-gold" onClick={() => start(0)}>
+                Ganhar a primeira carta
+              </button>
+            )}
+          </>,
+          close,
+        )}
+      {page === "card" &&
+        sheet(
+          exhibit.title,
+          <>
+            <img className="j-collect" src={story(inspect)} alt={exhibit.title} />
+            <h3 lang="en">{exhibit.phrase}</h3>
+            <p>{exhibit.translation}</p>
+            <Link to={linkTo(inspect)} className="j-gold">
+              Ouvir {passage(inspect)}
+            </Link>
+            <button className="j-text" onClick={() => start(inspect)}>
+              Jogar de novo
+            </button>
+          </>,
+          () => open("album"),
+        )}
+    </div>
+  );
+}

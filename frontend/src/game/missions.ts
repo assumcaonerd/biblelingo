@@ -1,0 +1,258 @@
+export type Pair = { en: string; pt: string };
+
+export type Mission = {
+  title: string;
+  goal: string;
+  pairs: Pair[];
+  phrase: string;
+  translation: string;
+  tip: string;
+  decoys: string[];
+  book: "psalms" | "genesis";
+  verse: number;
+};
+
+// The first pair is the target word. Phrases are continuous WEB excerpts.
+// Lumi's goals belong to the game and are never presented as Scripture.
+export const missions: Mission[] = [
+  {
+    book: "psalms",
+    verse: 1,
+    title: "O bom pastor",
+    goal: "Ajude Lumi a encontrar o pastor.",
+    pairs: [
+      { en: "shepherd", pt: "pastor" },
+      { en: "my", pt: "meu" },
+      { en: "nothing", pt: "nada" },
+    ],
+    phrase: "Yahweh is my shepherd",
+    translation: "O Senhor é meu pastor",
+    tip: "“Yahweh” é o nome divino. Para dizer “meu pastor”, ponha “my” antes de “shepherd”.",
+    decoys: ["his", "sheep"],
+  },
+  {
+    book: "psalms",
+    verse: 2,
+    title: "Pastos verdes",
+    goal: "Leve Lumi até a relva fresca.",
+    pairs: [
+      { en: "pastures", pt: "pastos" },
+      { en: "green", pt: "verdejantes" },
+      { en: "leads", pt: "conduz" },
+    ],
+    phrase: "in green pastures",
+    translation: "em pastos verdejantes",
+    tip: "Em inglês a cor vem primeiro. Só “pastures” ganha o “s” do plural.",
+    decoys: ["waters", "still"],
+  },
+  {
+    book: "psalms",
+    verse: 3,
+    title: "Fôlego novo",
+    goal: "Guie Lumi pelos caminhos de justiça.",
+    pairs: [
+      { en: "soul", pt: "alma" },
+      { en: "restores", pt: "restaura" },
+      { en: "paths", pt: "caminhos" },
+    ],
+    phrase: "He restores my soul",
+    translation: "Ele restaura a minha alma",
+    tip: "Com “he”, o verbo “restore” ganha um “s”. Compare “I restore” e “he restores”.",
+    decoys: ["restore", "our"],
+  },
+  {
+    book: "psalms",
+    verse: 4,
+    title: "Vale das sombras",
+    goal: "Atravesse o vale com Lumi.",
+    pairs: [
+      { en: "valley", pt: "vale" },
+      { en: "walk", pt: "caminhar" },
+      { en: "shadow", pt: "sombra" },
+    ],
+    phrase: "I walk through the valley",
+    translation: "Atravesso o vale a pé",
+    tip: "“Walk” é caminhar. Com “through”, você entra por um lado e sai pelo outro.",
+    decoys: ["around", "walks"],
+  },
+  {
+    book: "psalms",
+    verse: 5,
+    title: "A mesa posta",
+    goal: "Ajude Lumi a achar a mesa do banquete.",
+    pairs: [
+      { en: "table", pt: "mesa" },
+      { en: "before", pt: "diante de" },
+      { en: "cup", pt: "cálice" },
+    ],
+    phrase: "You prepare a table before me",
+    translation: "Tu preparas uma mesa diante de mim",
+    tip: "“Before” também indica lugar. A mesa está “before me”, bem à minha frente.",
+    decoys: ["after", "my"],
+  },
+  {
+    book: "psalms",
+    verse: 6,
+    title: "O caminho de casa",
+    goal: "Acompanhe Lumi até a casa do Senhor.",
+    pairs: [
+      { en: "goodness", pt: "bondade" },
+      { en: "house", pt: "casa" },
+      { en: "forever", pt: "para sempre" },
+    ],
+    phrase: "Surely goodness and loving kindness",
+    translation: "Certamente a bondade e o amor fiel",
+    tip: "“Good” é “bom”. O final “-ness” transforma a qualidade em um nome, “goodness”, bondade.",
+    decoys: ["good", "or"],
+  },
+  {
+    book: "genesis",
+    verse: 1,
+    title: "No princípio",
+    goal: "Volte com Lumi ao início da criação.",
+    pairs: [
+      { en: "beginning", pt: "princípio" },
+      { en: "created", pt: "criou" },
+      { en: "heavens", pt: "céus" },
+    ],
+    phrase: "In the beginning",
+    translation: "No princípio",
+    tip: "O “no” de “no princípio” usa duas palavras em inglês. Comece com “In the”.",
+    decoys: ["end", "a"],
+  },
+  {
+    book: "genesis",
+    verse: 2,
+    title: "Sobre o abismo",
+    goal: "Mostre a Lumi como era a terra.",
+    pairs: [
+      { en: "formless", pt: "sem forma" },
+      { en: "empty", pt: "vazia" },
+      { en: "deep", pt: "abismo" },
+    ],
+    phrase: "The earth was formless and empty",
+    translation: "A terra era sem forma e vazia",
+    tip: "O final “-less” indica a falta de algo. “Form” é forma, “formless” é sem forma.",
+    decoys: ["were", "full"],
+  },
+  {
+    book: "genesis",
+    verse: 3,
+    title: "Haja luz",
+    goal: "Ajude Lumi a descobrir a primeira luz.",
+    pairs: [
+      { en: "light", pt: "luz" },
+      { en: "said", pt: "disse" },
+      { en: "God", pt: "Deus" },
+    ],
+    phrase: "Let there be light",
+    translation: "Haja luz",
+    tip: "Junte “Let there be” para dizer “Haja”. Aqui “there” faz parte da expressão.",
+    decoys: ["was", "darkness"],
+  },
+  {
+    book: "genesis",
+    verse: 4,
+    title: "Luz e escuridão",
+    goal: "Mostre a Lumi onde a luz termina.",
+    pairs: [
+      { en: "divided", pt: "separou" },
+      { en: "saw", pt: "viu" },
+      { en: "darkness", pt: "escuridão" },
+    ],
+    phrase: "God divided the light",
+    translation: "Deus separou a luz",
+    tip: "“Divide” vira “divided” no passado. Depois do som de “d”, o “-ed” forma outra sílaba.",
+    decoys: ["divide", "night"],
+  },
+  {
+    book: "genesis",
+    verse: 5,
+    title: "O primeiro dia",
+    goal: "Veja a primeira manhã com Lumi.",
+    pairs: [
+      { en: "day", pt: "dia" },
+      { en: "first", pt: "primeiro" },
+      { en: "night", pt: "noite" },
+    ],
+    phrase: "the first day",
+    translation: "o primeiro dia",
+    tip: "“One day” é um dia. Para indicar a posição na sequência, use “the first day”.",
+    decoys: ["one", "night"],
+  },
+  {
+    book: "genesis",
+    verse: 6,
+    title: "Entre as águas",
+    goal: "Encontre com Lumi o espaço entre as águas.",
+    pairs: [
+      { en: "expanse", pt: "extensão" },
+      { en: "middle", pt: "meio" },
+      { en: "waters", pt: "águas" },
+    ],
+    phrase: "Let there be an expanse",
+    translation: "Haja uma extensão",
+    tip: "Lembra de “Let there be light”? Agora use “an” antes do som de vogal de “expanse”.",
+    decoys: ["a", "were"],
+  },
+  {
+    book: "genesis",
+    verse: 7,
+    title: "Acima e abaixo",
+    goal: "Ajude Lumi a localizar as águas de cima.",
+    pairs: [
+      { en: "made", pt: "fez" },
+      { en: "under", pt: "debaixo de" },
+      { en: "above", pt: "acima de" },
+    ],
+    phrase: "God made the expanse",
+    translation: "Deus fez a extensão",
+    tip: "“Make” tem passado irregular. Para contar o que Deus fez, troque “make” por “made”.",
+    decoys: ["makes", "waters"],
+  },
+  {
+    book: "genesis",
+    verse: 8,
+    title: "O segundo amanhecer",
+    goal: "Conte com Lumi os dias da criação.",
+    pairs: [
+      { en: "second", pt: "segundo" },
+      { en: "sky", pt: "céu" },
+      { en: "morning", pt: "manhã" },
+    ],
+    phrase: "a second day",
+    translation: "um segundo dia",
+    tip: "“Two” conta quantos dias são. “Second” indica qual é o dia na sequência.",
+    decoys: ["two", "days"],
+  },
+  {
+    book: "genesis",
+    verse: 9,
+    title: "Terra à vista",
+    goal: "Encontre terra seca para Lumi pisar.",
+    pairs: [
+      { en: "land", pt: "terra" },
+      { en: "dry", pt: "seca" },
+      { en: "appear", pt: "apareça" },
+    ],
+    phrase: "let the dry land appear",
+    translation: "que apareça a terra seca",
+    tip: "Depois de “let”, diga o que vai aparecer, “the dry land”. O verbo “appear” vem no fim.",
+    decoys: ["appears", "wet"],
+  },
+  {
+    book: "genesis",
+    verse: 10,
+    title: "À beira dos mares",
+    goal: "Leve Lumi à margem dos mares reunidos.",
+    pairs: [
+      { en: "good", pt: "bom" },
+      { en: "seas", pt: "mares" },
+      { en: "called", pt: "chamou" },
+    ],
+    phrase: "God saw that it was good",
+    translation: "Deus viu que isso era bom",
+    tip: "“It” retoma o que Deus criou. “It was good” vale tanto para “era bom” quanto para “era boa”.",
+    decoys: ["see", "were"],
+  },
+];

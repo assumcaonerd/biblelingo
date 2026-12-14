@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Gamepad2,
   Hand,
   Languages,
   LibraryBig,
@@ -162,6 +163,7 @@ function Reader({ library }: { library: Library }) {
         <header>
           <Brand />
           <nav className="flex items-center" aria-label="Santuário">
+            <Link className="play-game" to="/jogar"><Gamepad2 />Jogar</Link>
             <button aria-label="Biblioteca" onClick={() => show("library")}>
               <LibraryBig />
               <span>Biblioteca</span>

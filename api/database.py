@@ -33,6 +33,11 @@ CREATE TABLE IF NOT EXISTS progress (
     last_activity_date TEXT
 );
 
+CREATE TABLE IF NOT EXISTS game_journey (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    snapshot_json TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS vocabulary (
     user_id TEXT NOT NULL,
     word TEXT NOT NULL,

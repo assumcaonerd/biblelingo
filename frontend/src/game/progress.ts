@@ -1,0 +1,133 @@
+import { useEffect, useState } from "react";
+import { missions } from "./missions";
+
+export type Save = { stars: number[]; best: number; days: string[] };
+export const empty = (): Save => ({ stars: missions.map(() => 0), best: 0, days: [] });
+export const worlds = [
+  { name: "Vale do Pastor", image: "vale", chapter: "Salmos 23", first: 0, size: 6 },
+  { name: "A primeira luz", image: "luz", chapter: "Gênesis 1", first: 6, size: 5 },
+  { name: "Terra e mar", image: "mar", chapter: "Gênesis 1", first: 11, size: 5 },
+];
+export const region = (n: number) => (n >= 11 ? 2 : n >= 6 ? 1 : 0);
+export const passage = (n: number) => worlds[region(n)].chapter + ":" + missions[n].verse;
+export const linkTo = (n: number) => "/santuario?livro=" + missions[n].book + "&verso=" + missions[n].verse;
+export const story = (n: number) => "/game/story-" + n + ".webp";
+export const count = (save: Save) => save.stars.filter(Boolean).length;
+export const total = (save: Save) => save.stars.reduce((sum, x) => sum + x, 0);
+export const xp = (save: Save) => count(save) * 20 + total(save) * 10;
+export const ranking = (mistakes: number) => (mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1);
+export const dateKey = (now = new Date()) =>
+  [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+export function streak(days: string[], now = new Date()) {
+  const cursor = new Date(now);
+  const played = new Set(days);
+  if (!played.has(dateKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+  let n = 0;
+  while (played.has(dateKey(cursor))) {
+    n++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return n;
+}
+export function merge(a: Save, b: Save): Save {
+  return {
+    stars: a.stars.map((x, i) => Math.max(x, b.stars[i])),
+    days: [...new Set([...a.days, ...b.days])].sort().slice(-365),
+    best: Math.max(a.best, b.best),
+  };
+}
+export function reward(save: Save, level: number, stars: number, best = 0): Save {
+  const bonus = empty();
+  if (level >= 0 && level < missions.length && level <= count(save)) bonus.stars[level] = stars;
+  bonus.best = best;
+  bonus.days = [dateKey()];
+  return merge(save, bonus);
+}
+export const saveKey = (id?: string) => "biblelingo.journey.1." + (id || "guest");
+export function readSave(id?: string): Save {
+  try {
+    const data = JSON.parse(localStorage.getItem(saveKey(id)) ?? "null") as Save;
+    if (
+      !Array.isArray(data.stars) ||
+      data.stars.length !== missions.length ||
+      data.stars.some((s, i) => !Number.isInteger(s) || s < 0 || s > 3 || (s && i && !data.stars[i - 1])) ||
+      !Number.isInteger(data.best) ||
+      data.best < 0 ||
+      data.best > 100000 ||
+      !Array.isArray(data.days) ||
+      data.days.some(
+        (d) =>
+          typeof d !== "string" ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(d) ||
+          !Number.isFinite(Date.parse(d)) ||
+          new Date(d).toISOString().slice(0, 10) !== d ||
+          d > new Date(Date.now() + 86400000).toISOString().slice(0, 10),
+      )
+    )
+      return empty();
+    return merge(empty(), data);
+  } catch {
+    return empty();
+  }
+}
+export function useSave(token: string | null, id?: string) {
+  const [save, update] = useState(() => readSave(id));
+  const [sync, setSync] = useState(token ? "Sincronizando…" : "Visitante · salvo neste navegador");
+  const [round, retry] = useState(0);
+  useEffect(() => {
+    const key = saveKey(id);
+    const onChange = (ev: StorageEvent) => {
+      if (ev.key === key) update((old) => merge(old, readSave(id)));
+    };
+    window.addEventListener("storage", onChange);
+    return () => window.removeEventListener("storage", onChange);
+  }, [id]);
+  const payload = JSON.stringify(save);
+  useEffect(() => {
+    let cached = true;
+    try {
+      localStorage.setItem(saveKey(id), payload);
+    } catch {
+      cached = false;
+      setSync("Sem armazenamento neste navegador");
+    }
+    if (!token) return;
+    let alive = true;
+    const anyProgress = save.days.length || save.best || count(save);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
+    const run = async () => {
+      try {
+        const r = await fetch((import.meta.env.VITE_API_URL ?? "/api") + "/v1/journey", {
+          method: anyProgress ? "POST" : "GET",
+          headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+          body: anyProgress ? payload : undefined,
+          signal: controller.signal,
+        });
+        if (!r.ok) throw Error("sync");
+        const remote = (await r.json()) as Save;
+        if (!alive) return;
+        update((old) => {
+          const combined = merge(old, remote);
+          return JSON.stringify(combined) === JSON.stringify(old) ? old : combined;
+        });
+        setSync("Salvo na sua conta");
+      } catch {
+        if (alive) setSync(cached ? "Salvo aqui · sincronização pendente" : "Não foi possível salvar");
+      } finally {
+        clearTimeout(timeout);
+      }
+    };
+    void run();
+    return () => {
+      alive = false;
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [payload, token, id, round, save]);
+  return { save, update, sync, retry: () => retry((n) => n + 1) };
+}

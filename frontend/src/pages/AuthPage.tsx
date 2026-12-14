@@ -1,9 +1,10 @@
 import { FormEvent, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth";
 import type { NativeLanguage } from "../types/api";
 
 export function AuthPage() {
+  const [params] = useSearchParams();
   const { token, login, register } = useAuth();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
@@ -12,7 +13,7 @@ export function AuthPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  if (token) return <Navigate to="/" replace />;
+  if (token) return <Navigate to={params.get("de") === "jogo" ? "/jogar" : "/"} replace />;
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();

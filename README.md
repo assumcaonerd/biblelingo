@@ -2,7 +2,17 @@
 
 [![CI](https://github.com/assumcaonerd/biblelingo/actions/workflows/ci.yml/badge.svg)](https://github.com/assumcaonerd/biblelingo/actions/workflows/ci.yml)
 
-Aprenda inglês lendo, ouvindo e praticando a **World English Bible (WEB)**. Combina leitura contextual, pronúncia, vocabulário, revisão espaçada e gamificação leve.
+Aprenda inglês em uma aventura por Salmos e Gênesis com a **World English Bible (WEB)**.
+
+[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Pesquisa e decisões de jogo](JORNADA.md)
+
+## Como jogar
+
+Toque em **Jogar** para guiar Lumi por 16 fases em três mundos. Cada fase tem cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Em seis fases, as cartas viram um jogo de memória. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12 e 32 estrelas.
+
+Na **Corrida**, escolha a pista com a tradução certa antes de a placa chegar a Lumi. Use o toque ou as teclas 1, 2 e 3. A tecla P pausa a partida. O treino sem tempo permite experimentar à vontade. Apenas o modo cronometrado registra recordes.
+
+O progresso de visitante fica neste navegador. Depois de entrar em uma conta, use **Opções do jogo → Trazer conquistas de visitante deste aparelho** se quiser levar esses resultados para a conta. A API combina as melhores marcas de cada aparelho. Os pontos de jogo são pessoais, independentes da maestria de leitura e dos pontos de estudo.
 
 Licença: **[MIT](LICENSE)** · Conteúdo bíblico: WEB (domínio público)
 
