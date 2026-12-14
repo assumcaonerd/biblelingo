@@ -321,6 +321,88 @@ const uponTheGround = [
   { ...ground, meaning: "terra", note: "O segundo “earth” do versículo indica o solo. A WEB destaca esse sentido com “ground”.", ipa: "/ɝθ/" },
 ];
 
+// Gênesis 1:26–28. A imagem de Deus, os pronomes e a bênção.
+const lets = grammar("vamos", "“Let’s” junta “let” e “us”. Leia “Let’s make” como “façamos”. O apóstrofo marca a contração.", "/lɛts/");
+const letUs = [
+  grammar("vamos", "Na KJV, “Let us” introduz uma ação que inclui quem fala. Na WEB, as duas palavras formam “Let’s”.", "/lɛt/"),
+  grammar("nós", "Em “Let us make”, o pronome “us” inclui quem fala na ação de fazer. A expressão toda significa “façamos”.", "/ʌs/"),
+];
+const man = word("ser humano", "Aqui “man” se refere à humanidade. No versículo 27, “male” e “female” apresentam o homem e a mulher.", "אָדָם", "adam", "ser humano, humanidade", "/mæn/");
+const inImage = word("à", "Na expressão “in the image of”, o português usa “à imagem de”.", "בְּ", "be", "em", "/ɪn/");
+const our = grammar("nossa", "“Our” indica a quem pertence a imagem. Em português, “nossa” concorda com “imagem”.", "/ˈaʊər/");
+const image = word("imagem", "Acentue a primeira sílaba de “image”. A palavra termina com o som de dj, como em “bridge”.", "צֶלֶם", "tselem", "imagem, representação", "/ˈɪmɪdʒ/");
+const makeMan = [
+  word("fazer", "Junte “make” às palavras que vêm antes. Tanto “let us make” quanto “let’s make” correspondem a “façamos”.", "נַעֲשֶׂה", "na'aseh", "façamos", "/meɪk/"),
+  man, inImage, our, image,
+  word("conforme", "Compare “after our likeness” com “after their kind”. Nos dois trechos, “after” indica correspondência.", "כְּ", "ke", "como, conforme", "/ˈæftɚ/"),
+  { ...our, note: "A repetição de “our” liga “our image” a “our likeness”. Nas duas expressões, o possessivo vem antes do nome." },
+  word("semelhança", "Em “likeness”, “like” expressa semelhança e “-ness” forma um substantivo. A primeira sílaba é a mais forte.", "דְּמוּת", "demut", "semelhança, forma", "/ˈlaɪknəs/"),
+];
+const letThemRule = [letCommand, grammar("eles", "Em “let them have”, “them” indica quem terá domínio. A frase passa de “man”, no singular, para os seres humanos em conjunto.", "/ðɛm/")];
+const overGroup = grammar("sobre", "Em “have dominion over”, a preposição introduz cada grupo mencionado na sequência.", "/ˈoʊvɚ/");
+const haveDominion = [
+  grammar("tenham", "Leia “have dominion” como “ter domínio”. A expressão em inglês corresponde a um verbo em hebraico.", "/hæv/"),
+  word("domínio", "“Dominion” indica autoridade para governar. Marque a segunda sílaba ao dizer “do-MIN-ion”.", "רָדָה", "radah", "governar, exercer domínio", "/dəˈmɪnjən/"),
+  overGroup, { ...the, meaning: "os" },
+  word("peixes", "Aqui “fish” está no plural. Compare “one fish” com “many fish”. A forma é a mesma.", "דָּגָה", "dagah", "conjunto dos peixes", "/fɪʃ/"),
+  of, the, word("mar", "“The fish of the sea” significa “os peixes do mar”. A vogal de “sea” soa como a de “see”.", "יָם", "yam", "mar", "/siː/"),
+];
+const overBirds = [overGroup, { ...theF, meaning: "as" }, birds, of, the, sky];
+const overFowl = [
+  overGroup, { ...theF, meaning: "as" }, fowl, of, { ...theVowel, meaning: "o" },
+  { ...heavens, meaning: "ar", note: "“Fowl of the air” é a expressão da KJV para as aves do céu. A WEB diz “birds of the sky”.", ipa: "/ɛr/" },
+];
+const overAll = [and, overGroup, { ...every, meaning: "toda", note: "“All” vem antes do artigo em “all the earth”. A expressão abrange a terra inteira.", ipa: "/ɔl/" }, ...theEarth];
+const overCreeping = [and, overGroup, every, ...creepingThing, relative];
+const creepsHere = { ...moves, meaning: "rasteja", note: "O verbo “creeps” retoma “creeping thing”. O s aparece porque “every creeping thing” está no singular.", ipa: "/kriːps/" };
+const creepethHere = { ...creepsHere, note: creepeth.note, ipa: creepeth.ipa };
+const onEarth = [{ ...on, note: "“On the earth” indica a superfície onde os seres se movem." }, ...theEarth];
+const uponEarth = [{ ...upon, note: "Em “upon the earth”, a KJV usa “upon” onde a WEB usa “on”." }, ...theEarth];
+
+const inHisImage = [
+  god, created, man, inImage,
+  grammar("sua", "Em “his own image”, “his” remete a Deus. Em português, o possessivo acompanha a palavra “imagem”.", "/hɪz/"),
+  grammar("própria", "“Own” reforça o possessivo “his”. Compare “his image”, sua imagem, com “his own image”, sua própria imagem.", "/oʊn/"),
+  image,
+];
+const inGodsImage = [
+  inImage, { ...gods, note: "“God’s image” equivale a “the image of God”. Aqui o final “’s” indica de quem é a imagem." },
+  { ...image, note: "A segunda ocorrência de “image” esclarece a quem o possessivo “his” se refere. É a imagem de Deus." },
+];
+const imageOfGod = [inImage, theVowel, { ...image, note: "Na KJV, “of God” vem depois de “image”. A WEB coloca “God’s” antes de “image”." }, of, god];
+const creator = { ...he, note: "“He” retoma Deus, o sujeito de “created”. Compare com “him”, que recebe a ação." };
+const creatorAfterVerb = { ...he, note: "A KJV coloca “he” depois de “created”. Na ordem atual da WEB, o sujeito vem primeiro em “he created”." };
+const him = word("o", "“Him” retoma “man”, o ser humano no singular. Em português, “he created him” se torna “ele o criou”.", "אֹתוֹ", "oto", "pronome de objeto direto, masculino singular", "/hɪm/");
+const maleAndFemale = [
+  word("homem", "Aqui “male” designa o homem no par “male and female”. Já “man”, no início do versículo, abrange o ser humano.", "זָכָר", "zakhar", "masculino", "/meɪl/"),
+  and, word("mulher", "A palavra “female” designa a mulher neste trecho. Ouça a primeira sílaba forte de “FE-male”.", "נְקֵבָה", "neqevah", "feminino", "/ˈfiːmeɪl/"),
+];
+const createdThem = word("os", "“Them” retoma o homem e a mulher juntos. Compare o singular “o criou” com o plural “os criou”.", "אֹתָם", "otam", "pronome de objeto direto, plural", "/ðɛm/");
+
+const blessedThem = [
+  god, word("abençoou", "Em “God blessed them”, “blessed” é um verbo no passado. Diga a palavra em uma sílaba, terminando em t.", "בָּרַךְ", "barakh", "abençoar", "/blɛst/"),
+  { ...createdThem, note: "O primeiro “them” indica quem recebeu a bênção. “God blessed them” significa “Deus os abençoou”." },
+];
+const saidToThem = word("lhes", "O segundo “them” indica a quem Deus falou. Em português, “Deus lhes disse” também pode ser dito “Deus disse a eles”.", "לָהֶם", "lahem", "a eles", "/ðɛm/");
+const beFruitful = [
+  grammar("sejam", "“Be” no início da fala introduz a bênção dirigida ao homem e à mulher.", "/biː/"),
+  word("fecundos", "A expressão “Be fruitful” retoma a bênção do quinto dia. Aqui ela é dirigida aos seres humanos.", "פָּרָה", "parah", "dar fruto, ser fecundo", "/ˈfruːtfəl/"),
+];
+const multiplyPeople = { ...multiply, note: "O verbo “multiply” pede que os seres humanos cresçam em número. Marque a primeira sílaba de “MUL-ti-ply”." };
+const fillEarth = word("encham", "Em “fill the earth”, a terra é o que deve ficar cheio. Compare com “fill the waters” no versículo 22.", "מָלֵא", "male", "encher", "/fɪl/");
+const replenish = { ...fillEarth, note: "A KJV emprega “replenish” no sentido antigo de encher. Na WEB, aparece “fill” no mesmo lugar.", ipa: "/rəˈplɛnɪʃ/" };
+const subdueIt = [
+  ...theEarth, and,
+  word("sujeitem", "Em “subdue it”, o verbo tem o sentido de pôr sob domínio. A sílaba forte é a última, “sub-DUE”.", "כָּבַשׁ", "kavash", "sujeitar, submeter", "/səbˈduː/"),
+  grammar("a", "“It” retoma “the earth”. Em português, ao juntar “sujeitem” ao pronome “a”, dizemos “sujeitem-na”.", "/ɪt/"),
+];
+const overLiving = [
+  and, overGroup, every,
+  { ...living, meaning: "vivo", note: "Em “every living thing”, “living” descreve cada ser que tem vida." },
+  word("ser", "A expressão “living thing” significa “ser vivo”. O nome “thing” fica no singular depois de “every”.", "חַיָּה", "chayyah", "ser vivo, animal", "/θɪŋ/"),
+  relative,
+];
+
 export const genesis: ChapterInsights = {
   web: [
     [inTime, the, beginning, god, created, { ...the, meaning: "os" }, heavens, and, ...theEarth],
@@ -354,6 +436,12 @@ export const genesis: ChapterInsights = {
       ...landAnimals, ...theirSpecies, ...fulfilled],
     [god, made, { ...theVowel, meaning: "os" }, ...landAnimals, ...theirSpecies, and, the, livestock, ...theirSpecies,
       and, everything, relative, creeps, ...onTheGround, ...itsSpecies, ...assessCreation],
+    [god, said, lets, ...makeMan, ...letThemRule, ...haveDominion, and, ...overBirds, and, overGroup, the, livestock,
+      ...overAll, ...overCreeping, creepsHere, ...onEarth],
+    [...inHisImage, ...inGodsImage, creator, created, him, ...maleAndFemale, creator, created, createdThem],
+    [...blessedThem, god, said, { ...to, meaning: "a", note: "Depois de “said”, “to” introduz as pessoas que ouvem as palavras de Deus." }, saidToThem,
+      ...beFruitful, multiplyPeople, fillEarth, ...subdueIt, ...haveDominion, ...overBirds, ...overLiving,
+      { ...moves, note: "Depois de “every living thing”, “moves” fica no singular. A KJV traz “moveth”." }, ...onEarth],
   ],
   kjv: [
     [inTime, the, beginning, god, created, the, heaven, and, ...theEarth],
@@ -385,5 +473,12 @@ export const genesis: ChapterInsights = {
       and, ...landBeast, ...hisSpecies, ...fulfilled],
     [and, god, made, the, ...landBeast, ...hisSpecies, and, cattle, ...theirSpecies,
       and, every, thing, relative, creepeth, ...uponTheGround, ...hisSpecies, and, ...assessCreation],
+    [and, god, said, ...letUs, ...makeMan, and, ...letThemRule, ...haveDominion, and, ...overFowl, and, overGroup, the, cattle,
+      ...overAll, ...overCreeping, creepethHere, ...uponEarth],
+    [{ ...so, note: "“So” liga a decisão do versículo 26 à criação do ser humano no versículo 27." }, ...inHisImage, ...imageOfGod,
+      created, creatorAfterVerb, him, ...maleAndFemale, created, creatorAfterVerb, createdThem],
+    [and, ...blessedThem, and, god, said, { ...unto, meaning: "a", note: "A KJV usa “said unto them” para indicar a quem Deus falou. Na WEB, leia “said to them”." }, saidToThem,
+      ...beFruitful, and, multiplyPeople, and, replenish, ...subdueIt, and, ...haveDominion, and, ...overFowl, ...overLiving,
+      { ...moveth, note: "O verbo “moveth” acompanha “every living thing”. Hoje, nessa posição, dizemos “moves”." }, ...uponEarth],
   ],
 };

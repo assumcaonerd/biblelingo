@@ -803,5 +803,131 @@
     "ar": "يزحف",
     "he": "רומש",
     "en": "an older form of creeps"
+  },
+  "make": {
+    "pt": "fazer",
+    "es": "hacer",
+    "ar": "يصنع",
+    "he": "לעשות",
+    "en": "to bring something into being"
+  },
+  "man": {
+    "pt": "ser humano",
+    "es": "ser humano",
+    "ar": "إنسان",
+    "he": "אדם",
+    "en": "a human being, here representing humanity"
+  },
+  "our": {
+    "pt": "nossa",
+    "es": "nuestra",
+    "ar": "لنا",
+    "he": "שלנו",
+    "en": "belonging to the speaker and others"
+  },
+  "image": {
+    "pt": "imagem",
+    "es": "imagen",
+    "ar": "صورة",
+    "he": "צלם",
+    "en": "a representation of someone or something"
+  },
+  "likeness": {
+    "pt": "semelhança",
+    "es": "semejanza",
+    "ar": "شبه",
+    "he": "דמות",
+    "en": "the quality of being similar to someone or something"
+  },
+  "have": {
+    "pt": "tenham",
+    "es": "tengan",
+    "ar": "ليكن لهم",
+    "he": "שיהיה להם",
+    "en": "to hold or possess something"
+  },
+  "dominion": {
+    "pt": "domínio",
+    "es": "dominio",
+    "ar": "سلطان",
+    "he": "שלטון",
+    "en": "authority to rule over something"
+  },
+  "fish": {
+    "pt": "peixes",
+    "es": "peces",
+    "ar": "أسماك",
+    "he": "דגים",
+    "en": "animals with fins and gills that live in water"
+  },
+  "his": {
+    "pt": "sua",
+    "es": "su",
+    "ar": "له",
+    "he": "שלו",
+    "en": "a possessive word referring here to God"
+  },
+  "own": {
+    "pt": "própria",
+    "es": "propia",
+    "ar": "خاصّة",
+    "he": "עצמו",
+    "en": "used to emphasize who something belongs to"
+  },
+  "him": {
+    "pt": "o",
+    "es": "lo",
+    "ar": "إيّاه",
+    "he": "אותו",
+    "en": "a singular object pronoun referring here to the human being"
+  },
+  "male": {
+    "pt": "homem",
+    "es": "varón",
+    "ar": "ذَكَر",
+    "he": "זכר",
+    "en": "a male human being in this passage"
+  },
+  "female": {
+    "pt": "mulher",
+    "es": "mujer",
+    "ar": "أنثى",
+    "he": "נקבה",
+    "en": "a female human being in this passage"
+  },
+  "subdue": {
+    "pt": "sujeitem",
+    "es": "sometan",
+    "ar": "أخضعوا",
+    "he": "כבשו",
+    "en": "to bring something under control"
+  },
+  "us": {
+    "pt": "nós",
+    "es": "nosotros",
+    "ar": "نحن",
+    "he": "אנחנו",
+    "en": "the speaker and others included in a shared action"
+  },
+  "air": {
+    "pt": "ar",
+    "es": "aire",
+    "ar": "هواء",
+    "he": "אוויר",
+    "en": "the space above the earth where birds fly"
+  },
+  "unto": {
+    "pt": "a",
+    "es": "a",
+    "ar": "إلى",
+    "he": "אל",
+    "en": "an older form of to"
+  },
+  "replenish": {
+    "pt": "encham",
+    "es": "llenen",
+    "ar": "املؤوا",
+    "he": "מלאו",
+    "en": "an older use meaning to fill"
   }
 }

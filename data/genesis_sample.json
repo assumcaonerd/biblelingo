@@ -215,5 +215,32 @@
   },
   {
     "type": "paragraph end"
+  },
+  {
+    "type": "paragraph start"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 26,
+    "sectionNumber": 1,
+    "value": "God said, “Let’s make man in our image, after our likeness. Let them have dominion over the fish of the sea, and over the birds of the sky, and over the livestock, and over all the earth, and over every creeping thing that creeps on the earth.”"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 27,
+    "sectionNumber": 1,
+    "value": "God created man in his own image. In God’s image he created him; male and female he created them."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 28,
+    "sectionNumber": 1,
+    "value": "God blessed them. God said to them, “Be fruitful, multiply, fill the earth, and subdue it. Have dominion over the fish of the sea, over the birds of the sky, and over every living thing that moves on the earth.”"
+  },
+  {
+    "type": "paragraph end"
   }
 ]

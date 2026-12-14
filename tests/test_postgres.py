@@ -121,7 +121,7 @@ class PostgresTests(unittest.TestCase):
             self.assertEqual(len(response.json()["stars"]), MISSIONS)
 
         devices = len(JOURNEY_SIZES)
-        with ThreadPoolExecutor(max_workers=6) as pool:
+        with ThreadPoolExecutor(max_workers=devices) as pool:
             list(pool.map(sync, range(devices)))
         merged = self.client.get("/v1/journey", headers=headers).json()
         self.assertEqual(merged["stars"], [3] * devices + [1] * (MISSIONS - devices - 1) + [2])
@@ -156,6 +156,7 @@ class PostgresTests(unittest.TestCase):
             (22, "fourth"),
             (25, "fifth"),
             (29, "creeps"),
+            (31, "subdue"),
         ):
             with self.subTest(width=width):
                 self._check_delayed_sync(width, word)

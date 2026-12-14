@@ -72,6 +72,10 @@ it("mantém o treino de cada mundo nas suas próprias fases", () => {
   expect(savanna).toMatchObject({ first: 29, size: 2, name: "Savana das Pegadas" });
   expect([29, 30].map(passage)).toEqual(["Gênesis 1:24", "Gênesis 1:25"]);
   for (const n of [29, 30]) expect(worlds[region(n)]).toBe(savanna);
+  const mirror = practiceWorld("reflexos");
+  expect(mirror).toMatchObject({ first: 31, size: 3, name: "Vale dos Reflexos" });
+  expect([31, 32, 33].map(passage)).toEqual(["Gênesis 1:26", "Gênesis 1:27", "Gênesis 1:28"]);
+  for (const n of [31, 32, 33]) expect(worlds[region(n)]).toBe(mirror);
   for (const mode of [null, "", "mar", "estrelas", "corrida", "inexistente"]) {
     expect(practiceWorld(mode)).toBeUndefined();
   }
@@ -86,7 +90,7 @@ it("aceita os mesmos tamanhos históricos do manifesto da API, sem aceitar lista
   }
 });
 
-it.each([16, 19, 22, 25, 29])(
+it.each([16, 19, 22, 25, 29, 31])(
   "migra os %i resultados locais sem tocar nos recordes, revisões e dias do visitante",
   (size) => {
     const legacy = {
@@ -116,7 +120,7 @@ it.each([16, 19, 22, 25, 29])(
   },
 );
 
-it.each([16, 19, 22, 25, 29])(
+it.each([16, 19, 22, 25, 29, 31])(
   "sincroniza uma conta de %i fases sem sobrescrever novas estrelas com respostas antigas",
   async (size) => {
     const previous = { ...empty(), stars: Array(size).fill(2) };

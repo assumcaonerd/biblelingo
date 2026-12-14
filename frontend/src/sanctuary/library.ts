@@ -43,6 +43,7 @@ export const themes: Record<Book, ChapterTheme> = {
       "grass", "fruit", "third", "seasons", "give", "greater", "set", "rule", "fourth",
       "fly", { web: "creatures", kjv: "whales" }, "fill", "fifth",
       { web: "produce", kjv: "cattle" }, { web: "creeps", kjv: "creepeth" },
+      "image", "him", { web: "fill", kjv: "replenish" },
     ],
     history:
       "A abertura de Gênesis descreve a criação por meio de separações. Luz e trevas, águas e terra ganham nomes. No antigo Oriente Próximo, a imagem de águas primordiais também aparece em outros relatos da criação.",
@@ -72,6 +73,9 @@ export const themes: Record<Book, ChapterTheme> = {
       "A WEB encerra o dia com “a fifth day” e a KJV, com “the fifth day”. Compare “five days”, cinco dias, com “fifth day”, quinto dia.",
       "Depois de “Let the earth”, a WEB usa “produce” e a KJV, “bring forth”. As duas formas pedem que a terra produza seres vivos. Procure o gado nas duas listas, “livestock” na WEB e “cattle” na KJV.",
       "A KJV separa “every thing” e usa a forma antiga “creepeth”. A WEB junta “everything” e troca a terminação “-eth” por “-s”. Leia “everything that creeps” como “tudo o que rasteja”.",
+      "A WEB contrai “Let us” em “Let’s”. Diga “Let us make” e depois “Let’s make”. As duas formas significam “façamos”. Nas duas edições, “our” acompanha tanto “image” quanto “likeness”.",
+      "A KJV traz “created he him” e a WEB, “he created him”. Em ambas, “he” retoma Deus. “Him” retoma o ser humano no singular e “them” se refere ao homem e à mulher juntos.",
+      "A WEB diz “fill the earth” e a KJV, “replenish the earth”. Neste uso antigo, “replenish” significa “encher”. Hoje é comum usá-lo no sentido de repor o que foi consumido.",
     ],
   },
 };

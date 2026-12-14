@@ -119,6 +119,10 @@ const shortPath = {
 const illustratedPaths: Partial<Record<string, typeof mainPath>> = {
   arquipelago: islandPath,
   savana: savannaPath,
+  reflexos: {
+    stops: shortPath.stops,
+    curves: ["M46 74 C44 68 25 65 27 57 C28 49 51 50 58 45", "M58 45 C61 39 48 36 48 32 C48 29 50 29 50 26"],
+  },
 };
 // Spread even short chapters across the illustrated path, from the shore to the summit.
 function mapStops(size: number, distance: number) {
@@ -154,6 +158,12 @@ const variants = [
     cost: practiceWorld("savana")!.first * 3 + 1,
     filter:
       "sepia(.28) saturate(1.65) hue-rotate(12deg) drop-shadow(0 0 5px #ffd361) drop-shadow(0 0 12px #68ef72)",
+  },
+  {
+    name: "Lumi de Cristal",
+    cost: practiceWorld("reflexos")!.first * 3 + 1,
+    filter:
+      "hue-rotate(205deg) saturate(1.6) brightness(1.12) drop-shadow(0 0 5px #fffdbd) drop-shadow(0 0 13px #acf9ff)",
   },
 ];
 function sheet(title: string, content: ReactNode, onClose: () => void) {

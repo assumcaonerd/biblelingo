@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Check, ChevronRight, Lightbulb, Map, Play, Volume2, VolumeX, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { missions } from "./missions";
+import { missions, type Mission } from "./missions";
 import { linkTo, passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
+import MirrorGame from "./MirrorGame";
+import { mirrorFor } from "./mirror";
 import SavannaGame from "./SavannaGame";
 import { savannaFor } from "./savanna";
 import ReefGame from "./ReefGame";
@@ -33,6 +35,51 @@ type Props = {
   onMiss: (word: string) => void;
 };
 const captions = ["Descoberta", "Escuta", "Conexões", "Palavra perdida", "Frase final"];
+// Keep each opening's progress label, layout and component together.
+function openingFor(m: Mission) {
+  const mirror = mirrorFor(m);
+  if (mirror)
+    return {
+      name: mirror.name,
+      layout: "mi-quest",
+      render: (props: OpeningProps) => <MirrorGame game={mirror} {...props} />,
+    };
+  const savanna = savannaFor(m);
+  if (savanna)
+    return {
+      name: savanna.name,
+      layout: "sv-quest",
+      render: (props: OpeningProps) => <SavannaGame game={savanna} {...props} />,
+    };
+  const reef = reefFor(m);
+  if (reef)
+    return {
+      name: reef.name,
+      layout: "rf-quest",
+      render: (props: OpeningProps) => <ReefGame game={reef} {...props} />,
+    };
+  const dawn = dawnFor(m);
+  if (dawn)
+    return {
+      name: dawn.name,
+      layout: "da-quest",
+      render: (props: OpeningProps) => <DawnGame game={dawn} {...props} />,
+    };
+  const night = nightFor(m);
+  if (night)
+    return {
+      name: night.name,
+      layout: "nc-quest",
+      render: (props: OpeningProps) => <NightGame game={night} {...props} />,
+    };
+  const garden = gardenFor(m);
+  if (garden)
+    return {
+      name: garden.name,
+      layout: "ga-quest",
+      render: (props: OpeningProps) => <GardenGame garden={garden} {...props} />,
+    };
+}
 function makeDeck(n: number) {
   const m = missions[n];
   const terms = m.phrase.split(" ");
@@ -74,21 +121,7 @@ export default function Quest({
   const m = missions[level];
   const [focus, spoken] = m.pairs;
   const [deck] = useState(() => makeDeck(level));
-  const garden = gardenFor(m);
-  const night = nightFor(m);
-  const dawn = dawnFor(m);
-  const reef = reefFor(m);
-  const savanna = savannaFor(m);
-  const opening = garden ?? night ?? dawn ?? reef ?? savanna;
-  const openingClass = savanna
-    ? "sv-quest"
-    : reef
-      ? "rf-quest"
-      : dawn
-        ? "da-quest"
-        : night
-          ? "nc-quest"
-          : "ga-quest";
+  const opening = openingFor(m);
   const [stage, setStage] = useState(opening ? -1 : 0);
   const segments = opening ? [opening.name, ...captions] : captions;
   const inOpening = stage < 0;
@@ -259,7 +292,7 @@ export default function Quest({
     onComplete: finishOpening,
   };
   return (
-    <main className={inOpening ? "quest " + openingClass : "quest"}>
+    <main className={inOpening && opening ? "quest " + opening.layout : "quest"}>
       <audio ref={audio} preload="auto" />
       {!finished && (
         <>
@@ -300,16 +333,8 @@ export default function Quest({
               {sound ? <Volume2 /> : <VolumeX />}
             </button>
           </header>
-          {inOpening && savanna ? (
-            <SavannaGame game={savanna} {...common} />
-          ) : inOpening && reef ? (
-            <ReefGame game={reef} {...common} />
-          ) : inOpening && dawn ? (
-            <DawnGame game={dawn} {...common} />
-          ) : inOpening && night ? (
-            <NightGame game={night} {...common} />
-          ) : inOpening && garden ? (
-            <GardenGame garden={garden} {...common} />
+          {inOpening && opening ? (
+            opening.render(common)
           ) : (
             <div className="q-core">
               <div className="q-scene" aria-label={m.goal}>

@@ -95,6 +95,18 @@ const hints: Record<Book, Line[]> = {
       web: ["creeps on the ground", "Ligue o s final de “creeps” à vogal de “on”. Em “ground”, use a vogal de “sound”."],
       kjv: ["creepeth upon the earth", "Diga “CREEP-eth” em duas sílabas. Ligue o th à vogal de “upon” e marque “earth”."],
     },
+    {
+      web: ["Let’s make man in our image", "Diga “Let’s” em uma sílaba, com o som de ts no fim. Ligue “man” a “in” e marque “IM-age”."],
+      kjv: ["Let us make man in our image", "Ligue o t de “Let” à vogal de “us”. Dê força a “make” e à primeira sílaba de “image”."],
+    },
+    {
+      web: ["he created him", "Diga “cre-A-ted” em três sílabas. Alongue a vogal de “he” e encurte a de “him”."],
+      kjv: ["created he him", "Marque a sílaba do meio de “created”. Solte o ar no h de “he” e de “him”."],
+    },
+    {
+      web: ["fill the earth", "Use a vogal curta de “sit” em “fill”. Ligue o som de i de “the” ao início de “earth”."],
+      kjv: ["replenish the earth", "Acentue “re-PLEN-ish”. Passe do som de sh ao th de “the” e termine com “earth”."],
+    },
   ],
 };
 

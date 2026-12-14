@@ -189,3 +189,33 @@ it.each(versions)("distingue grupos, espécies e formas de rastejar em Gênesis 
     expect(cards(25, "earth").map((c) => c.hebrew)).toEqual(["אֶרֶץ", "אֲדָמָה"]);
   }
 });
+
+it.each(versions)("distingue quem cria, quem recebe a ação e a bênção em Gênesis 1:26–28 na %s", (version) => {
+  const { lessons, cards } = genesisLessons(version, 26, 28);
+  const web = version === "web";
+  const fill = web ? "fill" : "replenish";
+  expect(lessons.map(focusWord)).toEqual(["image", "him", fill]);
+  expect(lessons[0].text).toMatch(web ? /^God said, “Let’s make/ : /^And God said, Let us make/);
+  expect(cards(26, "our").map((c) => c.meaning)).toEqual(["nossa", "nossa"]);
+  expect(cards(26, "image")).toMatchObject([{ meaning: "imagem", hebrew: "צֶלֶם" }]);
+  expect(cards(26, "likeness")).toMatchObject([{ meaning: "semelhança", hebrew: "דְּמוּת" }]);
+  expect(cards(26, "them")).toMatchObject([{ meaning: "eles" }]);
+  for (const verse of [26, 27]) {
+    expect(cards(verse, "man")).toMatchObject([{ meaning: "ser humano", hebrew: "אָדָם" }]);
+  }
+  expect(cards(27, "image").map((c) => c.meaning)).toEqual(["imagem", "imagem"]);
+  expect(cards(27, "his")).toMatchObject([{ meaning: "sua" }]);
+  expect(cards(27, "own")).toMatchObject([{ meaning: "própria", ipa: "/oʊn/" }]);
+  expect(cards(27, "he").map((c) => c.meaning)).toEqual(["ele", "ele"]);
+  expect(cards(27, "him")).toMatchObject([{ meaning: "o", hebrew: "אֹתוֹ" }]);
+  expect(cards(27, "them")).toMatchObject([{ meaning: "os", hebrew: "אֹתָם" }]);
+  expect(cards(27, "male")).toMatchObject([{ meaning: "homem", hebrew: "זָכָר" }]);
+  expect(cards(27, "female")).toMatchObject([{ meaning: "mulher", hebrew: "נְקֵבָה" }]);
+  expect(cards(28, "them").map((c) => c.meaning)).toEqual(["os", "lhes"]);
+  expect(cards(28, fill)).toMatchObject([{ meaning: "encham", hebrew: "מָלֵא" }]);
+  expect(cards(28, "subdue")).toMatchObject([{ meaning: "sujeitem", hebrew: "כָּבַשׁ" }]);
+  for (const verse of [26, 28]) {
+    expect(cards(verse, "dominion")).toMatchObject([{ meaning: "domínio", hebrew: "רָדָה" }]);
+    expect(cards(verse, "fish")).toMatchObject([{ meaning: "peixes", hebrew: "דָּגָה" }]);
+  }
+});

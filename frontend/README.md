@@ -74,7 +74,16 @@ src/
 
 ## Jornada
 
-O [catálogo](../CATALOGO.md) distribui 31 fases por oito mundos.
+O [catálogo](../CATALOGO.md) distribui 34 fases por nove mundos.
+
+### Vale dos Reflexos
+
+Para conferir Gênesis 1:26–28, abra `/jogar?modo=reflexos` em uma tela de celular.
+
+1. Em **Prisma de luz**, arraste a luz do cristal até “imagem”. Toque nas traduções seguintes e verifique se os quatro raios permanecem acesos ao completar o desafio. Confira se cada pronúncia termina após a palavra em destaque.
+2. Em **Vitral da criação**, arraste *his* para o vitral e toque em *own*. Complete os dois trechos seguintes com *him* e *them*. Repita a fase com o som desligado.
+3. Em **A bênção**, associe os comandos às ações em português e observe as mudanças no vale. No **Eco da bênção**, use a lâmpada para obter uma pista. Toque em *fruitful*, *multiply*, *fill* e *subdue* nessa ordem.
+4. Sem progresso anterior, confirme que o treino preserva estrelas, XP e sequência de dias. Com 31 fases concluídas, entre na fase 32 da Jornada. Verifique o desbloqueio de Lumi de Cristal com 94 estrelas e o limite de 102 estrelas. Recarregue a página e confira as conquistas anteriores.
 
 ### Savana das Pegadas
 
@@ -83,7 +92,7 @@ Para conferir Gênesis 1:24–25, abra `/jogar?modo=savana` em uma tela de celul
 1. Em **Safári de fotos**, toque nos seis animais seguindo as pistas *livestock*, *creeping things* e *animals of the earth*. Confira se a pronúncia termina após a palavra em destaque.
 2. Em **Ponte dos filhotes**, faça as três travessias. Deslize pelas pedras em uma delas e responda por toque em outra. Escolha *their* para os animais e o gado e *its* para *everything that creeps*.
 3. Na travessia da lagartixa, tente *their* no lugar de *its*. Confira se *its* entra na revisão do Céu de Lumi e se os demais cartões mantêm as datas previstas.
-4. Em um navegador sem progresso, confirme que o treino mantém estrelas, XP e sequência de dias. Com 29 fases concluídas, entre na fase 30 da Jornada. Verifique o desbloqueio de Lumi da Savana com 88 estrelas e o limite de 93 estrelas. Recarregue a página e confira as conquistas anteriores.
+4. Em um navegador sem progresso, confirme que o treino mantém estrelas, XP e sequência de dias. Com 29 fases concluídas, entre na fase 30 da Jornada. Verifique o desbloqueio de Lumi da Savana com 88 estrelas. Recarregue a página e confira as conquistas anteriores.
 
 ### Arquipélago da Vida
 
@@ -107,10 +116,11 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 1. Em Salmos 23, toque em **shepherd**. Ouça a palavra, alterne a velocidade e abra o diário depois de salvar.
 2. Toque em **KJV** e em **Notas de leitura** para explorar a mudança de “lack nothing” para “not want”.
 3. Inicie o áudio. Teste a repetição do versículo, a busca na onda e os sons opcionais. A narração sintética avança até o fim do capítulo ou da amostra.
-4. Abra **Biblioteca** e escolha Gênesis 1:1–25. A arte e a paleta mudam. **Aa** ajusta o tamanho da fonte e a tradução de apoio em português.
+4. Abra **Biblioteca** e escolha Gênesis 1:1–28. A arte e a paleta mudam. **Aa** ajusta o tamanho da fonte e a tradução de apoio em português.
 5. Abra `/santuario?livro=genesis&verso=20` e compare *let birds fly* com *fowl that may fly*. No versículo 21, confira o destaque de **creatures** na WEB e **whales** na KJV.
 6. No versículo 22, toque nas duas ocorrências de *multiply* e confira o sentido de cada uma. No versículo 23, compare os ensaios de voz de *a fifth day* na WEB e *the fifth day* na KJV.
 7. Abra `/santuario?livro=genesis&verso=24` e compare *livestock* na WEB com *cattle* na KJV. Avance ao versículo 25 e ouça *creeps on the ground* e *creepeth upon the earth* na prática de voz de cada edição.
+8. Abra `/santuario?livro=genesis&verso=26`, toque em **image** e compare *Let’s make* na WEB com *Let us make* na KJV. No versículo 27, toque em **him** e ouça *he created him* e *created he him*. No versículo 28, confira o destaque de **fill** na WEB e **replenish** na KJV.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 

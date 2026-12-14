@@ -520,6 +520,48 @@
   {
     "book": "genesis",
     "chapter": 1,
+    "verse": 26,
+    "version": "web",
+    "question": "Que trecho de “Let’s make man in our image, after our likeness” significa “à nossa imagem”?",
+    "options": [
+      "after our likeness",
+      "in our image",
+      "Let’s make man"
+    ],
+    "answer": "in our image",
+    "text": "God said, “Let’s make man in our image, after our likeness. Let them have dominion over the fish of the sea, and over the birds of the sky, and over the livestock, and over all the earth, and over every creeping thing that creeps on the earth.”"
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 27,
+    "version": "web",
+    "question": "Por que o texto passa de “he created him” para “he created them”?",
+    "options": [
+      "Passa do ser humano no singular para o homem e a mulher juntos.",
+      "Passa de quem criou para quem recebeu a ordem.",
+      "Passa dos seres humanos para os animais da terra."
+    ],
+    "answer": "Passa do ser humano no singular para o homem e a mulher juntos.",
+    "text": "God created man in his own image. In God’s image he created him; male and female he created them."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 28,
+    "version": "web",
+    "question": "Em “fill the earth, and subdue it”, a que se refere “it”?",
+    "options": [
+      "Ao mar",
+      "Ao céu",
+      "À terra"
+    ],
+    "answer": "À terra",
+    "text": "God blessed them. God said to them, “Be fruitful, multiply, fill the earth, and subdue it. Have dominion over the fish of the sea, over the birds of the sky, and over every living thing that moves on the earth.”"
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
     "verse": 1,
     "version": "kjv",
     "question": "Em “the heaven and the earth”, como traduzir “heaven” neste contexto?",
@@ -866,5 +908,47 @@
     ],
     "answer": "Everything that creeps",
     "text": "And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 26,
+    "version": "kjv",
+    "question": "Que expressão da KJV tem o mesmo sentido de “Let’s make” em inglês atual?",
+    "options": [
+      "let them have",
+      "our likeness",
+      "Let us make"
+    ],
+    "answer": "Let us make",
+    "text": "And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 27,
+    "version": "kjv",
+    "question": "Como fica “created he him” na ordem mais comum do inglês atual?",
+    "options": [
+      "He created them",
+      "He created him",
+      "They created him"
+    ],
+    "answer": "He created him",
+    "text": "So God created man in his own image, in the image of God created he him; male and female created he them."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 28,
+    "version": "kjv",
+    "question": "Qual é o sentido de “replenish the earth” nesta bênção?",
+    "options": [
+      "Encham a terra",
+      "Cultivem a terra",
+      "Dividam a terra"
+    ],
+    "answer": "Encham a terra",
+    "text": "And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth."
   }
 ]

@@ -18,7 +18,11 @@ for (const card of cards.concat(guardianWords.flat())) {
 }
 export const vocabulary = [...lookup.values()];
 // Different target words can share a translation, e.g. yield and produce.
-const contexts = new Map<string, string>();
+// Keep pronoun clues tied to the saved passage when later verses change the referent.
+const contexts = new Map<string, string>([
+  ["them", "God set ___ · as luzes (1:17)"],
+  ["him", "he created ___ · o ser humano (1:27)"],
+]);
 for (const card of vocabulary) {
   if (!vocabulary.some((other) => other.key !== card.key && other.pt === card.pt)) continue;
   const terms = missions[card.level].phrase.split(" ");

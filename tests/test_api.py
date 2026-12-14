@@ -131,6 +131,9 @@ class ApiTests(unittest.TestCase):
             23: ["fifth", "evening", "morning"],
             24: ["produce", "livestock", "creeping"],
             25: ["kind", "animals", "creeps"],
+            26: ["image", "our", "likeness"],
+            27: ["own", "his", "him"],
+            28: ["dominion", "fish", "subdue"],
         }
         origins = {}
         for number, words in selection.items():

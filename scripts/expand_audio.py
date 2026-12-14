@@ -43,6 +43,7 @@ PHONES = {
     "creeps": "kɹˈips",
     "creepeth": "kɹˈipəθ",
     "let’s": "lˈɛts",
+    "god’s": "ɡˈɑdz",
     "bears": "bˈɛɹz",
 }
 # Cada entrada é uma tomada da palavra isolada. Não altera os fonemas do versículo.
@@ -64,7 +65,16 @@ CLIPS = {
     "sea": ("sˈi.", 0.95),
     "beast": ("bˈist.", 0.95),
     "creeping": ("kɹˈipɪŋ.", 0.95),
+    "dominion": ("dəmˈɪnjən.", 0.95),
+    "have": ("hˈæv.", 0.95),
+    "let’s": ("ɡˈɑd, lˈɛts.", 0.84),
+    "male": ("mˈAl.", 0.95),
+    "our": ("ˈWəɹ.", 0.95),
+    "us": ("ɡˈɑd, ˈʌs.", 0.84),
 }
+# Nas tomadas com “God,” remova a palavra de apoio e preserve o início do cartão.
+CLIP_STARTS = {"set": 0.840, "let’s": 0.835, "us": 0.910}
+
 # Recortes conferidos onde o sintetizador perdeu consoantes no modo isolado.
 EXCERPTS = {
     "seasons": ("genesis-kjv-14.mp3", 8.910, 9.815),
@@ -77,6 +87,9 @@ EXCERPTS = {
     "fifth": ("genesis-web-23.mp3", 2.550, 3.060),
     "creeps": ("genesis-web-25.mp3", 7.650, 8.100),
     "creepeth": ("genesis-kjv-25.mp3", 7.350, 7.945),
+    "air": ("genesis-kjv-26.mp3", 10.035, 10.540),
+    "fish": ("genesis-web-26.mp3", 6.780, 7.190),
+    "image": ("genesis-web-26.mp3", 2.420, 3.010),
 }
 
 
@@ -281,9 +294,8 @@ def sprite(model, voice, lexicon, words, folder, cache):
         else:
             speaker = model.voices["am_michael"] if key == "whose" else voice
             data, _ = render(model, speaker, sound, speed)
-            if key == "set":
-                # “God” dá contexto à consoante inicial. Recorte somente “set”.
-                data = data[round(0.840 * RATE) :].copy()
+            if key in CLIP_STARTS:
+                data = data[round(CLIP_STARTS[key] * RATE) :].copy()
                 data[:240] *= np.linspace(0, 1, 240)
                 data = np.pad(data, (3600, 0))
             if key == "fourth":

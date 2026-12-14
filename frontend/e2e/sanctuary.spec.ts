@@ -117,12 +117,17 @@ test("Gênesis passa dos mares ao terceiro dia com notas e áudio nas duas ediç
   await expect(track).toHaveAttribute("src", /genesis-web-13\.mp3$/);
 });
 
-type GenesisPassage = {
-  verse: number;
+type GenesisCard = {
   word: string;
   pt: string;
+  occurrences?: number;
+};
+
+type GenesisPassage = GenesisCard & {
+  verse: number;
   focus?: string;
-  kjvCard?: { word: string; pt: string };
+  kjvCard?: GenesisCard;
+  extraCard?: GenesisCard;
   translation: string;
   web: string;
   kjv: string;
@@ -146,11 +151,15 @@ async function checkGenesis(page: Page, passages: GenesisPassage[]) {
       await expect(page.locator(".passage button[data-focus=true]")).toHaveAttribute("aria-label", passage.focus ?? card.word);
       await button(page, "Ouvir narração").click();
       await expect(page.locator(".passage button[data-lit=true]")).toBeVisible();
-      await button(page, card.word).click();
-      await expect(track).toHaveJSProperty("paused", true);
-      await expect(panel.locator("h3")).toHaveText(card.pt);
-      await expect(button(page, "Ouvir palavra")).toBeEnabled();
-      await button(page, "Fechar").click();
+      for (const target of passage.extraCard ? [card, passage.extraCard] : [card]) {
+        const words = page.locator(".passage h1").getByRole("button", { name: target.word, exact: true });
+        await expect(words).toHaveCount(target.occurrences ?? 1);
+        await words.last().click();
+        await expect(track).toHaveJSProperty("paused", true);
+        await expect(panel.locator("h3")).toHaveText(target.pt);
+        await expect(button(page, "Ouvir palavra")).toBeEnabled();
+        await button(page, "Fechar").click();
+      }
       await button(page, "Prática").click();
       await expect(panel.locator("blockquote")).toContainText(passage[version]);
       await expect(panel.locator("audio")).toHaveAttribute("src", src);
@@ -211,6 +220,37 @@ test("Gênesis 1:24–25 acompanha a criação dos animais em WEB e KJV", async 
       translation: "tudo o que rasteja sobre o solo",
       web: "everything that creeps on the ground",
       kjv: "every thing that creepeth upon the earth",
+    },
+  ]);
+});
+
+test("Gênesis 1:26–28 distingue a segunda ocorrência de image e compara fill com replenish", async ({ page }) => {
+  await checkGenesis(page, [
+    {
+      verse: 26,
+      word: "image",
+      pt: "imagem",
+      translation: "Façamos o ser humano à nossa imagem",
+      web: "Let’s make man in our image",
+      kjv: "Let us make man in our image",
+    },
+    {
+      verse: 27,
+      word: "him",
+      pt: "o",
+      extraCard: { word: "image", pt: "imagem", occurrences: 2 },
+      translation: "À imagem de Deus o criou",
+      web: "In God’s image he created him",
+      kjv: "in the image of God created he him",
+    },
+    {
+      verse: 28,
+      word: "fill",
+      pt: "encham",
+      kjvCard: { word: "replenish", pt: "encham" },
+      translation: "encham a terra e sujeitem-na",
+      web: "fill the earth, and subdue it",
+      kjv: "replenish the earth, and subdue it",
     },
   ]);
 });

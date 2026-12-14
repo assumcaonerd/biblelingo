@@ -141,7 +141,7 @@ it("limita intervalos a trinta dias e reinicia o intervalo após uma falha sem r
   expect(retry.item).toMatchObject({ stage: "memorized", review_count: 0, due: true });
 });
 
-it.each([[20, 23], [24, 25]])("preserva a revisão anterior e separa a memória de Gênesis 1:%i–%i por edição", async (first, last) => {
+it.each([[20, 23], [24, 25], [26, 28]])("preserva a revisão anterior e separa a memória de Gênesis 1:%i–%i por edição", async (first, last) => {
   const catalog: (Lesson & { text: string })[] = JSON.parse(readFileSync("../data/phase2.json", "utf8"));
   const next = catalog.filter((l) => l.book === "genesis" && l.verse >= first && l.verse <= last);
   expect(next).toHaveLength((last - first + 1) * 2);
@@ -160,7 +160,11 @@ it.each([[20, 23], [24, 25]])("preserva a revisão anterior e separa a memória 
   }
   clock.mockReturnValue(start + 2 * day);
   for (const lesson of next) {
-    const attempt = { kind: "recall" as const, evidence: { answer: lesson.text } };
+    if (lesson.verse === 27) {
+      const wrong = { kind: "recall" as const, evidence: { answer: lesson.text.replace("him", "them") } };
+      expect((await submit(lesson, null, wrong, "wrong-pronoun", lesson.text)).correct).toBe(false);
+    }
+    const attempt = { kind: "recall" as const, evidence: { answer: lesson.text.replace(/’/g, "'") } };
     const { item } = await submit(lesson, null, attempt, "recall", lesson.text);
     expect(item).toMatchObject({ stage: "memorized", next_review: new Date(start + 5 * day).toISOString() });
   }
