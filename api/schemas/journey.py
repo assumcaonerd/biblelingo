@@ -6,8 +6,9 @@ from typing import Annotated
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator
 
 MISSIONS = 16
+GUARDIAN_STAGES = 9
 MAX_DAYS = 365
-MAX_WORDS = 48
+MAX_WORDS = 66
 
 
 def _activity_day(value: str) -> str:
@@ -19,6 +20,7 @@ def _activity_day(value: str) -> str:
 
 Day = Annotated[str, Field(pattern=r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"), AfterValidator(_activity_day)]
 Word = Annotated[str, Field(pattern=r"^[a-z]{1,24}$")]
+StageScore = Annotated[int, Field(ge=0, le=3)]
 
 
 class WordReview(BaseModel):
@@ -38,12 +40,18 @@ class Sky(BaseModel):
 class Journey(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    stars: list[Annotated[int, Field(ge=0, le=3)]] = Field(min_length=MISSIONS, max_length=MISSIONS)
+    stars: list[StageScore] = Field(min_length=MISSIONS, max_length=MISSIONS)
     best: int = Field(ge=0, le=100_000)
     days: list[Day] = Field(max_length=MAX_DAYS)
     sky: Sky | None = Field(default=None, exclude_if=lambda value: value is None)
+    guardians: list[StageScore] = Field(
+        default_factory=lambda: [0] * GUARDIAN_STAGES,
+        min_length=GUARDIAN_STAGES,
+        max_length=GUARDIAN_STAGES,
+        exclude_if=lambda scores: not any(scores),
+    )
 
-    @field_validator("stars")
+    @field_validator("stars", "guardians")
     @classmethod
     def contiguous(cls, values: list[int]) -> list[int]:
         if 0 in values and any(values[values.index(0) :]):

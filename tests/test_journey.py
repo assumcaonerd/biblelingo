@@ -85,6 +85,42 @@ class JourneyTests(unittest.TestCase):
         merged = self.sync(dict(EMPTY, days=days[-1:]))
         self.assertEqual(merged["days"], days[1:])
 
+    def test_guardian_medals_survive_older_devices_and_keep_each_stage_best(self):
+        previous = dict(
+            EMPTY,
+            stars=[2, 3] + [0] * 14,
+            best=120,
+            sky={"words": {"green": {"at": 1, "box": 1}}, "charts": {"2024-04-05": 4}},
+        )
+        self.assertEqual(self.sync(previous), previous)
+        self.assertEqual(self.sync(dict(EMPTY, guardians=[0] * 9)), previous)
+        first = dict(EMPTY, guardians=[3, 1, 2] + [0] * 6)
+        second = dict(EMPTY, guardians=[1, 3, 1, 2] + [0] * 5)
+        self.assertEqual(self.sync(first), dict(previous, guardians=first["guardians"]))
+        merged = dict(previous, guardians=[3, 3, 2, 2] + [0] * 5)
+        for payload in (second, first, EMPTY, previous, dict(EMPTY, guardians=[0] * 9)):
+            self.assertEqual(self.sync(payload), merged)
+        self.assertEqual(self.client.get(URL, headers=self.headers).json(), merged)
+        self.assertEqual(self.client.get(URL, headers=self.register()).json(), EMPTY)
+
+    def test_guardian_scores_require_nine_consecutive_integer_grades(self):
+        full = dict(EMPTY, guardians=[3] * 9)
+        self.assertEqual(self.sync(full), full)
+        for invalid in [
+            None,
+            [],
+            [0] * 8,
+            [1] * 10,
+            [0] * 8 + [1],
+            [3, 2, 0, 1] + [0] * 5,
+            *([value] + [0] * 8 for value in (-1, 4, True, "2", 1.5, 3.0)),
+        ]:
+            with self.subTest(guardians=invalid):
+                payload = dict(EMPTY, guardians=invalid, best=777)
+                response = self.client.post(URL, json=payload, headers=self.headers)
+                self.assertEqual(response.status_code, 422)
+        self.assertEqual(self.client.get(URL, headers=self.headers).json(), full)
+
     def test_constellations_merge_without_changing_legacy_snapshots(self):
         previous = dict(EMPTY, best=145, stars=[3] + [0] * 15, days=["2024-04-09"])
         self.assertEqual(self.sync(previous), previous)
@@ -122,17 +158,23 @@ class JourneyTests(unittest.TestCase):
 
     def test_constellation_bounds_at_validation_and_after_merge(self):
         days = [(date(2024, 1, 1) + timedelta(days=i)).isoformat() for i in range(366)]
-        words = {chr(97 + i // 26) + chr(97 + i % 26): {"at": i + 1, "box": 3} for i in range(49)}
+        words = {chr(97 + i // 26) + chr(97 + i % 26): {"at": i + 1, "box": 3} for i in range(67)}
         sky = {"words": words, "charts": dict.fromkeys(days, 0)}
         for invalid in (dict(sky, charts={}), dict(sky, words={})):
             response = self.client.post(URL, headers=self.headers, json=dict(EMPTY, sky=invalid))
             self.assertEqual(response.status_code, 422)
-        latest = {"words": dict(list(words.items())[1:]), "charts": dict.fromkeys(days[1:], 0)}
-        initial = {"words": dict(list(words.items())[:-1]), "charts": dict.fromkeys(days[:-1], 0)}
-        self.sync(dict(EMPTY, sky=initial))
-        newest = {"words": {"bw": words["bw"]}, "charts": {days[-1]: 0}}
+        items = list(words.items())
+        legacy = {"words": dict(items[:48]), "charts": dict.fromkeys(days[:-1], 0)}
+        extra = {"words": dict(items[48:66]), "charts": {}}
+        initial = dict(legacy, words=dict(items[:66]))
+        self.assertEqual(self.sync(dict(EMPTY, sky=legacy))["sky"], legacy)
+        self.assertEqual(self.sync(dict(EMPTY, sky=extra))["sky"], initial)
+        self.assertEqual(self.sync(dict(EMPTY, sky=legacy))["sky"], initial)
+        self.assertEqual(self.sync(dict(EMPTY, sky=initial))["sky"], initial)
+        latest = {"words": dict(items[1:]), "charts": dict.fromkeys(days[1:], 0)}
+        newest = {"words": dict(items[-1:]), "charts": {days[-1]: 0}}
         self.assertEqual(self.sync(dict(EMPTY, sky=newest))["sky"], latest)
-        oldest = {"words": {"aa": words["aa"]}, "charts": {days[0]: 5}}
+        oldest = {"words": dict(items[:1]), "charts": {days[0]: 5}}
         self.assertEqual(self.sync(dict(EMPTY, sky=oldest))["sky"], latest)
 
     def test_invalid_constellation_state_cannot_replace_saved_progress(self):

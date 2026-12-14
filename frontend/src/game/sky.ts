@@ -1,11 +1,12 @@
+import { guardianWords } from "./guardianWords";
 import { missions } from "./missions";
 import type { Save } from "./progress";
 
 type Review = { box: number; at: number };
 export type Sky = { words: Record<string, Review>; charts: Record<string, number> };
-export const vocabulary = missions.flatMap((m, level) =>
-  m.pairs.map(({ en, pt }) => ({ key: en.toLowerCase(), en, pt, level })),
-);
+export const vocabulary = missions
+  .flatMap((m, level) => m.pairs.map(({ en, pt }) => ({ key: en.toLowerCase(), en, pt, level })))
+  .concat(guardianWords.flat().map((w) => ({ ...w, key: w.en.toLowerCase() })));
 export type SkyWord = (typeof vocabulary)[number];
 export const lookup = new Map(vocabulary.map((w) => [w.key, w]));
 const dayMs = 86400000;

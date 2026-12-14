@@ -17,6 +17,8 @@ import { useAuth } from "../auth";
 import { missions } from "./missions";
 import {
   count,
+  guardianCount,
+  guardianTier,
   dateKey,
   linkTo,
   merge,
@@ -32,6 +34,8 @@ import {
   xp,
 } from "./progress";
 import { chime } from "./sound";
+import GuardianGame from "./GuardianGame";
+import { forms, guardianArt, lumiArt } from "./guardians";
 import SkyGame from "./SkyGame";
 import { isDue, remember } from "./sky";
 import Quest from "./Quest";
@@ -39,7 +43,18 @@ import Race from "./Race";
 import "./journey.css";
 
 type Page =
-  "map" | "album" | "worlds" | "race" | "chest" | "settings" | "sky" | "stats" | "quest" | "locked" | "card";
+  | "map"
+  | "album"
+  | "worlds"
+  | "race"
+  | "chest"
+  | "guardians"
+  | "settings"
+  | "sky"
+  | "stats"
+  | "quest"
+  | "locked"
+  | "card";
 const asset = (name: string) => "/game/" + name + ".webp";
 const stops = [
   [48, 79],
@@ -122,12 +137,32 @@ function Game() {
   const [sound, setSound] = useState(() => pref("audio") !== "off");
   const [query, changeQuery] = useSearchParams();
   const [page, setPage] = useState<Page>(
-    query.get("modo") === "corrida" ? "race" : query.get("modo") === "estrelas" ? "sky" : "map",
+    query.get("modo") === "corrida"
+      ? "race"
+      : query.get("modo") === "estrelas"
+        ? "sky"
+        : query.get("modo") === "guardioes"
+          ? "guardians"
+          : "map",
   );
   const [selected, select] = useState<number | null>(null);
   const [inspect, look] = useState(0);
   const [skin, setSkin] = useState(() => Number(pref("lumi")) || 0);
 
+  const tier = guardianTier(save);
+  const [chosenForm, setForm] = useState(() => pref("form"));
+  const form =
+    chosenForm !== null &&
+    Number.isInteger(Number(chosenForm)) &&
+    Number(chosenForm) >= 0 &&
+    Number(chosenForm) <= tier
+      ? Number(chosenForm)
+      : tier;
+  function wear(n: number) {
+    const key = String(n);
+    store("form", key);
+    setForm(key);
+  }
   const [guest] = useState(() => (user ? readSave() : null));
   const done = count(save);
   const next = Math.min(done, 15);
@@ -141,6 +176,7 @@ function Game() {
   const open = (name: Page) => {
     if (sound) chime("tap");
     if (name === "sky") changeQuery({ modo: "estrelas" }, { replace: true });
+    if (name === "guardians") changeQuery({ modo: "guardioes" }, { replace: true });
     setPage(name);
   };
   const close = () => {
@@ -173,7 +209,7 @@ function Game() {
     update((old) => remember(old, word, false, at));
   }
   const due = Object.values(save.sky?.words ?? {}).filter((w) => isDue(w, Date.now())).length;
-  const mapView = page !== "race" && page !== "quest" && page !== "sky";
+  const mapView = page !== "race" && page !== "quest" && page !== "sky" && page !== "guardians";
   return (
     <div
       className="bl-game"
@@ -282,7 +318,7 @@ function Game() {
                   >
                     {active && (
                       <img
-                        src={asset("lumi")}
+                        src={lumiArt(form)}
                         alt=""
                         className={
                           "j-lamb" +
@@ -337,6 +373,12 @@ function Game() {
                 {nextReward ? " / " + nextReward.cost : ""}
               </b>
             </button>
+            <button className="j-portal" aria-label="Jogar Guardiões" onClick={() => open("guardians")}>
+              <span>
+                <img alt="" src={guardianArt(Math.min(tier, 2))} />
+              </span>
+              <b>Guardiões</b>
+            </button>
             <div className="j-start">
               <img src={story(current)} alt="" />
               <div>
@@ -353,6 +395,22 @@ function Game() {
           </main>
         </>
       )}
+      {page === "guardians" &&
+        (loading ? (
+          <div className="j-loading" role="status">
+            Preparando a aventura…
+          </div>
+        ) : (
+          <GuardianGame
+            save={save}
+            update={update}
+            sound={sound}
+            toggle={toggle}
+            form={form}
+            wear={wear}
+            exit={close}
+          />
+        ))}
       {page === "sky" &&
         (loading ? (
           <div className="j-loading" role="status">
@@ -364,6 +422,7 @@ function Game() {
       {page === "race" && (
         <div className="j-arcade">
           <Race
+            outfit={form ? lumiArt(form) : undefined}
             onMiss={missed}
             onSky={() => open("sky")}
             best={save.best}
@@ -376,6 +435,7 @@ function Game() {
       )}
       {page === "quest" && (
         <Quest
+          outfit={form ? lumiArt(form) : undefined}
           key={current}
           level={current}
           onMiss={missed}
@@ -403,6 +463,15 @@ function Game() {
         sheet(
           "Sua jornada",
           <div className="j-areas">
+            <button onClick={() => open("guardians")}>
+              <img alt="" src="/game/realm-0.webp" />
+              <div>
+                <small>3 regiões</small>
+                <strong>Guardiões</strong>
+                {guardianCount(save)} / 9 etapas
+              </div>
+              <ChevronRight />
+            </button>
             {worlds.map((area, n) => (
               <button
                 key={n}
@@ -499,12 +568,17 @@ function Game() {
             </div>
             <h3>{started ? "Meta de hoje cumprida!" : "Meta de hoje"}</h3>
             <p>
-              Complete uma fase, uma corrida cronometrada ou a constelação do dia para manter sua sequência.
+              Complete uma fase, uma corrida cronometrada, a constelação do dia ou um selo dos Guardiões para
+              manter sua sequência.
             </p>
             <p>
               Ganhe 20 XP por fase e 10 por estrela. Uma fase completa vale uma estrela. Até dois erros rendem
               duas e uma rodada perfeita rende três. Seu melhor resultado fica salvo.
             </p>
+            <p>Nos Guardiões, cada etapa vale 20 XP, ou 60 XP se for um chefe, mais 10 por estrela.</p>
+            <button className="j-row" onClick={() => open("guardians")}>
+              Guardiões <b>{guardianCount(save)} / 9 etapas</b>
+            </button>
             <p>Recorde na corrida · {save.best} pontos</p>
             <button className="j-row" onClick={() => open("sky")}>
               Céu de Lumi <b>{due ? due + " para revisar" : "Desafio do dia"}</b>
@@ -519,6 +593,11 @@ function Game() {
         sheet(
           "Tesouros de Lumi",
           <>
+            <button className="j-row" onClick={() => open("guardians")}>
+              {forms[form]} · Nv. {tier + 1}
+              <b>Guardiões</b>
+              <ChevronRight />
+            </button>
             <p>{stars} estrelas · Conquiste estrelas nas fases para mudar a aparência de Lumi.</p>
             <div className="j-skins">
               {variants.map((v, i) => (
@@ -532,7 +611,7 @@ function Game() {
                     if (sound) chime("win");
                   }}
                 >
-                  <img src={asset("lumi")} alt="" style={{ filter: v.filter }} />
+                  <img src={lumiArt(form)} alt="" style={{ filter: v.filter }} />
                   {v.name}
                   <b>
                     {stars < v.cost ? (

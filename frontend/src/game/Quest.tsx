@@ -8,6 +8,7 @@ import { useVoice } from "./useVoice";
 import "./quest.css";
 
 type Props = {
+  outfit?: string;
   level: number;
   sound: boolean;
   toggle: () => void;
@@ -48,6 +49,7 @@ function makeDeck(n: number) {
   };
 }
 export default function Quest({
+  outfit,
   level,
   sound,
   toggle,
@@ -253,7 +255,7 @@ export default function Quest({
                   className={"q-lumi" + (good ? " moving" : "")}
                   alt="Lumi"
                   style={{ left: progress * 20 + "%" }}
-                  src={good ? "/game/festa.webp" : tip ? "/game/pensar.webp" : "/game/lumi.webp"}
+                  src={outfit ?? (good ? "/game/festa.webp" : tip ? "/game/pensar.webp" : "/game/lumi.webp")}
                 />
                 {[1, 2, 3, 4, 5].map((n) => (
                   <img

@@ -4,15 +4,25 @@
 
 Aprenda inglês em uma aventura por Salmos e Gênesis com a **World English Bible (WEB)**.
 
-[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
+[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Guardiões](https://biblelingo-production.up.railway.app/jogar?modo=guardioes) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
 
 ## Como jogar
 
 Toque em **Jogar** para guiar Lumi por 16 fases em três mundos. Cada fase tem cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Em seis fases, as cartas viram um jogo de memória. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12 e 32 estrelas.
 
+No mapa, toque no leão para entrar em **Guardiões**. Comece pelos **Cristais** e escolha a tradução. No **Eco**, veja e ouça uma sequência de palavras e repita a ordem tocando nos botões. Para vencer o chefe, monte três trechos bíblicos em inglês. Toque em **Ouvir trecho** para ouvir cada frase ou em **Dica de luz** para acender a resposta certa. Você pode repetir uma etapa para melhorar seu placar.
+
+| Região | Guardião | Forma que você ganha | Dicas por etapa após vencer |
+| --- | --- | --- | --- |
+| Picos do Sol | Auron, Leão do Sol | Lumi Solar | 2 |
+| Bosque das Águas | Íris, Coruja da Mata | Lumi Esmeralda | 3 |
+| Ilhas da Lua | Nilo, Baleia da Lua | Lumi Celeste | 4 |
+
+Toque no nível da Lumi no canto superior direito para trocar de forma sem perder dicas. A forma escolhida aparece também no mapa, nas fases e na Corrida. Cada etapa concluída fica salva. Se você sair no meio da etapa, ela recomeça do início.
+
 Na **Corrida**, escolha a pista com a tradução certa antes de a placa chegar a Lumi. Use o toque ou as teclas 1, 2 e 3. A tecla P pausa a partida. O treino sem tempo permite experimentar à vontade. Apenas o modo cronometrado registra recordes.
 
-No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. Palavras que você errou na jornada ou na corrida e palavras resolvidas com dica têm prioridade nas próximas rodadas. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
+No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. Entre as 66 palavras, os erros da Jornada, da Corrida e de Guardiões e as palavras que exigiram dicas de letras ganham prioridade nas próximas rodadas. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
 
 No iPhone, abra o jogo no Safari e escolha **Compartilhar → Adicionar à Tela de Início**. O jogo precisa de conexão. Uma partida do Céu em andamento pode ser retomada no mesmo navegador durante o dia, a partir da última palavra concluída.
 

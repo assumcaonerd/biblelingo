@@ -47,6 +47,7 @@ def merge_journey(user_id: str, incoming: Journey) -> Journey:
             best=max(saved.best, incoming.best),
             days=sorted(set(saved.days).union(incoming.days))[-MAX_DAYS:],
             sky=_merge_sky(saved.sky, incoming.sky),
+            guardians=list(map(max, saved.guardians, incoming.guardians)),
         )
         if result != saved:
             conn.execute(

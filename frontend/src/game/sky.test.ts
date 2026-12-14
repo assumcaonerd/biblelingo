@@ -43,8 +43,8 @@ it("gera cinco palavras diferentes inclusive na primeira visita e com uma fila d
   expect(playlist(save, day, now)).toEqual(vocabulary.slice(0, 5));
 });
 
-it("inclui todas as letras das 48 palavras, mesmo quando a grafia exige várias cópias", () => {
-  expect(vocabulary).toHaveLength(48);
+it("inclui todas as letras das 66 palavras, mesmo quando a grafia exige várias cópias", () => {
+  expect(vocabulary).toHaveLength(66);
   for (const { key } of vocabulary) {
     const tiles = tilesFor(key);
     expect(tiles.length, key).toBeGreaterThanOrEqual(5);

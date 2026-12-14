@@ -16,6 +16,7 @@ import "./Race.css";
 
 type Pair = { en: string; pt: string };
 type Props = {
+  outfit?: string;
   pairs: Pair[];
   best: number;
   onFinish: (score: number) => void;
@@ -84,7 +85,7 @@ function duration(run: RaceState) {
   return run.stage === "done" ? Infinity : 630;
 }
 
-export default function Race({ pairs, best, onFinish, onExit, sound, onMiss, onSky }: Props) {
+export default function Race({ outfit, pairs, best, onFinish, onExit, sound, onMiss, onSky }: Props) {
   const [run, setRun] = useState<RaceState | null>(null);
   const ping = useCallback(
     (tone: "tap" | "hit" | "miss" | "win") => {
@@ -310,7 +311,11 @@ export default function Race({ pairs, best, onFinish, onExit, sound, onMiss, onS
                 key={run.index + run.stage.toString()}
                 className={feedback ? (earned ? "run-jump" : "run-stop") : ""}
               >
-                <img src={earned ? "/game/festa.webp" : "/game/lumi.webp"} alt="" draggable={false} />
+                <img
+                  src={outfit ?? (earned ? "/game/festa.webp" : "/game/lumi.webp")}
+                  alt=""
+                  draggable={false}
+                />
                 {earned > 0 && (
                   <>
                     <strong>+{earned}</strong>
@@ -360,7 +365,11 @@ export default function Race({ pairs, best, onFinish, onExit, sound, onMiss, onS
       {(!active || paused) && (
         <div className="run-cover">
           <div className="run-card">
-            <img src={finished ? "/game/festa.webp" : "/game/lumi.webp"} alt="" draggable={false} />
+            <img
+              src={outfit ?? (finished ? "/game/festa.webp" : "/game/lumi.webp")}
+              alt=""
+              draggable={false}
+            />
             {paused && run ? (
               <>
                 <h2>Corrida pausada</h2>

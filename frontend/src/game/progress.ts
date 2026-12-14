@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { missions } from "./missions";
 import { mergeSky, type Sky } from "./sky";
 
-export type Save = { stars: number[]; best: number; days: string[]; sky?: Sky };
+export type Save = { stars: number[]; best: number; days: string[]; sky?: Sky; guardians?: number[] };
 export const empty = (): Save => ({ stars: missions.map(() => 0), best: 0, days: [] });
 export const worlds = [
   { name: "Vale do Pastor", image: "vale", chapter: "Salmos 23", first: 0, size: 6 },
@@ -15,7 +15,11 @@ export const linkTo = (n: number) => "/santuario?livro=" + missions[n].book + "&
 export const story = (n: number) => "/game/story-" + n + ".webp";
 export const count = (save: Save) => save.stars.filter(Boolean).length;
 export const total = (save: Save) => save.stars.reduce((sum, x) => sum + x, 0);
-export const xp = (save: Save) => count(save) * 20 + total(save) * 10;
+export const guardianCount = (save: Save) => save.guardians?.filter(Boolean).length ?? 0;
+export const guardianTier = (save: Save) => Math.floor(guardianCount(save) / 3);
+export const guardianXP = (save: Save) =>
+  save.guardians?.reduce((sum, score, i) => sum + (score ? (i % 3 === 2 ? 60 : 20) + 10 * score : 0), 0) ?? 0;
+export const xp = (save: Save) => count(save) * 20 + total(save) * 10 + guardianXP(save);
 export const ranking = (mistakes: number) => (mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1);
 export const dateKey = (now = new Date()) =>
   [
@@ -34,11 +38,38 @@ export function streak(days: string[], now = new Date()) {
   }
   return n;
 }
+function medals(data?: number[]) {
+  if (
+    !Array.isArray(data) ||
+    data.length !== 9 ||
+    data.some((s, i) => !Number.isInteger(s) || s < 0 || s > 3 || (s && i && !data[i - 1]))
+  )
+    return Array<number>(9).fill(0);
+  return data;
+}
+export function grantSeal(save: Save, stage: number, score: number, day = dateKey()): Save {
+  if (
+    !Number.isInteger(stage) ||
+    stage < 0 ||
+    stage >= 9 ||
+    stage > guardianCount(save) ||
+    !Number.isInteger(score) ||
+    score < 1 ||
+    score > 3
+  )
+    return save;
+  const guardians = medals(save.guardians).slice();
+  guardians[stage] = Math.max(guardians[stage], score);
+  return { ...save, guardians, days: [...new Set([...save.days, day])].sort().slice(-365) };
+}
 export function merge(a: Save, b: Save): Save {
+  const second = medals(b.guardians);
+  const guardians = medals(a.guardians).map((s, i) => Math.max(s, second[i]));
   return {
     stars: a.stars.map((x, i) => Math.max(x, b.stars[i])),
     days: [...new Set([...a.days, ...b.days])].sort().slice(-365),
     best: Math.max(a.best, b.best),
+    ...(guardians[0] ? { guardians } : {}),
     ...(a.sky || b.sky ? { sky: mergeSky(a.sky, b.sky) } : {}),
   };
 }
@@ -100,7 +131,7 @@ export function useSave(token: string | null, id?: string) {
     }
     if (!token) return;
     let alive = true;
-    const anyProgress = save.days.length || save.best || count(save) || save.sky;
+    const anyProgress = save.days.length || save.best || count(save) || save.sky || save.guardians;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10000);
     const run = async () => {

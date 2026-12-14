@@ -1,3 +1,4 @@
+import { guardianWords } from "../src/game/guardianWords";
 import { test, expect } from "@playwright/test";
 import { missions } from "../src/game/missions";
 
@@ -25,7 +26,7 @@ test("Céu de Lumi retoma a rodada, prioriza o erro da trilha e distingue as dic
   await expect(page.locator(".sky-ribbon")).toContainText("1 / 5");
   await page.reload();
   await expect(page.locator(".sky-ribbon")).toContainText("1 / 5");
-  const pairs = missions.flatMap((m) => m.pairs);
+  const pairs = missions.flatMap((m) => m.pairs).concat(guardianWords.flat());
   const review = await prompt.textContent();
   for (let i = 1; i < 5; i++) {
     const pt = await prompt.textContent();

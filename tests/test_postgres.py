@@ -98,6 +98,8 @@ class PostgresTests(unittest.TestCase):
             stars[index] = 3
             data = {"stars": stars, "days": [f"2024-01-0{index + 1}"], "best": index}
             if index:
+                data["guardians"] = [1] * index + [0] * (9 - index)
+                data["guardians"][index - 1] = 3
                 data["sky"] = {
                     "words": {"day": {"at": index, "box": 4 - index}},
                     "charts": {"2024-01-01": index, data["days"][0]: 0},
@@ -111,6 +113,7 @@ class PostgresTests(unittest.TestCase):
         self.assertEqual(merged["stars"], [3] * 4 + [0] * 12)
         self.assertEqual(merged["days"], [f"2024-01-0{i}" for i in range(1, 5)])
         self.assertEqual(merged["best"], 3)
+        self.assertEqual(merged["guardians"], [3, 3, 3] + [0] * 6)
         self.assertEqual(merged["sky"]["words"], {"day": {"at": 3, "box": 1}})
         self.assertEqual(
             merged["sky"]["charts"],
