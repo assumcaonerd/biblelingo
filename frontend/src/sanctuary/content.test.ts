@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
 import { expect, it } from "vitest";
 import { insights, translations } from "./content";
-import { audioRoot, books, plain, themes, versions, type Track } from "./library";
+import { audioRoot, books, plain, themes, versions, wordAudio, type Track } from "./library";
 import type { Lesson } from "./lesson/progress";
 import { trackUrl } from "./useNarration";
 
@@ -22,6 +22,12 @@ it("alinha cada palavra WEB e KJV ao cartão, à narração e ao áudio isolado"
   const lessons = json<(Lesson & { text: string })[]>("../data/phase2.json");
   const clips = json<Record<string, Clip>>(`${audio}words.json`);
   expect(statSync(`${audio}words.mp3`).size).toBeGreaterThan(0);
+  const paths = Object.keys(clips).map((key) => wordAudio(key).split("?")[0]);
+  expect(new Set(paths).size).toBe(paths.length);
+  for (const path of paths) {
+    expect(path).toMatch(/^\/sanctuary\/audio\/words\/[a-z]+\.mp3$/);
+    expect(statSync("public" + path).size, path).toBeGreaterThan(0);
+  }
   let lastEnd = 0;
   for (const clip of Object.values(clips).sort((a, b) => a.start - b.start)) {
     expect(clip.start).toBeGreaterThanOrEqual(lastEnd);

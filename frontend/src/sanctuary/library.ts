@@ -69,9 +69,12 @@ export const books = Object.keys(kjvTexts) as Book[];
 export const versions: Version[] = ["web", "kjv"];
 export const editions = { web: "World English Bible", kjv: "King James Version" };
 export const audioRoot = "/sanctuary/audio/";
-// Both files grow together. A phone with the previous chapter cached needs the new recording too.
+// Refresh cached clips and waveforms together when the catalog expands.
 const audioEdition = books.map((book) => kjvTexts[book].length).join("-");
-export const wordAudio = `${audioRoot}words.mp3?v=${audioEdition}`;
+export function wordAudio(word: string) {
+  const key = word.toLowerCase().replace(/['’]/g, "");
+  return `${audioRoot}words/${encodeURIComponent(key)}.mp3?v=${audioEdition}`;
+}
 export const wordIndex = `${audioRoot}words.json?v=${audioEdition}`;
 export const reference = ({ book, verse }: Place) =>
   `${themes[book].title} ${themes[book].chapter}:${verse}`;

@@ -1,5 +1,6 @@
 import type { useJournal } from "./useJournal";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useAudioElement } from "../useAudioElement";
 import { BookOpen, Bookmark, Check, NotebookPen, Pause, Play, Volume2 } from "lucide-react";
 import { useAuth } from "../auth";
 import { api } from "../api";
@@ -8,16 +9,15 @@ import { trackUrl } from "./useNarration";
 import { insights } from "./content";
 import { Wave } from "./Player";
 
-type Clip = { start: number; end: number; peaks: number[] };
+type Clip = { peaks: number[] };
 function Pronunciation({ word }: { word: string }) {
   const [clip, setClip] = useState<Clip>();
   const [error, setError] = useState(false);
   const [progress, setProgress] = useState(0);
   const [rate, setRate] = useState(1);
-  const ref = useRef<HTMLAudioElement>(null);
-  const frame = useRef(0);
+  const ref = useAudioElement();
+
   useEffect(() => {
-    const audio = ref.current!;
     const controller = new AbortController();
     fetch(wordIndex, { signal: controller.signal })
       .then((res) => res.json())
@@ -31,37 +31,28 @@ function Pronunciation({ word }: { word: string }) {
       });
     return () => {
       controller.abort();
-      cancelAnimationFrame(frame.current);
-      audio.pause();
     };
   }, [word]);
 
   function pronounce() {
     if (!clip) return;
-    const { start, end } = clip;
     const el = ref.current!;
     el.playbackRate = rate;
-    el.currentTime = start;
-    cancelAnimationFrame(frame.current);
-    function step() {
-      setProgress((el.currentTime - start) / (end - start));
-      if (el.currentTime >= end || el.ended) el.pause();
-      else if (!el.paused) frame.current = requestAnimationFrame(step);
-    }
-    el.play()
-      .then(step)
-      .catch((err) => {
-        if (err.name !== "AbortError") setError(true);
-      });
+    el.currentTime = 0;
+    setProgress(0);
+    el.play().catch((err) => {
+      if (err.name !== "AbortError") setError(true);
+    });
   }
   return (
     <div className="pronounce flex items-center gap-4">
       <audio
         ref={ref}
-        src={wordAudio}
+        src={wordAudio(word)}
         preload="auto"
         onTimeUpdate={(e) => {
-          if (clip && e.currentTarget.currentTime >= clip.end) e.currentTarget.pause();
+          const { currentTime, duration } = e.currentTarget;
+          if (duration > 0) setProgress(currentTime / duration);
         }}
       />
       {error ? (
@@ -132,7 +123,7 @@ export function WordCard({ entry, library, diary }: WordProps) {
       <h2 id="panel-title" lang="en">
         {word} <small>{insight.ipa}</small>
       </h2>
-      <Pronunciation word={word} />
+      <Pronunciation key={word} word={word} />
       <h3>{insight.meaning}</h3>
       <p>{insight.note}</p>
       {insight.hebrew && (
@@ -177,7 +168,7 @@ function JournalItem({
   const words = text.split(/\s+/);
   const [reveal, setReveal] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const audio = useRef<HTMLAudioElement>(null);
+  const audio = useAudioElement();
   const [error, setError] = useState(false);
   const insight = index !== undefined && insights(book, version, verse)[index];
   return (

@@ -18,17 +18,24 @@ Após inserir as duas edições do novo trecho **no fim** das respectivas listas
 
 ```sh
 python scripts/expand_audio.py --assets /caminho/dos/modelos --book genesis
+python scripts/split_words.py
 cd frontend
 npm test -- src/sanctuary/content.test.ts
 ```
 
-O script compara o tamanho de cada lista com o número de faixas existentes, acrescenta as narrações e inclui no fim do áudio de palavras somente as formas novas. Os tempos antigos permanecem iguais. Se faltar uma pronúncia, confira os fonemas e acrescente a entrada em `PHONES`. A síntese das novas palavras admite ajustes de ritmo em `CLIPS`. Alterações em textos já publicados requerem revisão específica dos áudios correspondentes.
+O gerador de narrações compara o tamanho de cada lista com o número de faixas existentes, acrescenta as narrações e inclui no fim do áudio de palavras somente as formas novas. Os tempos antigos permanecem iguais. Se faltar uma pronúncia, confira os fonemas e acrescente a entrada em `PHONES`. A síntese das novas palavras admite ajustes de ritmo em `CLIPS`. Alterações em textos já publicados requerem revisão específica dos áudios correspondentes.
+
+O segundo comando decodifica o banco de palavras uma vez e produz um MP3 curto por pronúncia em `words/`. Ele cria apenas os arquivos ausentes e compara a duração e a forma de onda de todos os clipes com os intervalos originais. Se uma tomada mudar intencionalmente, mova o MP3 individual antigo para uma pasta de trabalho e repita o comando. Inclua os novos MP3 no mesmo commit do banco e do índice.
+
+Para conferir a pasta de clipes sem criar arquivos, execute `python scripts/split_words.py --check` na raiz do projeto com NumPy e FFmpeg instalados. Essa verificação também identifica palavras ausentes e colisões entre nomes de arquivos.
 
 ## Contrato
 
 Cada arquivo `{livro}-{versão}.json` contém uma entrada por versículo, na ordem do texto. O MP3 correspondente usa o número do versículo a partir de 1. `duration`, `starts` e `ends` estão em segundos no áudio local. Os vetores seguem as palavras separadas por espaço em branco. `peaks` contém 100 valores de 0 a 1.
 
 `words.json` indexa tomadas individuais no arquivo `words.mp3`. Use a grafia em minúsculas, remova a pontuação externa e conserve o apóstrofo tipográfico interno. Cada entrada informa `start` e `end` em segundos e 48 valores em `peaks`. As tomadas têm 350 ms de silêncio entre si. Alguns sons isolados usam recortes da narração. Se trocar essas faixas, revise os intervalos em `EXCERPTS`.
+
+O jogo e os cartões tocam `words/<nome>.mp3`. O nome é a chave de `words.json` em minúsculas sem apóstrofos, por exemplo `god’s` gera `words/gods.mp3`. Cada arquivo contém somente as amostras entre `start` e `end` da palavra, em mono a 24 kHz, codificadas a 128 kbit/s. A reprodução começa no zero e termina no próprio fim do arquivo, inclusive quando o navegador suspende a atualização da tela. Preserve `words.mp3` como matriz de geração e para clientes antigos.
 
 Em Gênesis 1:14–16, a voz separa as orações da KJV com uma pausa depois de *night*. Na WEB, os intervalos em `PLURAL_ENDINGS` realçam o som final de *seasons* e *years*. A última palavra da leitura de Gênesis 1:16 usa a tomada isolada de *stars*, com uma transição breve após *the*. Se mudar o modelo, a velocidade ou o texto, confira os intervalos na nova forma de onda antes de aplicar o ganho. As palavras *signs* e *seasons* usam a leitura da KJV em Gênesis 1:14.
 

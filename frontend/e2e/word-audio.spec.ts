@@ -1,0 +1,123 @@
+import { expect, test, type Locator, type Page } from "@playwright/test";
+
+test.use({ hasTouch: true, viewport: { width: 390, height: 670 } });
+
+const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+
+async function open(page: Page, url: string) {
+  const bank: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.endsWith("/words.mp3")) bank.push(request.url());
+  });
+  await page.addInitScript(() => {
+    // Iniciar com um gesto explícito também funciona nos navegadores que bloqueiam autoplay.
+    localStorage.setItem("biblelingo.game.audio", "off");
+    // Simule um navegador que ignora saltos no MP3, sem simular a reprodução nem o fim da faixa.
+    const proto = HTMLMediaElement.prototype;
+    const clock = Object.getOwnPropertyDescriptor(proto, "currentTime")!;
+    Object.defineProperty(proto, "currentTime", {
+      ...clock,
+      set(seconds: number) {
+        if (seconds === 0) clock.set!.call(this, seconds);
+      },
+    });
+    for (const type of ["play", "ended"]) {
+      document.addEventListener(
+        type,
+        (event) => {
+          const el = event.target;
+          if (!(el instanceof HTMLAudioElement)) return;
+          el.dataset[type] = String(Number(el.dataset[type] ?? 0) + 1);
+        },
+        true,
+      );
+    }
+  });
+  await page.goto(url);
+  return bank;
+}
+
+async function finished(audio: Locator, word: string, ends: number) {
+  await expect(audio).toHaveAttribute("data-ended", String(ends));
+  const clip = await audio.evaluate((el: HTMLAudioElement) => ({
+    path: new URL(el.currentSrc).pathname,
+    seconds: el.duration,
+    stopped: el.paused && el.ended,
+  }));
+  expect(clip.path).toBe(`/sanctuary/audio/words/${word}.mp3`);
+  expect(clip.seconds).toBeGreaterThan(0.4);
+  expect(clip.seconds).toBeLessThan(1.5);
+  expect(clip.stopped).toBe(true);
+}
+
+test("Aurora toca set uma vez, aceita repetição rápida e só toca them após o acerto", async ({ page }) => {
+  const bank = await open(page, "/jogar?modo=aurora");
+  const audio = page.locator(".quest audio");
+  await expect(page.locator(".q-middle")).toContainText("Treino 23");
+  await button(page, "Ligar som").tap();
+  await finished(audio, "set", 1);
+  const listen = button(page, "Ouvir palavra");
+  await listen.tap();
+  await finished(audio, "set", 2);
+  await expect(audio).toHaveAttribute("data-play", "2");
+  await listen.evaluate((el: HTMLButtonElement) => {
+    el.click();
+    el.click();
+  });
+  await finished(audio, "set", 3);
+  await button(page, "colocou").tap();
+  await expect(page.locator(".da-cue mark")).toHaveText("them");
+  await finished(audio, "them", 4);
+  expect(bank).toEqual([]);
+});
+
+test("no treino antigo, silenciar, ocultar e sair interrompem a palavra em curso", async ({ page }) => {
+  const bank = await open(page, "/jogar?modo=luminares");
+  const audio = page.locator(".quest audio");
+  await button(page, "Ligar som").tap();
+  await finished(audio, "day", 1);
+  for (const [trigger, action] of [
+    ["Ouvir palavra", "ocultar"],
+    ["Ouvir palavra", "Desligar som"],
+    ["Ligar som", "Sair da fase"],
+  ]) {
+    // Interrompa no evento real de início, sem depender da velocidade do executor.
+    await audio.evaluate((el: HTMLAudioElement, command) => {
+      delete el.dataset.interrupted;
+      el.addEventListener(
+        "playing",
+        () => {
+          if (command === "ocultar") {
+            Object.defineProperty(document, "hidden", { configurable: true, value: true });
+            document.dispatchEvent(new Event("visibilitychange"));
+            Reflect.deleteProperty(document, "hidden");
+          } else {
+            document.querySelector<HTMLButtonElement>(`.q-hud button[aria-label="${command}"]`)!.click();
+          }
+          el.dataset.interrupted = command;
+        },
+        { once: true },
+      );
+    }, action);
+    await button(page, trigger).tap();
+    await expect(audio).toHaveAttribute("data-interrupted", action);
+    await expect(audio).toHaveJSProperty("paused", true);
+    await expect(audio).toHaveJSProperty("ended", false);
+    await expect(audio).toHaveAttribute("data-ended", "1");
+  }
+  await page.getByRole("dialog").getByRole("button", { name: "Sair da fase" }).tap();
+  await expect(page.locator(".j-map")).toBeVisible();
+  expect(bank).toEqual([]);
+});
+
+test("o cartão de set toca somente a palavra sem disparar a leitura do versículo", async ({ page }) => {
+  const bank = await open(page, "/santuario?livro=genesis&verso=17");
+  await button(page, "set").tap();
+  const audio = page.getByRole("dialog").locator("audio");
+  await button(page, "Ouvir palavra").tap();
+  await finished(audio, "set", 1);
+  await expect(audio).toHaveAttribute("data-play", "1");
+  await expect(page.locator("footer audio")).toHaveJSProperty("paused", true);
+  await expect(page.locator("footer audio")).not.toHaveAttribute("data-play", /.+/);
+  expect(bank).toEqual([]);
+});

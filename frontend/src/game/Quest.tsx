@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { missions } from "./missions";
 import { linkTo, passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
-import { wordAudio } from "../sanctuary/library";
 import { useVoice } from "./useVoice";
 import DawnGame from "./DawnGame";
 import { dawnFor } from "./dawn";
@@ -250,7 +249,7 @@ export default function Quest({
         inOpening ? (dawn ? "quest da-quest" : night ? "quest nc-quest" : "quest ga-quest") : "quest"
       }
     >
-      <audio ref={audio} preload="auto" src={wordAudio} />
+      <audio ref={audio} preload="auto" />
       {!finished && (
         <>
           <header className="q-hud">
@@ -332,7 +331,7 @@ export default function Quest({
                         className="q-word"
                         onClick={() => {
                           if (!sound) toggle();
-                          void say(focus.en);
+                          else void say(focus.en);
                         }}
                       >
                         <Volume2 className={speaking ? "playing" : ""} />
@@ -367,7 +366,7 @@ export default function Quest({
                         aria-label="Repetir palavra"
                         onClick={() => {
                           if (!sound) toggle();
-                          void say(spoken.en);
+                          else void say(spoken.en);
                         }}
                       >
                         <Volume2 size={34} />
