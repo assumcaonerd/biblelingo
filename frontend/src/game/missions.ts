@@ -4,6 +4,8 @@ export type Mission = {
   title: string;
   goal: string;
   pairs: Pair[];
+  // Opening games can also teach words beyond the three matching pairs.
+  review?: Pair[];
   phrase: string;
   translation: string;
   tip: string;
@@ -449,5 +451,40 @@ export const missions: Mission[] = [
     translation: "um quinto dia",
     tip: "“Five” conta cinco dias. “Fifth” indica o quinto dia. Para terminar “fifth”, encoste a língua entre os dentes e solte o ar.",
     decoys: ["five", "fourth"],
+  },
+  {
+    book: "genesis",
+    verse: 24,
+    title: "Safári de fotos",
+    goal: "Fotografe os bichos que combinam com cada pista.",
+    pairs: [
+      { en: "produce", pt: "produza" },
+      { en: "livestock", pt: "gado" },
+      { en: "creeping", pt: "que rastejam" },
+    ],
+    phrase: "produce living creatures",
+    translation: "produza seres vivos",
+    tip: "Em “let the earth produce”, a terra recebe uma ordem. Diga “produce” com força na segunda sílaba e sem acrescentar s.",
+    decoys: ["produces", "produced"],
+  },
+  {
+    book: "genesis",
+    verse: 25,
+    title: "Ponte dos filhotes",
+    goal: "Leve os filhotes até suas famílias pelas pedras do rio.",
+    pairs: [
+      { en: "kind", pt: "espécie" },
+      { en: "animals", pt: "animais" },
+      { en: "creeps", pt: "rasteja" },
+    ],
+    review: [
+      { en: "after", pt: "conforme" },
+      { en: "their", pt: "sua (do grupo)" },
+      { en: "its", pt: "sua (de um só)" },
+    ],
+    phrase: "after their kind",
+    translation: "conforme a sua espécie",
+    tip: "Neste trecho, “after” significa “conforme”. A WEB usa “their” para o grupo de animais e “its” para “everything that creeps”, que pede o singular.",
+    decoys: ["kinds", "kindly"],
   },
 ];

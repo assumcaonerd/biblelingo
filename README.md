@@ -4,11 +4,11 @@
 
 Aprenda inglês em uma aventura por Salmos e Gênesis com a **World English Bible (WEB)**.
 
-[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Arquipélago da Vida](https://biblelingo-production.up.railway.app/jogar?modo=arquipelago) · [Vale da Aurora](https://biblelingo-production.up.railway.app/jogar?modo=aurora) · [Céu dos Luminares](https://biblelingo-production.up.railway.app/jogar?modo=luminares) · [Jardim da Criação](https://biblelingo-production.up.railway.app/jogar?modo=jardim) · [Rio de Luz](https://biblelingo-production.up.railway.app/jogar?modo=rio) · [Guardiões](https://biblelingo-production.up.railway.app/jogar?modo=guardioes) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
+[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Savana das Pegadas](https://biblelingo-production.up.railway.app/jogar?modo=savana) · [Arquipélago da Vida](https://biblelingo-production.up.railway.app/jogar?modo=arquipelago) · [Vale da Aurora](https://biblelingo-production.up.railway.app/jogar?modo=aurora) · [Céu dos Luminares](https://biblelingo-production.up.railway.app/jogar?modo=luminares) · [Jardim da Criação](https://biblelingo-production.up.railway.app/jogar?modo=jardim) · [Rio de Luz](https://biblelingo-production.up.railway.app/jogar?modo=rio) · [Guardiões](https://biblelingo-production.up.railway.app/jogar?modo=guardioes) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
 
 ## Como jogar
 
-Toque em **Jogar** para guiar Lumi por 29 fases em sete mundos. Cada fase tem pelo menos cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Em seis fases, as cartas viram um jogo de memória. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12, 32, 49, 58, 67 e 76 estrelas. A meta máxima é de 87 estrelas.
+Toque em **Jogar** para guiar Lumi por 31 fases em oito mundos. Cada fase tem pelo menos cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Em seis fases, as cartas viram um jogo de memória. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12, 32, 49, 58, 67, 76 e 88 estrelas. A meta máxima é de 93 estrelas.
 
 No **Jardim da Criação**, ouça as palavras e toque ou arraste os cartões para plantar, colher e organizar os três dias. Cada fase começa com três ações que mudam a cena. O [atalho do Jardim](https://biblelingo-production.up.railway.app/jogar?modo=jardim) abre a fase 17. Se você ainda não concluiu a fase 16, pode experimentar as três fases em treino. Os erros entram na revisão e o mapa, o XP e as estrelas ficam como estavam.
 
@@ -17,6 +17,8 @@ No [Céu dos Luminares](https://biblelingo-production.up.railway.app/jogar?modo=
 No [Vale da Aurora](https://biblelingo-production.up.railway.app/jogar?modo=aurora), leve o balão de Lumi até a nuvem que traduz a palavra em destaque. Depois, envie as palavras em inglês para o dia ou a noite. Você pode arrastar ou tocar no destino. Para encerrar o quarto dia, repita de memória a melodia de *evening*, *morning*, *fourth* e *day*. O atalho abre o treino para quem ainda não concluiu a fase 22. Com 67 estrelas, o baú do mapa libera **Lumi da Aurora**.
 
 No [Arquipélago da Vida](https://biblelingo-production.up.railway.app/jogar?modo=arquipelago), arraste a arara até o aro com a tradução certa ou toque nele. Use o sonar da baleia para espiar as conchas e memorizar onde estão as traduções. Ao ouvir *multiply*, faça o cardume crescer. Com *fill the waters*, espalhe os peixes pelo recife. Para fechar o quinto dia, navegue de ilha em ilha seguindo os ordinais em inglês. O atalho abre o treino das quatro fases se você ainda não concluiu a fase 25. A 76ª estrela libera **Lumi das Marés** no baú.
+
+Na [Savana das Pegadas](https://biblelingo-production.up.railway.app/jogar?modo=savana), toque nos seis animais para fotografá-los. Quando aparecer *livestock*, procure o bezerro ou a ovelha. Na fase seguinte, ajude os filhotes a atravessar o rio. Deslize o dedo pelas pedras ou toque nelas para formar *after their kind* ou *after its kind*. Se você ainda não concluiu a fase 29, o atalho abre as duas fases em treino. A 88ª estrela libera **Lumi da Savana** no baú.
 
 Toque no barco para jogar **Rio de Luz**. Ouça o comando em inglês, deslize pela água para pegar pérolas e toque no portal que traduz a última palavra. Escolher um portal encerra a coleta daquela rodada. Três acertos seguidos acendem o rastro dourado e aumentam o alcance da coleta. Acerte pelo menos quatro de seis para avançar. Em **Sem pressa**, a correnteza leva as pérolas, mas os portais ficam abertos até você responder. No teclado, mova o barco com as setas, escolha com 1 ou 2 e pause com P.
 
@@ -34,7 +36,7 @@ Toque no nível da Lumi no canto superior direito para trocar de forma sem perde
 
 Na **Corrida**, escolha a pista com a tradução certa antes de a placa chegar a Lumi. Use o toque ou as teclas 1, 2 e 3. A tecla P pausa a partida. O treino sem tempo permite experimentar à vontade. Apenas o modo cronometrado registra recordes.
 
-No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. O jogo escolhe entre 94 palavras. Ganham prioridade as que você errou na Jornada, na Corrida, em Guardiões ou no Rio de Luz e as que exigiram dicas de letras. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
+No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. O jogo escolhe entre 103 palavras. Ganham prioridade as que você errou na Jornada, na Corrida, em Guardiões ou no Rio de Luz e as que exigiram dicas de letras. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
 
 No iPhone, abra o jogo no Safari e escolha **Compartilhar → Adicionar à Tela de Início**. O jogo precisa de conexão. Uma partida do Céu em andamento pode ser retomada no mesmo navegador durante o dia, a partir da última palavra concluída.
 
@@ -46,7 +48,7 @@ Licença: **[MIT](LICENSE)** · Conteúdo bíblico: WEB (domínio público)
 
 [Abrir o Santuário](https://biblelingo-production.up.railway.app/santuario) · [Operação no Railway](PRODUCTION_RUNBOOK.md)
 
-Escolha o Salmo 23 completo ou Gênesis 1:1–23. Para explorar o quinto dia, abra [Gênesis 1:20](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=20). Alterne entre WEB e KJV, toque em uma palavra e explore o significado no contexto. As 29 passagens oferecem 58 leituras com narração sintética sincronizada e exercícios nas duas edições.
+Escolha o Salmo 23 completo ou Gênesis 1:1–25. Para começar o sexto dia, abra [Gênesis 1:24](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=24). Alterne entre WEB e KJV, toque em uma palavra e explore o significado no contexto. As 31 passagens oferecem 62 leituras com narração sintética sincronizada e exercícios nas duas edições.
 
 Em **Prática**, cada edição tem seu próprio progresso.
 
@@ -142,7 +144,7 @@ Variáveis: [`.env.example`](.env.example), [`api/.env.example`](api/.env.exampl
 
 | Lição | Conteúdo |
 | --- | --- |
-| Gênesis 1:1–23 | WEB e KJV, com dicionário e narrações nas duas edições |
+| Gênesis 1:1–25 | WEB e KJV, com dicionário e narrações nas duas edições |
 | Salmos 23:1–6 | Capítulo completo em WEB e KJV |
 
 Traduções: português, espanhol, inglês, árabe e hebraico.

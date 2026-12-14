@@ -141,10 +141,10 @@ it("limita intervalos a trinta dias e reinicia o intervalo após uma falha sem r
   expect(retry.item).toMatchObject({ stage: "memorized", review_count: 0, due: true });
 });
 
-it("preserva a revisão anterior e separa a memória das oito leituras de Gênesis 1:20–23", async () => {
+it.each([[20, 23], [24, 25]])("preserva a revisão anterior e separa a memória de Gênesis 1:%i–%i por edição", async (first, last) => {
   const catalog: (Lesson & { text: string })[] = JSON.parse(readFileSync("../data/phase2.json", "utf8"));
-  const next = catalog.filter((l) => l.book === "genesis" && l.verse >= 20 && l.verse <= 23);
-  expect(next).toHaveLength(8);
+  const next = catalog.filter((l) => l.book === "genesis" && l.verse >= first && l.verse <= last);
+  expect(next).toHaveLength((last - first + 1) * 2);
   const start = Date.UTC(2026, 0, 1);
   const clock = vi.spyOn(Date, "now").mockReturnValue(start);
   await recordListen(place, null, 1);
@@ -165,7 +165,7 @@ it("preserva a revisão anterior e separa a memória das oito leituras de Gênes
     expect(item).toMatchObject({ stage: "memorized", next_review: new Date(start + 5 * day).toISOString() });
   }
   const { progress } = await loadPractice(null);
-  expect(progress).toHaveLength(9);
+  expect(progress).toHaveLength(next.length + 1);
   expect(progress).toContainEqual(previous.item);
 });
 

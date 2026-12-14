@@ -1,0 +1,526 @@
+.quest.sv-quest {
+  --pine: #103d38;
+  --golden: #ffce4a;
+  background:
+    linear-gradient(#3b18496b, #6c462235 35%, #30152a8f),
+    var(--biome) center/cover;
+  padding: max(10px, 2dvh, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+.sv-quest .q-hud {
+  background: linear-gradient(#185546, #0e3737);
+  border: 1px solid #ffe687ae;
+}
+.sv-quest .q-hud button {
+  background: #246858;
+}
+.sv-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(9px, 1.8dvh, 20px);
+  padding-top: clamp(10px, 2dvh, 24px);
+  user-select: none;
+  -webkit-user-select: none;
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 660px);
+}
+.sv-heading small {
+  display: block;
+  width: fit-content;
+  margin: auto;
+  padding: 3px 14px;
+  border-radius: 4em;
+  border: 1px solid #ffda77;
+  background: var(--pine);
+  color: #ffe28a;
+}
+.sv-heading h1 {
+  font-size: clamp(26px, min(8vw, 4.8dvh), 42px);
+  margin: 7px 0 10px;
+  text-shadow:
+    0 3px var(--pine),
+    0 3px 10px #351c0f;
+  -webkit-text-stroke: 4px var(--pine);
+  paint-order: stroke fill;
+}
+.sv-album {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.sv-album span {
+  display: grid;
+  place-items: center;
+  width: clamp(35px, min(11vw, 5.4dvh), 56px);
+  aspect-ratio: 1.13;
+  border-radius: 8px;
+  background: #153e39e8;
+  border: 1px dashed #ffe687;
+  box-shadow: 0 3px #432e1a9e;
+}
+.sv-album .lit {
+  background: linear-gradient(#91e8ff, #ffde77);
+  border: 2px solid #fffceb;
+  animation: sv-picture 0.55s both;
+}
+.sv-album span:nth-child(odd).lit {
+  rotate: -6deg;
+}
+.sv-album span:nth-child(even).lit {
+  rotate: 5deg;
+}
+.sv-album svg {
+  width: 100%;
+}
+.sv-album .lucide {
+  color: #fee8b5;
+  width: 54%;
+  height: auto;
+}
+@keyframes sv-picture {
+  0% {
+    scale: 1.8;
+    translate: 0 18px;
+    rotate: 22deg;
+  }
+  65% {
+    scale: 0.86;
+  }
+}
+.sv-help,
+.sv-cue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 950;
+  box-shadow:
+    0 4px #4b251fb5,
+    0 6px 14px #4622114d;
+  border-radius: 20px;
+}
+.sv-cue {
+  background: #fffbea;
+  color: #15373b;
+  max-width: 100%;
+  gap: 10px;
+  font-size: clamp(20px, 6vw, 28px);
+  min-height: 54px;
+  padding: 5px 19px;
+  border: 2px solid white;
+}
+.sv-cue.phrase {
+  font-size: clamp(18px, 4.9vw, 23px);
+  min-height: 3.2em;
+  line-height: 1.3;
+}
+.sv-cue mark {
+  background: #ffde66;
+  color: #723611;
+  border-radius: 7px;
+  padding: 0 4px;
+  box-shadow: inset 0 -3px #f4ad23;
+}
+.sv-cue button {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: #14705c;
+  color: #fff;
+  box-shadow: inset 0 -4px #084538;
+}
+.sv-cue .playing {
+  background: #0b9678;
+  box-shadow: 0 0 0 5px #abeadc;
+}
+.sv-help {
+  width: min(100%, 525px);
+  min-height: 3.8em;
+  font-size: clamp(16px, 2.4dvh, 20px);
+  padding: 6px 15px;
+  line-height: 1.2;
+  background: var(--pine);
+  border: 2px solid #ffd870;
+}
+.sv-help.right {
+  background: #086444;
+  border-color: #8bffbf;
+}
+.sv-help.wrong {
+  background: #883017;
+  border-color: #ffce7a;
+}
+.sv-board {
+  container-type: size;
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: auto;
+  max-height: 590px;
+  overflow: hidden;
+  border-radius: 30px;
+  border: 3px solid #ffe597;
+  box-shadow:
+    0 5px #894627,
+    0 8px 20px #52271580;
+  background: var(--biome) center/cover;
+}
+.sv-board button:focus-visible {
+  outline-offset: -3px;
+  border-radius: 20px;
+}
+/* Viewfinder and contact sheet */
+.sv-field {
+  background:
+    linear-gradient(#ffdf7555, #ffc75e63 36%, #b87b3088),
+    var(--biome) center bottom/cover;
+  outline: 5px solid #113638;
+  outline-offset: -5px;
+}
+.sv-frame {
+  position: absolute;
+  inset: 4% 4%;
+  z-index: 1;
+  pointer-events: none;
+  border: 3px solid #fffadf;
+  border-radius: 15px;
+  mask-image:
+    linear-gradient(to right, #000 0 10%, transparent 10% 90%, #000 90%),
+    linear-gradient(black 10%, transparent 10% 90%, black 90%);
+  mask-composite: intersect;
+}
+.sv-wildlife {
+  position: absolute;
+  inset: 5% 4%;
+  display: grid;
+  gap: 1%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.sv-wildlife button {
+  min-height: 0;
+  position: relative;
+  border-radius: 16px;
+}
+.sv-wildlife button:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 8%;
+  width: 84%;
+  height: 31%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #59331fa8 10%, #66571f6e 47%, #fbdf8930 71%, transparent);
+}
+.sv-wildlife button:active:not(:disabled) {
+  background: #fff3b7a8;
+  scale: 0.93;
+}
+.sv-wildlife span {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sv-breathe 1.6s ease-in-out infinite alternate;
+  transform-origin: 50% 85%;
+}
+.sv-wildlife button:nth-child(even) span {
+  scale: -1 1;
+  animation-delay: -0.8s;
+}
+.sv-wildlife button:nth-child(3n) span {
+  animation-delay: -1.25s;
+}
+.sv-wildlife span svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 2px #50261c73);
+}
+.sv-wildlife .taken span {
+  animation: none;
+  filter: saturate(0.55);
+  opacity: 0.74;
+}
+.sv-wildlife .taken {
+  opacity: 1;
+}
+.sv-wildlife b {
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  border-radius: 50%;
+  width: clamp(26px, 9cqmin, 38px);
+  aspect-ratio: 1;
+  background: #087b4a;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px #123f32;
+  border: 2px solid white;
+}
+.sv-wildlife b svg {
+  width: 80%;
+  height: auto;
+}
+.sv-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff7d2;
+  pointer-events: none;
+  opacity: 0;
+  animation: sv-shutter 0.35s;
+}
+.sv-wildlife .miss span {
+  animation: sv-shake 0.35s;
+}
+@keyframes sv-shutter {
+  0% {
+    opacity: 0.78;
+  }
+}
+@keyframes sv-breathe {
+  to {
+    transform: translateY(-4%) rotate(-2deg);
+  }
+}
+@keyframes sv-shake {
+  25%,
+  75% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+@container (aspect-ratio > 1/1) {
+  .sv-wildlife {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Upper bank and the three words across the water */
+.sv-bank {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 37%;
+  background:
+    linear-gradient(#fff7db2e, #ffbe4470),
+    var(--biome) center 34% / cover;
+}
+.sv-bank:before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1% 0;
+  height: 23%;
+  background: linear-gradient(#9dd326, #7ea028 43%, #d59e44 52%, #bc712f);
+  border-radius: 50% 40% 0 0;
+}
+.sv-bank span {
+  position: absolute;
+  bottom: 8%;
+  height: 91%;
+  width: 28%;
+  filter: drop-shadow(0 4px 1px #4b201b57);
+}
+.sv-bank svg {
+  width: 100%;
+  height: 100%;
+}
+.sv-parent {
+  right: 1%;
+  scale: -1 1;
+}
+.sv-bank .sv-baby {
+  height: 63%;
+  width: 20%;
+  transition: left 0.48s cubic-bezier(0.3, 0.9, 0.45, 1.1);
+}
+.sv-bank i {
+  position: absolute;
+  top: 4%;
+  right: 25%;
+  font: 900 11cqmin/1 sans-serif;
+  color: #fa365c;
+  text-shadow: 0 2px white;
+  animation: sv-picture 0.5s;
+}
+.sv-water {
+  position: absolute;
+  inset: 37% 0 0;
+  background:
+    radial-gradient(ellipse at 68% 15%, #ffefab75, transparent 43%),
+    linear-gradient(#0398ae, #24c9ca 24%, #1299b7 70%, #037f9c);
+  box-shadow:
+    inset 0 4px #ffefd4ae,
+    inset 0 16px 20px #11486052;
+  overflow: hidden;
+}
+.sv-water i {
+  display: block;
+  position: absolute;
+  width: 9%;
+  height: 5%;
+  border-top: 3px solid #fff9b78a;
+  border-radius: 100%;
+  animation: sv-drift 3.8s infinite alternate ease-in-out;
+}
+@keyframes sv-drift {
+  to {
+    translate: 230% 35%;
+    opacity: 0.24;
+  }
+}
+.sv-stones {
+  position: absolute;
+  inset: 38% 1% 3%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  place-items: center;
+  touch-action: none;
+}
+.sv-board .sv-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #feef61;
+  stroke-width: 0.14;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.sv-stones button {
+  position: relative;
+  width: 91%;
+  height: min(68%, 92px);
+  min-height: 44px;
+  touch-action: none;
+  color: #3a342c;
+  font-size: clamp(17px, 5.6cqmin, 27px);
+  font-weight: 1000;
+  border-radius: 46% 55% 44% 40% / 45% 54% 43% 55%;
+  background: linear-gradient(#fff4d4, #eac587);
+  border: 2px solid #fff2c6;
+  box-shadow:
+    0 6px #855630,
+    0 8px #135c739c,
+    inset 0 -5px #d29752;
+  text-shadow: 0 1px #fff9;
+}
+.sv-stones button.waiting {
+  opacity: 1;
+  background: linear-gradient(#cfdee1, #8bb5c3);
+  border-color: #d4e3de;
+  box-shadow:
+    0 6px #42637b,
+    0 8px #18576b,
+    inset 0 -4px #77909a;
+  color: #223f4c;
+}
+.sv-stones button.current {
+  outline: 2px solid #ffe476;
+  outline-offset: 1px;
+}
+.sv-stones button.lit {
+  opacity: 1;
+  background: #227947;
+  color: #fff;
+  border-color: #bbffaf;
+  box-shadow:
+    0 6px #0c5534,
+    0 8px #0a506b,
+    inset 0 -5px #145c34;
+  text-shadow: none;
+}
+.sv-stones button.lit svg {
+  position: absolute;
+  top: -24%;
+  width: 27%;
+  height: auto;
+  fill: #ffdb52;
+  stroke: #864910;
+  rotate: -12deg;
+}
+.sv-stones button.miss {
+  background: #fb9272;
+  animation: sv-shake 0.32s;
+}
+@media (max-height: 655px) {
+  .sv-game {
+    gap: 9px;
+    padding-top: 9px;
+  }
+  .sv-heading h1 {
+    font-size: 23px;
+    margin: 4px auto 6px;
+  }
+  .sv-cue,
+  .sv-cue.phrase {
+    padding: 4px 14px;
+    font-size: 18px;
+    min-height: 47px;
+  }
+  .sv-cue button {
+    width: 36px;
+    height: 36px;
+  }
+  .sv-help {
+    font-size: 15px;
+    min-height: 3.4em;
+    padding: 5px 9px;
+  }
+}
+@media (orientation: landscape) and (min-width: 536px) and (max-height: 500px) {
+  .quest.sv-quest {
+    display: grid;
+    grid-template-columns: minmax(221px, 36%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    gap: 7px 12px;
+    padding: 7px max(11px, env(safe-area-inset-right)) max(11px, env(safe-area-inset-bottom))
+      max(11px, env(safe-area-inset-left));
+  }
+  .sv-game {
+    display: contents;
+  }
+  .sv-quest .q-hud {
+    padding: 5px;
+    gap: 3px;
+  }
+  .sv-quest .q-middle {
+    font-size: 13px;
+  }
+  .sv-heading small {
+    font-size: 11px;
+  }
+  .sv-heading h1 {
+    font-size: 21px;
+  }
+  .sv-album span {
+    width: 30px;
+  }
+  .sv-cue,
+  .sv-cue.phrase {
+    font-size: 16px;
+    padding: 4px 13px;
+    line-height: 1.15;
+  }
+  .sv-cue button {
+    width: 33px;
+    height: 33px;
+  }
+  .sv-board {
+    grid-area: 1/2/5/3;
+    height: 100%;
+  }
+  .sv-help {
+    font-size: 14px;
+    padding: 4px;
+  }
+}

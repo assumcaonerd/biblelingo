@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
 import { expect, it } from "vitest";
 import { insights, translations } from "./content";
-import { audioRoot, books, focusWord, plain, themes, versions, wordAudio, type Track } from "./library";
+import { audioRoot, books, focusWord, plain, themes, versions, wordAudio, type Track, type Version } from "./library";
 import type { Lesson } from "./lesson/progress";
 import { trackUrl } from "./useNarration";
 
@@ -125,20 +125,25 @@ it("distingue as luzes do céu e a expressão que descreve sua função nas duas
   }
 });
 
-it.each(versions)("distingue os seres, as ações e as duas ordens do quinto dia em %s", (version) => {
+function genesisLessons(version: Version, first: number, last: number) {
   const lessons = json<(Lesson & { text: string })[]>("../data/phase2.json")
-    .filter((l) => l.book === "genesis" && l.version === version && l.verse >= 20 && l.verse <= 23);
-  expect(lessons.map((l) => l.verse)).toEqual([20, 21, 22, 23]);
-  const web = version === "web";
-  expect(lessons.map(focusWord)).toEqual(["fly", web ? "creatures" : "whales", "fill", "fifth"]);
+    .filter((l) => l.book === "genesis" && l.version === version && l.verse >= first && l.verse <= last);
+  expect(lessons.map((l) => l.verse)).toEqual(Array.from({ length: last - first + 1 }, (_, i) => first + i));
   for (const lesson of lessons) {
     expect(new Set(lesson.options).size).toBe(3);
     expect(lesson.options).toContain(lesson.answer);
   }
   function cards(verse: number, word: string) {
-    const words = lessons[verse - 20].text.split(/\s+/).map(plain);
+    const words = lessons[verse - first].text.split(/\s+/).map(plain);
     return insights("genesis", version, verse).filter((_, i) => words[i] === word);
   }
+  return { lessons, cards };
+}
+
+it.each(versions)("distingue os seres, as ações e as duas ordens do quinto dia em %s", (version) => {
+  const { lessons, cards } = genesisLessons(version, 20, 23);
+  const web = version === "web";
+  expect(lessons.map(focusWord)).toEqual(["fly", web ? "creatures" : "whales", "fill", "fifth"]);
   expect(cards(20, "fly")).toMatchObject([{ meaning: "voar", hebrew: "עוּף", ipa: "/flaɪ/" }]);
   expect(cards(20, "above")).toMatchObject([{ meaning: "acima de" }]);
   expect(cards(20, web ? "birds" : "fowl")).toMatchObject([{ meaning: "aves" }]);
@@ -157,4 +162,30 @@ it.each(versions)("distingue os seres, as ações e as duas ordens do quinto dia
   expect(cards(23, "evening")).toMatchObject([{ meaning: "tarde" }]);
   expect(cards(23, "morning")).toMatchObject([{ meaning: "manhã" }]);
   expect(cards(23, "fifth")).toMatchObject([{ meaning: "quinto", hebrew: "חֲמִישִׁי", ipa: "/fɪfθ/" }]);
+});
+
+it.each(versions)("distingue grupos, espécies e formas de rastejar em Gênesis 1:24–25 na %s", (version) => {
+  const { lessons, cards } = genesisLessons(version, 24, 25);
+  const web = version === "web";
+  expect(lessons.map(focusWord)).toEqual(web ? ["produce", "creeps"] : ["cattle", "creepeth"]);
+  expect(lessons[0].text).not.toContain("¶");
+  expect(cards(24, "creeping")).toMatchObject([{ meaning: web ? "que rastejam" : "que rasteja" }]);
+  expect(cards(25, web ? "creeps" : "creepeth")).toMatchObject([{ meaning: "rasteja", hebrew: "רֶמֶשׂ" }]);
+  for (const verse of [24, 25]) {
+    expect(cards(verse, web ? "livestock" : "cattle")).toMatchObject([{ meaning: "gado", hebrew: "בְּהֵמָה" }]);
+    expect(cards(verse, "kind")).toHaveLength(verse === 24 ? 2 : 3);
+    for (const card of cards(verse, "kind")) expect(card).toMatchObject({ meaning: "espécie", hebrew: "מִין" });
+  }
+  if (web) {
+    expect(lessons[0].text).toContain("kind;” and it was so.");
+    expect(cards(24, "produce")).toMatchObject([{ meaning: "produza", ipa: "/prəˈduːs/" }]);
+    expect(cards(25, "animals")).toMatchObject([{ meaning: "animais" }]);
+    expect(cards(25, "everything")).toMatchObject([{ meaning: "tudo" }]);
+    expect(cards(25, "ground")).toMatchObject([{ meaning: "solo", hebrew: "אֲדָמָה" }]);
+  } else {
+    expect(cards(24, "bring")).toMatchObject([{ meaning: "produza" }]);
+    expect(cards(25, "beast")).toMatchObject([{ meaning: "animal" }]);
+    expect(cards(25, "thing")).toMatchObject([{ meaning: "ser" }]);
+    expect(cards(25, "earth").map((c) => c.hebrew)).toEqual(["אֶרֶץ", "אֲדָמָה"]);
+  }
 });

@@ -8,13 +8,26 @@ export type SkyWord = Pair & { key: string; level: number };
 
 // Revisions in later verses keep the original card, verse link and spelling history.
 export const lookup = new Map<string, SkyWord>();
-const cards = missions.flatMap((m, level) => m.pairs.map((pair) => ({ ...pair, level })));
+const cards = missions.flatMap((m, level) =>
+  [...m.pairs, ...(m.review ?? [])].map((pair) => ({ ...pair, level })),
+);
 for (const card of cards.concat(guardianWords.flat())) {
   const key = card.en.toLowerCase();
   const original = lookup.get(key);
   if (!original || card.level < original.level) lookup.set(key, { ...card, key });
 }
 export const vocabulary = [...lookup.values()];
+// Different target words can share a translation, e.g. yield and produce.
+const contexts = new Map<string, string>();
+for (const card of vocabulary) {
+  if (!vocabulary.some((other) => other.key !== card.key && other.pt === card.pt)) continue;
+  const terms = missions[card.level].phrase.split(" ");
+  if (terms.some((term) => term.toLowerCase() === card.key)) {
+    contexts.set(card.key, terms.map((term) => (term.toLowerCase() === card.key ? "___" : term)).join(" "));
+  }
+}
+export const skyContext = (key: string) => contexts.get(key);
+
 const dayMs = 86400000;
 const intervals = [0, 1, 3, 7, 14, 30];
 export const signOf = (day: string) => new Date(day + "T12:00:00Z").getUTCDay();

@@ -129,6 +129,8 @@ class ApiTests(unittest.TestCase):
             21: ["creatures", "winged", "moves"],
             22: ["fill", "multiply", "fruitful"],
             23: ["fifth", "evening", "morning"],
+            24: ["produce", "livestock", "creeping"],
+            25: ["kind", "animals", "creeps"],
         }
         origins = {}
         for number, words in selection.items():
@@ -150,6 +152,44 @@ class ApiTests(unittest.TestCase):
             number = origins[item["word"]]
             self.assertEqual(item["origin"], f"Genesis 1:{number}")
             self.assertEqual(item["context"], verses[number])
+
+    def test_creeping_and_creeps_are_reviewed_in_their_own_web_contexts(self):
+        headers = self._auth_header(self._register("creeping@example.com")["access_token"])
+
+        def seed(verse, word):
+            return self.client.post(
+                "/v1/vocabulary/seed",
+                json={"book": "genesis", "chapter": 1, "verse_number": verse, "words": [word]},
+                headers=headers,
+            )
+
+        # A seleção de vocabulário utiliza o texto WEB. “Creepeth” pertence à KJV.
+        for number, word in ((24, "creeps"), (25, "creeping"), (25, "creepeth")):
+            self.assertEqual(seed(number, word).status_code, 422)
+        expected = {"creeping": (24, "que rastejam"), "creeps": (25, "rasteja")}
+        for word, (number, _) in expected.items():
+            self.assertEqual(seed(number, word).json()["words_new"], 1)
+        session = self.client.post("/v1/study-sessions", json={"limit": 5}, headers=headers)
+        questions = session.json()["questions"]
+        self.assertCountEqual([q["word"] for q in questions], expected)
+        for question in questions:
+            word = question["word"]
+            number, translation = expected[word]
+            self.assertEqual(question["origin"], f"Genesis 1:{number}")
+            self.assertIn(word, question["context"].split())
+            self.assertIn(translation, question["options"])
+            answer = self.client.post(
+                "/v1/reviews/answer",
+                json={
+                    "question_id": question["question_id"],
+                    "selected": translation,
+                    "idempotency_key": f"review-{word}",
+                },
+                headers=headers,
+            )
+            self.assertTrue(answer.json()["is_correct"])
+            self.assertEqual(seed(number, word).json()["words_existing"], 1)
+        self.assertEqual(self.client.get("/v1/reviews/due", headers=headers).json()["count"], 0)
 
     def test_due_is_read_only_empty_without_seed(self):
         auth = self._register("due@example.com")

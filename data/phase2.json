@@ -492,6 +492,34 @@
   {
     "book": "genesis",
     "chapter": 1,
+    "verse": 24,
+    "version": "web",
+    "question": "O que a terra deve produzir em “Let the earth produce living creatures”?",
+    "options": [
+      "Criaturas vivas",
+      "Águas em abundância",
+      "Árvores frutíferas"
+    ],
+    "answer": "Criaturas vivas",
+    "text": "God said, “Let the earth produce living creatures after their kind, livestock, creeping things, and animals of the earth after their kind;” and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 25,
+    "version": "web",
+    "question": "Por que o texto repete “after their kind” depois de “animals” e “livestock”?",
+    "options": [
+      "Para mostrar que um grupo veio depois do outro.",
+      "Para indicar que os dois grupos vivem no mesmo lugar.",
+      "Para dizer que cada grupo foi feito conforme sua espécie."
+    ],
+    "answer": "Para dizer que cada grupo foi feito conforme sua espécie.",
+    "text": "God made the animals of the earth after their kind, and the livestock after their kind, and everything that creeps on the ground after its kind. God saw that it was good."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
     "verse": 1,
     "version": "kjv",
     "question": "Em “the heaven and the earth”, como traduzir “heaven” neste contexto?",
@@ -810,5 +838,33 @@
     ],
     "answer": "fifth",
     "text": "And the evening and the morning were the fifth day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 24,
+    "version": "kjv",
+    "question": "Que palavra na lista “cattle, and creeping thing, and beast of the earth” designa o gado?",
+    "options": [
+      "beast",
+      "cattle",
+      "thing"
+    ],
+    "answer": "cattle",
+    "text": "And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 25,
+    "version": "kjv",
+    "question": "Como se diz “every thing that creepeth” em inglês atual?",
+    "options": [
+      "Everything that creeps",
+      "Everything that flies",
+      "Everything that swims"
+    ],
+    "answer": "Everything that creeps",
+    "text": "And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good."
   }
 ]

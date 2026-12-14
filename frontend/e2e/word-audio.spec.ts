@@ -136,3 +136,19 @@ test("a arara toca fly uma vez e aguarda a resposta antes de tocar birds", async
   await expect(audio).toHaveAttribute("data-play", "2");
   expect(bank).toEqual([]);
 });
+
+test("o safári espera a foto certa antes de tocar a próxima pista uma única vez", async ({ page }) => {
+  const bank = await open(page, "/jogar?modo=savana");
+  const audio = page.locator(".quest audio");
+  await button(page, "Ligar som").tap();
+  await finished(audio, "livestock", 1);
+  await button(page, "Elefante").tap();
+  await expect(page.getByRole("status")).toContainText("gado");
+  await expect(audio).toHaveAttribute("data-play", "1");
+  await button(page, "Ovelha").tap();
+  const cue = page.locator(".sv-cue mark");
+  await expect(cue).toHaveText(/^(creeping|animals)$/);
+  await finished(audio, (await cue.innerText()).trim(), 2);
+  await expect(audio).toHaveAttribute("data-play", "2");
+  expect(bank).toEqual([]);
+});

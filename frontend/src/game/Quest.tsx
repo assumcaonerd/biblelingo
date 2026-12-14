@@ -5,6 +5,8 @@ import { missions } from "./missions";
 import { linkTo, passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
+import SavannaGame from "./SavannaGame";
+import { savannaFor } from "./savanna";
 import ReefGame from "./ReefGame";
 import { reefFor } from "./reef";
 import DawnGame from "./DawnGame";
@@ -76,8 +78,17 @@ export default function Quest({
   const night = nightFor(m);
   const dawn = dawnFor(m);
   const reef = reefFor(m);
-  const opening = garden ?? night ?? dawn ?? reef;
-  const openingClass = reef ? "rf-quest" : dawn ? "da-quest" : night ? "nc-quest" : "ga-quest";
+  const savanna = savannaFor(m);
+  const opening = garden ?? night ?? dawn ?? reef ?? savanna;
+  const openingClass = savanna
+    ? "sv-quest"
+    : reef
+      ? "rf-quest"
+      : dawn
+        ? "da-quest"
+        : night
+          ? "nc-quest"
+          : "ga-quest";
   const [stage, setStage] = useState(opening ? -1 : 0);
   const segments = opening ? [opening.name, ...captions] : captions;
   const inOpening = stage < 0;
@@ -289,7 +300,9 @@ export default function Quest({
               {sound ? <Volume2 /> : <VolumeX />}
             </button>
           </header>
-          {inOpening && reef ? (
+          {inOpening && savanna ? (
+            <SavannaGame game={savanna} {...common} />
+          ) : inOpening && reef ? (
             <ReefGame game={reef} {...common} />
           ) : inOpening && dawn ? (
             <DawnGame game={dawn} {...common} />

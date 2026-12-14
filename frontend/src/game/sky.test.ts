@@ -11,6 +11,7 @@ import {
   playlist,
   remember,
   signOf,
+  skyContext,
   tilesFor,
   vocabulary,
   type Sky,
@@ -47,9 +48,11 @@ it("gera cinco palavras diferentes inclusive na primeira visita e com uma fila d
 });
 
 it("mantém um cartão por palavra da jornada e de Guardiões, ligado à passagem original", () => {
-  const pairs = [...missions.flatMap((m) => m.pairs), ...guardianWords.flat()];
+  const pairs = [...missions.flatMap((m) => [...m.pairs, ...(m.review ?? [])]), ...guardianWords.flat()];
   const keys = new Set(pairs.map((p) => p.en.toLowerCase()));
   expect(vocabulary).toHaveLength(keys.size);
+  // Keep all cards inside the PostgreSQL sync limit (api/schemas/journey.py).
+  expect(vocabulary.length).toBeLessThanOrEqual(3 * missions.length + 18);
   expect(new Set(vocabulary.map((w) => w.key))).toEqual(keys);
   expect(lookup.get("evening")).toMatchObject({ level: 10, pt: "tarde" });
   expect(lookup.get("morning")).toMatchObject({ level: 13, pt: "manhã" });
@@ -167,4 +170,14 @@ it("ignora entradas danificadas do céu sem apagar estrelas, notas válidas ou d
     ...save,
     sky: { words: { walk: { box: 1, at: now } }, charts: { [day]: 3 } },
   });
+});
+
+it("usa uma lacuna do versículo para distinguir palavras com a mesma tradução", () => {
+  expect(skyContext("produce")).toBe("___ living creatures");
+  expect(skyContext("yield")).toBe("Let the earth ___ grass");
+  expect(skyContext("shepherd")).toBeUndefined();
+  for (const card of vocabulary) {
+    if (!vocabulary.some((other) => other.key !== card.key && other.pt === card.pt)) continue;
+    expect(skyContext(card.key)?.replace("___", card.en), card.key).toBe(missions[card.level].phrase);
+  }
 });

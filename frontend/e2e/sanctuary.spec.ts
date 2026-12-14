@@ -191,3 +191,26 @@ test("Gênesis 1:20–23 alterna o foco entre creatures e whales e mantém a pr�
     { verse: 23, word: "fifth", pt: "quinto", translation: "quinto dia", web: "morning, a fifth day", kjv: "morning were the fifth day" },
   ]);
 });
+
+test("Gênesis 1:24–25 acompanha a criação dos animais em WEB e KJV", async ({ page }) => {
+  await checkGenesis(page, [
+    {
+      verse: 24,
+      word: "produce",
+      pt: "produza",
+      kjvCard: { word: "cattle", pt: "gado" },
+      translation: "a terra produza criaturas vivas",
+      web: "produce living creatures",
+      kjv: "cattle, and creeping thing",
+    },
+    {
+      verse: 25,
+      word: "creeps",
+      pt: "rasteja",
+      kjvCard: { word: "creepeth", pt: "rasteja" },
+      translation: "tudo o que rasteja sobre o solo",
+      web: "everything that creeps on the ground",
+      kjv: "every thing that creepeth upon the earth",
+    },
+  ]);
+});

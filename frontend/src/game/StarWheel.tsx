@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Delete, Lightbulb, Volume2 } from "lucide-react";
 import { chime } from "./sound";
-import { tilesFor, type SkyWord } from "./sky";
+import { skyContext, tilesFor, type SkyWord } from "./sky";
 import { passage } from "./progress";
 
 type Point = { x: number; y: number };
@@ -152,7 +152,7 @@ export default function StarWheel({
               ? "Áudio indisponível. Use a dica."
               : given
                 ? "A letra é " + given.toUpperCase() + ". Continue!"
-                : "Toque nas letras ou ligue-as com o dedo."}
+                : (skyContext(word.key) ?? "Toque nas letras ou ligue-as com o dedo.")}
       </p>
       <div
         className="sky-board"

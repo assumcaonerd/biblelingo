@@ -98,12 +98,13 @@ class PostgresTests(unittest.TestCase):
 
         def sync(index):
             # Conexões de clientes antigos e atuais disputam a primeira gravação.
-            stars = [1] * (16, 19, 22, 25, MISSIONS)[index]
+            stars = [1] * JOURNEY_SIZES[index]
             stars[index] = 3
             if len(stars) == MISSIONS:
                 stars[-1] = 2
-            data = {"stars": stars, "days": [f"2024-01-0{index + 1}"], "best": index}
-            if index:
+            data = {"stars": stars, "days": [f"2024-01-{index + 1:02d}"], "best": index}
+            # Os cinco primeiros avanços já cobrem os limites de cartas e revisões.
+            if 1 <= index <= 5:
                 data["guardians"] = [1] * index + [0] * (9 - index)
                 data["guardians"][index - 1] = 3
                 data["river"] = [
@@ -112,42 +113,50 @@ class PostgresTests(unittest.TestCase):
                     {"hits": 0, "pearls": index, "score": 0},
                 ]
                 data["sky"] = {
-                    "words": {"day": {"at": index, "box": 4 - index}},
+                    "words": {"day": {"at": index, "box": 5 - index}},
                     "charts": {"2024-01-01": index, data["days"][0]: 0},
                 }
             response = self.client.post("/v1/journey", json=data, headers=headers)
             self.assertEqual(response.status_code, 200, response.text)
             self.assertEqual(len(response.json()["stars"]), MISSIONS)
 
-        with ThreadPoolExecutor(max_workers=5) as pool:
-            list(pool.map(sync, range(5)))
+        devices = len(JOURNEY_SIZES)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            list(pool.map(sync, range(devices)))
         merged = self.client.get("/v1/journey", headers=headers).json()
-        self.assertEqual(merged["stars"], [3] * 5 + [1] * (MISSIONS - 6) + [2])
-        self.assertEqual(merged["days"], [f"2024-01-0{i}" for i in range(1, 6)])
-        self.assertEqual(merged["best"], 4)
-        self.assertEqual(merged["guardians"], [3, 3, 3, 3] + [0] * 5)
+        self.assertEqual(merged["stars"], [3] * devices + [1] * (MISSIONS - devices - 1) + [2])
+        self.assertEqual(merged["days"], [f"2024-01-{i:02d}" for i in range(1, devices + 1)])
+        self.assertEqual(merged["best"], devices - 1)
+        self.assertEqual(merged["guardians"], [3] * 5 + [0] * 4)
         self.assertEqual(
             merged["river"],
             [
-                {"hits": 4, "pearls": 5, "score": 100},
+                {"hits": 5, "pearls": 5, "score": 100},
                 {"hits": 0, "pearls": 0, "score": 0},
-                {"hits": 0, "pearls": 4, "score": 0},
+                {"hits": 0, "pearls": 5, "score": 0},
             ],
         )
-        self.assertEqual(merged["sky"]["words"], {"day": {"at": 4, "box": 0}})
+        self.assertEqual(merged["sky"]["words"], {"day": {"at": 5, "box": 0}})
         self.assertEqual(
             merged["sky"]["charts"],
             {
-                "2024-01-01": 4,
+                "2024-01-01": 5,
                 "2024-01-02": 0,
                 "2024-01-03": 0,
                 "2024-01-04": 0,
                 "2024-01-05": 0,
+                "2024-01-06": 0,
             },
         )
 
     def test_legacy_accounts_retain_new_stars_and_reviews_after_delayed_sync(self):
-        for width, word in ((16, "third"), (19, "lights"), (22, "fourth"), (25, "fifth")):
+        for width, word in (
+            (16, "third"),
+            (19, "lights"),
+            (22, "fourth"),
+            (25, "fifth"),
+            (29, "creeps"),
+        ):
             with self.subTest(width=width):
                 self._check_delayed_sync(width, word)
 

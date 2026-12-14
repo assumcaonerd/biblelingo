@@ -107,7 +107,7 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(json.loads(saved["snapshot_json"]), expected)
 
     def test_each_published_width_is_accepted_without_giving_away_stars(self):
-        self.assertEqual(JOURNEY_SIZES[:5], (16, 19, 22, 25, 29))
+        self.assertEqual(JOURNEY_SIZES[:6], (16, 19, 22, 25, 29, 31))
         for width in JOURNEY_SIZES:
             with self.subTest(width=width):
                 stars = [3] * width
@@ -268,13 +268,19 @@ class JourneyTests(unittest.TestCase):
             response = self.client.post(URL, headers=self.headers, json=dict(EMPTY, sky=invalid))
             self.assertEqual(response.status_code, 422)
         items = list(words.items())
-        legacy = {"words": dict(items[:66]), "charts": dict.fromkeys(days[:-1], 0)}
-        extra = {"words": dict(items[66:MAX_WORDS]), "charts": {}}
-        initial = dict(legacy, words=dict(items[:MAX_WORDS]))
-        self.assertEqual(self.sync(dict(EMPTY, sky=legacy))["sky"], legacy)
-        self.assertEqual(self.sync(dict(EMPTY, sky=extra))["sky"], initial)
-        self.assertEqual(self.sync(dict(EMPTY, sky=legacy))["sky"], initial)
-        self.assertEqual(self.sync(dict(EMPTY, sky=initial))["sky"], initial)
+        charts = dict.fromkeys(days[:-1], 0)
+        previous = dict(EMPTY, stars=[0] * 16, sky={"words": dict(items[:66]), "charts": charts})
+        self.assertEqual(self.sync(previous)["sky"], previous["sky"])
+        for width in JOURNEY_SIZES[1:]:
+            with self.subTest(width=width):
+                limit = 3 * width + 18
+                start = len(previous["sky"]["words"])
+                extra = {"words": dict(items[start:limit]), "charts": {}}
+                current = {"words": dict(items[:limit]), "charts": charts}
+                self.assertEqual(self.sync(dict(EMPTY, sky=extra))["sky"], current)
+                self.assertEqual(self.sync(previous)["sky"], current)
+                previous = dict(EMPTY, stars=[0] * width, sky=current)
+                self.assertEqual(self.sync(previous)["sky"], current)
         latest = {"words": dict(items[1:]), "charts": dict.fromkeys(days[1:], 0)}
         newest = {"words": dict(items[-1:]), "charts": {days[-1]: 0}}
         self.assertEqual(self.sync(dict(EMPTY, sky=newest))["sky"], latest)

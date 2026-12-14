@@ -1,6 +1,6 @@
 # Evolução dos versículos do BibleLingo
 
-Registro de 14 de dezembro de 2026. A Jornada cobre 29 passagens em sete mundos, com até 87 estrelas. Cada passagem tem uma fase, uma ilustração e duas lições narradas. O Santuário oferece 58 leituras com tradução de estudo, explicações por palavra e prática de escuta, compreensão, voz e memória. A maestria é independente por edição.
+Registro de 14 de dezembro de 2026. A Jornada cobre 31 passagens em oito mundos, com até 93 estrelas. Cada passagem tem uma fase, uma ilustração e duas lições narradas. O Santuário oferece 62 leituras com tradução de estudo, explicações por palavra e prática de escuta, compreensão, voz e memória. A maestria é independente por edição.
 
 | Fases | Mundo | Passagens | Leituras WEB e KJV |
 | --- | --- | --- | ---: |
@@ -11,6 +11,20 @@ Registro de 14 de dezembro de 2026. A Jornada cobre 29 passagens em sete mundos,
 | 20–22 | Céu dos Luminares | Gênesis 1:14–16 | 6 |
 | 23–25 | Vale da Aurora | Gênesis 1:17–19 | 6 |
 | 26–29 | Arquipélago da Vida | Gênesis 1:20–23 | 8 |
+| 30–31 | Savana das Pegadas | Gênesis 1:24–25 | 4 |
+
+## Savana das Pegadas
+
+[Abra o mundo 8](https://biblelingo-production.up.railway.app/jogar?modo=savana) para começar o sexto dia. Antes de concluir a fase 29, você pode treinar as duas fases e guardar os erros para revisão sem alterar as estrelas, o XP ou a sequência de dias. A 88ª estrela da Jornada libera **Lumi da Savana** no baú.
+
+| Passagem | Ação | Objetivo em inglês |
+| --- | --- | --- |
+| [Gênesis 1:24](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=24) | Fotografar seis animais seguindo as pistas em inglês | Distinguir *livestock*, *creeping things* e *animals of the earth* e montar *produce living creatures*. |
+| [Gênesis 1:25](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=25) | Traçar o caminho dos filhotes ou tocar nas pedras em três travessias | Usar *after their kind* para os animais e o gado e *after its kind* para *everything that creeps*, conforme a WEB. |
+
+As quatro leituras de Gênesis 1:24–25 têm 122 ocorrências de palavras com cartões e tempos de narração, 58 na WEB e 64 na KJV. Com as 12 novas gravações, o banco de pronúncias chega a 232 clipes individuais. Em 1:25, a prática de voz usa *creeps on the ground* na WEB e *creepeth upon the earth* na KJV.
+
+Na revisão do Céu de Lumi, palavras com a mesma tradução recebem uma pista do versículo. Para “produza”, o jogo mostra *Let the earth ___ grass* em Gênesis 1:11 e *___ living creatures* em 1:24. A primeira resposta é *yield* e a segunda, *produce*.
 
 ## Arquipélago da Vida
 
@@ -23,7 +37,7 @@ Registro de 14 de dezembro de 2026. A Jornada cobre 29 passagens em sete mundos,
 | [Gênesis 1:22](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=22) | Fazer o cardume crescer e ocupar o recife | Distinguir *multiply* de *fill* e reconhecer a repetição de *multiply* na ordem dirigida às aves. |
 | [Gênesis 1:23](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=23) | Navegar entre cinco ilhas seguindo os ordinais | Reconhecer os ordinais de *first* a *fifth* e distinguir a quantidade em *five days* da posição em *a fifth day*. |
 
-As oito leituras de Gênesis 1:20–23 têm 184 ocorrências de palavras com cartões e tempos de narração, 88 na WEB e 96 na KJV. As 28 novas gravações levam o banco de pronúncias a 220 clipes individuais. Em 1:21, o ensaio de voz usa *the large sea creatures* na WEB e *created great whales* na KJV.
+As oito leituras de Gênesis 1:20–23 têm 184 ocorrências de palavras com cartões e tempos de narração, 88 na WEB e 96 na KJV. Esse lote acrescentou 28 clipes individuais ao banco de pronúncias. Em 1:21, o ensaio de voz usa *the large sea creatures* na WEB e *created great whales* na KJV.
 
 ## Vale da Aurora
 
@@ -61,7 +75,7 @@ Acesse o [Jardim](https://biblelingo-production.up.railway.app/jogar?modo=jardim
 
 ## Fontes e pendências
 
-Os textos de Gênesis 1:11–23 foram conferidos com a [World English Bible](https://ebible.org/engwebp/GEN01.htm) e a [King James Version](https://ebible.org/eng-kjv/GEN01.htm). As traduções em português são apoios de estudo. As narrações são sintéticas. Continuam pendentes a revisão humana de dicção e sincronia e a validação em iPhone físico, incluindo o microfone.
+Os textos de Gênesis 1:11–25 foram conferidos com a [World English Bible](https://ebible.org/engwebp/GEN01.htm) e a [King James Version](https://ebible.org/eng-kjv/GEN01.htm). As traduções em português são apoios de estudo. As narrações são sintéticas. Continuam pendentes a revisão humana de dicção e sincronia e a validação em iPhone físico, incluindo o microfone.
 
 ## Próximos lotes
 
@@ -69,17 +83,16 @@ A rotina a cada dois dias deve comparar a versão publicada com este registro e 
 
 | Ordem | Gênesis 1 | Foco sugerido |
 | ---: | --- | --- |
-| 1 | 24–25 | Classificar animais e reconhecer expressões de espécie. |
-| 2 | 26–28 | Reconhecer pronomes e seguir uma sequência de instruções. |
-| 3 | 29–31 | Retomar sementes e frutos e reconstruir a sequência dos seis dias. |
+| 1 | 26–28 | Reconhecer pronomes e seguir uma sequência de instruções. |
+| 2 | 29–31 | Retomar sementes e frutos e reconstruir a sequência dos seis dias. |
 
 Depois de Gênesis 1, o roteiro segue para Gênesis 2:1–3, Salmo 1, Salmo 91 e João 1. Antes de acrescentar outro capítulo de um livro já presente, inclua o capítulo na identidade das passagens do aplicativo, dos áudios, dos favoritos e dos links antigos. Hoje a interface assume um capítulo por livro.
 
 ## Como ampliar o catálogo com segurança
 
 1. Acrescente as novas passagens ao fim das listas WEB e KJV, sem mudar a ordem das fases. Atualize o intervalo e o estado de conclusão do capítulo em `data/content_manifest.json`, o dicionário e as duas lições por versículo em `data/phase2.json`. A API calcula o total de fases a partir das referências únicas presentes nas duas edições e rejeita duplicatas e pares incompletos.
-2. Registre o tamanho publicado anterior em `journey_legacy_sizes`. Na próxima expansão, a lista passa a ser `[16, 19, 22, 25, 29]`. O servidor completa com zeros as novas posições e guarda a melhor nota por fase. O navegador reconhece os mesmos tamanhos pelas fronteiras dos mundos. A verificação em `progress.test.ts` compara os dois conjuntos.
-3. Acrescente um mundo de até seis fases em `frontend/src/game/progress.ts`. Como a contagem dos índices começa em zero, use o índice 29 para a fase 30. Preserve os índices de `missions.ts`, os arquivos `story-N.webp` já publicados e as chaves das palavras do Céu. Inclua arte e atividade próprias para o novo lote. O mapa calcula a extensão de cada mundo e o total de estrelas.
+2. Registre o tamanho publicado anterior em `journey_legacy_sizes`. Na próxima expansão, a lista passa a ser `[16, 19, 22, 25, 29, 31]`. O servidor completa com zeros as novas posições e guarda a melhor nota por fase. O navegador reconhece os mesmos tamanhos pelas fronteiras dos mundos. A verificação em `progress.test.ts` compara os dois conjuntos.
+3. Acrescente um mundo de até seis fases em `frontend/src/game/progress.ts`. Como a contagem dos índices começa em zero, use o índice 31 para a fase 32. Preserve os índices de `missions.ts`, os arquivos `story-N.webp` já publicados e as chaves das palavras do Céu. Inclua arte e atividade próprias para o novo lote. O mapa calcula a extensão de cada mundo e o total de estrelas. Ao incluir palavras extras em `review`, confira se o vocabulário do Céu cabe no limite da API. Hoje são 103 cartões distintos para um limite de 111 em `api/schemas/journey.py`.
 4. Confira os cartões contextuais, a tradução, os focos, as comparações e a prática de voz. Siga as [instruções de geração de áudio](frontend/public/sanctuary/audio/README.md). Confira os tempos por palavra, a pronúncia e a sincronia nas duas edições. Depois de ampliar o banco de pronúncias, gere e confira os MP3s individuais com `scripts/split_words.py`. O jogo e os cartões usam um arquivo por palavra para que a fala termine sozinha mesmo quando o navegador ignora saltos no áudio.
 5. Valide as duas bases de dados, a migração de visitantes e contas, as respostas de clientes antigos e o jogo em tela pequena. Execute as verificações de código, os testes de unidade e as partidas de ponta a ponta do [fluxo de integração contínua](.github/workflows/ci.yml).
 6. Confira em produção o commit no Railway, a conexão com PostgreSQL em `/health/ready`, as lições em `/api/v1/mastery/lessons`, a primeira e a última fase do lote e os áudios. Atualize a cobertura e registre as pendências de revisão.

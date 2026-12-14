@@ -98,6 +98,13 @@ const islandPath = {
     "M55 36 C67 31 40 30 50 27 L50 20",
   ],
 };
+const savannaPath = {
+  stops: [
+    [50, 74],
+    [50, 26],
+  ],
+  curves: ["M50 74 C71 59 18 65 18 51 C18 37.5 61.5 42 61.5 32 C61.5 29 55 27 50 26"],
+};
 const shortPath = {
   stops: [
     [46, 74],
@@ -108,6 +115,10 @@ const shortPath = {
     "M46 74 C40 67 14 66 23 56 C31 47 55 48 58 45",
     "M58 45 C61 43 64 42 64 40 C64 36 42 33 42 30 C42 28 47 27 50 26",
   ],
+};
+const illustratedPaths: Partial<Record<string, typeof mainPath>> = {
+  arquipelago: islandPath,
+  savana: savannaPath,
 };
 // Spread even short chapters across the illustrated path, from the shore to the summit.
 function mapStops(size: number, distance: number) {
@@ -137,6 +148,12 @@ const variants = [
     name: "Lumi das Marés",
     cost: practiceWorld("arquipelago")!.first * 3 + 1,
     filter: "hue-rotate(165deg) saturate(1.65) drop-shadow(0 0 5px #85fff3) drop-shadow(0 0 12px #1689fa)",
+  },
+  {
+    name: "Lumi da Savana",
+    cost: practiceWorld("savana")!.first * 3 + 1,
+    filter:
+      "sepia(.28) saturate(1.65) hue-rotate(12deg) drop-shadow(0 0 5px #ffd361) drop-shadow(0 0 12px #68ef72)",
   },
 ];
 function sheet(title: string, content: ReactNode, onClose: () => void) {
@@ -226,7 +243,7 @@ function Game() {
   const world = region(current);
   const w = worlds[world];
   const { stops, curves } =
-    w.image === "arquipelago" ? islandPath : w.size <= shortPath.stops.length ? shortPath : mainPath;
+    illustratedPaths[w.image] ?? (w.size <= shortPath.stops.length ? shortPath : mainPath);
   const positions = mapStops(w.size, curves.length);
   const litUntil = positions[done - w.first] ?? (done > w.first ? curves.length : 0);
   const stars = total(save);

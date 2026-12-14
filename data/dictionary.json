@@ -719,5 +719,89 @@
     "ar": "يتحرّك",
     "he": "נע",
     "en": "an older form of moves"
+  },
+  "produce": {
+    "pt": "produza",
+    "es": "produzca",
+    "ar": "لِتُخْرِجْ",
+    "he": "תוציא",
+    "en": "to cause living things to appear or grow"
+  },
+  "livestock": {
+    "pt": "gado",
+    "es": "ganado",
+    "ar": "ماشية",
+    "he": "בהמות",
+    "en": "animals that people raise on farms"
+  },
+  "creeping": {
+    "pt": "que rastejam",
+    "es": "que se arrastran",
+    "ar": "زاحفة",
+    "he": "רומשים",
+    "en": "moving close to the ground"
+  },
+  "things": {
+    "pt": "seres",
+    "es": "seres",
+    "ar": "كائنات",
+    "he": "יצורים",
+    "en": "beings referred to here by the way they move"
+  },
+  "animals": {
+    "pt": "animais",
+    "es": "animales",
+    "ar": "حيوانات",
+    "he": "חיות",
+    "en": "living creatures such as those that walk on land"
+  },
+  "everything": {
+    "pt": "tudo",
+    "es": "todo",
+    "ar": "كل شيء",
+    "he": "הכול",
+    "en": "all the things in a group"
+  },
+  "creeps": {
+    "pt": "rasteja",
+    "es": "se arrastra",
+    "ar": "يزحف",
+    "he": "רומש",
+    "en": "moves close to the ground"
+  },
+  "ground": {
+    "pt": "solo",
+    "es": "suelo",
+    "ar": "أرض",
+    "he": "אדמה",
+    "en": "the surface of the land"
+  },
+  "cattle": {
+    "pt": "gado",
+    "es": "ganado",
+    "ar": "ماشية",
+    "he": "בקר",
+    "en": "a collective word for livestock, especially cows and bulls today"
+  },
+  "thing": {
+    "pt": "ser",
+    "es": "ser",
+    "ar": "كائن",
+    "he": "יצור",
+    "en": "one living being in this passage"
+  },
+  "beast": {
+    "pt": "animal",
+    "es": "animal",
+    "ar": "حيوان",
+    "he": "חיה",
+    "en": "an animal, especially a wild one"
+  },
+  "creepeth": {
+    "pt": "rasteja",
+    "es": "se arrastra",
+    "ar": "يزحف",
+    "he": "רומש",
+    "en": "an older form of creeps"
   }
 }

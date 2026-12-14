@@ -42,6 +42,7 @@ export const themes: Record<Book, ChapterTheme> = {
       "beginning", "deep", "light", "darkness", "day", "waters", "made", "called", "land", "seas",
       "grass", "fruit", "third", "seasons", "give", "greater", "set", "rule", "fourth",
       "fly", { web: "creatures", kjv: "whales" }, "fill", "fifth",
+      { web: "produce", kjv: "cattle" }, { web: "creeps", kjv: "creepeth" },
     ],
     history:
       "A abertura de Gênesis descreve a criação por meio de separações. Luz e trevas, águas e terra ganham nomes. No antigo Oriente Próximo, a imagem de águas primordiais também aparece em outros relatos da criação.",
@@ -69,6 +70,8 @@ export const themes: Record<Book, ChapterTheme> = {
       "A KJV traz “great whales”, grandes baleias. A WEB usa uma expressão mais ampla, “large sea creatures”, grandes criaturas marinhas. Compare também “moveth” com a forma atual “moves”.",
       "Ouça “multiply” duas vezes. Primeiro vem a ordem “multipliquem-se”. Depois, “let birds multiply” na WEB e “let fowl multiply” na KJV significam “que as aves se multipliquem”.",
       "A WEB encerra o dia com “a fifth day” e a KJV, com “the fifth day”. Compare “five days”, cinco dias, com “fifth day”, quinto dia.",
+      "Depois de “Let the earth”, a WEB usa “produce” e a KJV, “bring forth”. As duas formas pedem que a terra produza seres vivos. Procure o gado nas duas listas, “livestock” na WEB e “cattle” na KJV.",
+      "A KJV separa “every thing” e usa a forma antiga “creepeth”. A WEB junta “everything” e troca a terminação “-eth” por “-s”. Leia “everything that creeps” como “tudo o que rasteja”.",
     ],
   },
 };

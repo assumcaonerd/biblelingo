@@ -87,6 +87,14 @@ const hints: Record<Book, Line[]> = {
       web: ["a fifth day", "Diga “fifth” em uma sílaba. Passe do f ao th soltando o ar entre os dentes."],
       kjv: ["the fifth day", "Use a voz no th de “the”. Solte apenas o ar no th final de “fifth”."],
     },
+    {
+      web: ["produce living creatures", "Marque a segunda sílaba do verbo “pro-DUCE”. Passe do s final para o l de “living”."],
+      kjv: ["cattle and creeping thing", "Marque o início de “CAT-tle” e “CREEP-ing”. Solte o ar entre os dentes no início de “thing”."],
+    },
+    {
+      web: ["creeps on the ground", "Ligue o s final de “creeps” à vogal de “on”. Em “ground”, use a vogal de “sound”."],
+      kjv: ["creepeth upon the earth", "Diga “CREEP-eth” em duas sílabas. Ligue o th à vogal de “upon” e marque “earth”."],
+    },
   ],
 };
 

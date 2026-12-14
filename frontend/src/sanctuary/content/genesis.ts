@@ -223,6 +223,28 @@ const blessing = [
 const multiplyBirds = { ...multiply, meaning: "se multipliquem", note: "Na segunda vez, “let” introduz a ordem e as aves são o sujeito de “multiply”. Em português dizemos “que as aves se multipliquem”." };
 const fifth = word("quinto", "“Five” indica quantidade. Para indicar a posição do dia, use “fifth”. O v de “five” dá lugar a um f antes do th.", "חֲמִישִׁי", "chamishi", "quinto", "/fɪfθ/");
 
+// Gênesis 1:24–25. Os grupos de animais e seus modos de se mover.
+const produce = word("produza", "Em “Let the earth produce”, o verbo fica na forma básica, mesmo com “earth” no singular. A sílaba forte é a segunda.", "הוֹצִיא", "hotsi", "fazer sair, produzir", "/prəˈduːs/");
+const produceLife = [
+  produce,
+  { ...living, meaning: "vivas", note: "Assim como nas águas do quinto dia, “living” descreve aqui as criaturas que têm vida." },
+  { ...creature, meaning: "criaturas", note: "“Living creatures” significa “seres vivos”. A lista a seguir dá exemplos de animais terrestres.", ipa: "/ˈkriːtʃɚz/" },
+];
+const livestock = word("gado", "“Livestock” reúne os animais criados pelas pessoas, como bois e ovelhas. A palavra já designa o conjunto e dispensa o s de plural.", "בְּהֵמָה", "behemah", "animal, gado", "/ˈlaɪvstɑk/");
+const creeping = word("que rastejam", "“Creeping” descreve como esses seres se movem. Compare “creeping things” com “things that creep”.", "רֶמֶשׂ", "remes", "ser que se move rente ao chão", "/ˈkriːpɪŋ/");
+const things = { ...creeping, meaning: "seres", note: "Aqui “things” designa seres vivos. Em hebraico, uma palavra reúne as duas ideias de “creeping things”.", ipa: "/θɪŋz/" };
+const animals = word("animais", "“Animals of the earth” designa os animais terrestres. Ouça o som de z no fim de “animals”.", "חַיָּה", "chayyah", "animal, fera", "/ˈænəməlz/");
+const landAnimals = [animals, of, ...theEarth];
+const theirSpecies = [animalAfter, their, kind];
+const everything = { ...every, meaning: "tudo", note: "“Everything” se escreve em uma palavra na WEB e pede verbo no singular. A KJV traz “every thing”.", ipa: "/ˈɛvriθɪŋ/" };
+const creeps = { ...creeping, meaning: "rasteja", note: "O s de “creeps” acompanha o singular “everything”. Em “creeping things”, a forma em “-ing” descrevia os seres.", ipa: "/kriːps/" };
+const ground = word("solo", "Em “on the ground”, o solo é a superfície por onde os seres se movem. A KJV usa “upon the earth”.", "אֲדָמָה", "adamah", "solo, terra", "/ɡraʊnd/");
+const onTheGround = [grammar("sobre", "A preposição “on” indica contato com o solo.", "/ɑn/"), the, ground];
+const itsSpecies = [
+  { ...animalAfter, note: "“After its kind” indica que cada ser foi feito conforme a sua espécie." },
+  grammar("sua", "“Its” retoma “everything that creeps”, no singular. Compare com “their” nos dois grupos anteriores.", "/ɪts/"), kind,
+];
+
 // Escolhas específicas da King James Version.
 const heaven = { ...heavens, meaning: "céu", note: "A KJV usa o singular “heaven” onde a WEB usa “heavens”.", ipa: "/ˈhɛvən/" };
 const without = grammar("sem", "“Without form” corresponde a “formless” na WEB. Uma palavra hebraica expressa a ideia toda.", "/wɪˈðaʊt/");
@@ -280,6 +302,24 @@ const broughtForth = [
   grammar("que", "“Which” retoma a criatura que as águas produziram em abundância.", "/wɪtʃ/"), ...theWatersPhrase,
   { ...swarmed, meaning: "produziram", note: "“Brought” é o passado de “bring”. Aqui as águas cumprem a ordem do versículo anterior.", ipa: "/brɔt/" }, forth, abundantly,
 ];
+const bringForthLife = [
+  { ...produce, note: "“Bring forth” pede que a terra dê origem aos seres vivos. A WEB reúne a ideia no verbo “produce”.", ipa: "/brɪŋ/" },
+  forth, theF, living, creature,
+];
+const hisSpecies = [
+  { ...animalAfter, note: "Na expressão “after his kind”, “after” significa “conforme”." },
+  grammar("sua", "Aqui “his” retoma um animal no singular. Em inglês atual, o mais comum nesse contexto é “its”.", "/hɪz/"), kind,
+];
+const cattle = { ...livestock, note: "“Cattle” designa o gado. Em inglês atual, costuma indicar os bovinos e leva verbo no plural, como em “the cattle are here”.", ipa: "/ˈkætəl/" };
+const thing = { ...things, meaning: "ser", note: "Neste trecho, “thing” indica um ser vivo. A palavra está no singular.", ipa: "/θɪŋ/" };
+const creepingThing = [{ ...creeping, meaning: "que rasteja", note: "O singular “creeping thing” da KJV corresponde ao plural “creeping things” na WEB." }, thing];
+const beast = { ...animals, meaning: "animal", note: "“Beast” pode significar “fera”. Aqui a expressão “beast of the earth” abrange os animais terrestres.", ipa: "/biːst/" };
+const landBeast = [beast, of, ...theEarth];
+const creepeth = { ...creeps, note: "O final “-eth” marca a terceira pessoa do singular. O verbo “creepeth” da KJV equivale a “creeps” na WEB.", ipa: "/ˈkriːpəθ/" };
+const uponTheGround = [
+  grammar("sobre", "A KJV diz “upon the earth” onde a WEB usa “on the ground”.", "/əˈpɑn/"), theVowel,
+  { ...ground, meaning: "terra", note: "O segundo “earth” do versículo indica o solo. A WEB destaca esse sentido com “ground”.", ipa: "/ɝθ/" },
+];
 
 export const genesis: ChapterInsights = {
   web: [
@@ -310,6 +350,10 @@ export const genesis: ChapterInsights = {
       ...byKind, bird, animalAfter, grammar("sua", "“Its” remete a “bird”, no singular. Compare com “their kind” para o grupo de criaturas.", "/ɪts/"), kind, ...assessCreation],
     [...blessing, birds, multiplyBirds, { ...on, note: "“On the earth” indica onde as aves vão se multiplicar." }, ...theEarth],
     [...cycle, a, fifth, day],
+    [god, said, letCommand, ...theEarth, ...produceLife, ...theirSpecies, livestock, creeping, things, and,
+      ...landAnimals, ...theirSpecies, ...fulfilled],
+    [god, made, { ...theVowel, meaning: "os" }, ...landAnimals, ...theirSpecies, and, the, livestock, ...theirSpecies,
+      and, everything, relative, creeps, ...onTheGround, ...itsSpecies, ...assessCreation],
   ],
   kjv: [
     [inTime, the, beginning, god, created, the, heaven, and, ...theEarth],
@@ -337,5 +381,9 @@ export const genesis: ChapterInsights = {
       grammar("sua", "“His” se refere a “fowl”. Na expressão atual da WEB, lê-se “after its kind”.", "/hɪz/"), kind, and, ...assessCreation],
     [and, ...blessing, fowl, multiplyBirds, { ...inPlace, meaning: "sobre", note: "A KJV usa “in the earth” para situar as aves na terra. A WEB diz “on the earth”." }, ...theEarth],
     [...kjvCycle, fifth, day],
+    [and, god, said, letCommand, ...theEarth, ...bringForthLife, ...hisSpecies, cattle, and, ...creepingThing,
+      and, ...landBeast, ...hisSpecies, ...fulfilled],
+    [and, god, made, the, ...landBeast, ...hisSpecies, and, cattle, ...theirSpecies,
+      and, every, thing, relative, creepeth, ...uponTheGround, ...hisSpecies, and, ...assessCreation],
   ],
 };

@@ -72,16 +72,31 @@ src/
 2. Não comite `.env` — use apenas `.env.example`.
 3. Novos endpoints: atualize `types/api.ts` e, se fizer sentido, `test/fixtures.ts`.
 
-## Jornada · Arquipélago da Vida
+## Jornada
 
-O [catálogo](../CATALOGO.md) distribui 29 fases por sete mundos. Para conferir Gênesis 1:20–23, abra `/jogar?modo=arquipelago` em uma tela de celular.
+O [catálogo](../CATALOGO.md) distribui 31 fases por oito mundos.
+
+### Savana das Pegadas
+
+Para conferir Gênesis 1:24–25, abra `/jogar?modo=savana` em uma tela de celular.
+
+1. Em **Safári de fotos**, toque nos seis animais seguindo as pistas *livestock*, *creeping things* e *animals of the earth*. Confira se a pronúncia termina após a palavra em destaque.
+2. Em **Ponte dos filhotes**, faça as três travessias. Deslize pelas pedras em uma delas e responda por toque em outra. Escolha *their* para os animais e o gado e *its* para *everything that creeps*.
+3. Na travessia da lagartixa, tente *their* no lugar de *its*. Confira se *its* entra na revisão do Céu de Lumi e se os demais cartões mantêm as datas previstas.
+4. Em um navegador sem progresso, confirme que o treino mantém estrelas, XP e sequência de dias. Com 29 fases concluídas, entre na fase 30 da Jornada. Verifique o desbloqueio de Lumi da Savana com 88 estrelas e o limite de 93 estrelas. Recarregue a página e confira as conquistas anteriores.
+
+### Arquipélago da Vida
+
+Para conferir Gênesis 1:20–23, abra `/jogar?modo=arquipelago` em uma tela de celular.
 
 1. Arraste a arara até um aro e tente a próxima resposta por toque. Confira se o áudio termina após a palavra em destaque.
 2. Use o sonar, espere os números substituírem as traduções nas conchas e encontre a resposta de memória.
 3. Faça o cardume crescer com *multiply* e ocupar o recife com *fill the waters*. Confira a última ação com as aves.
 4. Siga os ordinais em inglês até a quinta ilha. Repita o percurso com o som desligado.
 
-Em um navegador sem progresso, o treino permite revisar erros sem alterar estrelas, XP ou sequência de dias. Com 25 fases concluídas, o jogador entra na fase 26 da Jornada. Confira o desbloqueio de Lumi das Marés com 76 estrelas e o limite de 87 estrelas. Recarregue a página e confira as conquistas anteriores.
+Com 25 fases concluídas, o jogador entra na fase 26 da Jornada. Confira o desbloqueio de Lumi das Marés com 76 estrelas.
+
+### Testes da Jornada
 
 Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. Os testes de migração em `src/game/progress.test.ts` comparam os tamanhos dos registros antigos com o manifesto da API.
 
@@ -92,9 +107,10 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 1. Em Salmos 23, toque em **shepherd**. Ouça a palavra, alterne a velocidade e abra o diário depois de salvar.
 2. Toque em **KJV** e em **Notas de leitura** para explorar a mudança de “lack nothing” para “not want”.
 3. Inicie o áudio. Teste a repetição do versículo, a busca na onda e os sons opcionais. A narração sintética avança até o fim do capítulo ou da amostra.
-4. Abra **Biblioteca** e escolha Gênesis 1:1–23. A arte e a paleta mudam. **Aa** ajusta o tamanho da fonte e a tradução de apoio em português.
+4. Abra **Biblioteca** e escolha Gênesis 1:1–25. A arte e a paleta mudam. **Aa** ajusta o tamanho da fonte e a tradução de apoio em português.
 5. Abra `/santuario?livro=genesis&verso=20` e compare *let birds fly* com *fowl that may fly*. No versículo 21, confira o destaque de **creatures** na WEB e **whales** na KJV.
 6. No versículo 22, toque nas duas ocorrências de *multiply* e confira o sentido de cada uma. No versículo 23, compare os ensaios de voz de *a fifth day* na WEB e *the fifth day* na KJV.
+7. Abra `/santuario?livro=genesis&verso=24` e compare *livestock* na WEB com *cattle* na KJV. Avance ao versículo 25 e ouça *creeps on the ground* e *creepeth upon the earth* na prática de voz de cada edição.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 
