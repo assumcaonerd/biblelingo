@@ -178,3 +178,49 @@ test("a 94ª estrela libera Lumi de Cristal e a carta 32 abre Gênesis 1:26", as
   await page.getByRole("link", { name: "Ouvir Gênesis 1:26", exact: true }).tap();
   await expect(page.locator("footer audio")).toHaveAttribute("src", /genesis-web-26\.mp3$/);
 });
+
+test("o toque leva a luz até nossa por baixo do cristal, mesmo depois de um erro", async ({ page }) => {
+  // Keep "nossa" below the gem and use the browser's touch pipeline, including cancellation.
+  await page.addInitScript(() => {
+    Math.random = () => 0.6;
+  });
+  await page.goto("/jogar?modo=reflexos");
+  await button(page, "imagem").tap();
+  await expect(page.locator(".mi-cue mark")).toHaveText("our");
+  await button(page, "domínio").tap();
+  await expect(page.locator(".mi-help.wrong")).toContainText("nossa");
+
+  const touch = await page.context().newCDPSession(page);
+  const gem = (await page.locator(".mi-gem").boundingBox())!;
+  const lit = (await button(page, "imagem").boundingBox())!;
+  const lens = (await button(page, "nossa").boundingBox())!;
+  const x = lens.x + lens.width / 2;
+  const y = lens.y + lens.height / 2;
+  expect(lens.y).toBeGreaterThan(gem.y + gem.height);
+  const move = async (sx: number, sy: number) => {
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: sx, y: sy }] });
+    for (let i = 1; i <= 6; i++) {
+      await touch.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ x: sx + ((x - sx) * i) / 6, y: sy + ((y - sy) * i) / 6 }],
+      });
+    }
+    await expect(page.locator(".mi-spark")).toBeVisible();
+    await expect(page.locator(".mi-lens.aim")).toHaveText("nossa");
+  };
+
+  await move(lit.x + lit.width / 2, lit.y + lit.height / 2);
+  await touch.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
+  await expect(page.locator(".mi-spark")).toHaveCount(0);
+  await expect(page.locator(".mi-lens.lit")).toHaveCount(1);
+  await expect(page.locator(".mi-cue mark")).toHaveText("our");
+
+  await move(gem.x + gem.width / 2, gem.y + gem.height + 19);
+  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await expect(page.locator(".mi-lens.lit")).toHaveCount(2);
+  await expect(page.locator(".mi-cue mark")).toHaveText("likeness");
+  await button(page, "semelhança").tap();
+  await expect(page.locator(".mi-cue mark")).toHaveText("dominion");
+  await button(page, "domínio").press("Enter");
+  await expect(page.locator(".q-pictures")).toBeVisible();
+});

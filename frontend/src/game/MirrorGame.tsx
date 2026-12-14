@@ -23,23 +23,64 @@ const points = [
 ];
 
 function Prism({ round, right, wrong, choose, lit }: PanelProps & { lit: string[] }) {
-  const [aim, setAim] = useState(-1);
+  const drag = useRef<{ id: number; x: number; y: number }>();
+  const dragged = useRef(false);
+  const [light, setLight] = useState<{ x: number; y: number; aim: number }>();
+
+  function lensState(option: string, i: number) {
+    if (lit.includes(option)) return "lit";
+    if (light?.aim === i) return "aim";
+    if (option === wrong) return "miss";
+    return wrong && option === round.answer ? "hint" : "";
+  }
+
+  function start(e: PointerEvent<HTMLDivElement>) {
+    if (right || !e.isPrimary || e.button !== 0) return;
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    dragged.current = false;
+    // Capture on the button for a native tap, otherwise on the whole prism.
+    const button = (e.target as Element).closest("button");
+    (button ?? e.currentTarget).setPointerCapture(e.pointerId);
+  }
+
+  function cancel(e: PointerEvent<HTMLDivElement>) {
+    if (drag.current?.id !== e.pointerId) return;
+    drag.current = undefined;
+    setLight(undefined);
+  }
+
   function direct(e: PointerEvent<HTMLDivElement>, release = false) {
-    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-    const box = e.currentTarget.parentElement!.getBoundingClientRect();
-    const target = rayTarget(
-      (e.clientX - box.left) / box.width - 0.5,
-      (e.clientY - box.top) / box.height - 0.5,
-    );
-    if (!release) {
-      setAim(target);
+    const origin = drag.current;
+    if (!origin || origin.id !== e.pointerId) return;
+    if (release) cancel(e);
+    if (!dragged.current && Math.hypot(e.clientX - origin.x, e.clientY - origin.y) < 8) return;
+    dragged.current = true;
+    const board = e.currentTarget;
+    const box = board.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width;
+    const y = (e.clientY - box.top) / box.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) {
+      setLight(undefined);
       return;
     }
-    setAim(-1);
-    if (target >= 0) choose(round.options[target]);
+
+    // A finger on a lens wins over an approximate angle, even on a short screen.
+    const lens = document.elementFromPoint(e.clientX, e.clientY)?.closest(".mi-lens");
+    const target =
+      lens && board.contains(lens) ? Number(lens.getAttribute("data-index")) : rayTarget(x - 0.5, y - 0.5);
+    const aim = lit.includes(round.options[target]) ? -1 : target;
+    if (!release) setLight({ x: x * 100, y: y * 100, aim });
+    else if (aim >= 0) choose(round.options[aim]);
   }
   return (
-    <>
+    <div
+      className={"mi-board mi-prism" + (right ? " success" : "")}
+      onPointerDown={start}
+      onPointerMove={(e) => direct(e)}
+      onPointerUp={(e) => direct(e, true)}
+      onPointerCancel={cancel}
+      onLostPointerCapture={cancel}
+    >
       <div aria-hidden="true" className="mi-halo" />
       <svg className="mi-rays" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
         {points.map(([x, y], i) => (
@@ -49,38 +90,35 @@ function Prism({ round, right, wrong, choose, lit }: PanelProps & { lit: string[
             y1="50"
             x2={x}
             y2={y}
-            className={lit.includes(round.options[i]) ? "lit" : aim === i ? "aim" : ""}
+            className={lit.includes(round.options[i]) ? "lit" : light?.aim === i ? "aim" : ""}
           />
         ))}
+        {light && <line className="mi-beam" x1="50" y1="50" x2={light.x} y2={light.y} />}
       </svg>
       {round.options.map((option, i) => (
         <button
           key={option}
           aria-label={option}
-          disabled={right}
+          data-index={i}
+          disabled={right || lit.includes(option)}
           style={{ left: points[i][0] + "%", top: points[i][1] + "%" }}
-          className={
-            "mi-lens " + (option === wrong ? "miss" : aim === i ? "aim" : lit.includes(option) ? "lit" : "")
-          }
-          onClick={() => choose(option)}
+          className={"mi-lens " + lensState(option, i)}
+          onClick={(e) => {
+            // Touchscreens may send a click on the starting lens after a drag.
+            if (!dragged.current || e.detail === 0) choose(option);
+          }}
         >
           {lit.includes(option) && <Check />}
           {option}
         </button>
       ))}
-      <div
-        className="mi-gem"
-        aria-hidden="true"
-        onPointerDown={(e) => {
-          if (e.isPrimary && !right) e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerMove={(e) => direct(e)}
-        onPointerUp={(e) => direct(e, true)}
-        onLostPointerCapture={() => setAim(-1)}
-      >
+      <div className="mi-gem" aria-hidden="true">
         <Gem />
       </div>
-    </>
+      {light && (
+        <div aria-hidden="true" className="mi-spark" style={{ left: light.x + "%", top: light.y + "%" }} />
+      )}
+    </div>
   );
 }
 
@@ -318,6 +356,12 @@ export default function MirrorGame(props: OpeningProps & { game: Mirror }) {
   const panel = { round, count, right, wrong, choose };
   const [before, after] = round?.phrase.split(word) ?? [];
   const missing = game.kind === "glass" && !right;
+  function instruction() {
+    if (right) return round.feedback;
+    if (!wrong) return round.hint;
+    if (game.kind === "prism") return "Toque em “" + round.answer + "” ou arraste a luz até lá.";
+    return "Tente “" + round.answer + "”. " + round.feedback;
+  }
   return (
     <section className="mi-game">
       <div className="mi-heading">
@@ -352,17 +396,15 @@ export default function MirrorGame(props: OpeningProps & { game: Mirror }) {
               {after}
             </strong>
           </div>
-          <div className={"mi-board mi-" + game.kind + (right ? " success" : "")}>
-            {game.kind === "prism" ? (
-              <Prism {...panel} lit={rounds.slice(0, count).map((r) => r.answer)} />
-            ) : game.kind === "glass" ? (
-              <Glass {...panel} />
-            ) : (
-              <Valley {...panel} />
-            )}
-          </div>
+          {game.kind === "prism" ? (
+            <Prism {...panel} lit={rounds.slice(0, count).map((r) => r.answer)} />
+          ) : (
+            <div className={"mi-board mi-" + game.kind + (right ? " success" : "")}>
+              {game.kind === "glass" ? <Glass {...panel} /> : <Valley {...panel} />}
+            </div>
+          )}
           <div role="status" className={"mi-help" + (right ? " right" : wrong ? " wrong" : "")}>
-            {right ? round.feedback : wrong ? "Tente “" + round.answer + "”. " + round.feedback : round.hint}
+            {instruction()}
           </div>
         </>
       )}
