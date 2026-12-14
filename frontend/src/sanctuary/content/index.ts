@@ -43,5 +43,9 @@ export const translations: Record<Book, string[]> = {
     "Deus as colocou na extensão do céu para dar luz à terra,",
     "para governar o dia e a noite e separar a luz da escuridão. Deus viu que isso era bom.",
     "Veio a tarde e depois a manhã. Foi o quarto dia.",
+    "Deus disse “Que as águas se encham de criaturas vivas e que as aves voem acima da terra, na imensidão do céu”.",
+    "Deus criou as grandes criaturas marinhas e todos os seres vivos que se movem e enchem as águas, conforme suas espécies, e todas as aves com asas, cada uma conforme sua espécie. Deus viu que isso era bom.",
+    "Deus os abençoou, dizendo “Sejam fecundos, multipliquem-se e encham as águas dos mares. Que as aves se multipliquem sobre a terra”.",
+    "Veio a tarde e depois a manhã. Foi o quinto dia.",
   ],
 };

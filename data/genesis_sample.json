@@ -161,5 +161,39 @@
   },
   {
     "type": "paragraph end"
+  },
+  {
+    "type": "paragraph start"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 20,
+    "sectionNumber": 1,
+    "value": "God said, “Let the waters abound with living creatures, and let birds fly above the earth in the open expanse of the sky.”"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 21,
+    "sectionNumber": 1,
+    "value": "God created the large sea creatures and every living creature that moves, with which the waters swarmed, after their kind, and every winged bird after its kind. God saw that it was good."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 22,
+    "sectionNumber": 1,
+    "value": "God blessed them, saying, “Be fruitful, and multiply, and fill the waters in the seas, and let birds multiply on the earth.”"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 23,
+    "sectionNumber": 1,
+    "value": "There was evening and there was morning, a fifth day."
+  },
+  {
+    "type": "paragraph end"
   }
 ]

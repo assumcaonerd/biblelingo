@@ -74,6 +74,19 @@ const hints: Record<Book, Line[]> = {
       web: ["a fourth day", "Diga “a” de leve. Solte o ar no fim de “fourth” antes do d de “day”."],
       kjv: ["the fourth day", "Sinta a voz no th de “the”. No fim de “fourth”, deixe passar só o ar."],
     },
+    {
+      web: ["let birds fly above the earth", "Marque “birds” e “fly”. Ligue o fim de “fly” à primeira vogal de “above”."],
+      kjv: ["may fly above the earth", "Junte o f e o l de “fly” sem inserir uma vogal. Dê força à segunda sílaba de “above”."],
+    },
+    {
+      web: ["the large sea creatures", "Alongue a vogal de “sea”. Marque a primeira sílaba de “CREA-tures” e termine com som de z."],
+      kjv: ["created great whales", "Diga “cre-A-ted” em três sílabas. Deixe o som de z soar no fim de “whales”."],
+    },
+    ["fill the waters", "Diga “fill” com a vogal curta de “sit”. Passe pelo “the” de leve e acentue “WA-ters”."],
+    {
+      web: ["a fifth day", "Diga “fifth” em uma sílaba. Passe do f ao th soltando o ar entre os dentes."],
+      kjv: ["the fifth day", "Use a voz no th de “the”. Solte apenas o ar no th final de “fifth”."],
+    },
   ],
 };
 

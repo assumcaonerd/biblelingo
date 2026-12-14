@@ -121,3 +121,18 @@ test("o cartão de set toca somente a palavra sem disparar a leitura do versícu
   await expect(page.locator("footer audio")).not.toHaveAttribute("data-play", /.+/);
   expect(bank).toEqual([]);
 });
+
+test("a arara toca fly uma vez e aguarda a resposta antes de tocar birds", async ({ page }) => {
+  const bank = await open(page, "/jogar?modo=arquipelago");
+  const audio = page.locator(".quest audio");
+  await button(page, "Ligar som").tap();
+  await finished(audio, "fly", 1);
+  await button(page, "nadar").tap();
+  await expect(page.getByRole("status")).toContainText("voar");
+  await expect(audio).toHaveAttribute("data-play", "1");
+  await button(page, "voar").tap();
+  await expect(page.locator(".rf-cue mark")).toHaveText("birds");
+  await finished(audio, "birds", 2);
+  await expect(audio).toHaveAttribute("data-play", "2");
+  expect(bank).toEqual([]);
+});

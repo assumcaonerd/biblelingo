@@ -1,0 +1,668 @@
+.quest.rf-quest {
+  --navy: #072d46;
+  background:
+    linear-gradient(#013a647d, #00507453 58%, #033655a8),
+    var(--biome) center/cover;
+  padding: max(10px, 2dvh, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+.rf-quest .q-hud {
+  background: linear-gradient(#0b5064, #062d46);
+  border: 1px solid #97fff893;
+}
+.rf-quest .q-hud button {
+  background-color: #146478;
+}
+.rf-game {
+  width: min(100%, 620px);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  gap: clamp(10px, 1.7dvh, 20px);
+  padding-top: clamp(12px, 2dvh, 26px);
+}
+.rf-guide small {
+  background: var(--navy);
+  border-radius: 2em;
+  padding: 4px 15px;
+  color: #ffec9b;
+  width: fit-content;
+  margin: auto;
+  box-shadow: 0 0 0 1px #ffe692c7;
+}
+.rf-guide h1 {
+  margin: 7px auto;
+  font-size: clamp(27px, min(7.9vw, 4.9dvh), 44px);
+  color: white;
+  text-shadow:
+    0 4px #013451,
+    0 0 12px #00426e;
+  -webkit-text-stroke: 4px var(--navy);
+  paint-order: stroke fill;
+}
+.rf-score {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.rf-score svg {
+  width: clamp(22px, 3.6dvh, 32px);
+  height: auto;
+  fill: #153d57;
+  stroke: #fffae7;
+  filter: drop-shadow(0 3px 1px #07264270);
+}
+.rf-score .lit,
+.rf-burst svg {
+  stroke: #fff6ae;
+  fill: #ffbe19;
+  animation: rf-pop 0.34s ease-out;
+}
+.rf-cue,
+.rf-help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  box-shadow:
+    0 4px 0 #01273fc7,
+    0 6px 15px #05233b54;
+  font-weight: 950;
+}
+.rf-cue {
+  background: #fffcf0;
+  color: #163d51;
+  font-size: clamp(20px, min(6.4vw, 3.5dvh), 29px);
+  gap: 0.55em;
+  padding: 6px 20px;
+  min-height: 2.4em;
+  max-width: 100%;
+  border: 2px solid #fff;
+}
+.rf-cue mark {
+  color: #036968;
+  background: #98f4dd;
+  border-radius: 7px;
+  padding: 0 3px;
+  box-shadow: inset 0 -3px #38cdb3;
+}
+.rf-cue button {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: #067587;
+  color: white;
+  border-radius: 50%;
+  margin-left: -10px;
+  box-shadow: inset 0 -3px #034961;
+}
+.rf-cue button.playing {
+  animation: rf-pop 0.42s;
+  background: #089ea9;
+}
+.rf-help {
+  padding: 8px 16px;
+  background: var(--navy);
+  border: 1.5px solid #64ebe0;
+  width: min(100%, 510px);
+  min-height: 3.75em;
+  font-size: clamp(16px, 2.5dvh, 20px);
+  line-height: 1.22;
+}
+.rf-help.right {
+  background: #095744;
+  border-color: #84ffc7;
+  color: #d1ffdf;
+}
+.rf-help.wrong {
+  background: #872947;
+  border-color: #ffb790;
+}
+.rf-board {
+  position: relative;
+  container-type: size;
+  isolation: isolate;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-height: 590px;
+  margin: auto;
+  border-radius: 32px;
+  overflow: hidden;
+  border: 3px solid #ffeeaf;
+  background:
+    linear-gradient(#7be7f757, #09347315 48%, #00c0bc45),
+    var(--biome) center/cover;
+  box-shadow:
+    0 4px 0 #055977,
+    0 9px 18px #00243750,
+    inset 0 0 15px #003c7259;
+}
+.rf-board button:focus-visible {
+  outline-offset: -2px;
+}
+.rf-board :is(.miss, .hit) b,
+.rf-actions button:is(.miss, .hit) {
+  color: white;
+  border-color: white;
+}
+.rf-board .miss b,
+.rf-actions button.miss {
+  background: #c33754;
+  animation: rf-shake 0.32s;
+}
+.rf-board .hit b,
+.rf-actions button.hit {
+  background: #048366;
+  box-shadow:
+    0 0 14px #aaff97,
+    inset 0 -3px 0 #004831;
+  animation: rf-pop 0.38s;
+}
+.rf-burst,
+.rf-glints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.rf-glints {
+  z-index: -1;
+}
+.rf-glints i {
+  position: absolute;
+  display: block;
+  width: clamp(6px, 2cqw, 11px);
+  aspect-ratio: 1;
+  top: 100%;
+  border: 1px solid #e2ffff95;
+  border-radius: 50%;
+  background: radial-gradient(at 30% 25%, #fff 2%, transparent 28%, #b9ffff55);
+  animation: rf-rise 5s infinite linear;
+}
+.rf-burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.rf-burst svg {
+  position: absolute;
+  width: 7cqw;
+  height: auto;
+  opacity: 0;
+  animation: rf-splash 0.82s ease-out both;
+}
+@keyframes rf-splash {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-43cqmin) rotate(80deg);
+  }
+}
+@keyframes rf-shake {
+  25%,
+  75% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+@keyframes rf-pop {
+  50% {
+    transform: scale(1.24);
+  }
+}
+@keyframes rf-rise {
+  100% {
+    transform: translate(10px, -106cqh);
+  }
+}
+@keyframes rf-bob {
+  to {
+    transform: translateY(-7%) rotate(-4deg);
+  }
+}
+/* Open sky, three approach lanes. The player can fly anywhere on the left half. */
+.rf-flight {
+  background:
+    linear-gradient(#3cceff4a, #ffffff26 53%, #00bcff38),
+    url(/game/story-25.webp) right bottom / 265% auto no-repeat;
+  background-color: #41b4dc;
+}
+.rf-flight:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(#198be2b0, #7cdfff99 40%, #24c1dbaa 64%, #07639e1a),
+    var(--biome) center/cover;
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+.rf-flight .rf-glints i {
+  background: white;
+  top: 115%;
+  width: 6%;
+  height: 2px;
+  opacity: 0.6;
+  animation-name: rf-wind;
+  animation-duration: 1.9s;
+}
+@keyframes rf-wind {
+  from {
+    transform: translate(30cqw, -126cqh);
+  }
+  to {
+    transform: translate(-40cqw, 0);
+  }
+}
+.rf-hoops {
+  position: absolute;
+  inset: 0 0 0 50%;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+}
+.rf-hoops button {
+  position: relative;
+  color: var(--navy);
+  border-radius: 22px;
+  flex-direction: column;
+}
+.rf-hoops button i {
+  height: min(23cqh, 27cqw);
+  aspect-ratio: 0.7;
+  transform: skewX(-6deg);
+  border: clamp(6px, 2cqmin, 11px) solid #ffce23;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px #a55102,
+    inset 4px 0 0 4px #ffa322,
+    0 0 0 2px #fffcab,
+    5px 1px 0 3px #ca6800,
+    0 0 20px #ffcd26;
+  background: #fff4b357;
+}
+.rf-hoops b,
+.rf-shells b,
+.rf-islet b {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.1;
+  border-radius: 40px;
+  background: #fffdee;
+  padding: 5px 10px;
+  font-size: clamp(17px, 5.4cqmin, 24px);
+  font-weight: 1000;
+  border: 2px solid var(--navy);
+  box-shadow: 0 3px #052742ab;
+  min-width: 60%;
+  z-index: 1;
+}
+.rf-hoops b {
+  margin-top: -14px;
+}
+.rf-hoops .aim i,
+.rf-hoops .hit i {
+  background: #c7ff95;
+  box-shadow: 0 0 23px 9px #caff4c;
+}
+.rf-parrot {
+  position: absolute;
+  left: 24%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(46cqw, 56cqh);
+  touch-action: none;
+  cursor: grab;
+  filter: drop-shadow(1px 4px 2px #102b4290);
+}
+.rf-parrot svg,
+.rf-whale svg,
+.rf-boat svg,
+.rf-fish span,
+.rf-flock span {
+  display: block;
+  width: 100%;
+  animation: rf-bob 1.25s ease-in-out infinite alternate;
+}
+.rf-parrot.dragging {
+  pointer-events: none;
+  width: 28cqmin;
+  opacity: 0.78;
+}
+.rf-parrot.soaring {
+  pointer-events: none;
+  animation: rf-soar 1s both;
+}
+@keyframes rf-soar {
+  0% {
+    left: 22%;
+  }
+  52% {
+    left: 75%;
+    scale: 0.48;
+    rotate: -12deg;
+  }
+  100% {
+    left: 127%;
+    scale: 0.7;
+  }
+}
+/* Memory reef */
+.rf-sonar,
+.rf-school {
+  background:
+    linear-gradient(#29e5e944, #00779ec4 40%, #00315bc4),
+    url(/game/story-26.webp) center/cover;
+}
+.rf-whale {
+  position: absolute;
+  left: 8%;
+  top: 2%;
+  width: min(46cqw, 43cqh);
+  filter: drop-shadow(0 4px 3px #0046708c);
+}
+.rf-sonar-btn {
+  position: absolute;
+  top: 13%;
+  right: 9%;
+  background: var(--navy);
+  border: 2px solid #65fcea;
+  border-radius: 24px;
+  padding: 0 14px;
+  gap: 7px;
+  height: clamp(42px, 12cqh, 56px);
+  font-size: clamp(16px, 5cqmin, 22px);
+  box-shadow: 0 4px #02273aaf;
+}
+.rf-sonar-btn[aria-pressed="true"] {
+  background: #077786;
+}
+.rf-pulse {
+  position: absolute;
+  left: 27%;
+  top: 22%;
+  width: 29cqmin;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 2px solid #9cfff6;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: rf-scan 1.4s ease-out 3;
+}
+@keyframes rf-scan {
+  from {
+    opacity: 1;
+    scale: 0.5;
+  }
+  to {
+    opacity: 0;
+    scale: 5;
+  }
+}
+.rf-shells {
+  position: absolute;
+  inset: 36% 3% 1%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+.rf-shells button {
+  min-height:0;min-width:0;
+  flex-direction: column;
+  border-radius: 22px;
+  color: var(--navy);
+}
+.rf-shells svg:not(.lucide) {
+  height: min(22cqh, calc(31cqh - 23px));
+  width: 88%;
+  filter: drop-shadow(0 4px 3px #00233d);
+}
+.rf-shells b {
+  margin-top: -10px;
+  min-width: 72%;
+  font-size: clamp(15px, 5cqmin, 22px);
+}
+.rf-shells button.hit > svg {
+  filter: drop-shadow(0 0 12px #82ffde) hue-rotate(184deg);
+}
+.rf-board b svg {
+  width: 1em;
+  height: 1em;
+  margin-right: 2px;
+}
+/* Change the shoal with commands. */
+.rf-school {
+  background:
+    linear-gradient(#04a4d355, #006b9eb8 50%, #003c70bb),
+    url(/game/story-27.webp) center/cover;
+}
+.rf-school:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 78%;
+  background:
+    linear-gradient(transparent 65%, #0fbae5),
+    var(--biome) center 15% / cover;
+  mask-image: linear-gradient(black 60%, transparent);
+}
+.rf-flock {
+  position: absolute;
+  inset: 0 2% auto 2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.rf-flock span {
+  width: min(19cqw, 20cqh);
+  animation-duration: 0.62s;
+  filter: drop-shadow(0 3px 1px #06436885);
+}
+.rf-flock span:nth-child(even) {
+  animation-delay: -0.52s;
+}
+.rf-eggs {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  translate: -50% -50%;
+  display: flex;
+  gap: 4cqmin;
+}
+.rf-eggs i {
+  width: 21cqmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #fff9c5;
+  box-shadow:
+    0 0 16px #ffd752,
+    inset 0 -3px 8px #ffc06e;
+  background:
+    radial-gradient(circle at 34% 28%, white 4%, transparent 10%),
+    radial-gradient(#ff9326 16%, #ffe687 37%, #fffde797 40%, #ffcaa5a1);
+  animation: rf-pop 1.7s infinite;
+}
+.rf-eggs i + i {
+  animation-delay: -0.4s;
+}
+.rf-fish {
+  position: absolute;
+  width: 21cqmin;
+  translate: -50% -50%;
+  filter: drop-shadow(0 3px 2px #00244681);
+  animation: rf-hatch 0.72s ease-out;
+}
+.rf-fish:nth-of-type(3n) svg {
+  filter: hue-rotate(132deg);
+}
+.rf-fish:nth-of-type(4n) svg {
+  filter: hue-rotate(-38deg);
+}
+@keyframes rf-hatch {
+  from {
+    scale: 0.24;
+    translate: -150% -25%;
+  }
+  65% {
+    scale: 1.2;
+  }
+}
+.rf-actions {
+  position: absolute;
+  inset: auto 2% 4%;
+  display: grid;
+  gap: 2%;
+  grid-template-columns: repeat(3, 1fr);
+}
+.rf-actions button {
+  flex-direction: column;
+  font-size: clamp(13px, 4cqw, 20px);
+  font-weight: 1000;
+  line-height: 1.06;
+  padding: 6px 0;
+  gap: 3px;
+  border-radius: 17px;
+  border: 2px solid white;
+  background: linear-gradient(#fff9da, #ffcb49);
+  color: #57300d;
+  box-shadow:
+    0 4px #a45620,
+    0 7px #062c527f;
+  min-height: 20cqh;
+}
+.rf-actions svg {
+  width: clamp(20px, 7cqmin, 34px);
+  height: auto;
+}
+/* The day numbers stay in place even when the route changes. */
+.rf-islands {
+  background:
+    linear-gradient(#ffca605c, #208bc886 34%, #005580a8),
+    url(/game/story-28.webp) center/cover;
+}
+.rf-course {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff5a7;
+  stroke-dasharray: 3 4;
+  stroke-linecap: round;
+}
+.rf-board .rf-course {
+  stroke-width: 1.3;
+}
+.rf-islet,
+.rf-boat {
+  position: absolute;
+  translate: -50% -50%;
+  width: 31cqmin;
+  color: #10314a;
+}
+.rf-islet {
+  border-radius: 27px;
+}
+.rf-islet > svg,
+.rf-boat > svg {
+  width: 100%;
+  filter: drop-shadow(0 4px 3px #072c457a);
+}
+.rf-islet b {
+  position: absolute;
+  bottom: -7%;
+  min-width: 39px;
+  padding: 4px 8px;
+}
+.rf-boat {
+  pointer-events: none;
+  transition:
+    left 0.65s ease-in-out,
+    top 0.65s ease-in-out;
+  width: 20cqmin;
+}
+.rf-islet.hit > svg {
+  filter: drop-shadow(0 0 13px #c9ff91);
+}
+@media (max-height: 655px) {
+  .rf-game {
+    gap: 9px;
+    padding-top: 10px;
+  }
+  .rf-guide h1 {
+    font-size: 24px;
+    margin: 4px auto;
+  }
+  .rf-cue {
+    padding: 4px 15px;
+  }
+  .rf-cue button {
+    width: 37px;
+    height: 37px;
+  }
+  .rf-help {
+    font-size: 15px;
+    min-height: 3.4em;
+    padding: 4px 8px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 536px) {
+  .quest.rf-quest {
+    padding: 7px max(11px, env(safe-area-inset-right)) max(11px, env(safe-area-inset-bottom))
+      max(11px, env(safe-area-inset-left));
+    display: grid;
+    grid-template-columns: minmax(224px, 36%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    gap: 8px 12px;
+  }
+  .rf-game {
+    display: contents;
+  }
+  .rf-quest .q-hud {
+    padding: 5px;
+    gap: 3px;
+  }
+  .rf-quest .q-middle {
+    font-size: 13px;
+  }
+  .rf-board {
+    grid-area: 1/2/5/3;
+    height: 100%;
+  }
+  .rf-guide h1 {
+    font-size: 21px;
+  }
+  .rf-guide small {
+    font-size: 11px;
+  }
+  .rf-cue {
+    font-size: 17px;
+    padding: 3px 13px;
+  }
+  .rf-cue button {
+    width: 33px;
+    height: 33px;
+  }
+  .rf-score svg {
+    width: 18px;
+  }
+  .rf-help {
+    font-size: 14px;
+    padding: 4px;
+  }
+}

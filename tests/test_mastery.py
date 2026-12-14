@@ -108,7 +108,7 @@ class MasteryApiTests(unittest.TestCase):
     def test_genesis_stores_each_edition_and_verse_independently(self):
         headers = self.register()
         expected = []
-        for verse in range(11, 20):
+        for verse in range(11, 24):
             for version in ("web", "kjv"):
                 card = passages()["genesis", 1, verse, version]
                 expected.append((verse, version, "understood"))
@@ -123,11 +123,11 @@ class MasteryApiTests(unittest.TestCase):
         saved = self.client.get("/v1/mastery", headers=headers).json()["items"]
         self.assertCountEqual([(v["verse"], v["version"], v["stage"]) for v in saved], expected)
 
-    def test_luminaries_memory_review_requires_the_studied_edition(self):
+    def test_genesis_memory_review_requires_the_studied_edition(self):
         start = datetime(2026, 1, 2, tzinfo=UTC)
         due = start + timedelta(days=1)
         user = uuid4().hex
-        for verse in range(14, 20):
+        for verse in range(14, 24):
             for version, other in (("web", "kjv"), ("kjv", "web")):
                 with self.subTest(verse=verse, version=version):
                     place = {"book": "genesis", "chapter": 1, "verse": verse, "version": version}
@@ -147,6 +147,12 @@ class MasteryApiTests(unittest.TestCase):
                     result = practice(user, correct, now=due)
                     self.assertEqual(result.item.stage, "memorized")
                     self.assertEqual(result.item.next_review, due + timedelta(days=3))
+                    review_at = due + timedelta(days=3)
+                    for days in (7, 14, 30):
+                        recall = AnswerEvent(**attempt("recall", place=place, answer=card.text))
+                        result = practice(user, recall, now=review_at)
+                        review_at += timedelta(days=days)
+                        self.assertEqual(result.item.next_review, review_at)
 
     def test_auth_evidence_and_prerequisites(self):
         url = "/v1/mastery"

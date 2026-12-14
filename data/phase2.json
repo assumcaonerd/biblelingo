@@ -436,6 +436,62 @@
   {
     "book": "genesis",
     "chapter": 1,
+    "verse": 20,
+    "version": "web",
+    "question": "Em “let birds fly above the earth”, onde as aves devem voar?",
+    "options": [
+      "Debaixo da terra",
+      "Acima da terra",
+      "No meio das águas"
+    ],
+    "answer": "Acima da terra",
+    "text": "God said, “Let the waters abound with living creatures, and let birds fly above the earth in the open expanse of the sky.”"
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 21,
+    "version": "web",
+    "question": "O que a palavra “winged” acrescenta à descrição de “bird”?",
+    "options": [
+      "A ave se move na água.",
+      "A ave é grande.",
+      "A ave tem asas."
+    ],
+    "answer": "A ave tem asas.",
+    "text": "God created the large sea creatures and every living creature that moves, with which the waters swarmed, after their kind, and every winged bird after its kind. God saw that it was good."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 22,
+    "version": "web",
+    "question": "Segundo “fill the waters in the seas”, o que as criaturas devem encher?",
+    "options": [
+      "As águas dos mares",
+      "A extensão do céu",
+      "A terra seca"
+    ],
+    "answer": "As águas dos mares",
+    "text": "God blessed them, saying, “Be fruitful, and multiply, and fill the waters in the seas, and let birds multiply on the earth.”"
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 23,
+    "version": "web",
+    "question": "Em “a fifth day”, que dia termina depois da tarde e da manhã?",
+    "options": [
+      "O quarto dia",
+      "O quinto dia",
+      "O sexto dia"
+    ],
+    "answer": "O quinto dia",
+    "text": "There was evening and there was morning, a fifth day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
     "verse": 1,
     "version": "kjv",
     "question": "Em “the heaven and the earth”, como traduzir “heaven” neste contexto?",
@@ -698,5 +754,61 @@
     ],
     "answer": "O sujeito reúne “evening” e “morning”.",
     "text": "And the evening and the morning were the fourth day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 20,
+    "version": "kjv",
+    "question": "Quem pode voar em “fowl that may fly above the earth”?",
+    "options": [
+      "As aves",
+      "As criaturas das águas",
+      "Os ventos"
+    ],
+    "answer": "As aves",
+    "text": "And God said, Let the waters bring forth abundantly the moving creature that hath life, and fowl that may fly above the earth in the open firmament of heaven."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 21,
+    "version": "kjv",
+    "question": "Como se diz “every living creature that moveth” em inglês atual?",
+    "options": [
+      "Every living creature that flies",
+      "Every living creature that moves",
+      "Every living creature that grows"
+    ],
+    "answer": "Every living creature that moves",
+    "text": "And God created great whales, and every living creature that moveth, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and God saw that it was good."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 22,
+    "version": "kjv",
+    "question": "Que bênção as aves recebem em “let fowl multiply in the earth”?",
+    "options": [
+      "Que voem sobre a terra.",
+      "Que encham as águas.",
+      "Que se multipliquem na terra."
+    ],
+    "answer": "Que se multipliquem na terra.",
+    "text": "And God blessed them, saying, Be fruitful, and multiply, and fill the waters in the seas, and let fowl multiply in the earth."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 23,
+    "version": "kjv",
+    "question": "Que palavra em “the fifth day” indica a posição desse dia na sequência?",
+    "options": [
+      "day",
+      "fifth",
+      "the"
+    ],
+    "answer": "fifth",
+    "text": "And the evening and the morning were the fifth day."
   }
 ]

@@ -72,11 +72,16 @@ src/
 2. Não comite `.env` — use apenas `.env.example`.
 3. Novos endpoints: atualize `types/api.ts` e, se fizer sentido, `test/fixtures.ts`.
 
-## Jornada · Vale da Aurora
+## Jornada · Arquipélago da Vida
 
-O [catálogo](../CATALOGO.md) distribui 25 fases por seis mundos. Para conferir Gênesis 1:17–19, abra `/jogar?modo=aurora`. Arraste o balão até uma nuvem, separe dia e noite e repita a sequência de palavras. Experimente também responder por toque, com o som desligado.
+O [catálogo](../CATALOGO.md) distribui 29 fases por sete mundos. Para conferir Gênesis 1:20–23, abra `/jogar?modo=arquipelago` em uma tela de celular.
 
-Em um navegador sem progresso, o treino permite revisar erros sem alterar estrelas, XP ou sequência de dias. Com 22 fases concluídas, o jogador entra na fase 23 da Jornada. Confira o desbloqueio de Lumi da Aurora com 67 estrelas e o limite de 75 estrelas. Recarregue a página e confira as conquistas anteriores.
+1. Arraste a arara até um aro e tente a próxima resposta por toque. Confira se o áudio termina após a palavra em destaque.
+2. Use o sonar, espere os números substituírem as traduções nas conchas e encontre a resposta de memória.
+3. Faça o cardume crescer com *multiply* e ocupar o recife com *fill the waters*. Confira a última ação com as aves.
+4. Siga os ordinais em inglês até a quinta ilha. Repita o percurso com o som desligado.
+
+Em um navegador sem progresso, o treino permite revisar erros sem alterar estrelas, XP ou sequência de dias. Com 25 fases concluídas, o jogador entra na fase 26 da Jornada. Confira o desbloqueio de Lumi das Marés com 76 estrelas e o limite de 87 estrelas. Recarregue a página e confira as conquistas anteriores.
 
 Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. Os testes de migração em `src/game/progress.test.ts` comparam os tamanhos dos registros antigos com o manifesto da API.
 
@@ -87,8 +92,9 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 1. Em Salmos 23, toque em **shepherd**. Ouça a palavra, alterne a velocidade e abra o diário depois de salvar.
 2. Toque em **KJV** e em **Notas de leitura** para explorar a mudança de “lack nothing” para “not want”.
 3. Inicie o áudio. Teste a repetição do versículo, a busca na onda e os sons opcionais. A narração sintética avança até o fim do capítulo ou da amostra.
-4. Abra **Biblioteca** e escolha Gênesis 1:1–19. A arte e a paleta mudam. **Aa** ajusta o tamanho da fonte e a tradução de apoio em português.
-5. Abra `/santuario?livro=genesis&verso=17`, toque em **them** e confira a referência às luzes. Avance até o versículo 19 e compare os ensaios de voz de *a fourth day* na WEB e *the fourth day* na KJV.
+4. Abra **Biblioteca** e escolha Gênesis 1:1–23. A arte e a paleta mudam. **Aa** ajusta o tamanho da fonte e a tradução de apoio em português.
+5. Abra `/santuario?livro=genesis&verso=20` e compare *let birds fly* com *fowl that may fly*. No versículo 21, confira o destaque de **creatures** na WEB e **whales** na KJV.
+6. No versículo 22, toque nas duas ocorrências de *multiply* e confira o sentido de cada uma. No versículo 23, compare os ensaios de voz de *a fifth day* na WEB e *the fifth day* na KJV.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 

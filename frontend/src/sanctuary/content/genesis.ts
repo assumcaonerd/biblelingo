@@ -181,6 +181,48 @@ const roles = [
 ];
 const fourth = word("quarto", "Use “four days” para contar quatro dias e “fourth day” para indicar o quarto dia da sequência. Solte o ar entre os dentes no final de “fourth”.", "רְבִיעִי", "revi’i", "quarto", "/fɔrθ/");
 
+// Gênesis 1:20–23. As águas se enchem de vida e as aves ganham o céu.
+const abound = word("se encham", "Leia “abound with” como “estar cheio de”. O que vem depois de “with” existe em grande quantidade.", "שָׁרַץ", "sharats", "fervilhar, pulular", "/əˈbaʊnd/");
+const living = word("viva", "O adjetivo “living” descreve um ser que tem vida. Vem antes do nome “creature”.", "חַי", "chai", "vivo", "/ˈlɪvɪŋ/");
+const creature = word("criatura", "Em “living creature”, as duas palavras juntas significam “ser vivo”. Ouça o som de tch na segunda sílaba.", "נֶפֶשׁ", "nefesh", "ser, vida", "/ˈkriːtʃɚ/");
+const livingCreatures = [
+  abound, grammar("de", "Em “abound with”, a preposição introduz aquilo que enche as águas.", "/wɪð/"),
+  { ...living, meaning: "vivas", note: "“Living” permanece igual em “living creature” e “living creatures”. O nome é que recebe o s do plural." },
+  { ...creature, meaning: "criaturas", note: "Ao ouvir “living creatures”, procure o som de z no fim de “creatures”. Ele marca o plural.", ipa: "/ˈkriːtʃɚz/" },
+];
+const birds = word("aves", "“Birds” é o plural de “bird”. Ao dizer a palavra, passe do d para o som de z sem acrescentar uma vogal.", "עוֹף", "of", "ave, conjunto das aves", "/bɝdz/");
+const fly = word("voar", "Em “let birds fly”, use o verbo “fly” sem “to”. Em português, a ordem fica “que as aves voem”.", "עוּף", "uf", "voar", "/flaɪ/");
+const flightPath = [
+  word("acima de", "“Above the earth” situa o voo das aves acima do solo. Dê força à segunda sílaba de “above”.", "עַל", "al", "sobre, acima de", "/əˈbʌv/"),
+  ...theEarth, grammar("em", "“In” indica o espaço em que as aves voam.", "/ɪn/"), theVowel,
+  grammar("aberta", "“Open” descreve um espaço amplo, livre para o voo das aves.", "/ˈoʊpən/"),
+];
+const seaCreatures = word("criaturas", "Diga “sea creatures” para falar das criaturas do mar. A KJV usa “whales”, baleias.", "תַּנִּין", "tannin", "grande criatura das águas", "/ˈkriːtʃɚz/");
+const large = word("grandes", "Em “large sea creatures”, “large” indica o tamanho das criaturas. O e no fim é mudo.", "גָּדוֹל", "gadol", "grande", "/lɑrdʒ/");
+const every = word("cada", "Depois de “every”, o nome vem no singular. Compare “every bird” com “all birds”.", "כֹּל", "kol", "todo, cada", "/ˈɛvri/");
+const relative = grammar("que", "“That” introduz uma característica do ser mencionado logo antes.", "/ðæt/");
+const everyCreature = [and, every, living, creature, relative];
+const moves = word("se move", "Em “every living creature that moves”, o verbo recebe s porque “creature” está no singular.", "רָמַשׂ", "ramas", "mover-se, rastejar", "/muːvz/");
+const swarmed = { ...abound, meaning: "fervilhavam", note: "“The waters swarmed” retrata águas cheias de seres em movimento. Em “swarmed”, a terminação “-ed” soa como d.", ipa: "/swɔrmd/" };
+const animalAfter = { ...after, meaning: "conforme", note: "Em “after their kind”, “after” indica que os animais se agrupam conforme a espécie." };
+const winged = word("com asas", "“Wing” é asa. Aqui, a terminação “-ed” forma um adjetivo que descreve a ave.", "כָּנָף", "kanaf", "asa", "/wɪŋd/");
+const byKind = [animalAfter, their, kind, and, every, winged];
+const bird = { ...birds, meaning: "ave", note: "Compare “birds”, no plural, com “every winged bird”, cada ave com asas.", ipa: "/bɝd/" };
+const multiply = word("multipliquem-se", "“Multiply” é uma ordem dirigida às criaturas. O verbo indica que elas terão filhotes e aumentarão em número.", "רָבָה", "ravah", "aumentar, multiplicar-se", "/ˈmʌltəplaɪ/");
+const blessing = [
+  god, word("abençoou", "Depois do som de s de “bless”, o final “-ed” soa como t. Aqui “blessed” tem uma sílaba.", "בָּרַךְ", "barakh", "abençoar", "/blɛst/"),
+  word("os", "Na frase “God blessed them”, o pronome “them” retoma os seres das águas e as aves.", "אֹתָם", "otam", "pronome de objeto direto, masculino plural em hebraico", "/ðɛm/"),
+  word("dizendo", "“Saying” vem de “say” e apresenta as palavras da bênção.", "לֵאמֹר", "lemor", "dizendo", "/ˈseɪɪŋ/"),
+  grammar("sejam", "O imperativo “be” liga os seres que recebem a bênção à qualidade “fruitful”.", "/biː/"),
+  word("fecundos", "Reconhece “fruit” em “fruitful”? Nesta bênção, ser fecundo significa gerar muitos descendentes.", "פָּרָה", "parah", "dar fruto, ser fecundo", "/ˈfruːtfəl/"),
+  and, multiply, and,
+  word("encham", "Em “fill the waters”, o que deve ficar cheio vem logo depois do verbo. Ouça a vogal curta de “fill”.", "מָלֵא", "male", "encher", "/fɪl/"),
+  ...theWatersPhrase, { ...inPlace, note: "“In the seas” localiza as águas. Em português, dizemos “as águas dos mares”." },
+  { ...the, meaning: "os" }, seas, and, letCommand,
+];
+const multiplyBirds = { ...multiply, meaning: "se multipliquem", note: "Na segunda vez, “let” introduz a ordem e as aves são o sujeito de “multiply”. Em português dizemos “que as aves se multipliquem”." };
+const fifth = word("quinto", "“Five” indica quantidade. Para indicar a posição do dia, use “fifth”. O v de “five” dá lugar a um f antes do th.", "חֲמִישִׁי", "chamishi", "quinto", "/fɪfθ/");
+
 // Escolhas específicas da King James Version.
 const heaven = { ...heavens, meaning: "céu", note: "A KJV usa o singular “heaven” onde a WEB usa “heavens”.", ipa: "/ˈhɛvən/" };
 const without = grammar("sem", "“Without form” corresponde a “formless” na WEB. Uma palavra hebraica expressa a ideia toda.", "/wɪˈðaʊt/");
@@ -215,6 +257,29 @@ const kjvFruit = [tree, { ...bearing, meaning: "que dá", note: "A KJV repete �
 const inFirmament = [inSky, the, firmament, of, the, kjvSky];
 const lightsInFirmament = [lights, ...inFirmament];
 const forTime = word("para", "A KJV repete “for” ao enumerar os períodos de tempo que as luzes ajudam a identificar.", "לְ", "le", "para", "/fɚ/");
+const abundantly = grammar("em abundância", "A terminação “-ly” forma um advérbio. “Abundantly” indica a grande quantidade de seres que surgem nas águas.", "/əˈbʌndəntli/");
+const hasLife = [
+  { ...abound, meaning: "produzam", note: "Compare a ordem “bring forth abundantly” com o resultado “brought forth abundantly” no versículo seguinte.", ipa: "/brɪŋ/" },
+  forth, abundantly, theF,
+  word("que se move", "Em “moving creature”, a forma em “-ing” descreve o movimento da criatura.", "שֶׁרֶץ", "sherets", "ser que se move em grande número", "/ˈmuːvɪŋ/"),
+  { ...creature, note: "O singular “the moving creature” pode abranger muitos animais. A WEB usa “living creatures” no plural." }, relative,
+  grammar("tem", "A forma antiga “hath” equivale a “has”. Leia “that hath life” como “that has life”.", "/hæθ/"),
+  { ...living, meaning: "vida", note: "A KJV diz “that hath life”, que tem vida. Na WEB, “living” expressa a mesma ideia.", ipa: "/laɪf/" },
+];
+const fowl = { ...birds, note: "A KJV usa “fowl” como nome coletivo para as aves. A WEB usa “birds”.", ipa: "/faʊl/" };
+const mayFly = [
+  fowl, relative, grammar("podem", "“May” é um verbo auxiliar. A ação que vem depois fica na forma básica.", "/meɪ/"),
+  { ...fly, note: "Use “fly” logo após “may”, sem “to”. “Fowl that may fly” significa “aves que podem voar”." },
+];
+const greatWhales = [
+  { ...large, note: "Em “great whales”, o adjetivo “great” descreve o tamanho. A WEB diz “large”.", ipa: "/ɡreɪt/" },
+  { ...seaCreatures, meaning: "baleias", note: "A KJV usa “whales” para um termo hebraico que abrange grandes seres das águas. A WEB diz “sea creatures”.", ipa: "/weɪlz/" },
+];
+const moveth = { ...moves, note: "Depois de “creature”, a terminação antiga “-eth” corresponde ao s de “moves” no inglês de hoje.", ipa: "/ˈmuːvəθ/" };
+const broughtForth = [
+  grammar("que", "“Which” retoma a criatura que as águas produziram em abundância.", "/wɪtʃ/"), ...theWatersPhrase,
+  { ...swarmed, meaning: "produziram", note: "“Brought” é o passado de “bring”. Aqui as águas cumprem a ordem do versículo anterior.", ipa: "/brɔt/" }, forth, abundantly,
+];
 
 export const genesis: ChapterInsights = {
   web: [
@@ -237,6 +302,14 @@ export const genesis: ChapterInsights = {
     [...setThem, ...inExpanse, ...giveLight, toEarth, ...theEarth],
     [...roles, ...assessCreation],
     [...cycle, a, fourth, day],
+    [god, said, letCommand, ...theWatersPhrase, ...livingCreatures, and, letCommand, birds, fly, ...flightPath,
+      { ...expanse, note: "A expressão “open expanse” sugere a imensidão do céu onde as aves voam." }, of, the, sky],
+    [god, created, { ...theF, meaning: "as" }, large, { ...seas, meaning: "mar", note: "Em “sea creatures”, o nome “sea” descreve onde vivem as criaturas.", ipa: "/siː/" }, seaCreatures,
+      ...everyCreature, moves, grammar("com", "Leia “with which” como “com as quais”. A expressão liga as criaturas às águas cheias de vida.", "/wɪð/"),
+      grammar("as quais", "“Which” retoma as criaturas que enchem as águas.", "/wɪtʃ/"), ...theWatersPhrase, swarmed,
+      ...byKind, bird, animalAfter, grammar("sua", "“Its” remete a “bird”, no singular. Compare com “their kind” para o grupo de criaturas.", "/ɪts/"), kind, ...assessCreation],
+    [...blessing, birds, multiplyBirds, { ...on, note: "“On the earth” indica onde as aves vão se multiplicar." }, ...theEarth],
+    [...cycle, a, fifth, day],
   ],
   kjv: [
     [inTime, the, beginning, god, created, the, heaven, and, ...theEarth],
@@ -258,5 +331,11 @@ export const genesis: ChapterInsights = {
     [and, ...setThem, ...inFirmament, ...giveLight, { ...upon, note: "A KJV conserva “upon the earth” do versículo 15. A WEB agora usa “to the earth” para indicar o destino da luz." }, ...theEarth],
     [...roles, and, ...assessCreation],
     [...kjvCycle, fourth, day],
+    [and, god, said, letCommand, ...theWatersPhrase, ...hasLife, and, ...mayFly, ...flightPath, firmament, of, kjvSky],
+    [and, god, created, ...greatWhales, ...everyCreature, moveth, ...broughtForth,
+      ...byKind, { ...fowl, meaning: "ave", note: "Em “every winged fowl”, “every” destaca cada ave do grupo." }, animalAfter,
+      grammar("sua", "“His” se refere a “fowl”. Na expressão atual da WEB, lê-se “after its kind”.", "/hɪz/"), kind, and, ...assessCreation],
+    [and, ...blessing, fowl, multiplyBirds, { ...inPlace, meaning: "sobre", note: "A KJV usa “in the earth” para situar as aves na terra. A WEB diz “on the earth”." }, ...theEarth],
+    [...kjvCycle, fifth, day],
   ],
 };

@@ -85,6 +85,19 @@ const mainPath = {
     "M41.5 31 C41.5 26 59 26 57.5 21",
   ],
 };
+const islandPath = {
+  stops: [
+    [50, 79],
+    [31, 56],
+    [55, 36],
+    [50, 20],
+  ],
+  curves: [
+    "M50 79 C53 68 42 63 31 56",
+    "M31 56 C14 45 34 41 46 39 Q52 38 55 36",
+    "M55 36 C67 31 40 30 50 27 L50 20",
+  ],
+};
 const shortPath = {
   stops: [
     [46, 74],
@@ -119,6 +132,11 @@ const variants = [
     name: "Lumi da Aurora",
     cost: practiceWorld("aurora")!.first * 3 + 1,
     filter: "hue-rotate(-45deg) saturate(1.4) drop-shadow(0 0 5px #fff992) drop-shadow(0 0 12px #ff708b)",
+  },
+  {
+    name: "Lumi das Marés",
+    cost: practiceWorld("arquipelago")!.first * 3 + 1,
+    filter: "hue-rotate(165deg) saturate(1.65) drop-shadow(0 0 5px #85fff3) drop-shadow(0 0 12px #1689fa)",
   },
 ];
 function sheet(title: string, content: ReactNode, onClose: () => void) {
@@ -207,7 +225,8 @@ function Game() {
   const current = selected ?? next;
   const world = region(current);
   const w = worlds[world];
-  const { stops, curves } = w.size <= shortPath.stops.length ? shortPath : mainPath;
+  const { stops, curves } =
+    w.image === "arquipelago" ? islandPath : w.size <= shortPath.stops.length ? shortPath : mainPath;
   const positions = mapStops(w.size, curves.length);
   const litUntil = positions[done - w.first] ?? (done > w.first ? curves.length : 0);
   const stars = total(save);

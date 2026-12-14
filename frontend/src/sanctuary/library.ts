@@ -12,7 +12,7 @@ export type ChapterTheme = {
   title: string;
   chapter: number;
   subtitle: string;
-  focus: string[];
+  focus: (string | Record<Version, string>)[];
   history: string;
   comparison: string[];
 };
@@ -38,7 +38,11 @@ export const themes: Record<Book, ChapterTheme> = {
     title: "Gênesis",
     chapter: 1,
     subtitle: "A criação",
-    focus: ["beginning", "deep", "light", "darkness", "day", "waters", "made", "called", "land", "seas", "grass", "fruit", "third", "seasons", "give", "greater", "set", "rule", "fourth"],
+    focus: [
+      "beginning", "deep", "light", "darkness", "day", "waters", "made", "called", "land", "seas",
+      "grass", "fruit", "third", "seasons", "give", "greater", "set", "rule", "fourth",
+      "fly", { web: "creatures", kjv: "whales" }, "fill", "fifth",
+    ],
     history:
       "A abertura de Gênesis descreve a criação por meio de separações. Luz e trevas, águas e terra ganham nomes. No antigo Oriente Próximo, a imagem de águas primordiais também aparece em outros relatos da criação.",
     comparison: [
@@ -61,11 +65,19 @@ export const themes: Record<Book, ChapterTheme> = {
       "Em “to give light to the earth”, o primeiro “to” indica finalidade e o segundo indica destino. A KJV usa “upon the earth”, sobre a terra.",
       "As duas edições repetem “over” em “to rule over the day and over the night”. Experimente dizer o trecho inteiro e marcar “day” e “night” com a voz.",
       "A WEB diz “there was” duas vezes, uma para a tarde e outra para a manhã. A KJV junta as duas em um sujeito só e usa o plural “were”. Ouça “a fourth day” e “the fourth day”.",
+      "Quem voa acima da terra? A WEB diz “let birds fly” e a KJV, “fowl that may fly”. Aqui “fowl” designa as aves em conjunto.",
+      "A KJV traz “great whales”, grandes baleias. A WEB usa uma expressão mais ampla, “large sea creatures”, grandes criaturas marinhas. Compare também “moveth” com a forma atual “moves”.",
+      "Ouça “multiply” duas vezes. Primeiro vem a ordem “multipliquem-se”. Depois, “let birds multiply” na WEB e “let fowl multiply” na KJV significam “que as aves se multipliquem”.",
+      "A WEB encerra o dia com “a fifth day” e a KJV, com “the fifth day”. Compare “five days”, cinco dias, com “fifth day”, quinto dia.",
     ],
   },
 };
 
 export const books = Object.keys(kjvTexts) as Book[];
+export function focusWord({ book, verse, version }: Place) {
+  const focus = themes[book].focus[verse - 1];
+  return typeof focus === "string" ? focus : focus[version];
+}
 export const versions: Version[] = ["web", "kjv"];
 export const editions = { web: "World English Bible", kjv: "King James Version" };
 export const audioRoot = "/sanctuary/audio/";

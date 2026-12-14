@@ -5,6 +5,8 @@ import { missions } from "./missions";
 import { linkTo, passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
+import ReefGame from "./ReefGame";
+import { reefFor } from "./reef";
 import DawnGame from "./DawnGame";
 import { dawnFor } from "./dawn";
 import GardenGame from "./Garden";
@@ -73,7 +75,9 @@ export default function Quest({
   const garden = gardenFor(m);
   const night = nightFor(m);
   const dawn = dawnFor(m);
-  const opening = garden ?? night ?? dawn;
+  const reef = reefFor(m);
+  const opening = garden ?? night ?? dawn ?? reef;
+  const openingClass = reef ? "rf-quest" : dawn ? "da-quest" : night ? "nc-quest" : "ga-quest";
   const [stage, setStage] = useState(opening ? -1 : 0);
   const segments = opening ? [opening.name, ...captions] : captions;
   const inOpening = stage < 0;
@@ -244,11 +248,7 @@ export default function Quest({
     onComplete: finishOpening,
   };
   return (
-    <main
-      className={
-        inOpening ? (dawn ? "quest da-quest" : night ? "quest nc-quest" : "quest ga-quest") : "quest"
-      }
-    >
+    <main className={inOpening ? "quest " + openingClass : "quest"}>
       <audio ref={audio} preload="auto" />
       {!finished && (
         <>
@@ -289,7 +289,9 @@ export default function Quest({
               {sound ? <Volume2 /> : <VolumeX />}
             </button>
           </header>
-          {inOpening && dawn ? (
+          {inOpening && reef ? (
+            <ReefGame game={reef} {...common} />
+          ) : inOpening && dawn ? (
             <DawnGame game={dawn} {...common} />
           ) : inOpening && night ? (
             <NightGame game={night} {...common} />

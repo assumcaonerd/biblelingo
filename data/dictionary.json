@@ -523,5 +523,201 @@
     "ar": "الرابع",
     "he": "רביעי",
     "en": "coming after the third and before the fifth"
+  },
+  "abound": {
+    "pt": "se encham",
+    "es": "se llenen",
+    "ar": "تمتلئ",
+    "he": "ישרצו",
+    "en": "to be full of something in great numbers"
+  },
+  "living": {
+    "pt": "vivas / vivos",
+    "es": "vivas / vivos",
+    "ar": "حيّة",
+    "he": "חיים",
+    "en": "alive and able to grow"
+  },
+  "creatures": {
+    "pt": "criaturas",
+    "es": "criaturas",
+    "ar": "مخلوقات",
+    "he": "יצורים",
+    "en": "living beings, especially animals"
+  },
+  "birds": {
+    "pt": "aves",
+    "es": "aves",
+    "ar": "طيور",
+    "he": "עופות",
+    "en": "animals with feathers and wings"
+  },
+  "fly": {
+    "pt": "voar",
+    "es": "volar",
+    "ar": "يطير",
+    "he": "לעוף",
+    "en": "to move through the air on wings"
+  },
+  "open": {
+    "pt": "aberta",
+    "es": "abierta",
+    "ar": "مفتوحة",
+    "he": "פתוחה",
+    "en": "wide and free of obstacles"
+  },
+  "large": {
+    "pt": "grandes",
+    "es": "grandes",
+    "ar": "كبيرة",
+    "he": "גדולים",
+    "en": "big in size"
+  },
+  "sea": {
+    "pt": "mar",
+    "es": "mar",
+    "ar": "بحر",
+    "he": "ים",
+    "en": "a large body of salt water"
+  },
+  "every": {
+    "pt": "cada",
+    "es": "cada",
+    "ar": "كلّ",
+    "he": "כל",
+    "en": "each member of a group"
+  },
+  "creature": {
+    "pt": "criatura",
+    "es": "criatura",
+    "ar": "مخلوق",
+    "he": "יצור",
+    "en": "a living being such as an animal"
+  },
+  "moves": {
+    "pt": "se move",
+    "es": "se mueve",
+    "ar": "يتحرّك",
+    "he": "נע",
+    "en": "changes position"
+  },
+  "swarmed": {
+    "pt": "fervilhavam",
+    "es": "bullían",
+    "ar": "عجّت",
+    "he": "שרצו",
+    "en": "were full of moving creatures"
+  },
+  "winged": {
+    "pt": "com asas",
+    "es": "con alas",
+    "ar": "ذو أجنحة",
+    "he": "בעל כנפיים",
+    "en": "having wings"
+  },
+  "bird": {
+    "pt": "ave",
+    "es": "ave",
+    "ar": "طائر",
+    "he": "עוף",
+    "en": "an animal with feathers and wings"
+  },
+  "its": {
+    "pt": "sua",
+    "es": "su",
+    "ar": "خاصته",
+    "he": "שלו",
+    "en": "belonging to an animal or thing just mentioned"
+  },
+  "blessed": {
+    "pt": "abençoou",
+    "es": "bendijo",
+    "ar": "بارك",
+    "he": "בירך",
+    "en": "gave a blessing to someone"
+  },
+  "saying": {
+    "pt": "dizendo",
+    "es": "diciendo",
+    "ar": "قائلًا",
+    "he": "לאמור",
+    "en": "introducing the words someone spoke"
+  },
+  "be": {
+    "pt": "sejam",
+    "es": "sean",
+    "ar": "كونوا",
+    "he": "היו",
+    "en": "an imperative telling someone what to be"
+  },
+  "fruitful": {
+    "pt": "fecundos",
+    "es": "fecundos",
+    "ar": "مثمرين",
+    "he": "פוריים",
+    "en": "able to produce many offspring"
+  },
+  "multiply": {
+    "pt": "multipliquem-se",
+    "es": "multiplíquense",
+    "ar": "تكاثروا",
+    "he": "רבו",
+    "en": "to increase in number by having offspring"
+  },
+  "fill": {
+    "pt": "encham",
+    "es": "llenen",
+    "ar": "املؤوا",
+    "he": "מלאו",
+    "en": "to make a place full"
+  },
+  "fifth": {
+    "pt": "quinto",
+    "es": "quinto",
+    "ar": "الخامس",
+    "he": "חמישי",
+    "en": "coming after the fourth and before the sixth"
+  },
+  "abundantly": {
+    "pt": "em abundância",
+    "es": "en abundancia",
+    "ar": "بكثرة",
+    "he": "בשפע",
+    "en": "in large quantities"
+  },
+  "hath": {
+    "pt": "tem",
+    "es": "tiene",
+    "ar": "لديه",
+    "he": "יש לו",
+    "en": "an older form of has"
+  },
+  "life": {
+    "pt": "vida",
+    "es": "vida",
+    "ar": "حياة",
+    "he": "חיים",
+    "en": "the state of being alive"
+  },
+  "fowl": {
+    "pt": "aves",
+    "es": "aves",
+    "ar": "طير",
+    "he": "עוף",
+    "en": "birds as a group in older English"
+  },
+  "whales": {
+    "pt": "baleias",
+    "es": "ballenas",
+    "ar": "حيتان",
+    "he": "לווייתנים",
+    "en": "very large mammals that live in the sea"
+  },
+  "moveth": {
+    "pt": "se move",
+    "es": "se mueve",
+    "ar": "يتحرّك",
+    "he": "נע",
+    "en": "an older form of moves"
   }
 }

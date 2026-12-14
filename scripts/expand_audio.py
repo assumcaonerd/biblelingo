@@ -30,6 +30,9 @@ PHONES = {
     "years": "jˈɪɹz",
     "seasons": "sˈizᵊnz",
     "signs": "sˈInz",
+    "waters": "wˈɔTəɹz",
+    "created": "kɹiˈATᵻd",
+    "seas": "sˈiz",
     "birds": "bˈɜɹdz",
     "creatures": "kɹˈiʧəɹz",
     "swarmed": "swˈɔɹmd",
@@ -56,6 +59,9 @@ CLIPS = {
     "their": ("ðˈɛɹ.", 0.84),
     "tree": ("tɹˈi.", 0.84),
     "yield": ("jˈild", 0.9),
+    "abound": ("əbˈWnd.", 0.95),
+    "moves": ("mˈuvz.", 0.95),
+    "sea": ("sˈi.", 0.95),
 }
 # Recortes conferidos onde o sintetizador perdeu consoantes no modo isolado.
 EXCERPTS = {
@@ -64,6 +70,9 @@ EXCERPTS = {
     "seeds": ("genesis-web-11.mp3", 4.365, 5.010),
     "fruit": ("genesis-web-11.mp3", 5.165, 5.535),
     "brought": ("genesis-kjv-12.mp3", 0.855, 1.165),
+    "hath": ("genesis-kjv-20.mp3", 5.645, 5.965),
+    "fill": ("genesis-web-22.mp3", 4.490, 4.870),
+    "fifth": ("genesis-web-23.mp3", 2.550, 3.060),
 }
 
 

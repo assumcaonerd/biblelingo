@@ -1,8 +1,9 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import type { Library, Place } from "../library";
 import { Practice } from "./Practice";
-import { coverage, loadPractice, recordListen, submit } from "./progress";
+import { coverage, loadPractice, recordListen, submit, type Lesson } from "./progress";
 
 const place: Place = { book: "psalms", verse: 1, version: "web" };
 const text = "Yahweh is my shepherd: I shall lack nothing.";
@@ -138,6 +139,34 @@ it("limita intervalos a trinta dias e reinicia o intervalo após uma falha sem r
     text,
   );
   expect(retry.item).toMatchObject({ stage: "memorized", review_count: 0, due: true });
+});
+
+it("preserva a revisão anterior e separa a memória das oito leituras de Gênesis 1:20–23", async () => {
+  const catalog: (Lesson & { text: string })[] = JSON.parse(readFileSync("../data/phase2.json", "utf8"));
+  const next = catalog.filter((l) => l.book === "genesis" && l.verse >= 20 && l.verse <= 23);
+  expect(next).toHaveLength(8);
+  const start = Date.UTC(2026, 0, 1);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(start);
+  await recordListen(place, null, 1);
+  await submit(place, null, { kind: "understand", evidence: { answer } }, "understand", answer);
+  await submit(place, null, { kind: "pronounce", evidence: { score: 70 } }, "pronounce");
+  clock.mockReturnValue(start + day);
+  const previous = await submit(place, null, { kind: "recall", evidence: { answer: text } }, "recall", text);
+  for (const lesson of next) {
+    await recordListen(lesson, null, 1);
+    await submit(lesson, null, { kind: "understand", evidence: { answer: lesson.answer } }, "answer", lesson.answer);
+    const result = await submit(lesson, null, { kind: "pronounce", evidence: { score: 70 } }, "score");
+    expect(result.item.next_review).toBe(new Date(start + 2 * day).toISOString());
+  }
+  clock.mockReturnValue(start + 2 * day);
+  for (const lesson of next) {
+    const attempt = { kind: "recall" as const, evidence: { answer: lesson.text } };
+    const { item } = await submit(lesson, null, attempt, "recall", lesson.text);
+    expect(item).toMatchObject({ stage: "memorized", next_review: new Date(start + 5 * day).toISOString() });
+  }
+  const { progress } = await loadPractice(null);
+  expect(progress).toHaveLength(9);
+  expect(progress).toContainEqual(previous.item);
 });
 
 it("envia somente a nota e o identificador da tentativa para a conta", async () => {

@@ -21,11 +21,11 @@ import {
 import { useAuth } from "../auth";
 import {
   editions,
+  focusWord,
   idOf,
   loadLibrary,
   plain,
   reference,
-  themes,
   versions,
   type Entry,
   type Library,
@@ -92,7 +92,6 @@ function Reader({ library }: { library: Library }) {
   const diary = useJournal(library);
   const place = n.place;
   const { book, version, verse } = place;
-  const current = themes[book];
   const [menu, setMenu] = useState<Menu | null>(null);
   useEffect(() => {
     if (menu === "practice") return mute();
@@ -104,7 +103,8 @@ function Reader({ library }: { library: Library }) {
   const [fullError, setFullError] = useState(false);
   const [hint, setHint] = useState(true);
   const tokens = n.verseText.split(/\s+/);
-  const focus = tokens.findIndex((t) => plain(t).toLowerCase() === current.focus[verse - 1]);
+  const focusText = focusWord(place);
+  const focus = tokens.findIndex((t) => plain(t).toLowerCase() === focusText);
   const length = n.verseText.length;
   const density = length > 110 ? "long" : length > 61 ? "medium" : "short";
 

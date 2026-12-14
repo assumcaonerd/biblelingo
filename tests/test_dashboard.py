@@ -99,9 +99,7 @@ class DashboardTests(unittest.TestCase):
         self.assertGreaterEqual(body["reviews_today"], 1)
         self.assertTrue(body["recent_activity"])
         self.assertEqual(body["recent_activity"][0]["word"], question["word"])
-        self.assertEqual(
-            body["recent_activity"][0]["is_correct"], answer_body["is_correct"]
-        )
+        self.assertEqual(body["recent_activity"][0]["is_correct"], answer_body["is_correct"])
 
     @unittest.skipUnless(hasattr(time, "tzset"), "Requer mudança de fuso do processo")
     def test_reviews_cover_exactly_the_local_day(self) -> None:
@@ -112,7 +110,8 @@ class DashboardTests(unittest.TestCase):
             "2024-03-02T00:00:00+00:00",
             "2024-03-02T03:00:00+00:00",
         ]
-        with connect(self.db_path) as conn:
+        # Mesmo banco de initialize_database(), inclusive no esquema isolado do PostgreSQL.
+        with connect() as conn:
             for stamp in events:
                 conn.execute(
                     """
@@ -123,7 +122,7 @@ class DashboardTests(unittest.TestCase):
                     """,
                     (stamp, stamp),
                 )
-        repository = DashboardRepository(db_path=str(self.db_path))
+        repository = DashboardRepository()
         try:
             for tz, expected in (("UTC0", 3), ("BRT3", 2)):
                 with self.subTest(tz=tz), patch.dict(os.environ, TZ=tz):

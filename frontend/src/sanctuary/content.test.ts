@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
 import { expect, it } from "vitest";
 import { insights, translations } from "./content";
-import { audioRoot, books, plain, themes, versions, wordAudio, type Track } from "./library";
+import { audioRoot, books, focusWord, plain, themes, versions, wordAudio, type Track } from "./library";
 import type { Lesson } from "./lesson/progress";
 import { trackUrl } from "./useNarration";
 
@@ -56,7 +56,7 @@ it("alinha cada palavra WEB e KJV ao cartão, à narração e ao áudio isolado"
         const cards = insights(book, version, verse);
         const lesson = lessons.find((l) => l.book === book && l.verse === verse && l.version === version);
         expect(lesson?.text, ref).toBe(text.trim());
-        expect(tokens.map((token) => plain(token).toLowerCase()), ref).toContain(themes[book].focus[i]);
+        expect(tokens.map((token) => plain(token).toLowerCase()), ref).toContain(focusWord({ book, version, verse }));
         const { starts, ends, duration, peaks } = tracks[i];
         const url = trackUrl({ book, version, verse });
         expect(statSync(`public${url}`).size, ref).toBeGreaterThan(0);
@@ -97,7 +97,7 @@ it("distingue as luzes do céu e a expressão que descreve sua função nas duas
     }
     for (const verse of [14, 15, 16]) {
       expect(cards(verse, "lights")).toMatchObject([{ meaning: "luzes", hebrew: "מָאוֹר" }]);
-      expect(cards(verse, themes.genesis.focus[verse - 1])).toHaveLength(1);
+      expect(cards(verse, focusWord({ book: "genesis", version, verse }))).toHaveLength(1);
     }
     expect(cards(15, "give")).toMatchObject([{ meaning: "dar", hebrew: "הֵאִיר" }]);
     expect(cards(15, "light")).toMatchObject([{ meaning: "luz", hebrew: "הֵאִיר" }]);
@@ -123,4 +123,38 @@ it("distingue as luzes do céu e a expressão que descreve sua função nas duas
     expect(cards(19, "morning")).toMatchObject([{ meaning: "manhã" }]);
     expect(cards(19, "fourth")).toMatchObject([{ meaning: "quarto", hebrew: "רְבִיעִי", ipa: "/fɔrθ/" }]);
   }
+});
+
+it.each(versions)("distingue os seres, as ações e as duas ordens do quinto dia em %s", (version) => {
+  const lessons = json<(Lesson & { text: string })[]>("../data/phase2.json")
+    .filter((l) => l.book === "genesis" && l.version === version && l.verse >= 20 && l.verse <= 23);
+  expect(lessons.map((l) => l.verse)).toEqual([20, 21, 22, 23]);
+  const web = version === "web";
+  expect(lessons.map(focusWord)).toEqual(["fly", web ? "creatures" : "whales", "fill", "fifth"]);
+  for (const lesson of lessons) {
+    expect(new Set(lesson.options).size).toBe(3);
+    expect(lesson.options).toContain(lesson.answer);
+  }
+  function cards(verse: number, word: string) {
+    const words = lessons[verse - 20].text.split(/\s+/).map(plain);
+    return insights("genesis", version, verse).filter((_, i) => words[i] === word);
+  }
+  expect(cards(20, "fly")).toMatchObject([{ meaning: "voar", hebrew: "עוּף", ipa: "/flaɪ/" }]);
+  expect(cards(20, "above")).toMatchObject([{ meaning: "acima de" }]);
+  expect(cards(20, web ? "birds" : "fowl")).toMatchObject([{ meaning: "aves" }]);
+  if (web) {
+    expect(cards(20, "creatures")).toMatchObject([{ meaning: "criaturas", hebrew: "נֶפֶשׁ" }]);
+    expect(cards(21, "creatures")).toMatchObject([{ meaning: "criaturas", hebrew: "תַּנִּין" }]);
+  } else {
+    expect(cards(20, "hath")).toMatchObject([{ meaning: "tem", ipa: "/hæθ/" }]);
+    expect(cards(21, "whales")).toMatchObject([{ meaning: "baleias", hebrew: "תַּנִּין" }]);
+  }
+  expect(cards(21, "winged")).toMatchObject([{ meaning: "com asas" }]);
+  expect(cards(21, web ? "moves" : "moveth")).toMatchObject([{ meaning: "se move" }]);
+  expect(cards(22, "fruitful")).toMatchObject([{ meaning: "fecundos" }]);
+  expect(cards(22, "multiply").map((c) => c.meaning)).toEqual(["multipliquem-se", "se multipliquem"]);
+  expect(cards(22, "fill")).toMatchObject([{ meaning: "encham", hebrew: "מָלֵא" }]);
+  expect(cards(23, "evening")).toMatchObject([{ meaning: "tarde" }]);
+  expect(cards(23, "morning")).toMatchObject([{ meaning: "manhã" }]);
+  expect(cards(23, "fifth")).toMatchObject([{ meaning: "quinto", hebrew: "חֲמִישִׁי", ipa: "/fɪfθ/" }]);
 });

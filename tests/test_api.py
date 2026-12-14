@@ -125,14 +125,23 @@ class ApiTests(unittest.TestCase):
             17: ["set", "them", "sky"],
             18: ["rule", "divide", "darkness"],
             19: ["fourth", "evening", "morning"],
+            20: ["fly", "birds", "above"],
+            21: ["creatures", "winged", "moves"],
+            22: ["fill", "multiply", "fruitful"],
+            23: ["fifth", "evening", "morning"],
         }
+        origins = {}
         for number, words in selection.items():
             payload = {"book": "genesis", "chapter": 1, "verse_number": number, "words": words}
             response = self.client.post("/v1/vocabulary/seed", json=payload, headers=headers)
             self.assertEqual(response.status_code, 200, response.text)
-            self.assertEqual(response.json()["words_new"], len(words))
+            # O quinto dia retoma “evening” e “morning” sem substituir o contexto do quarto.
+            existing = sum(word in origins for word in words)
+            self.assertEqual(response.json()["words_new"], len(words) - existing)
+            self.assertEqual(response.json()["words_existing"], existing)
             self.assertEqual(response.json()["words_with_translation"], len(words))
-        origins = {word: number for number, words in selection.items() for word in words}
+            for word in words:
+                origins.setdefault(word, number)
         due = self.client.get(
             "/v1/reviews/due", params={"limit": len(origins)}, headers=headers
         ).json()

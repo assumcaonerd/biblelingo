@@ -19,7 +19,7 @@ from psycopg import sql
 from api.database import connect, connect_readonly, initialize_database
 from api.main import app
 from api.repositories.review_repo import ReviewRepository
-from api.schemas.journey import MISSIONS
+from api.schemas.journey import JOURNEY_SIZES, MISSIONS
 
 
 class DatabaseSelectionTests(unittest.TestCase):
@@ -98,7 +98,7 @@ class PostgresTests(unittest.TestCase):
 
         def sync(index):
             # Conexões de clientes antigos e atuais disputam a primeira gravação.
-            stars = [1] * (16, 19, 22, MISSIONS)[index]
+            stars = [1] * (16, 19, 22, 25, MISSIONS)[index]
             stars[index] = 3
             if len(stars) == MISSIONS:
                 stars[-1] = 2
@@ -119,29 +119,35 @@ class PostgresTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200, response.text)
             self.assertEqual(len(response.json()["stars"]), MISSIONS)
 
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            list(pool.map(sync, range(4)))
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            list(pool.map(sync, range(5)))
         merged = self.client.get("/v1/journey", headers=headers).json()
-        self.assertEqual(merged["stars"], [3] * 4 + [1] * (MISSIONS - 5) + [2])
-        self.assertEqual(merged["days"], [f"2024-01-0{i}" for i in range(1, 5)])
-        self.assertEqual(merged["best"], 3)
-        self.assertEqual(merged["guardians"], [3, 3, 3] + [0] * 6)
+        self.assertEqual(merged["stars"], [3] * 5 + [1] * (MISSIONS - 6) + [2])
+        self.assertEqual(merged["days"], [f"2024-01-0{i}" for i in range(1, 6)])
+        self.assertEqual(merged["best"], 4)
+        self.assertEqual(merged["guardians"], [3, 3, 3, 3] + [0] * 5)
         self.assertEqual(
             merged["river"],
             [
-                {"hits": 3, "pearls": 5, "score": 100},
+                {"hits": 4, "pearls": 5, "score": 100},
                 {"hits": 0, "pearls": 0, "score": 0},
-                {"hits": 0, "pearls": 3, "score": 0},
+                {"hits": 0, "pearls": 4, "score": 0},
             ],
         )
-        self.assertEqual(merged["sky"]["words"], {"day": {"at": 3, "box": 1}})
+        self.assertEqual(merged["sky"]["words"], {"day": {"at": 4, "box": 0}})
         self.assertEqual(
             merged["sky"]["charts"],
-            {"2024-01-01": 3, "2024-01-02": 0, "2024-01-03": 0, "2024-01-04": 0},
+            {
+                "2024-01-01": 4,
+                "2024-01-02": 0,
+                "2024-01-03": 0,
+                "2024-01-04": 0,
+                "2024-01-05": 0,
+            },
         )
 
     def test_legacy_accounts_retain_new_stars_and_reviews_after_delayed_sync(self):
-        for width, word in ((16, "third"), (19, "lights"), (22, "fourth")):
+        for width, word in ((16, "third"), (19, "lights"), (22, "fourth"), (25, "fifth")):
             with self.subTest(width=width):
                 self._check_delayed_sync(width, word)
 
@@ -176,8 +182,10 @@ class PostgresTests(unittest.TestCase):
         url = "/v1/journey"
         expanded = self.client.get(url, headers=headers).json()
         self.assertEqual(expanded, dict(old, stars=old["stars"] + [0] * (MISSIONS - width)))
+        next_width = JOURNEY_SIZES[JOURNEY_SIZES.index(width) + 1]
+        earned = [1 + (i + 1) % 3 for i in range(next_width - width)]
         updated = {
-            "stars": [1] * width + [2, 3, 1] + [0] * (MISSIONS - width - 3),
+            "stars": [1] * width + earned + [0] * (MISSIONS - next_width),
             "days": ["2024-01-02"],
             "best": 101,
             "sky": {

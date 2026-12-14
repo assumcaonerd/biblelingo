@@ -121,6 +121,8 @@ type GenesisPassage = {
   verse: number;
   word: string;
   pt: string;
+  focus?: string;
+  kjvCard?: { word: string; pt: string };
   translation: string;
   web: string;
   kjv: string;
@@ -136,15 +138,17 @@ async function checkGenesis(page: Page, passages: GenesisPassage[]) {
     await button(page, "Próximo versículo").click();
     for (const version of ["web", "kjv"] as const) {
       await button(page, version.toUpperCase()).click();
+      const card = version === "kjv" && passage.kjvCard ? passage.kjvCard : passage;
       const src = `/sanctuary/audio/genesis-${version}-${passage.verse}.mp3`;
       await expect(track).toHaveAttribute("src", src);
       await expect(page.locator(".passage h1")).toContainText(passage[version]);
       await expect(page.locator(".translation")).toContainText(passage.translation);
+      await expect(page.locator(".passage button[data-focus=true]")).toHaveAttribute("aria-label", passage.focus ?? card.word);
       await button(page, "Ouvir narração").click();
       await expect(page.locator(".passage button[data-lit=true]")).toBeVisible();
-      await button(page, passage.word).click();
+      await button(page, card.word).click();
       await expect(track).toHaveJSProperty("paused", true);
-      await expect(panel.locator("h3")).toHaveText(passage.pt);
+      await expect(panel.locator("h3")).toHaveText(card.pt);
       await expect(button(page, "Ouvir palavra")).toBeEnabled();
       await button(page, "Fechar").click();
       await button(page, "Prática").click();
@@ -159,7 +163,7 @@ test("Gênesis 1:14–16 mantém texto, narração, cartões e prática na ediç
   await checkGenesis(page, [
     { verse: 14, word: "seasons", pt: "estações", translation: "as estações", web: "expanse of the sky", kjv: "firmament of the heaven" },
     { verse: 15, word: "give", pt: "dar", translation: "iluminar a terra", web: "give light on the earth", kjv: "give light upon the earth" },
-    { verse: 16, word: "stars", pt: "estrelas", translation: "as estrelas", web: "He also made the stars", kjv: "he made the stars also" },
+    { verse: 16, word: "stars", pt: "estrelas", focus: "greater", translation: "as estrelas", web: "He also made the stars", kjv: "he made the stars also" },
   ]);
 });
 
@@ -168,5 +172,22 @@ test("Gênesis 1:17–19 mantém texto, narração, cartões e prática na ediç
     { verse: 17, word: "set", pt: "colocou", translation: "colocou", web: "give light to the earth", kjv: "give light upon the earth" },
     { verse: 18, word: "rule", pt: "governar", translation: "governar", web: "darkness. God saw", kjv: "darkness: and God saw" },
     { verse: 19, word: "fourth", pt: "quarto", translation: "quarto dia", web: "morning, a fourth day", kjv: "morning were the fourth day" },
+  ]);
+});
+
+test("Gênesis 1:20–23 alterna o foco entre creatures e whales e mantém a prática do quinto dia", async ({ page }) => {
+  await checkGenesis(page, [
+    { verse: 20, word: "fly", pt: "voar", translation: "aves voem acima da terra", web: "let birds fly above the earth", kjv: "fowl that may fly above the earth" },
+    {
+      verse: 21,
+      word: "creatures",
+      pt: "criaturas",
+      kjvCard: { word: "whales", pt: "baleias" },
+      translation: "grandes criaturas marinhas",
+      web: "the large sea creatures",
+      kjv: "great whales",
+    },
+    { verse: 22, word: "fill", pt: "encham", translation: "encham as águas dos mares", web: "let birds multiply on the earth", kjv: "let fowl multiply in the earth" },
+    { verse: 23, word: "fifth", pt: "quinto", translation: "quinto dia", web: "morning, a fifth day", kjv: "morning were the fifth day" },
   ]);
 });
