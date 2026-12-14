@@ -5,11 +5,15 @@ from typing import Annotated
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator
 
-MISSIONS = 16
+from api.catalog import journey_sizes
+
+JOURNEY_SIZES = journey_sizes()
+MISSIONS = JOURNEY_SIZES[-1]
 GUARDIAN_STAGES = 9
 RIVER_ROUTES = 3
 MAX_DAYS = 365
-MAX_WORDS = 66
+# Até três novos pares por fase, mais as 18 palavras dos Guardiões.
+MAX_WORDS = 3 * MISSIONS + 18
 
 
 def _activity_day(value: str) -> str:
@@ -49,7 +53,7 @@ class RiverRecord(BaseModel):
 class Journey(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    stars: list[StageScore] = Field(min_length=MISSIONS, max_length=MISSIONS)
+    stars: list[StageScore] = Field(min_length=JOURNEY_SIZES[0], max_length=MISSIONS)
     best: int = Field(ge=0, le=100_000)
     days: list[Day] = Field(max_length=MAX_DAYS)
     sky: Sky | None = Field(default=None, exclude_if=lambda value: value is None)
@@ -74,6 +78,14 @@ class Journey(BaseModel):
         if 0 in values and any(values[values.index(0) :]):
             raise ValueError("As missões concluídas precisam ser consecutivas.")
         return values
+
+    @field_validator("stars")
+    @classmethod
+    def expand_legacy_stars(cls, values: list[int]) -> list[int]:
+        # Aplica-se tanto ao POST de um cliente antigo quanto ao JSON já gravado.
+        if len(values) not in JOURNEY_SIZES:
+            raise ValueError("O número de fases não corresponde a um catálogo publicado.")
+        return values + [0] * (MISSIONS - len(values))
 
     @field_validator("days")
     @classmethod

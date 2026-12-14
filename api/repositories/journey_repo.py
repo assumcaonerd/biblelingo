@@ -43,7 +43,7 @@ def merge_journey(user_id: str, incoming: Journey) -> Journey:
         begin_write(conn, user_id)
         saved = _read(conn, user_id)
         result = Journey(
-            stars=list(map(max, saved.stars, incoming.stars)),
+            stars=[max(a, b) for a, b in zip(saved.stars, incoming.stars, strict=True)],
             best=max(saved.best, incoming.best),
             days=sorted(set(saved.days).union(incoming.days))[-MAX_DAYS:],
             sky=_merge_sky(saved.sky, incoming.sky),

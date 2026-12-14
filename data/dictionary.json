@@ -280,7 +280,7 @@
     "en": "to produce or provide"
   },
   "grass": {
-    "pt": "erva",
+    "pt": "relva",
     "es": "hierba",
     "ar": "عشب",
     "he": "דשא",
@@ -341,5 +341,40 @@
     "ar": "بذرة",
     "he": "זרע",
     "en": "a small part from which a plant grows"
+  },
+  "yielded": {
+    "pt": "produziu",
+    "es": "produjo",
+    "ar": "أنبتت",
+    "he": "הוציאה",
+    "en": "produced or brought forth"
+  },
+  "third": {
+    "pt": "terceiro",
+    "es": "tercero",
+    "ar": "الثالث",
+    "he": "שלישי",
+    "en": "coming after the second"
+  },
+  "after": {
+    "pt": "segundo / conforme",
+    "es": "según",
+    "ar": "بحسب",
+    "he": "לפי",
+    "en": "in accordance with, as in after their kind"
+  },
+  "their": {
+    "pt": "seu / sua (deles ou delas)",
+    "es": "su (de ellos)",
+    "ar": "لهم",
+    "he": "שלהם",
+    "en": "belonging to them"
+  },
+  "with": {
+    "pt": "com",
+    "es": "con",
+    "ar": "مع",
+    "he": "עם",
+    "en": "having or accompanied by"
   }
 }

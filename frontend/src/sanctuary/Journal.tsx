@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { BookOpen, Bookmark, Check, NotebookPen, Pause, Play, Volume2 } from "lucide-react";
 import { useAuth } from "../auth";
 import { api } from "../api";
-import { audioRoot, idOf, plain, reference, themes, type Entry, type Library } from "./library";
+import { wordAudio, wordIndex, idOf, plain, reference, themes, type Entry, type Library } from "./library";
 import { trackUrl } from "./useNarration";
 import { insights } from "./content";
 import { Wave } from "./Player";
@@ -19,7 +19,7 @@ function Pronunciation({ word }: { word: string }) {
   useEffect(() => {
     const audio = ref.current!;
     const controller = new AbortController();
-    fetch(audioRoot + "words.json", { signal: controller.signal })
+    fetch(wordIndex, { signal: controller.signal })
       .then((res) => res.json())
       .then((data) => {
         const segment = data[word.toLowerCase()];
@@ -58,7 +58,7 @@ function Pronunciation({ word }: { word: string }) {
     <div className="pronounce flex items-center gap-4">
       <audio
         ref={ref}
-        src={audioRoot + "words.mp3"}
+        src={wordAudio}
         preload="auto"
         onTimeUpdate={(e) => {
           if (clip && e.currentTarget.currentTime >= clip.end) e.currentTarget.pause();

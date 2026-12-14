@@ -42,7 +42,9 @@ function turn(target: Pair, pairs: Pair[]) {
   return { target, choices: shuffle([target.pt, ...[...new Set(others.map((p) => p.pt))].slice(0, 2)]) };
 }
 
-function makeDeck(pairs: Pair[]) {
+function makeDeck(pool: Pair[]) {
+  // A word repeated in a later mission should not occupy two lanes or turns.
+  const pairs = [...new Map(pool.map((p) => [p.en.toLowerCase(), p])).values()];
   const deck: Pair[] = [];
   while (deck.length < rounds) {
     const pack = shuffle(pairs);

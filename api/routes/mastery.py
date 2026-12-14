@@ -2,8 +2,9 @@
 
 from fastapi import APIRouter, Depends, HTTPException
 
+from api.catalog import passages
 from api.dependencies import get_user_id
-from api.repositories.mastery_repo import EventConflict, list_mastery, passages, practice
+from api.repositories.mastery_repo import EventConflict, list_mastery, practice
 from api.schemas.mastery import LessonsResponse, MasteryResponse, Practice, PracticeResult
 from app.domain.mastery import InvalidPractice
 

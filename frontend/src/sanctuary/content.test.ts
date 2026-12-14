@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
 import { expect, it } from "vitest";
 import { insights, translations } from "./content";
-import { audioRoot, books, plain, versions, type Track } from "./library";
+import { audioRoot, books, plain, themes, versions, type Track } from "./library";
 import { trackUrl } from "./useNarration";
 
 type Sample = { type: string; value: string };
@@ -35,6 +35,8 @@ it("alinha cada palavra WEB e KJV ao cartão, à narração e ao áudio isolado"
     const kjv = json<string[]>(`src/sanctuary/content/${book}-kjv.json`);
     expect(kjv).toHaveLength(web.length);
     expect(translations[book]).toHaveLength(web.length);
+    expect(themes[book].comparison).toHaveLength(web.length);
+    expect(themes[book].focus).toHaveLength(web.length);
     for (const version of versions) {
       const tracks = json<Track[]>(`${audio}${book}-${version}.json`);
       expect(tracks).toHaveLength(web.length);
@@ -49,6 +51,7 @@ it("alinha cada palavra WEB e KJV ao cartão, à narração e ao áudio isolado"
         expect(statSync(`public${url}`).size, ref).toBeGreaterThan(0);
         expect(hasWaveform(peaks), ref).toBe(true);
         expect(translations[book][i], ref).toMatch(/\S/);
+        expect(themes[book].comparison[i], ref).toMatch(/\S/);
         for (const list of [cards, starts, ends]) expect(list, ref).toHaveLength(tokens.length);
         tokens.forEach((token, j) => {
           const label = `${ref} · ${j + 1} · ${token}`;

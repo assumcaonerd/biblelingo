@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { coverage } from "./lesson/progress";
-import { audioRoot, type Library, type Place } from "./library";
+import { audioRoot, books, type Library, type Place } from "./library";
 
 export const trackUrl = ({ book, version, verse }: Place) =>
   `${audioRoot}${book}-${version}-${verse}.mp3`;
@@ -14,7 +14,7 @@ export function useNarration(
 ) {
   const [params] = useSearchParams();
   const [initial] = useState<Place>(() => {
-    const book = params.get("livro") === "genesis" ? "genesis" : "psalms";
+    const book = books.find((item) => item === params.get("livro")) ?? firstVerse.book;
     const verse = Number(params.get("verso"));
     return Number.isInteger(verse) && verse > 0 && verse <= library[book].web.text.length
       ? { book, verse, version: "web" } : firstVerse;

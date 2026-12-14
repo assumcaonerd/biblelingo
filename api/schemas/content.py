@@ -18,7 +18,7 @@ class ChapterOut(BaseModel):
     verses: List[VerseOut]
     label: Optional[str] = Field(
         default=None,
-        description="Rótulo editorial, ex: Gênesis 1:1-10 (amostra)",
+        description="Rótulo editorial do capítulo e do intervalo disponível",
     )
     complete: bool = False
     verse_range: Optional[str] = None

@@ -76,7 +76,7 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 1. Em Salmos 23, toque em **shepherd**. Ouça a palavra, alterne a velocidade e abra o diário depois de salvar.
 2. Toque em **KJV** e em **Notas de leitura** para explorar a mudança de “lack nothing” para “not want”.
 3. Inicie o áudio. Teste a repetição do versículo, a busca na onda e os sons opcionais. A narração sintética avança até o fim do capítulo ou da amostra.
-4. Abra **Biblioteca** e escolha Gênesis 1:1–10. A arte e a paleta mudam. **Aa** ajusta o tamanho da fonte e a tradução de apoio em português.
+4. Abra **Biblioteca** e escolha Gênesis 1:1–13. A arte e a paleta mudam. **Aa** ajusta o tamanho da fonte e a tradução de apoio em português.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 

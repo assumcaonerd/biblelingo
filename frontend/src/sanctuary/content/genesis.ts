@@ -96,6 +96,30 @@ const gathering = word("ajuntamento", "Após o artigo “the”, a forma em “-
 const nameLand = [god, called, ...dryLand, earth, and, the, gathering, { ...together, meaning: "em conjunto" }, of, ...theWatersPhrase];
 const seas = word("mares", "“Seas” é o plural de “sea”. O “s” final tem som de z.", "יַמִּים", "yamim", "mares, plural de “yam”", "/siːz/");
 const assessCreation = [god, saw, that, itGood, wasGood, good];
+const sprout = word("produza", "Depois de “let the earth”, use “yield” sem “to”. A ordem é para que a terra faça brotar a vegetação.", "דָּשָׁא", "dasha", "brotar, fazer brotar", "/jiːld/");
+const yielded = word("produziu", "A ordem do versículo anterior agora se cumpre. O final “-ed” de “yielded” acrescenta uma sílaba porque “yield” termina em d.", "יָצָא", "yatsa", "na forma usada aqui, fazer sair ou produzir", "/ˈjiːldɪd/");
+const grass = word("relva", "“Grass” descreve a vegetação rasteira em conjunto. Nesse uso a palavra não recebe “-s”.", "דֶּשֶׁא", "deshe", "relva, vegetação nova", "/ɡræs/");
+const herbs = word("ervas", "Aqui “herbs” abrange plantas que produzem sementes. No inglês americano, o h de “herbs” costuma ser mudo.", "עֵשֶׂב", "esev", "erva, planta", "/ɝbz/");
+const yielding = word("que produzem", "“Herbs yielding seeds” equivale a “herbs that yield seeds”. A forma em “-ing” descreve as plantas.", "זָרַע", "zara", "semear, produzir semente", "/ˈjiːldɪŋ/");
+const seeds = word("sementes", "O plural “seeds” destaca as sementes individuais. O som final é de z.", "זֶרַע", "zera", "semente", "/siːdz/");
+const seed = { ...seeds, meaning: "semente", note: "Em “yielding seed”, o singular pode ter sentido coletivo e abranger muitas sementes.", ipa: "/siːd/" };
+const fruit = word("fruto", "Em “bearing fruit”, “fruit” designa o que a árvore produz. Pode abranger vários frutos.", "פְּרִי", "peri", "fruto, produto", "/fruːt/");
+const fruitModifier = { ...fruit, meaning: "frutíferas", note: "Quando vem antes de “trees”, “fruit” indica o tipo de árvore. Só “trees” recebe a marca do plural." };
+const trees = word("árvores", "O plural de “tree” se forma com “-s”. Ouça o som de z no final de “trees”.", "עֵץ", "ets", "árvore, madeira", "/triːz/");
+const bearing = word("que dão", "O verbo “bear” tem o sentido de dar fruto. Compare “trees bearing fruit” com “trees that bear fruit”.", "עָשָׂה", "asah", "fazer, produzir", "/ˈberɪŋ/");
+const after = grammar("segundo", "Na expressão “after their kind”, “after” indica conformidade. Cada planta produz de acordo com sua espécie.", "/ˈæftɚ/");
+const their = grammar("sua", "“Their” marca a relação com um grupo. Em “their kind”, o português usa “sua” porque “espécie” está no singular.", "/ðer/");
+const kind = word("espécie", "“Kind” aqui é substantivo e indica um tipo ou grupo. A palavra também existe como adjetivo, com o sentido de “gentil”.", "מִין", "min", "tipo, espécie", "/kaɪnd/");
+const accordingToKind = [after, their, kind];
+const bearingFruit = [trees, bearing, fruit];
+const seedsWithin = [
+  grammar("com", "“With” acrescenta uma característica do fruto.", "/wɪð/"),
+  { ...their, meaning: "suas", note: "No inglês, “their” permanece igual antes de “kind” ou de “seeds”. Em português usamos “sua espécie” e “suas sementes”." },
+  seeds,
+  grammar("dentro de", "Em “in it”, “in” indica o interior do fruto.", "/ɪn/"),
+  grammar("dele", "O pronome “it” retoma “fruit”. As sementes estão dentro do fruto.", "/ɪt/"),
+];
+const third = word("terceiro", "Para indicar posição, troque “three” por “third”. Comece com a ponta da língua entre os dentes e deixe passar o ar.", "שְׁלִישִׁי", "shelishi", "terceiro", "/θɝd/");
 
 // Escolhas específicas da King James Version.
 const heaven = { ...heavens, meaning: "céu", note: "A KJV usa o singular “heaven” onde a WEB usa “heavens”.", ipa: "/ˈhɛvən/" };
@@ -111,6 +135,22 @@ const firmament = { ...expanse, meaning: "firmamento", note: "Palavra de uso lit
 const midst = { ...middle, note: "“In the midst of” é uma maneira mais solene de dizer “in the middle of”.", ipa: "/mɪdst/" };
 const kjvSky = { ...heaven, note: "Aqui “heaven” nomeia o céu visível. A WEB emprega “sky”." };
 const unto = { ...to, note: "“Unto” é uma forma antiga de indicar destino. Em inglês atual, use “to”.", ipa: "/ˈʌntuː/" };
+const bring = { ...sprout, note: "Leia “bring forth” como uma unidade. Na KJV, a expressão pede que a terra faça brotar a relva.", ipa: "/brɪŋ/" };
+const brought = { ...yielded, note: "“Brought” é o passado irregular de “bring”. Compare a ordem “bring forth” com o resultado “brought forth”.", ipa: "/brɔt/" };
+const forth = grammar("para fora", "“Forth” completa o sentido de “bring”. Juntas, as duas palavras expressam a ideia de produzir.", "/fɔrθ/");
+const herb = { ...herbs, meaning: "erva", note: "A KJV usa “herb” no singular para se referir a um tipo de planta. A WEB emprega o plural “herbs”.", ipa: "/ɝb/" };
+const tree = { ...trees, meaning: "árvore", note: "A KJV usa “tree” no singular onde a WEB fala de “trees” no plural.", ipa: "/triː/" };
+const hisKind = [after, grammar("sua", "Na expressão antiga “after his kind”, “his” pode se referir a uma planta. Hoje, no singular, seria comum dizer “its kind”.", "/hɪz/"), kind];
+const whoseSeed = [
+  grammar("cuja", "“Whose” relaciona a árvore à sua semente. Também pode indicar posse para seres não humanos.", "/huːz/"),
+  { ...seed, note: "O singular “seed” é o sujeito da oração introduzida por “whose”." },
+];
+const withinItself = [
+  grammar("em", "“In” indica onde a semente se encontra.", "/ɪn/"),
+  grammar("si mesma", "“Itself” retoma a própria árvore que produz o fruto e a semente.", "/ɪtˈsɛlf/"),
+];
+const kjvHerb = [herb, { ...yielding, meaning: "que produz", note: "O trecho “herb yielding seed” descreve uma planta que produz semente." }, seed];
+const kjvFruit = [tree, { ...bearing, meaning: "que dá", note: "A KJV repete “yielding” para a erva e a árvore. A WEB usa “bearing” para a árvore.", ipa: "/ˈjiːldɪŋ/" }, fruit];
 
 export const genesis: ChapterInsights = {
   web: [
@@ -124,6 +164,9 @@ export const genesis: ChapterInsights = {
     [god, called, theVowel, expanse, sky, ...cycle, a, second, day],
     [god, said, letCommand, ...theWatersPhrase, under, the, sky, beGathered, gathered, together, to, ...emerge],
     [...nameLand, he, called, seas, ...assessCreation],
+    [god, said, letCommand, ...theEarth, sprout, grass, herbs, yielding, seeds, and, fruitModifier, ...bearingFruit, ...accordingToKind, ...seedsWithin, { ...on, note: "“On the earth” localiza a vegetação na superfície da terra." }, ...theEarth, ...fulfilled],
+    [...theEarth, yielded, grass, herbs, { ...yielding, note: "A forma “yielding” descreve as ervas. Já “yielded” informa o que a terra produziu." }, seed, ...accordingToKind, and, ...bearingFruit, ...seedsWithin, ...accordingToKind, and, ...assessCreation],
+    [...cycle, a, third, day],
   ],
   kjv: [
     [inTime, the, beginning, god, created, the, heaven, and, ...theEarth],
@@ -136,5 +179,8 @@ export const genesis: ChapterInsights = {
     [and, god, called, the, firmament, kjvSky, ...kjvCycle, second, day],
     [and, god, said, letCommand, ...theWatersPhrase, under, the, kjvSky, beGathered, gathered, together, unto, ...emerge],
     [and, ...nameLand, { ...called, note: "A inversão literária “called he” equivale à ordem atual “he called”." }, he, seas, and, ...assessCreation],
+    [and, god, said, letCommand, ...theEarth, bring, forth, grass, { ...theVowel, meaning: "a" }, ...kjvHerb, and, theF, { ...fruitModifier, meaning: "frutífera", note: "A expressão “fruit tree” designa uma árvore que dá frutos." }, ...kjvFruit, ...hisKind, ...whoseSeed, grammar("está", "“Is” indica onde a semente se encontra. O verbo concorda com “seed”, no singular.", "/ɪz/"), ...withinItself, upon, ...theEarth, ...fulfilled],
+    [and, ...theEarth, brought, forth, grass, and, ...kjvHerb, ...hisKind, and, theF, ...kjvFruit, ...whoseSeed, { ...wasLocation, note: "O passado “was” acompanha o relato do que aconteceu. No versículo anterior, a KJV emprega “is”." }, ...withinItself, ...hisKind, and, ...assessCreation],
+    [...kjvCycle, third, day],
   ],
 };

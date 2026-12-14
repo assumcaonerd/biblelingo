@@ -1,9 +1,12 @@
 import { afterEach, expect, it } from "vitest";
+import { guardianWords } from "./guardianWords";
+import { missions } from "./missions";
 import { dateKey, empty, merge, readSave, saveKey, xp } from "./progress";
 import {
   chartDays,
   finishSky,
   isDue,
+  lookup,
   mergeSky,
   playlist,
   remember,
@@ -43,8 +46,21 @@ it("gera cinco palavras diferentes inclusive na primeira visita e com uma fila d
   expect(playlist(save, day, now)).toEqual(vocabulary.slice(0, 5));
 });
 
-it("inclui todas as letras das 66 palavras, mesmo quando a grafia exige várias cópias", () => {
-  expect(vocabulary).toHaveLength(66);
+it("mantém um cartão por palavra da jornada e de Guardiões, ligado à passagem original", () => {
+  const pairs = [...missions.flatMap((m) => m.pairs), ...guardianWords.flat()];
+  const keys = new Set(pairs.map((p) => p.en.toLowerCase()));
+  expect(vocabulary).toHaveLength(keys.size);
+  expect(new Set(vocabulary.map((w) => w.key))).toEqual(keys);
+  expect(lookup.get("evening")).toMatchObject({ level: 10, pt: "tarde" });
+  expect(lookup.get("morning")).toMatchObject({ level: 13, pt: "manhã" });
+  expect(lookup.get("third")).toMatchObject({ level: 18, pt: "terceiro" });
+  const save = remember(remember(empty(), "evening", false, now), "morning", false, now + 1);
+  const deck = playlist(save, day, now + 1).map((w) => w.key);
+  expect(deck.slice(0, 2)).toEqual(["morning", "evening"]);
+  expect(new Set(deck).size).toBe(5);
+});
+
+it("inclui todas as letras do catálogo, mesmo quando a grafia exige várias cópias", () => {
   for (const { key } of vocabulary) {
     const tiles = tilesFor(key);
     expect(tiles.length, key).toBeGreaterThanOrEqual(5);

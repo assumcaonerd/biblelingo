@@ -1,14 +1,20 @@
 import { guardianWords } from "./guardianWords";
-import { missions } from "./missions";
+import { missions, type Pair } from "./missions";
 import type { Save } from "./progress";
 
 type Review = { box: number; at: number };
 export type Sky = { words: Record<string, Review>; charts: Record<string, number> };
-export const vocabulary = missions
-  .flatMap((m, level) => m.pairs.map(({ en, pt }) => ({ key: en.toLowerCase(), en, pt, level })))
-  .concat(guardianWords.flat().map((w) => ({ ...w, key: w.en.toLowerCase() })));
-export type SkyWord = (typeof vocabulary)[number];
-export const lookup = new Map(vocabulary.map((w) => [w.key, w]));
+export type SkyWord = Pair & { key: string; level: number };
+
+// Revisions in later verses keep the original card, verse link and spelling history.
+export const lookup = new Map<string, SkyWord>();
+const cards = missions.flatMap((m, level) => m.pairs.map((pair) => ({ ...pair, level })));
+for (const card of cards.concat(guardianWords.flat())) {
+  const key = card.en.toLowerCase();
+  const original = lookup.get(key);
+  if (!original || card.level < original.level) lookup.set(key, { ...card, key });
+}
+export const vocabulary = [...lookup.values()];
 const dayMs = 86400000;
 const intervals = [0, 1, 3, 7, 14, 30];
 export const signOf = (day: string) => new Date(day + "T12:00:00Z").getUTCDay();

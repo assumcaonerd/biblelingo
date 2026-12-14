@@ -59,7 +59,7 @@ export function Collection({
                 {theme.title} {theme.chapter}
                 <small>
                   {theme.subtitle}
-                  {book === "genesis" && " · Amostra 1–10"}
+                  {!library[book].complete && ` · Amostra 1–${library[book].web.text.length}`}
                 </small>
               </span>
             </button>

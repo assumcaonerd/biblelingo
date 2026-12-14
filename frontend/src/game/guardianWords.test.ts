@@ -3,6 +3,7 @@ import { expect, it } from "vitest";
 import { insights } from "../sanctuary/content";
 import { audioRoot, books, plain } from "../sanctuary/library";
 import { guardianPhrases, guardianWords } from "./guardianWords";
+import { regions } from "./guardians";
 import { missions } from "./missions";
 
 type Sample = { type: string; verseNumber: number; value: string };
@@ -34,11 +35,17 @@ function checkClip(word: string) {
   expect(clip.end, word).toBeGreaterThan(clip.start);
 }
 
-it("distribui 18 palavras novas em três guardiões, sem repetir traduções da jornada", () => {
-  const enSeen = new Set(missions.flatMap((m) => m.pairs.map((p) => p.en.toLowerCase())));
-  const ptSeen = new Set(missions.flatMap((m) => m.pairs.map((p) => p.pt.toLowerCase())));
-  expect(guardianWords).toHaveLength(3);
-  for (const group of guardianWords) {
+it("apresenta seis palavras novas por guardião e permite revisões nas fases seguintes", () => {
+  const enSeen = new Set<string>();
+  const ptSeen = new Set<string>();
+  expect(guardianWords).toHaveLength(regions.length);
+  for (const [index, group] of guardianWords.entries()) {
+    for (const { pairs } of missions.slice(0, regions[index].to)) {
+      for (const { en, pt } of pairs) {
+        enSeen.add(en.toLowerCase());
+        ptSeen.add(pt.toLowerCase());
+      }
+    }
     expect(group).toHaveLength(6);
     for (const { en, pt } of group) {
       expect(en).toMatch(/^[a-zA-Z]{2,9}$/);

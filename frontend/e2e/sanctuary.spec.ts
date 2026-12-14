@@ -85,3 +85,34 @@ test("palavra WEB entra na revisão da conta com o versículo de origem", async 
   await expect(page.getByText(/Psalms 23:2/)).toBeVisible();
   await expect(page.getByText(/He makes me lie down in green pastures/)).toBeVisible();
 });
+
+test("Gênesis passa dos mares ao terceiro dia com notas e áudio nas duas edições", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto("/santuario?livro=genesis&verso=10");
+  const next = button(page, "Próximo versículo");
+  const panel = page.getByRole("dialog");
+  const track = page.locator("footer audio");
+  await expect(button(page, "seas")).toBeVisible();
+  await next.click();
+  await expect(track).toHaveAttribute("src", /genesis-web-11\.mp3$/);
+  await button(page, "yield").click();
+  await expect(panel.locator("h3")).toHaveText("produza");
+  await expect(panel.locator("[lang=he]")).toHaveText("דָּשָׁא");
+  await button(page, "Fechar").click();
+  await button(page, "KJV").click();
+  await expect(track).toHaveAttribute("src", /genesis-kjv-11\.mp3$/);
+  await expect(button(page, "bring")).toBeVisible();
+  await next.click();
+  await expect(button(page, "brought")).toBeVisible();
+  await button(page, "Notas de leitura").click();
+  await expect(panel).toContainText("brought forth");
+  await expect(panel).toContainText("yielded");
+  await button(page, "Fechar").click();
+  await button(page, "WEB").click();
+  await expect(button(page, "yielded")).toBeVisible();
+  await button(page, "Biblioteca").click();
+  await button(page, "Gênesis 1:13").click();
+  await expect(button(page, "third")).toBeVisible();
+  await expect(page.locator(".translation")).toContainText("terceiro dia");
+  await expect(track).toHaveAttribute("src", /genesis-web-13\.mp3$/);
+});

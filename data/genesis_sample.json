@@ -89,5 +89,29 @@
     "verseNumber": 10,
     "sectionNumber": 1,
     "value": "God called the dry land “earth”, and the gathering together of the waters he called “seas”. God saw that it was good.  "
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 11,
+    "sectionNumber": 1,
+    "value": "God said, “Let the earth yield grass, herbs yielding seeds, and fruit trees bearing fruit after their kind, with their seeds in it, on the earth;” and it was so."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 12,
+    "sectionNumber": 1,
+    "value": "The earth yielded grass, herbs yielding seed after their kind, and trees bearing fruit, with their seeds in it, after their kind; and God saw that it was good."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 13,
+    "sectionNumber": 1,
+    "value": "There was evening and there was morning, a third day."
+  },
+  {
+    "type": "paragraph end"
   }
 ]

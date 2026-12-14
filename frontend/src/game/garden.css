@@ -1,0 +1,497 @@
+/* The first activity in each garden mission uses the whole playfield. */
+.quest.ga-quest {
+  --deep-green: #073d3b;
+  padding: clamp(10px, 2.5dvh, 24px) 12px max(14px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  background:
+    linear-gradient(#082e42a8, #04192729 36%, transparent 58%, #062422bc),
+    var(--biome) 50% 50% / cover;
+}
+.ga-quest .q-hud {
+  background: linear-gradient(#0a474d, #07353e);
+  border: 1px solid #a9f8e773;
+}
+.ga-quest .q-hud button {
+  background: #1c5b5e;
+}
+.ga-game {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: min(100%, 700px);
+  flex: 1;
+  text-align: center;
+  min-height: 0;
+}
+.ga-heading {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(18px, 4dvh, 50px);
+}
+.ga-heading small {
+  display: inline-block;
+  color: #fff1a8;
+  font-size: clamp(11px, 1.55dvh, 14px);
+  background: #07353fe6;
+  padding: 5px 14px;
+  border-radius: 30px;
+}
+.ga-heading h1 {
+  margin: 4px 0 clamp(11px, 2dvh, 18px);
+  font-size: clamp(27px, min(8.25vw, 4.8dvh), 46px);
+  color: #fff8e4;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.14em #07353e;
+  text-shadow:
+    0 0.09em #07353e,
+    0 0.19em 0.24em #071b27ad;
+}
+.ga-request {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: min(80vw, 298px);
+  padding: 7px;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 40px;
+  background: linear-gradient(#fffefa, #fff0c7);
+  border: 2px solid #fffcd0;
+  box-shadow:
+    0 4px #ce8b39,
+    0 8px 17px #17432b85;
+}
+.ga-request strong {
+  color: #083b3d;
+  font-weight: 1000;
+  letter-spacing: -0.025em;
+  font-size: clamp(22px, min(6.8vw, 4dvh), 35px);
+  line-height: 1.06;
+}
+.ga-harvest .ga-request strong {
+  font-size: clamp(18px, 4.8vw, 28px);
+}
+.ga-request button {
+  color: #fff;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #138379;
+  box-shadow:
+    0 3px #065d5b,
+    inset 0 2px #39b598;
+}
+.ga-request button:last-child {
+  background: #ffca37;
+  color: #603106;
+  box-shadow:
+    0 3px #d18413,
+    inset 0 2px #ffe484;
+}
+.ga-request button.speaking {
+  animation: speaking 0.5s ease-in-out infinite alternate;
+}
+.ga-request button:active {
+  transform: translateY(2px);
+}
+.ga-field {
+  position: relative;
+  width: min(100%, 640px);
+  flex: 1;
+  min-height: 0;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 3px 0;
+}
+.ga-field::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 10% 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #fff995b0, #ffeb5d55 41%, transparent 69%);
+  opacity: 0.4;
+  transition: opacity 0.15s;
+}
+.ga-field:is(.aimed, .blooming):before {
+  opacity: 1;
+}
+.ga-field.aimed .ga-target {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 14px #ffe16e);
+}
+.ga-target {
+  width: 68%;
+  height: 94%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: transform 0.14s;
+}
+.ga-plant {
+  position: absolute;
+  bottom: 5%;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 5px 4px #51270f75);
+}
+.ga-lumi {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  z-index: 1;
+  max-width: 28%;
+  height: 77%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: var(--lumi-effect) drop-shadow(0 7px 4px #20100570);
+  transform-origin: center bottom;
+  animation: ga-breathe 3.1s ease-in-out infinite;
+}
+@keyframes ga-breathe {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+.ga-grow {
+  transform-origin: 140px 140px;
+  animation: ga-grow 0.72s cubic-bezier(0.12, 1.8, 0.42, 0.91);
+}
+@keyframes ga-grow {
+  0% {
+    transform: scale(0.08);
+  }
+  70% {
+    transform: scale(1.15) rotate(-3deg);
+  }
+}
+.ga-fall {
+  animation: ga-fall 0.55s cubic-bezier(0.28, 0.83, 0.53, 1.27);
+}
+@keyframes ga-fall {
+  from {
+    transform: translateY(-86px) rotate(15deg);
+    opacity: 0;
+  }
+}
+.ga-days .ga-lumi {
+  max-width: 22%;
+  height: 68%;
+  bottom: 5%;
+}
+.ga-sky {
+  position: absolute;
+  left: 8%;
+  width: 112%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.ga-sky > div {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px dashed #ffe9aa;
+  background: linear-gradient(#07394dbd, #054758ed);
+  box-shadow:
+    0 6px 6px #05141961,
+    inset 0 1px 9px #1b2245;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.ga-sky .filled {
+  border: 3px solid #fff8a4;
+  animation: ga-day 0.42s ease-out;
+}
+@keyframes ga-day {
+  from {
+    transform: translateY(30px) rotate(-18deg) scale(0.55);
+  }
+}
+.ga-sky .now {
+  border-style: solid;
+  box-shadow:
+    0 0 0 4px #efad1d,
+    0 0 24px 6px #fff7b3;
+}
+.ga-sky div:nth-child(2) {
+  translate: 0 -23%;
+}
+.ga-sky b {
+  position: absolute;
+  font-weight: 1000;
+  color: #ffefa5;
+  text-shadow: 1px 2px #2d3925;
+  font-size: clamp(23px, 6vw, 35px);
+}
+.ga-sky .filled b {
+  font-size: 15px;
+  bottom: 3px;
+  border-radius: 14px;
+  padding: 3px 8px;
+  background: #082934d9;
+}
+.ga-sky img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ga-sparks {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+}
+.ga-sparks i,
+.ga-sparks img {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.ga-sparks img {
+  width: clamp(19px, 4.2vw, 32px);
+  opacity: 0;
+  animation: ga-spark 0.9s ease-out;
+}
+.ga-sparks i:nth-child(even) img {
+  animation-delay: 0.12s;
+  width: 15px;
+}
+@keyframes ga-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(5dvh) scale(0.6);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(min(21dvh, 43vw)) rotate(170deg) scale(1.35);
+  }
+}
+.ga-bottom {
+  width: min(100%, 580px);
+  margin-bottom: 2dvh;
+  position: relative;
+}
+.ga-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 15px;
+  min-height: 45px;
+  max-width: 100%;
+  color: #fff;
+  line-height: 1.22;
+  font-size: clamp(15px, 3.7vw, 18px);
+  font-weight: 900;
+  background: #072a35f5;
+  border: 1px solid #ace4e36e;
+  border-radius: 19px;
+  box-shadow: 0 3px 12px #05263644;
+}
+.ga-hint svg {
+  color: #ffdc63;
+}
+.ga-hint.right {
+  color: #beffd4;
+  background: #06573cf5;
+  border-color: #73f1bf;
+}
+.ga-hint.wrong {
+  background: #5e3016;
+  color: #ffe8a9;
+  border-color: #ffe9ba;
+}
+.ga-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(7px, 2.6vw, 16px);
+  margin: clamp(12px, 2.4dvh, 24px) auto 4px;
+}
+.ga-game .ga-piece {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(#fffdeb 5%, #ffe7a3 95%);
+  border: 3px solid #fff7cd;
+  box-shadow:
+    0 5px #b36921,
+    0 9px 12px #092a3985;
+  border-radius: 22px;
+  isolation: isolate;
+  padding: 4px 3px 5px;
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  transition: box-shadow 0.16s;
+}
+.ga-piece > svg,
+.ga-piece > img {
+  height: clamp(60px, 11dvh, 112px);
+  margin: 0 auto 5px;
+  max-width: 90%;
+  filter: drop-shadow(0 3px 1px #73391642);
+}
+.ga-piece > img {
+  border-radius: 15px;
+  margin: 3px auto 8px;
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+.ga-piece span {
+  display: block;
+  width: 100%;
+  font-size: clamp(14px, 4vw, 21px);
+  font-weight: 1000;
+  background: #0a5d53;
+  color: white;
+  line-height: 1.15;
+  padding: 8px 0;
+  border-radius: 10px 10px 15px 15px;
+}
+.ga-piece:not(:disabled):hover {
+  box-shadow:
+    0 5px #ce7422,
+    0 0 0 3px #ffbc3c,
+    0 0 23px #ffe997;
+}
+.ga-piece.selected {
+  opacity: 1;
+  background: #bbf7be;
+  border-color: #b4fff7;
+  box-shadow: 0 4px #199e70;
+}
+.ga-piece.rejected {
+  border-color: #ff8558;
+  box-shadow: 0 4px #ae3612;
+  animation: j-nudge 0.26s;
+}
+.ga-piece i {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  background: #00856b;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+.ga-piece.carrying {
+  z-index: 3;
+  cursor: grabbing;
+  box-shadow:
+    0 8px 25px #07253782,
+    0 0 12px #ffe064;
+}
+@media (max-height: 700px) {
+  .ga-heading {
+    margin-top: 13px;
+  }
+  .ga-heading h1 {
+    margin-bottom: 10px;
+    font-size: 26px;
+  }
+  .ga-request {
+    padding: 5px;
+    gap: 5px;
+  }
+  .ga-request button {
+    width: 38px;
+    height: 38px;
+  }
+  .ga-bottom {
+    margin-bottom: 3px;
+  }
+  .ga-tray {
+    margin-top: 11px;
+  }
+  .ga-hint {
+    min-height: 36px;
+    font-size: 14px;
+    padding: 6px 11px;
+  }
+  .ga-piece > svg,
+  .ga-piece > img {
+    height: clamp(43px, 9dvh, 64px);
+  }
+  .ga-piece span {
+    padding: 5px 0;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .quest.ga-quest {
+    display: grid;
+    grid-template-columns: minmax(180px, 38%) 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 4px 18px;
+    padding: 8px 15px 13px;
+    justify-items: center;
+  }
+  .ga-quest .q-hud {
+    align-self: start;
+    grid-area: 1/1/2/2;
+  }
+  .ga-game {
+    display: contents;
+  }
+  .ga-heading {
+    grid-area: 1/2/2/3;
+    margin-top: 0;
+  }
+  .ga-heading h1 {
+    font-size: 23px;
+    margin: 3px auto 7px;
+  }
+  .ga-heading small {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+  .ga-request {
+    min-width: 78%;
+    padding: 3px;
+  }
+  .ga-field {
+    grid-area: 2/1/4/2;
+    height: 100%;
+    margin: 0;
+  }
+  .ga-bottom {
+    grid-area: 2/2/4/3;
+    align-self: center;
+  }
+  .ga-tray {
+    margin-top: 7px;
+  }
+  .ga-piece > svg,
+  .ga-piece > img {
+    height: clamp(32px, 12dvh, 60px);
+  }
+  .ga-piece span {
+    font-size: 14px;
+  }
+  .ga-sky .filled b {
+    font-size: 11px;
+  }
+  .ga-hint svg {
+    transform: rotate(-90deg);
+  }
+}

@@ -2,7 +2,8 @@ import { api } from "../api";
 import psalms from "./content/psalms-kjv.json";
 import genesis from "./content/genesis-kjv.json";
 
-export type Book = "psalms" | "genesis";
+const kjvTexts = { psalms, genesis };
+export type Book = keyof typeof kjvTexts;
 export type Version = "web" | "kjv";
 export type Place = { book: Book; verse: number; version: Version };
 export type Entry = Place & { index?: number };
@@ -37,7 +38,7 @@ export const themes: Record<Book, ChapterTheme> = {
     title: "Gênesis",
     chapter: 1,
     subtitle: "A criação",
-    focus: ["beginning", "deep", "light", "darkness", "day", "waters", "made", "called", "land", "seas"],
+    focus: ["beginning", "deep", "light", "darkness", "day", "waters", "made", "called", "land", "seas", "grass", "fruit", "third"],
     history:
       "A abertura de Gênesis descreve a criação por meio de separações. Luz e trevas, águas e terra ganham nomes. No antigo Oriente Próximo, a imagem de águas primordiais também aparece em outros relatos da criação.",
     comparison: [
@@ -51,14 +52,21 @@ export const themes: Record<Book, ChapterTheme> = {
       "O “Heaven” da KJV é o “sky” da WEB, o céu visível.",
       "“Unto” indica direção. A WEB usa a forma moderna “to” em “to one place”.",
       "A ordem clássica “called he Seas” dá lugar a “he called seas”, com sujeito antes do verbo.",
+      "Depois de “Let the earth”, a WEB usa “yield” e a KJV usa “bring forth”. Nos dois casos, Deus ordena que a terra faça brotar a vegetação.",
+      "A ordem do versículo anterior se cumpre. Na WEB, “yield” ganha a terminação “-ed” e se torna “yielded”. Na KJV, o passado de “bring forth” é “brought forth”.",
+      "A WEB traz “a third day” e a KJV, “the third day”. Compare os artigos e ouça o som de th que inicia o ordinal “third”.",
     ],
   },
 };
 
-export const books: Book[] = ["psalms", "genesis"];
+export const books = Object.keys(kjvTexts) as Book[];
 export const versions: Version[] = ["web", "kjv"];
 export const editions = { web: "World English Bible", kjv: "King James Version" };
 export const audioRoot = "/sanctuary/audio/";
+// Both files grow together. A phone with the previous chapter cached needs the new recording too.
+const audioEdition = books.map((book) => kjvTexts[book].length).join("-");
+export const wordAudio = `${audioRoot}words.mp3?v=${audioEdition}`;
+export const wordIndex = `${audioRoot}words.json?v=${audioEdition}`;
 export const reference = ({ book, verse }: Place) =>
   `${themes[book].title} ${themes[book].chapter}:${verse}`;
 export const idOf = ({ book, version, verse, index }: Entry) =>
@@ -71,31 +79,41 @@ export type Track = {
   ends: number[];
   peaks: number[];
 };
-export type Library = Record<Book, Record<Version, { text: string[]; tracks: Track[] }>>;
+type Reading = { text: string[]; tracks: Track[] };
+export type Library = Record<Book, Record<Version, Reading> & { complete: boolean }>;
 
 export async function loadLibrary(): Promise<Library> {
   async function loadBook(book: Book) {
     const [chapter, web, kjv] = await Promise.all([
       api.chapter(book, themes[book].chapter),
       ...versions.map(async (version) => {
-        const res = await fetch(`${audioRoot}${book}-${version}.json`);
+        const res = await fetch(`${audioRoot}${book}-${version}.json`, { cache: "no-cache" });
         if (!res.ok) throw new Error("Áudio indisponível");
         return res.json() as Promise<Track[]>;
       }),
     ]);
+    const aligned = (text: string, track: Track) => {
+      const count = text.trim().split(/\s+/).length;
+      return count === track.starts.length && count === track.ends.length;
+    };
+    const size = chapter.verses.length;
     if (
-      chapter.verses.length !== web.length ||
-      chapter.verses.some(
-        (v, i) => v.verse_number !== i + 1 || v.text.trim().split(/\s+/).length !== web[i].starts.length,
+      !size ||
+      size !== web.length ||
+      size !== kjv.length ||
+      size !== kjvTexts[book].length ||
+      chapter.verses.some((v, i) =>
+        v.verse_number !== i + 1 || !aligned(v.text, web[i]) || !aligned(kjvTexts[book][i], kjv[i])
       )
     ) {
       throw new Error("O áudio não corresponde ao texto deste capítulo.");
     }
     return {
+      complete: chapter.complete === true,
       web: { text: chapter.verses.map((v) => v.text), tracks: web },
-      kjv: { text: book === "psalms" ? psalms : genesis, tracks: kjv },
+      kjv: { text: kjvTexts[book], tracks: kjv },
     };
   }
-  const [p, g] = await Promise.all(books.map(loadBook));
-  return { psalms: p, genesis: g };
+  const entries = await Promise.all(books.map(async (book) => [book, await loadBook(book)] as const));
+  return Object.fromEntries(entries) as Library;
 }

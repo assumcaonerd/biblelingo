@@ -45,6 +45,7 @@ import {
 } from "./progress";
 import { lookup, remember } from "./sky";
 import { chime } from "./sound";
+import { wordAudio } from "../sanctuary/library";
 import { useVoice } from "./useVoice";
 import "./guardians.css";
 
@@ -301,7 +302,7 @@ function Battle({ trials, next, finish, strike, miss, sound, toggle, paused, lig
     <div className={"g-battle " + trial.kind + (win ? " correct" : "")}>
       <audio
         ref={audio}
-        src={verse ? "/game/phrase-" + trial.level + ".mp3" : "/sanctuary/audio/words.mp3"}
+        src={verse ? "/game/phrase-" + trial.level + ".mp3" : wordAudio}
         preload="auto"
       />
       <div className="g-trial-top">

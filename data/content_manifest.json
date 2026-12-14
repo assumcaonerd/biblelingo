@@ -1,6 +1,7 @@
 {
   "translation": "WEB",
   "edition": "sample-dev",
+  "journey_legacy_sizes": [16],
   "license": "public-domain",
   "note": "World English Bible text is public domain; samples may be partial chapters.",
   "books": [
@@ -11,9 +12,9 @@
       "chapters": [
         {
           "number": 1,
-          "verse_range": "1-10",
+          "verse_range": "1-13",
           "complete": false,
-          "label": "Gênesis 1:1-10 (amostra)"
+          "label": "Gênesis 1:1-13 (amostra)"
         }
       ]
     },

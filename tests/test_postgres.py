@@ -17,6 +17,7 @@ from psycopg import sql
 from api.database import connect, connect_readonly, initialize_database
 from api.main import app
 from api.repositories.review_repo import ReviewRepository
+from api.schemas.journey import MISSIONS
 
 
 class DatabaseSelectionTests(unittest.TestCase):
@@ -94,8 +95,11 @@ class PostgresTests(unittest.TestCase):
         headers = {"Authorization": f"Bearer {register.json()['access_token']}"}
 
         def sync(index):
-            stars = [1] * 4 + [0] * 12
+            # Conexões de clientes antigos e atuais disputam a primeira gravação.
+            stars = [1] * (16 if index % 2 else MISSIONS)
             stars[index] = 3
+            if index == 2:
+                stars[-1] = 2
             data = {"stars": stars, "days": [f"2024-01-0{index + 1}"], "best": index}
             if index:
                 data["guardians"] = [1] * index + [0] * (9 - index)
@@ -115,7 +119,7 @@ class PostgresTests(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(sync, range(4)))
         merged = self.client.get("/v1/journey", headers=headers).json()
-        self.assertEqual(merged["stars"], [3] * 4 + [0] * 12)
+        self.assertEqual(merged["stars"], [3] * 4 + [1] * (MISSIONS - 5) + [2])
         self.assertEqual(merged["days"], [f"2024-01-0{i}" for i in range(1, 5)])
         self.assertEqual(merged["best"], 3)
         self.assertEqual(merged["guardians"], [3, 3, 3] + [0] * 6)

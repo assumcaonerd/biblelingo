@@ -7,6 +7,7 @@ import { signs } from "./constellations";
 import Constellation from "./Constellation";
 import StarWheel from "./StarWheel";
 import { chime } from "./sound";
+import { wordAudio } from "../sanctuary/library";
 import { useVoice } from "./useVoice";
 import "./sky.css";
 
@@ -157,7 +158,7 @@ export default function SkyGame({ save, id, update, sound, toggle, exit }: Props
   }
   return (
     <main className={"sky" + (finished ? " sky-final" : "")}>
-      <audio ref={audio} src="/sanctuary/audio/words.mp3" preload="auto" />
+      <audio ref={audio} src={wordAudio} preload="auto" />
       <div className="sky-sparks" aria-hidden="true">
         {Array.from({ length: 56 }, (_, i) => (
           <i

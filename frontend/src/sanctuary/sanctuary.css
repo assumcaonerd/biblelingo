@@ -61,6 +61,9 @@
   z-index: -1;
   background: linear-gradient(180deg, #030d1a5c, transparent 30%, transparent 71%, #030a13c9);
 }
+.sanctuary[data-theme="genesis"][data-density="long"]::before {
+  background: linear-gradient(180deg, #08091d61, #0d0d210a 36%, #100e2085 56%, #100e20b8 72%, #100e204d 86%, #030a13c9);
+}
 .sanctuary button {
   padding: 0;
   border-radius: 8px;

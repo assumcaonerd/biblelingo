@@ -310,6 +310,48 @@
   {
     "book": "genesis",
     "chapter": 1,
+    "verse": 11,
+    "version": "web",
+    "question": "O que Deus ordena em “Let the earth yield grass”?",
+    "options": [
+      "Que a terra produza relva.",
+      "Que a relva cubra as águas.",
+      "Que a terra esconda as sementes."
+    ],
+    "answer": "Que a terra produza relva.",
+    "text": "God said, “Let the earth yield grass, herbs yielding seeds, and fruit trees bearing fruit after their kind, with their seeds in it, on the earth;” and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 12,
+    "version": "web",
+    "question": "Qual trecho conta que a terra já produziu a relva?",
+    "options": [
+      "Let the earth yield grass",
+      "The earth will yield grass",
+      "The earth yielded grass"
+    ],
+    "answer": "The earth yielded grass",
+    "text": "The earth yielded grass, herbs yielding seed after their kind, and trees bearing fruit, with their seeds in it, after their kind; and God saw that it was good."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 13,
+    "version": "web",
+    "question": "Que lugar na sequência dos dias a palavra “third” indica?",
+    "options": [
+      "Segundo",
+      "Terceiro",
+      "Quarto"
+    ],
+    "answer": "Terceiro",
+    "text": "There was evening and there was morning, a third day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
     "verse": 1,
     "version": "kjv",
     "question": "Em “the heaven and the earth”, como traduzir “heaven” neste contexto?",
@@ -446,5 +488,47 @@
     ],
     "answer": "He called",
     "text": "And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 11,
+    "version": "kjv",
+    "question": "Que sentido tem “bring forth” em “Let the earth bring forth grass”?",
+    "options": [
+      "Recolher",
+      "Produzir",
+      "Separar"
+    ],
+    "answer": "Produzir",
+    "text": "And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 12,
+    "version": "kjv",
+    "question": "Na expressão “whose seed was in itself”, a que se refere “whose”?",
+    "options": [
+      "À relva",
+      "À terra",
+      "À árvore"
+    ],
+    "answer": "À árvore",
+    "text": "And the earth brought forth grass, and herb yielding seed after his kind, and the tree yielding fruit, whose seed was in itself, after his kind: and God saw that it was good."
+  },
+  {
+    "book": "genesis",
+    "chapter": 1,
+    "verse": 13,
+    "version": "kjv",
+    "question": "Que duas partes do dia são reunidas na expressão “the evening and the morning”?",
+    "options": [
+      "A tarde e a manhã",
+      "A manhã e o meio-dia",
+      "A tarde e a meia-noite"
+    ],
+    "answer": "A tarde e a manhã",
+    "text": "And the evening and the morning were the third day."
   }
 ]

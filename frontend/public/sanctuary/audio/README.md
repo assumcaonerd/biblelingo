@@ -4,14 +4,28 @@ Protótipo com voz sintética em inglês americano, sem gravações comerciais o
 
 ## Fontes e preparação
 
-- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O recorte cobre Salmos 23 e Gênesis 1:1–10.
+- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O recorte cobre Salmos 23 e Gênesis 1:1–13.
 - Modelo [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0), arquivos [kokoro-v1.0.onnx e voices-v1.0.bin](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0), kokoro-onnx 0.6.1, ONNX Runtime 1.32.0. O estilo mistura os vetores de am_michael (70%) e am_onyx (30%).
-- Pronúncia com o léxico americano [Misaki](https://github.com/hexgrad/misaki) 0.9.4 e ajustes manuais de ênfase, flexão e palavras ausentes. O texto para síntese trata LORD como Lord e preserva uma unidade por palavra. Velocidade de 0,80 nos versículos e 0,87 nas palavras isoladas. Alguns períodos usam tomadas por frase a 0,79 para alongar as pausas.
+- Pronúncia com o léxico americano [Misaki](https://github.com/hexgrad/misaki) 0.9.4 e ajustes manuais de ênfase, flexão e palavras ausentes. O texto para síntese trata LORD como Lord e preserva uma unidade por palavra. Velocidade padrão de 0,80 nos versículos e 0,87 nas palavras isoladas. Na expansão, algumas palavras usam velocidades de 0,84 a 0,95. A tomada de “whose” usa apenas am_michael. Alguns períodos usam tomadas por frase a 0,79 para alongar as pausas.
 - Para obter os tempos no modelo ONNX indicado, exponha `/encoder/Gather_output_0` como segunda saída `duration` via Identity (int64). Use `create_timed` com fonemas, sem corte ou pausas adicionais. Agrupe os intervalos dos fonemas por palavra, antecipe a transição visual interna em cerca de 90 ms e compense os cortes de silêncio e a junção de frases. Confira se cada intervalo contém sinal. A nova síntese exige novos tempos e picos.
 - Áudio mono a 24 kHz, com fades breves, normalização de nível e MP3 a 80 kbit/s via FFmpeg/libmp3lame. Os picos vêm da amplitude absoluta máxima em janelas de mesma duração, normalizada ao máximo da faixa e elevada a 0,64 para exibição.
+
+## Acrescentar versículos
+
+Mantenha o gerador fora da API. No ambiente de áudio, use Python 3.12 com NumPy, kokoro-onnx, ONNX Runtime e FFmpeg. Prepare uma pasta com o modelo `timed.onnx` descrito acima, as vozes em `voices.bin` e o léxico americano de Misaki em `gold.json`. Conserve a pasta local `dict/` com as tomadas PCM originais para evitar recompressão do material antigo. Na ausência de uma tomada, o gerador usa o trecho já publicado de `words.mp3`.
+
+Após inserir as duas edições do novo trecho **no fim** das respectivas listas, execute os comandos abaixo na raiz do projeto.
+
+```sh
+python scripts/expand_audio.py --assets /caminho/dos/modelos --book genesis
+cd frontend
+npm test -- src/sanctuary/content.test.ts
+```
+
+O script compara o tamanho de cada lista com o número de faixas existentes, acrescenta as narrações e inclui no fim do áudio de palavras somente as formas novas. Os tempos antigos permanecem iguais. Se faltar uma pronúncia, confira os fonemas e acrescente a entrada em `PHONES`. A síntese das novas palavras admite ajustes de ritmo em `CLIPS`. Alterações em textos já publicados requerem revisão específica dos áudios correspondentes.
 
 ## Contrato
 
 Cada arquivo `{livro}-{versão}.json` contém uma entrada por versículo, na ordem do texto. O MP3 correspondente usa o número do versículo a partir de 1. `duration`, `starts` e `ends` estão em segundos no áudio local. Os vetores seguem as palavras separadas por espaço em branco. `peaks` contém 100 valores de 0 a 1.
 
-`words.json` indexa tomadas individuais no arquivo `words.mp3`. Use a grafia em minúsculas, remova a pontuação externa e conserve o apóstrofo tipográfico interno. Cada entrada informa `start` e `end` em segundos e 48 valores em `peaks`. As tomadas têm 350 ms de silêncio entre si.
+`words.json` indexa tomadas individuais no arquivo `words.mp3`. Use a grafia em minúsculas, remova a pontuação externa e conserve o apóstrofo tipográfico interno. Cada entrada informa `start` e `end` em segundos e 48 valores em `peaks`. As tomadas têm 350 ms de silêncio entre si. Alguns sons isolados usam recortes da narração. Se trocar essas faixas, revise os intervalos em `EXCERPTS`.

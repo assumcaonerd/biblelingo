@@ -34,5 +34,8 @@ export const translations: Record<Book, string[]> = {
     "Deus chamou a extensão de céu. Veio a tarde e depois a manhã. Foi o segundo dia.",
     "Deus disse “Que as águas debaixo do céu se juntem num só lugar e apareça a terra seca”. E assim foi.",
     "Deus chamou a parte seca de terra e as águas reunidas de mares. Deus viu que isso era bom.",
+    "Deus disse “Que a terra produza relva, ervas que deem sementes e árvores frutíferas que deem frutos de acordo com sua espécie, com as sementes dentro dos frutos, sobre a terra”. E assim foi.",
+    "A terra produziu relva, ervas que dão sementes de acordo com sua espécie e árvores que dão frutos com sementes dentro deles, cada uma conforme sua espécie. Deus viu que isso era bom.",
+    "Veio a tarde e depois a manhã. Foi o terceiro dia.",
   ],
 };

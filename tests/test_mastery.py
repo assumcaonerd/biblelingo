@@ -10,8 +10,10 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
+from api.catalog import passages
 from api.main import app
-from api.repositories.mastery_repo import passages, practice
+from api.repositories.mastery_repo import practice
+from api.schemas.journey import MISSIONS
 from api.schemas.mastery import AnswerEvent, ListenEvent, PronounceEvent
 from app.domain.mastery import InvalidPractice, Mastery, matches_verse
 
@@ -79,20 +81,46 @@ class MasteryApiTests(unittest.TestCase):
         response = self.client.get("/v1/mastery/lessons")
         self.assertEqual(response.status_code, 200)
         cards = response.json()["items"]
-        self.assertEqual(len(cards), 32)
-        self.assertEqual(sum(c["version"] == "kjv" for c in cards), 16)
+        self.assertEqual(len(cards), 2 * MISSIONS)
+        for edition in ("web", "kjv"):
+            self.assertEqual(sum(c["version"] == edition for c in cards), MISSIONS)
         for card in cards:
             self.assertEqual(len(set(card["options"])), 3)
             self.assertIn(card["answer"], card["options"])
             self.assertNotIn("text", card)
 
+        expected = set()
         for book, chapter in (("psalms", 23), ("genesis", 1)):
             kjv_file = Path(f"frontend/src/sanctuary/content/{book}-kjv.json")
             kjv = json.loads(kjv_file.read_text(encoding="utf-8"))
             web = self.client.get(f"/v1/chapters/{book}/{chapter}").json()["verses"]
+            self.assertEqual(len(kjv), len(web))
             for i, item in enumerate(web, 1):
+                self.assertEqual(item["verse_number"], i)
                 self.assertEqual(passages()[book, chapter, i, "web"].text, item["text"])
                 self.assertEqual(passages()[book, chapter, i, "kjv"].text, kjv[i - 1])
+                for version in ("web", "kjv"):
+                    expected.add((book, chapter, i, version))
+        self.assertEqual(
+            {(c["book"], c["chapter"], c["verse"], c["version"]) for c in cards}, expected
+        )
+
+    def test_genesis_garden_stores_each_edition_and_verse_independently(self):
+        headers = self.register()
+        for verse in (11, 12, 13):
+            for version in ("web", "kjv"):
+                card = passages()["genesis", 1, verse, version]
+                for event, stage in [
+                    (attempt("listen", coverage=1), "heard"),
+                    (attempt("understand", answer=card.answer), "understood"),
+                ]:
+                    event.update(book="genesis", chapter=1, verse=verse, version=version)
+                    response = self.client.post("/v1/mastery", json=event, headers=headers)
+                    self.assertEqual(response.status_code, 200, response.text)
+                    self.assertEqual(response.json()["item"]["stage"], stage)
+        saved = self.client.get("/v1/mastery", headers=headers).json()["items"]
+        self.assertEqual(len(saved), 6)
+        self.assertTrue(all(item["stage"] == "understood" for item in saved))
 
     def test_auth_evidence_and_prerequisites(self):
         url = "/v1/mastery"

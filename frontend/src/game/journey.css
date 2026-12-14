@@ -598,6 +598,17 @@
   height: 149px;
   margin: 0 auto 14px;
 }
+.j-preview {
+  width: 48px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+@media (max-height: 680px) {
+  .j-window:has(.j-preview) .j-thinking {
+    display: none;
+  }
+}
 .j-numbers,
 .j-areas {
   display: flex;
@@ -686,6 +697,9 @@
 }
 .j-skins img {
   height: min(100px, 15dvh);
+}
+.j-skins button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .j-skins b {
   font-size: 13px;

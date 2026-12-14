@@ -314,7 +314,9 @@ function Reader({ library }: { library: Library }) {
           <Player narration={n} ambience={ambience} configure={() => show("ambience")} />
           {n.complete ? (
             <div className="hint text-center" role="status">
-              {book === "genesis" ? "Amostra concluída" : "Salmo concluído"} · {editions[version]}
+              {!library[book].complete
+                ? "Amostra concluída"
+                : book === "psalms" ? "Salmo concluído" : "Capítulo concluído"} · {editions[version]}
             </div>
           ) : hint ? (
             <div className="hint flex items-center justify-center gap-2">

@@ -1,17 +1,22 @@
+import { readFileSync } from "node:fs";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+import { missions } from "./missions";
 import {
   count,
   dateKey,
   empty,
   merge,
+  passage,
   ranking,
   readSave,
+  region,
   reward,
   saveKey,
   streak,
   total,
   useSave,
+  worlds,
   xp,
 } from "./progress";
 
@@ -19,6 +24,82 @@ afterEach(() => {
   localStorage.clear();
   vi.unstubAllGlobals();
   vi.useRealTimers();
+});
+
+it("distribui o catálogo inteiro em mundos de até seis fases e mantém as posições já publicadas", () => {
+  expect(worlds[0].first).toBe(0);
+  for (const [index, world] of worlds.entries()) {
+    expect(world.size).toBeGreaterThan(0);
+    expect(world.size).toBeLessThanOrEqual(6);
+    for (let n = world.first; n < world.first + world.size; n++) {
+      expect(region(n)).toBe(index);
+      expect(passage(n)).toBe(world.chapter + ":" + missions[n].verse);
+    }
+  }
+  expect([15, 16, 17, 18].map(passage)).toEqual([
+    "Gênesis 1:10",
+    "Gênesis 1:11",
+    "Gênesis 1:12",
+    "Gênesis 1:13",
+  ]);
+  expect(worlds[region(16)]).toEqual({
+    name: "Jardim da Criação",
+    image: "jardim",
+    chapter: "Gênesis 1",
+    first: 16,
+    size: 3,
+  });
+});
+
+it("aceita os mesmos tamanhos históricos do manifesto da API, sem aceitar listas truncadas", () => {
+  const { journey_legacy_sizes } = JSON.parse(readFileSync("../data/content_manifest.json", "utf8"));
+  const sizes = [...journey_legacy_sizes, missions.length];
+  for (let size = 0; size <= missions.length + 1; size++) {
+    localStorage.setItem(saveKey(), JSON.stringify({ ...empty(), best: 54, stars: Array(size).fill(0) }));
+    expect(readSave().best, size.toString()).toBe(sizes.includes(size) ? 54 : 0);
+  }
+});
+
+it("migra os 16 resultados locais sem tocar nos recordes, revisões e dias do visitante", () => {
+  const legacy = {
+    stars: Array(16).fill(3),
+    days: ["2024-01-01", "2024-01-02"],
+    best: 2300,
+    guardians: [3, 2, 1, 0, 0, 0, 0, 0, 0],
+    sky: { words: { evening: { at: 1234, box: 2 } }, charts: { "2024-01-01": 4 } },
+    river: [
+      { hits: 6, score: 900, pearls: 4 },
+      { hits: 0, score: 0, pearls: 0 },
+      { hits: 0, score: 0, pearls: 0 },
+    ],
+  };
+  localStorage.setItem(saveKey(), JSON.stringify(legacy));
+  const { result } = renderHook(() => useSave(null));
+  const save = result.current.save;
+  expect(save).toEqual({ ...legacy, stars: [...legacy.stars, ...Array(missions.length - 16).fill(0)] });
+  expect(JSON.parse(localStorage.getItem(saveKey())!)).toEqual(save);
+  expect(xp(save)).toBe(xp(legacy));
+  expect(count(save)).toBe(16);
+  expect(reward(save, 17, 3).stars[17]).toBe(0);
+  const unlocked = reward(save, 16, 2);
+  expect(merge(legacy, unlocked)).toEqual(unlocked);
+  expect(merge(unlocked, legacy)).toEqual(unlocked);
+  expect(xp(unlocked)).toBe(xp(legacy) + 40);
+});
+
+it("sincroniza uma conta de 16 fases sem sobrescrever novas estrelas com respostas antigas", async () => {
+  const previous = { ...empty(), stars: Array(16).fill(2) };
+  const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(Response.json(previous)));
+  vi.stubGlobal("fetch", fetchMock);
+  const { result } = renderHook(() => useSave("token", "conta"));
+  await waitFor(() => expect(count(result.current.save)).toBe(16));
+  act(() => result.current.update((s) => reward(s, 16, 3)));
+  await waitFor(() => expect(result.current.sync).toBe("Salvo na sua conta"));
+  expect(readSave("conta").stars[16]).toBe(3);
+  expect(fetchMock).toHaveBeenLastCalledWith(
+    expect.stringMatching(/\/v1\/journey$/),
+    expect.objectContaining({ method: "POST", body: JSON.stringify(readSave("conta")) }),
+  );
 });
 
 it("preserva o melhor resultado de cada fase e corrida ao combinar dispositivos", () => {

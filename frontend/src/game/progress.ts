@@ -12,12 +12,15 @@ export type Save = {
   river?: RiverRecord[];
 };
 export const empty = (): Save => ({ stars: missions.map(() => 0), best: 0, days: [] });
+// Mission indices are stable IDs in saves, illustrations and review cards.
+// Append new worlds at the end and leave previously published ranges intact.
 export const worlds = [
-  { name: "Vale do Pastor", image: "vale", chapter: "Salmos 23", first: 0, size: 6 },
-  { name: "A primeira luz", image: "luz", chapter: "Gênesis 1", first: 6, size: 5 },
-  { name: "Terra e mar", image: "mar", chapter: "Gênesis 1", first: 11, size: 5 },
-];
-export const region = (n: number) => (n >= 11 ? 2 : n >= 6 ? 1 : 0);
+  { name: "Vale do Pastor", image: "vale", chapter: "Salmos 23", first: 0 },
+  { name: "A primeira luz", image: "luz", chapter: "Gênesis 1", first: 6 },
+  { name: "Terra e mar", image: "mar", chapter: "Gênesis 1", first: 11 },
+  { name: "Jardim da Criação", image: "jardim", chapter: "Gênesis 1", first: 16 },
+].map((area, i, list) => ({ ...area, size: (list[i + 1]?.first ?? missions.length) - area.first }));
+export const region = (n: number) => worlds.findIndex((w) => n >= w.first && n < w.first + w.size);
 export const passage = (n: number) => worlds[region(n)].chapter + ":" + missions[n].verse;
 export const linkTo = (n: number) => "/santuario?livro=" + missions[n].book + "&verso=" + missions[n].verse;
 export const story = (n: number) => "/game/story-" + n + ".webp";
@@ -76,7 +79,7 @@ export function merge(a: Save, b: Save): Save {
   const second = medals(b.guardians);
   const guardians = medals(a.guardians).map((s, i) => Math.max(s, second[i]));
   return {
-    stars: a.stars.map((x, i) => Math.max(x, b.stars[i])),
+    stars: missions.map((_, i) => Math.max(a.stars[i] ?? 0, b.stars[i] ?? 0)),
     days: [...new Set([...a.days, ...b.days])].sort().slice(-365),
     best: Math.max(a.best, b.best),
     ...(river ? { river } : {}),
@@ -92,13 +95,20 @@ export function reward(save: Save, level: number, stars: number, best = 0): Save
   return merge(save, bonus);
 }
 export const saveKey = (id?: string) => "biblelingo.journey.1." + (id || "guest");
+// The first published map had 16 missions. Each release adds a full world.
+const saveLengths = new Set(worlds.map((w) => w.first + w.size).filter((n) => n >= 16));
+function validStars(stars: number[]) {
+  return (
+    Array.isArray(stars) &&
+    saveLengths.has(stars.length) &&
+    stars.every((s, i) => Number.isInteger(s) && s >= 0 && s <= 3 && (!s || !i || !!stars[i - 1]))
+  );
+}
 export function readSave(id?: string): Save {
   try {
     const data = JSON.parse(localStorage.getItem(saveKey(id)) ?? "null") as Save;
     if (
-      !Array.isArray(data.stars) ||
-      data.stars.length !== missions.length ||
-      data.stars.some((s, i) => !Number.isInteger(s) || s < 0 || s > 3 || (s && i && !data.stars[i - 1])) ||
+      !validStars(data.stars) ||
       !Number.isInteger(data.best) ||
       data.best < 0 ||
       data.best > 100000 ||
@@ -156,6 +166,7 @@ export function useSave(token: string | null, id?: string) {
         });
         if (!r.ok) throw Error("sync");
         const remote = (await r.json()) as Save;
+        if (!validStars(remote.stars)) throw Error("catalog");
         if (!alive) return;
         update((old) => {
           const combined = merge(old, remote);

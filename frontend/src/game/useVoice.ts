@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { audioRoot } from "../sanctuary/library";
+import { wordIndex } from "../sanctuary/library";
 type Clip = { start: number; end: number };
 let clips: Promise<Record<string, Clip>> | undefined;
 function bank() {
-  return (clips ??= fetch(audioRoot + "words.json")
+  return (clips ??= fetch(wordIndex)
     .then((r) => {
       if (!r.ok) throw Error("audio");
       return r.json();

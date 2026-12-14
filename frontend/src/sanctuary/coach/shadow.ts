@@ -44,6 +44,18 @@ const hints: Record<Book, Line[]> = {
     },
     ["let the dry land appear", "Ligue o d de “land” a “appear” e acentue a sílaba final."],
     ["the gathering together", "Alterne a sílaba forte em “GATH-er-ing” e “to-GETH-er”."],
+    {
+      web: ["Let the earth yield grass", "Aproxime “the” de “earth”. Marque “yield” em uma só sílaba."],
+      kjv: ["bring forth grass", "Marque “forth” e solte o ar entre os dentes antes de “grass”."],
+    },
+    {
+      web: ["The earth yielded grass", "Diga “YIELD-ed” em duas sílabas. Dê mais força à primeira."],
+      kjv: ["the earth brought forth grass", "Junte “the earth” e pronuncie “brought” em uma só sílaba."],
+    },
+    {
+      web: ["a third day", "Diga “a” de leve e deixe o ar passar entre os dentes no início de “third”."],
+      kjv: ["the third day", "Use a voz no início de “the”. Em “third”, deixe passar só o ar no som de th."],
+    },
   ],
 };
 

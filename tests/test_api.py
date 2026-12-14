@@ -109,6 +109,25 @@ class ApiTests(unittest.TestCase):
         )
         self.assertEqual(seeded.status_code, 200, seeded.text)
 
+    def test_genesis_garden_vocabulary_keeps_the_selected_context(self):
+        chapter = self.client.get("/v1/chapters/genesis/1").json()
+        verses = {item["verse_number"]: item["text"] for item in chapter["verses"]}
+        self.assertEqual(chapter["verse_range"], f"1-{len(verses)}")
+        self.assertEqual(chapter["complete"], len(verses) == 31)
+        headers = self._auth_header(self._register("garden@example.com")["access_token"])
+        selection = {"yield": 11, "yielded": 12, "third": 13}
+        for word, number in selection.items():
+            payload = {"book": "genesis", "chapter": 1, "verse_number": number, "words": [word]}
+            response = self.client.post("/v1/vocabulary/seed", json=payload, headers=headers)
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(response.json()["words_new"], 1)
+        due = self.client.get("/v1/reviews/due", headers=headers).json()
+        self.assertEqual(due["count"], 3)
+        for item in due["words"]:
+            number = selection[item["word"]]
+            self.assertEqual(item["origin"], f"Genesis 1:{number}")
+            self.assertEqual(item["context"], verses[number])
+
     def test_due_is_read_only_empty_without_seed(self):
         auth = self._register("due@example.com")
         headers = self._auth_header(auth["access_token"])

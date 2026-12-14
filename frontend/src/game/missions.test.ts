@@ -17,8 +17,7 @@ const passages = books.flatMap((book) =>
     .map(({ verseNumber, value }) => ({ book, verse: verseNumber, text: value })),
 );
 
-it("cobre Salmo 23 e Gênesis 1:1–10 na ordem do mapa", () => {
-  expect(missions).toHaveLength(16);
+it("cobre cada versículo publicado na ordem do mapa", () => {
   expect(missions.map(({ book, verse }) => [book, verse])).toEqual(
     passages.map(({ book, verse }) => [book, verse]),
   );
@@ -39,25 +38,24 @@ it("usa trechos contínuos da WEB com uma lacuna inequívoca e duas distrações
   }
 });
 
-it("usa 48 pares distintos com áudio e o mesmo sentido do cartão no Santuário", () => {
+it("usa três pares distintos por fase, com áudio e o sentido do cartão daquele versículo", () => {
   const clips = read<Record<string, Clip>>(`public${audioRoot}words.json`);
-  const enSeen = new Set<string>();
-  const ptSeen = new Set<string>();
   for (const { title, pairs, book, verse } of missions) {
     const passage = passages.find((row) => row.book === book && row.verse === verse)!;
     const tokens = passage.text.trim().split(/\s+/).map(plain);
     const cards = insights(book, "web", verse);
     expect(pairs, title).toHaveLength(3);
+    expect(new Set(pairs.map((p) => p.en.toLowerCase())).size, title).toBe(pairs.length);
+    expect(new Set(pairs.map((p) => p.pt.toLowerCase())).size, title).toBe(pairs.length);
     for (const { en, pt } of pairs) {
       const key = en.toLowerCase();
       const clip = clips[key];
+      expect(clip, en).toBeDefined();
       expect(clip.end, en).toBeGreaterThan(clip.start);
       expect(pt.length, en).toBeLessThanOrEqual(22);
-      expect(cards[tokens.indexOf(en)]?.meaning, en).toEqual(pt);
-      expect(enSeen.has(key), en).toBe(false);
-      expect(ptSeen.has(pt), pt).toBe(false);
-      enSeen.add(key);
-      ptSeen.add(pt);
+      // The same word can have more than one meaning even within a verse.
+      const meanings = cards.filter((_, i) => tokens[i] === en).map((card) => card.meaning);
+      expect(meanings, en).toContain(pt);
     }
   }
 });

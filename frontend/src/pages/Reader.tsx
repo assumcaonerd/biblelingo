@@ -5,7 +5,7 @@ import { useAuth } from "../auth";
 import { SpeakButton } from "../components/SpeakButton";
 
 const LESSONS = [
-  { book: "genesis", chapter: 1, label: "Gênesis 1:1-10 (amostra)" },
+  { book: "genesis", chapter: 1, label: "Gênesis 1" },
   { book: "psalms", chapter: 23, label: "Salmos 23" },
 ] as const;
 
@@ -84,7 +84,7 @@ export function Reader() {
               key={`${item.book}:${item.chapter}`}
               value={`${item.book}:${item.chapter}`}
             >
-              {item.label}
+              {item === lesson ? displayTitle : item.label}
             </option>
           ))}
         </select>

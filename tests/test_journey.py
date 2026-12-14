@@ -1,3 +1,4 @@
+import json
 import os
 import tempfile
 import unittest
@@ -9,12 +10,18 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
+from api.database import connect, connect_readonly
+from api.schemas.journey import JOURNEY_SIZES, MAX_WORDS, MISSIONS
 from api.web import build_app
 
 
 URL = "/api/v1/journey"
-EMPTY = {"stars": [0] * 16, "best": 0, "days": []}
+EMPTY = {"stars": [0] * MISSIONS, "best": 0, "days": []}
 EMPTY_ROUTE = {"hits": 0, "pearls": 0, "score": 0}
+
+
+def ratings(*scores):
+    return list(scores) + [0] * (MISSIONS - len(scores))
 
 
 class JourneyTests(unittest.TestCase):
@@ -43,10 +50,10 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(self.client.get(URL).status_code, 401)
         self.assertEqual(self.client.post(URL, json=EMPTY).status_code, 401)
         self.assertEqual(self.client.get(URL, headers=self.headers).json(), EMPTY)
-        first = dict(EMPTY, stars=[3, 1] + [0] * 14, days=["2024-01-02"], best=24)
+        first = dict(EMPTY, stars=ratings(3, 1), days=["2024-01-02"], best=24)
         self.assertEqual(self.sync(first), first)
-        second = dict(EMPTY, stars=[1, 2, 2] + [0] * 13, days=["2024-01-02", "2024-01-01"])
-        merged = dict(EMPTY, stars=[3, 2, 2] + [0] * 13, days=sorted(second["days"]), best=24)
+        second = dict(EMPTY, stars=ratings(1, 2, 2), days=["2024-01-02", "2024-01-01"])
+        merged = dict(EMPTY, stars=ratings(3, 2, 2), days=sorted(second["days"]), best=24)
         for snapshot in (second, first, EMPTY):
             self.assertEqual(self.sync(snapshot), merged)
         self.assertEqual(self.client.get(URL, headers=self.headers).json(), merged)
@@ -57,14 +64,60 @@ class JourneyTests(unittest.TestCase):
         mastery = self.client.get("/api/v1/mastery", headers=self.headers).json()
         self.assertEqual(mastery["items"], [])
 
+    def test_existing_database_and_old_devices_keep_stars_during_expansion(self):
+        # Uma linha gravada antes da atualização não passa pelo novo POST.
+        old = dict(
+            EMPTY,
+            stars=[2] * 16,
+            best=776,
+            days=["2024-02-29"],
+            sky={"words": {"light": {"box": 2, "at": 42}}, "charts": {"2024-02-29": 4}},
+            guardians=[3, 2, 1] + [0] * 6,
+            river=[{"hits": 5, "pearls": 10, "score": 800}, EMPTY_ROUTE, EMPTY_ROUTE],
+        )
+        user = self.client.get("/api/v1/me", headers=self.headers).json()["id"]
+        with connect() as conn:
+            conn.execute(
+                "INSERT INTO game_journey (user_id, snapshot_json) VALUES (?, ?)",
+                (user, json.dumps(old)),
+            )
+        expanded = dict(old, stars=ratings(*old["stars"]))
+        self.assertEqual(self.client.get(URL, headers=self.headers).json(), expanded)
+        self.assertEqual(self.sync(old), expanded)
+
+        # O dispositivo antigo ainda pode melhorar a primeira fase depois
+        # de o dispositivo novo concluir Gênesis 1:11–13.
+        latest = dict(EMPTY, stars=ratings(*([1] * 16), 3, 2, 3))
+        self.assertEqual(self.sync(latest), dict(old, stars=ratings(*old["stars"], 3, 2, 3)))
+        old_device = dict(EMPTY, stars=[3] + [0] * 15)
+        expected = dict(old, stars=ratings(3, *([2] * 15), 3, 2, 3))
+        self.assertEqual(self.sync(old_device), expected)
+        self.assertEqual(self.sync(old), expected)
+        with connect_readonly() as conn:
+            saved = conn.execute(
+                "SELECT snapshot_json FROM game_journey WHERE user_id = ?", (user,)
+            ).fetchone()
+        self.assertEqual(json.loads(saved["snapshot_json"]), expected)
+
+    def test_each_published_width_is_accepted_without_giving_away_stars(self):
+        self.assertIn(16, JOURNEY_SIZES)
+        self.assertGreaterEqual(MISSIONS, 19)
+        for width in JOURNEY_SIZES:
+            with self.subTest(width=width):
+                stars = [3] * width
+                self.assertEqual(self.sync(dict(EMPTY, stars=stars))["stars"], ratings(*stars))
+
     def test_invalid_snapshots_do_not_modify_records(self):
         for payload in [
             {},
             dict(EMPTY, user_id="other"),
             dict(EMPTY, xp=50),
             dict(EMPTY, stars=[0] * 15),
-            dict(EMPTY, stars=[1] * 17),
+            dict(EMPTY, stars=[1] * (MISSIONS + 1)),
+            *(dict(EMPTY, stars=[1] * n) for n in range(16, MISSIONS) if n not in JOURNEY_SIZES),
             dict(EMPTY, stars=[2, 0, 1] + [0] * 13),
+            dict(EMPTY, stars=[1] * (MISSIONS - 2) + [0, 1]),
+            dict(EMPTY, stars=[1] * (MISSIONS - 1) + [False]),
             *(dict(EMPTY, stars=[value] + [0] * 15) for value in (-1, 4, True, 2.2, "1")),
             *(dict(EMPTY, best=value) for value in (-1, 100001, True, 2.2, "42")),
             dict(EMPTY, days=["2023-02-29"]),
@@ -89,7 +142,7 @@ class JourneyTests(unittest.TestCase):
     def test_guardian_medals_survive_older_devices_and_keep_each_stage_best(self):
         previous = dict(
             EMPTY,
-            stars=[2, 3] + [0] * 14,
+            stars=ratings(2, 3),
             best=120,
             sky={"words": {"green": {"at": 1, "box": 1}}, "charts": {"2024-04-05": 4}},
         )
@@ -163,7 +216,7 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(self.client.get(URL, headers=self.headers).json(), full)
 
     def test_constellations_merge_without_changing_legacy_snapshots(self):
-        previous = dict(EMPTY, best=145, stars=[3] + [0] * 15, days=["2024-04-09"])
+        previous = dict(EMPTY, best=145, stars=ratings(3), days=["2024-04-09"])
         self.assertEqual(self.sync(previous), previous)
         self.assertEqual(self.sync(dict(EMPTY, sky={"words": {}, "charts": {}})), previous)
         first = {
@@ -199,15 +252,18 @@ class JourneyTests(unittest.TestCase):
 
     def test_constellation_bounds_at_validation_and_after_merge(self):
         days = [(date(2024, 1, 1) + timedelta(days=i)).isoformat() for i in range(366)]
-        words = {chr(97 + i // 26) + chr(97 + i % 26): {"at": i + 1, "box": 3} for i in range(67)}
+        words = {
+            chr(97 + i // 26) + chr(97 + i % 26): {"at": i + 1, "box": 3}
+            for i in range(MAX_WORDS + 1)
+        }
         sky = {"words": words, "charts": dict.fromkeys(days, 0)}
         for invalid in (dict(sky, charts={}), dict(sky, words={})):
             response = self.client.post(URL, headers=self.headers, json=dict(EMPTY, sky=invalid))
             self.assertEqual(response.status_code, 422)
         items = list(words.items())
-        legacy = {"words": dict(items[:48]), "charts": dict.fromkeys(days[:-1], 0)}
-        extra = {"words": dict(items[48:66]), "charts": {}}
-        initial = dict(legacy, words=dict(items[:66]))
+        legacy = {"words": dict(items[:66]), "charts": dict.fromkeys(days[:-1], 0)}
+        extra = {"words": dict(items[66:MAX_WORDS]), "charts": {}}
+        initial = dict(legacy, words=dict(items[:MAX_WORDS]))
         self.assertEqual(self.sync(dict(EMPTY, sky=legacy))["sky"], legacy)
         self.assertEqual(self.sync(dict(EMPTY, sky=extra))["sky"], initial)
         self.assertEqual(self.sync(dict(EMPTY, sky=legacy))["sky"], initial)
@@ -248,12 +304,12 @@ class JourneyTests(unittest.TestCase):
     def test_concurrent_first_sync(self):
         snapshots = [
             dict(EMPTY, stars=[3] + [0] * 15, days=["2024-02-29"]),
-            dict(EMPTY, stars=[1, 2] + [0] * 14, days=["2024-03-01"]),
+            dict(EMPTY, stars=ratings(1, 2), days=["2024-03-01"]),
             dict(EMPTY, best=100_000),
         ]
         with ThreadPoolExecutor(max_workers=3) as pool:
             list(pool.map(self.sync, snapshots))
         merged = self.client.get(URL, headers=self.headers).json()
-        self.assertEqual(merged["stars"], [3, 2] + [0] * 14)
+        self.assertEqual(merged["stars"], ratings(3, 2))
         self.assertEqual(merged["days"], ["2024-02-29", "2024-03-01"])
         self.assertEqual(merged["best"], 100_000)

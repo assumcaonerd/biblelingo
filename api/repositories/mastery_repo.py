@@ -1,17 +1,13 @@
 """Transações serializadas por usuário. Não persiste gravações nem o texto digitado."""
 
 from datetime import UTC, datetime
-from functools import cache
 from hashlib import sha256
-from pathlib import Path
-
-from pydantic import TypeAdapter
 
 from app.domain.mastery import InvalidPractice, Mastery, assess
+from api.catalog import passages
 from api.database import Row, begin_write, connect, connect_readonly
 from api.schemas.mastery import (
     Listening,
-    Passage,
     Practice,
     PracticeResult,
     Pronunciation,
@@ -21,13 +17,6 @@ from api.schemas.mastery import (
 
 class EventConflict(ValueError):
     """O identificador já foi usado para outra tentativa."""
-
-
-@cache
-def passages() -> dict[tuple[str, int, int, str], Passage]:
-    path = Path(__file__).resolve().parents[2] / "data" / "phase2.json"
-    lessons = TypeAdapter(list[Passage]).validate_json(path.read_bytes())
-    return {lesson.key: lesson for lesson in lessons}
 
 
 def _state(row: Row) -> Mastery:

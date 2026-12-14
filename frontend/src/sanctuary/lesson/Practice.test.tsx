@@ -15,7 +15,7 @@ const question = {
   answer,
 };
 const sample = { text: [text], tracks: [{ duration: 4, starts: [0], ends: [4], peaks: [0.5] }] };
-const book = { web: sample, kjv: sample };
+const book = { web: sample, kjv: sample, complete: true };
 const library: Library = { psalms: book, genesis: book };
 const day = 86400000;
 const result = (items: unknown[]) => Promise.resolve(Response.json({ items }));
