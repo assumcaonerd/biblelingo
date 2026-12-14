@@ -1,7 +1,8 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { Check, CloudRain, Music2, VolumeX, Wind, X } from "lucide-react";
-import { books, editions, reference, themes, versions, type Library, type Place } from "./library";
+import { chapterKey, chapterKeys, chapters } from "./chapters";
+import { editions, reference, themes, versions, type Library, type Place } from "./library";
 import type { useAmbience } from "./useAmbience";
 
 export function Panel({ children, close, wide }: { children: ReactNode; close: () => void; wide?: boolean }) {
@@ -45,31 +46,33 @@ export function Collection({
   library: Library;
   go: (place: Place) => void;
 }) {
+  const current = chapterKey(place);
   return (
     <>
       <span className="eyebrow">Antigo Testamento</span>
       <h2 id="panel-title">Biblioteca</h2>
-      {books.map((book) => {
-        const theme = themes[book];
+      {chapterKeys.map((key) => {
+        const theme = themes[key];
+        const chapter = chapters[key];
         return (
-          <section key={book} className="collection">
-            <button onClick={() => go({ ...place, book, verse: 1 })}>
-              <img src={`/sanctuary/${book}.webp`} alt="" />
+          <section key={key} className="collection">
+            <button onClick={() => go({ ...place, ...chapter, verse: 1 })}>
+              <img src={key === "genesis-2" ? "/game/descanso.webp" : `/sanctuary/${chapter.book}.webp`} alt="" />
               <span>
-                {theme.title} {theme.chapter}
+                {theme.title} {chapter.chapter}
                 <small>
                   {theme.subtitle}
-                  {!library[book].complete && ` · Amostra 1–${library[book].web.text.length}`}
+                  {!library[key].complete && ` · Amostra 1–${library[key].web.text.length}`}
                 </small>
               </span>
             </button>
             <div className="flex flex-wrap gap-1">
-              {library[book].web.text.map((_, i) => (
+              {library[key].web.text.map((_, i) => (
                 <button
                   key={i}
-                  aria-pressed={place.book === book && place.verse === i + 1}
-                  aria-label={reference({ ...place, book, verse: i + 1 })}
-                  onClick={() => go({ ...place, book, verse: i + 1 })}
+                  aria-pressed={current === key && place.verse === i + 1}
+                  aria-label={reference({ ...place, ...chapter, verse: i + 1 })}
+                  onClick={() => go({ ...place, ...chapter, verse: i + 1 })}
                 >
                   {i + 1}
                 </button>
@@ -83,7 +86,8 @@ export function Collection({
 }
 
 export function Comparison({ place, library }: { place: Place; library: Library }) {
-  const theme = themes[place.book];
+  const key = chapterKey(place);
+  const theme = themes[key];
   return (
     <>
       <span className="eyebrow">{reference(place)}</span>
@@ -91,7 +95,7 @@ export function Comparison({ place, library }: { place: Place; library: Library 
       {versions.map((v) => (
         <section key={v}>
           <span className="eyebrow">{editions[v]}</span>
-          <blockquote lang="en">{library[place.book][v].text[place.verse - 1]}</blockquote>
+          <blockquote lang="en">{library[key][v].text[place.verse - 1]}</blockquote>
         </section>
       ))}
       <p>{theme.comparison[place.verse - 1]}</p>

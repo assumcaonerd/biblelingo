@@ -67,12 +67,26 @@ export const worlds = [
     first: 34,
     practice: "Treinar na Colina da Colheita",
   },
+  {
+    name: "Vale do Descanso",
+    image: "descanso",
+    chapter: "Gênesis 2",
+    first: 37,
+    practice: "Treinar no Vale do Descanso",
+  },
 ].map((area, i, list) => ({ ...area, size: (list[i + 1]?.first ?? missions.length) - area.first }));
 // Only worlds with a practice button allow guest entry ahead of the unlocked path.
 export const practiceWorld = (mode: string | null) => worlds.find((w) => w.practice && w.image === mode);
 export const region = (n: number) => worlds.findIndex((w) => n >= w.first && n < w.first + w.size);
 export const passage = (n: number) => worlds[region(n)].chapter + ":" + missions[n].verse;
-export const linkTo = (n: number) => "/santuario?livro=" + missions[n].book + "&verso=" + missions[n].verse;
+export function linkTo(n: number) {
+  const { book, chapter, verse } = missions[n];
+  const params = new URLSearchParams({ livro: book });
+  // Existing shared links omit the chapter for Psalm 23 and Genesis 1.
+  if (chapter !== (book === "psalms" ? 23 : 1)) params.set("capitulo", String(chapter));
+  params.set("verso", String(verse));
+  return "/santuario?" + params.toString();
+}
 export const story = (n: number) => "/game/story-" + n + ".webp";
 export const count = (save: Save) => save.stars.filter(Boolean).length;
 export const total = (save: Save) => save.stars.reduce((sum, x) => sum + x, 0);

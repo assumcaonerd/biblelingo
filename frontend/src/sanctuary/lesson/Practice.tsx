@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../auth";
 import { Coach } from "../coach/Coach";
+import { chapterKey } from "../chapters";
 import { idOf, reference, type Library, type Place, type Track } from "../library";
 import { Wave } from "../Player";
 import { trackUrl } from "../useNarration";
@@ -150,7 +151,7 @@ type StudyProps = Props & {
 
 function Study({ place, library, onRead, item, lesson, saved, busy, setBusy }: StudyProps) {
   const { token } = useAuth();
-  const { text, tracks } = library[place.book][place.version];
+  const { text, tracks } = library[chapterKey(place)][place.version];
   const verse = text[place.verse - 1];
   const track = tracks[place.verse - 1];
   const [step, setStep] = useState(() => stepFor(item));
@@ -403,7 +404,7 @@ export function Practice({ place, library, onRead }: Props) {
               key={idOf(p)}
               className="review-row"
               onClick={() => {
-                setSelected({ book: p.book, verse: p.verse, version: p.version });
+                setSelected({ book: p.book, chapter: p.chapter, verse: p.verse, version: p.version });
                 setReview(false);
               }}
             >

@@ -61,7 +61,9 @@ it("liga os seis dias aos ordinais da WEB, à cena do dia e à sua ilustração"
   for (const card of days) {
     expect(text(endings[card.day - 1])).toContain(card.ordinal.toLowerCase() + " day");
     expect(meaning(card.verse, card.word)).toBe(card.meaning);
-    const level = missions.findIndex((m) => m.book === "genesis" && m.verse === card.verse);
+    const level = missions.findIndex(
+      (m) => m.book === "genesis" && m.chapter === 1 && m.verse === card.verse,
+    );
     expect(level).toBeGreaterThanOrEqual(0);
     expect(statSync("public" + story(level)).size, card.word).toBeGreaterThan(0);
   }

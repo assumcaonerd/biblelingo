@@ -6,6 +6,7 @@ import { SpeakButton } from "../components/SpeakButton";
 
 const LESSONS = [
   { book: "genesis", chapter: 1, label: "Gênesis 1" },
+  { book: "genesis", chapter: 2, label: "Gênesis 2:1–3" },
   { book: "psalms", chapter: 23, label: "Salmos 23" },
 ] as const;
 

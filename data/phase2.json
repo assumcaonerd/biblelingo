@@ -1034,5 +1034,89 @@
     ],
     "answer": "Ao que Deus já havia feito quando olhou",
     "text": "And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 1,
+    "version": "web",
+    "question": "Em “their vast array”, a que se refere “their”?",
+    "options": [
+      "Ao sétimo dia",
+      "Aos céus e à terra",
+      "À tarde e à manhã"
+    ],
+    "answer": "Aos céus e à terra",
+    "text": "The heavens, the earth, and all their vast array were finished."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 2,
+    "version": "web",
+    "question": "Que duas ações aparecem em “God finished his work” e “he rested”?",
+    "options": [
+      "Deus terminou sua obra e descansou.",
+      "Deus iniciou sua obra e a interrompeu.",
+      "Deus descansou e começou a trabalhar."
+    ],
+    "answer": "Deus terminou sua obra e descansou.",
+    "text": "On the seventh day God finished his work which he had done; and he rested on the seventh day from all his work which he had done."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 3,
+    "version": "web",
+    "question": "O que “it” retoma em “made it holy”?",
+    "options": [
+      "A terra",
+      "A obra da criação",
+      "O sétimo dia"
+    ],
+    "answer": "O sétimo dia",
+    "text": "God blessed the seventh day, and made it holy, because he rested in it from all his work of creation which he had done."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 1,
+    "version": "kjv",
+    "question": "O que significa “all the host of them” neste versículo?",
+    "options": [
+      "Um anfitrião que recebe visitas",
+      "Um grupo de viajantes",
+      "Tudo o que há nos céus e na terra"
+    ],
+    "answer": "Tudo o que há nos céus e na terra",
+    "text": "Thus the heavens and the earth were finished, and all the host of them."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 2,
+    "version": "kjv",
+    "question": "Em “God ended his work”, qual palavra pode substituir “ended” sem mudar o sentido?",
+    "options": [
+      "began",
+      "finished",
+      "rested"
+    ],
+    "answer": "finished",
+    "text": "And on the seventh day God ended his work which he had made; and he rested on the seventh day from all his work which he had made."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 3,
+    "version": "kjv",
+    "question": "Em “sanctified it”, como se diz em inglês atual o que Deus fez com o sétimo dia?",
+    "options": [
+      "He made it holy.",
+      "He ended it.",
+      "He worked on it."
+    ],
+    "answer": "He made it holy.",
+    "text": "And God blessed the seventh day, and sanctified it: because that in it he had rested from all his work which God created and made."
   }
 ]

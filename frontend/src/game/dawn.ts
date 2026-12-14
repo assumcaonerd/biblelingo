@@ -7,8 +7,9 @@ const games = {
 } as const;
 export type Dawn = (typeof games)[keyof typeof games];
 
-export function dawnFor({ book, verse }: Mission): Dawn | undefined {
-  if (book === "genesis" && (verse === 17 || verse === 18 || verse === 19)) return games[verse];
+export function dawnFor({ book, chapter, verse }: Mission): Dawn | undefined {
+  if (book === "genesis" && chapter === 1 && (verse === 17 || verse === 18 || verse === 19))
+    return games[verse];
 }
 
 export type Round = {

@@ -357,7 +357,9 @@ function Memory(props: Props) {
         {(done ? days : deck).map((card, i) => {
           const found = card.day <= solved;
           const face = study || found || card === picked;
-          const image = missions.findIndex((m) => m.book === "genesis" && m.verse === card.verse);
+          const image = missions.findIndex(
+            (m) => m.book === "genesis" && m.chapter === 1 && m.verse === card.verse,
+          );
           const state = preview === card ? "focus" : found ? "lit" : picked === card ? "miss" : "";
           return (
             <button

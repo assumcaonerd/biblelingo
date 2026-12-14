@@ -15,6 +15,8 @@ from kokoro_onnx import Kokoro
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO = ROOT / "frontend/public/sanctuary/audio"
 RATE = 24000
+# Estes capítulos já têm URLs públicas sem o número do capítulo.
+LEGACY_CHAPTERS = {"genesis": 1, "psalms": 23}
 # Flexões ausentes no Misaki e pronúncias usadas na leitura americana.
 PHONES = {
     "a": "ə",
@@ -45,6 +47,11 @@ PHONES = {
     "let’s": "lˈɛts",
     "god’s": "ɡˈɑdz",
     "bears": "bˈɛɹz",
+    "heavens": "hˈɛvᵊnz",
+    "ended": "ˈɛndᵻd",
+    "finished": "fˈɪnɪʃt",
+    "rested": "ɹˈɛstᵻd",
+    "sanctified": "sˈæŋktəfˌId",
 }
 # Cada entrada é uma tomada da palavra isolada. Não altera os fonemas do versículo.
 CLIPS = {
@@ -72,6 +79,11 @@ CLIPS = {
     "our": ("ˈWəɹ.", 0.95),
     "us": ("ɡˈɑd, ˈʌs.", 0.84),
     "had": (".hˈæd.", 0.95),
+    "ended": (".ˈɛndᵻd.", 0.95),
+    "holy": ("hˈOli.", 0.95),
+    "rested": ("ɹˈɛstᵻd!", 0.9),
+    "seventh": ("sˈɛvənθ.", 0.95),
+    "vast": ("vˈæst.", 0.84),
 }
 # Nas tomadas com “God,” remova a palavra de apoio e preserve o início do cartão.
 CLIP_STARTS = {"set": 0.840, "let’s": 0.835, "us": 0.910}
@@ -93,6 +105,8 @@ EXCERPTS = {
     "image": ("genesis-web-26.mp3", 2.420, 3.010),
     "meat": ("genesis-kjv-30.mp3", 11.755, 12.245),
     "sixth": ("genesis-web-31.mp3", 7.515, 8.065),
+    "finished": ("genesis-2-kjv-1.mp3", 2.130, 2.865),
+    "host": ("genesis-2-kjv-1.mp3", 3.780, 4.290),
 }
 
 
@@ -320,12 +334,20 @@ def sprite(model, voice, lexicon, words, folder, cache):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, required=True)
-    parser.add_argument("--book", choices=["genesis", "psalms"], default="genesis")
+    parser.add_argument("--book", choices=LEGACY_CHAPTERS, default="genesis")
+    parser.add_argument("--chapter", type=int, help="Capítulo (por padrão, Gênesis 1 ou Salmo 23)")
     args = parser.parse_args()
     assets = args.assets
     sample = load(ROOT / f"data/{args.book}_sample.json")
-    web = [v["value"].strip() for v in sample if v["type"] == "paragraph text"]
-    kjv = load(ROOT / f"frontend/src/sanctuary/content/{args.book}-kjv.json")
+    default = LEGACY_CHAPTERS[args.book]
+    chapter = default if args.chapter is None else args.chapter
+    rows = [v for v in sample if v["type"] == "paragraph text" and v["chapterNumber"] == chapter]
+    if not rows or [v["verseNumber"] for v in rows] != list(range(1, len(rows) + 1)):
+        parser.error("O capítulo WEB deve começar no versículo 1 e seguir em ordem")
+    web = [v["value"].strip() for v in rows]
+    prefix = args.book if chapter == default else f"{args.book}-{chapter}"
+    source = args.book if chapter == default else f"{args.book}{chapter}"
+    kjv = load(ROOT / f"frontend/src/sanctuary/content/{source}-kjv.json")
     if len(web) != len(kjv):
         parser.error("WEB e KJV precisam cobrir os mesmos versículos")
     lexicon = load(assets / "gold.json") | PHONES
@@ -343,12 +365,17 @@ def main():
         folder = Path(tmp)
         words = set()
         for version, lines in [("web", web), ("kjv", kjv)]:
-            name = f"{args.book}-{version}"
-            tracks = load(AUDIO / f"{name}.json")
+            name = f"{prefix}-{version}"
+            index = AUDIO / f"{name}.json"
+            tracks = load(index) if index.exists() else []
             if len(tracks) > len(lines):
                 parser.error(f"O catálogo {name} contém menos versículos do que o áudio existente")
+            if len(tracks) == len(lines):
+                continue
             for i, line in enumerate(lines[len(tracks) :], len(tracks) + 1):
                 key = f"{name}-{i}"
+                if (AUDIO / f"{key}.mp3").exists():
+                    parser.error(f"Faixa existente sem marcador em {index.name}: {key}")
                 ph = sentence(lexicon, line, key)
                 print("Gerando", key, flush=True)
                 tracks.append(verse(model, voice, ph, line, folder / f"{key}.mp3"))

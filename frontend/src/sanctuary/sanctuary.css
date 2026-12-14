@@ -310,7 +310,7 @@
 .sanctuary .panel input { accent-color: var(--gold); padding: 0; height: 24px; cursor: pointer; }
 .sanctuary .collection + .collection { margin-top: 24px; }
 .sanctuary .collection > button { text-align: left; gap: 14px; font: 500 23px var(--serif); margin-bottom: 12px; }
-.sanctuary .collection img { width: 100px; height: 60px; border-radius: 9px; }
+.sanctuary .collection img { width: 100px; height: 60px; object-fit: cover; border-radius: 9px; }
 .sanctuary .collection small { display: block; }
 .sanctuary .collection div button { width: 40px; background: #ffffff09; }
 .sanctuary .sound-options button, .sanctuary .setting { background: #ffffff09; padding: 10px; gap: 10px; }
@@ -343,6 +343,11 @@
     background-image: url(/sanctuary/psalms-portrait.webp);
     background-size: 100% 100%;
   }
+}
+.sanctuary[data-chapter="genesis-2"] .landscape {
+  background-image: linear-gradient(#041c337a, #081537b8 42%, #081432b5 62%, #081d3445), url(/game/descanso.webp);
+  background-size: cover;
+  background-position: center;
 }
 @media (max-width: 760px) {
   .sanctuary { --bar: 110px; }

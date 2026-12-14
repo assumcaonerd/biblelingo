@@ -174,7 +174,7 @@ const eclipse: NightGame = {
 
 const sky: Record<number, NightGame> = { 14: clock, 15: trail, 16: eclipse };
 export const nightFor = (m: Mission): NightGame | undefined =>
-  m.book === "genesis" ? sky[m.verse] : undefined;
+  m.book === "genesis" && m.chapter === 1 ? sky[m.verse] : undefined;
 
 // Clockwise angle, starting at noon. Leave a dead zone at the central pivot.
 export function clockTime(x: number, y: number) {

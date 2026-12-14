@@ -108,7 +108,7 @@ const garden: Record<number, Garden> = {
 };
 
 export const gardenFor = (m: Mission): Garden | undefined =>
-  m.book === "genesis" ? garden[m.verse] : undefined;
+  m.book === "genesis" && m.chapter === 1 ? garden[m.verse] : undefined;
 export function genesisScene(verse: number) {
-  return missions.findIndex((m) => m.book === "genesis" && m.verse === verse);
+  return missions.findIndex((m) => m.book === "genesis" && m.chapter === 1 && m.verse === verse);
 }

@@ -1,10 +1,10 @@
-import { idOf, themes, type Place } from "../library";
+import { chapters } from "../chapters";
+import { idOf, type Place } from "../library";
 
 export const stages = ["new", "heard", "understood", "pronounced", "memorized"] as const;
 type Stage = (typeof stages)[number];
 
 export type Progress = Place & {
-  chapter: number;
   stage: Stage;
   review_count: number;
   needs_review: boolean;
@@ -14,7 +14,6 @@ export type Progress = Place & {
 };
 
 export type Lesson = Place & {
-  chapter: number;
   question: string;
   options: string[];
   answer: string;
@@ -55,6 +54,7 @@ function readGuest(): Progress[] {
   const items: Progress[] = JSON.parse(localStorage.getItem(guestKey) ?? "[]");
   return items.map((item) => ({
     ...item,
+    chapter: item.chapter ?? chapters[item.book].chapter,
     due: item.needs_review || (!!item.next_review && Date.parse(item.next_review) <= Date.now()),
   }));
 }
@@ -74,7 +74,7 @@ export function gradeGuest(
         book,
         verse,
         version,
-        chapter: themes[book].chapter,
+        chapter: place.chapter,
         stage: "new",
         review_count: 0,
         needs_review: false,
@@ -138,7 +138,7 @@ export async function submit(
       book,
       verse,
       version,
-      chapter: themes[book].chapter,
+      chapter: place.chapter,
       ...attempt,
     });
   }

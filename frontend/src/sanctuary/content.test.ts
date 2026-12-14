@@ -1,11 +1,12 @@
 import { readFileSync, statSync } from "node:fs";
 import { expect, it } from "vitest";
 import { insights, translations } from "./content";
-import { audioRoot, books, focusWord, plain, themes, versions, wordAudio, type Track, type Version } from "./library";
+import { chapterKey, chapters, chapterKeys } from "./chapters";
+import { audioRoot, kjvTexts, focusWord, plain, themes, versions, wordAudio, type Track, type Version } from "./library";
 import type { Lesson } from "./lesson/progress";
 import { trackUrl } from "./useNarration";
 
-type Sample = { type: string; value: string };
+type Sample = { type: string; chapterNumber: number; value: string };
 type Clip = { start: number; end: number; peaks: number[] };
 
 // Read the monorepo samples only when testing. Docker builds copy just frontend/.
@@ -36,33 +37,35 @@ it("alinha cada palavra WEB e KJV ao cartão, à narração e ao áudio isolado"
     lastEnd = clip.end;
   }
 
-  for (const book of books) {
+  for (const key of chapterKeys) {
+    const { book, chapter } = chapters[key];
     const web = json<Sample[]>(`../data/${book}_sample.json`)
-      .filter((row) => row.type === "paragraph text")
+      .filter((row) => row.type === "paragraph text" && row.chapterNumber === chapter)
       .map((row) => row.value);
-    const kjv = json<string[]>(`src/sanctuary/content/${book}-kjv.json`);
+    const kjv = kjvTexts[key];
+    expect(themes[key].chapter).toBe(chapter);
     expect(kjv).toHaveLength(web.length);
-    expect(translations[book]).toHaveLength(web.length);
-    expect(themes[book].comparison).toHaveLength(web.length);
-    expect(themes[book].focus).toHaveLength(web.length);
+    expect(translations[key]).toHaveLength(web.length);
+    expect(themes[key].comparison).toHaveLength(web.length);
+    expect(themes[key].focus).toHaveLength(web.length);
     for (const version of versions) {
-      const tracks = json<Track[]>(`${audio}${book}-${version}.json`);
+      const tracks = json<Track[]>(`${audio}${key}-${version}.json`);
       expect(tracks).toHaveLength(web.length);
       const verses = version === "web" ? web : kjv;
       verses.forEach((text, i) => {
         const verse = i + 1;
-        const ref = `${book} ${version} v${verse}`;
+        const ref = `${book} ${version} ${chapter}:${verse}`;
         const tokens = text.trim().split(/\s+/);
-        const cards = insights(book, version, verse);
-        const lesson = lessons.find((l) => l.book === book && l.verse === verse && l.version === version);
+        const cards = insights(key, version, verse);
+        const lesson = lessons.find((l) => l.book === book && l.chapter === chapter && l.verse === verse && l.version === version);
         expect(lesson?.text, ref).toBe(text.trim());
-        expect(tokens.map((token) => plain(token).toLowerCase()), ref).toContain(focusWord({ book, version, verse }));
+        expect(tokens.map((token) => plain(token).toLowerCase()), ref).toContain(focusWord({ book, chapter, version, verse }));
         const { starts, ends, duration, peaks } = tracks[i];
-        const url = trackUrl({ book, version, verse });
+        const url = trackUrl({ book, chapter, version, verse });
         expect(statSync(`public${url}`).size, ref).toBeGreaterThan(0);
         expect(hasWaveform(peaks), ref).toBe(true);
-        expect(translations[book][i], ref).toMatch(/\S/);
-        expect(themes[book].comparison[i], ref).toMatch(/\S/);
+        expect(translations[key][i], ref).toMatch(/\S/);
+        expect(themes[key].comparison[i], ref).toMatch(/\S/);
         for (const list of [cards, starts, ends]) expect(list, ref).toHaveLength(tokens.length);
         tokens.forEach((token, j) => {
           const label = `${ref} · ${j + 1} · ${token}`;
@@ -86,7 +89,7 @@ it("alinha cada palavra WEB e KJV ao cartão, à narração e ao áudio isolado"
 
 it("distingue as luzes do céu e a expressão que descreve sua função nas duas edições", () => {
   const web = json<Sample[]>("../data/genesis_sample.json")
-    .filter((row) => row.type === "paragraph text")
+    .filter((row) => row.type === "paragraph text" && row.chapterNumber === 1)
     .map((row) => row.value);
   const kjv = json<string[]>("src/sanctuary/content/genesis-kjv.json");
   for (const version of versions) {
@@ -97,7 +100,7 @@ it("distingue as luzes do céu e a expressão que descreve sua função nas duas
     }
     for (const verse of [14, 15, 16]) {
       expect(cards(verse, "lights")).toMatchObject([{ meaning: "luzes", hebrew: "מָאוֹר" }]);
-      expect(cards(verse, focusWord({ book: "genesis", version, verse }))).toHaveLength(1);
+      expect(cards(verse, focusWord({ book: "genesis", chapter: 1, version, verse }))).toHaveLength(1);
     }
     expect(cards(15, "give")).toMatchObject([{ meaning: "dar", hebrew: "הֵאִיר" }]);
     expect(cards(15, "light")).toMatchObject([{ meaning: "luz", hebrew: "הֵאִיר" }]);
@@ -125,9 +128,9 @@ it("distingue as luzes do céu e a expressão que descreve sua função nas duas
   }
 });
 
-function genesisLessons(version: Version, first: number, last: number) {
+function genesisLessons(version: Version, first: number, last: number, chapter = 1) {
   const lessons = json<(Lesson & { text: string })[]>("../data/phase2.json")
-    .filter((l) => l.book === "genesis" && l.version === version && l.verse >= first && l.verse <= last);
+    .filter((l) => l.book === "genesis" && l.chapter === chapter && l.version === version && l.verse >= first && l.verse <= last);
   expect(lessons.map((l) => l.verse)).toEqual(Array.from({ length: last - first + 1 }, (_, i) => first + i));
   for (const lesson of lessons) {
     expect(new Set(lesson.options).size).toBe(3);
@@ -135,7 +138,7 @@ function genesisLessons(version: Version, first: number, last: number) {
   }
   function cards(verse: number, word: string) {
     const words = lessons[verse - first].text.split(/\s+/).map(plain);
-    return insights("genesis", version, verse).filter((_, i) => words[i] === word);
+    return insights(chapterKey(lessons[verse - first]), version, verse).filter((_, i) => words[i] === word);
   }
   return { lessons, cards };
 }
@@ -245,4 +248,20 @@ it.each(versions)("distingue o alimento, a vida e a conclusão do sexto dia em G
   expect(cards(31, "good")).toMatchObject([{ meaning: "bom", ipa: "/ɡʊd/" }]);
   expect(cards(31, "sixth")).toMatchObject([{ meaning: "sexto", hebrew: "שִׁשִּׁי", ipa: "/sɪksθ/" }]);
   expect(lessons[2].text).toMatch(web ? /a sixth day\.$/ : /the sixth day\.$/);
+});
+
+it.each(versions)("distingue a conclusão da obra e o descanso de Gênesis 2:1–3 na %s", (version) => {
+  const { lessons, cards } = genesisLessons(version, 1, 3, 2);
+  const web = version === "web";
+  const group = web ? "array" : "host";
+  const holy = web ? "holy" : "sanctified";
+  expect(lessons.map(focusWord)).toEqual([group, "rested", holy]);
+  expect(cards(1, group)).toMatchObject([{ meaning: "conjunto", hebrew: "צָבָא" }]);
+  expect(cards(1, "finished")).toMatchObject([{ meaning: "concluídos" }]);
+  expect(cards(2, web ? "finished" : "ended")).toMatchObject([{ meaning: "concluiu" }]);
+  expect(cards(2, "seventh").map((card) => card.meaning)).toEqual(["sétimo", "sétimo"]);
+  expect(cards(2, "rested")).toMatchObject([{ meaning: "descansou", hebrew: "שָׁבַת" }]);
+  expect(cards(3, "rested")).toMatchObject([{ meaning: web ? "descansou" : "descansado", hebrew: "שָׁבַת" }]);
+  expect(cards(3, "blessed")).toMatchObject([{ meaning: "abençoou" }]);
+  expect(cards(3, holy)).toMatchObject([{ meaning: web ? "santo" : "santificou", hebrew: "קִדֵּשׁ" }]);
 });

@@ -1,0 +1,502 @@
+.quest.rs-quest {
+  --navy: #10194b;
+  --edge: #ffdc87;
+  background:
+    linear-gradient(#0d1658ab, #18628a22 57%, #061342b5),
+    var(--biome) center/cover;
+  padding: max(10px, 2dvh, env(safe-area-inset-top)) 12px max(13px, env(safe-area-inset-bottom));
+}
+.rs-quest .q-hud {
+  border: 1px solid #66f0e693;
+  background: linear-gradient(#213b70, #14214d);
+}
+.rs-quest .q-hud button {
+  background: #31508b;
+}
+.rs-game {
+  width: min(100%, 620px);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(8px, 1.7dvh, 18px);
+  padding-top: clamp(10px, 1.8dvh, 20px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rs-head small,
+.rs-meter {
+  width: fit-content;
+  margin: auto;
+  border: 1px solid #4ef3de7d;
+  background: linear-gradient(#172458, #0c143edb);
+  border-radius: 21px;
+  color: #ffdf87;
+  padding: 4px 12px;
+}
+.rs-head h1 {
+  font-size: clamp(24px, min(8.1vw, 4.4dvh), 43px);
+  margin: 6px 0 8px;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px #10214c;
+  text-shadow:
+    0 3px var(--navy),
+    0 5px 16px #0c163cb0;
+}
+.rs-meter {
+  display: flex;
+  gap: 8px;
+}
+.rs-meter svg {
+  width: clamp(16px, 3dvh, 26px);
+  height: auto;
+  color: #9aabde;
+}
+.rs-meter .lit {
+  color: #ffef97;
+  fill: orange;
+  filter: drop-shadow(0 0 4px #fa7d00);
+  animation: rs-flash 0.54s both;
+}
+.rs-cue,
+.rs-guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  gap: 9px;
+  background: linear-gradient(#fff, #fff1c7);
+  border: 2px solid #fff;
+  border-radius: 21px;
+  padding: 5px 15px;
+  min-height: 53px;
+  max-width: 100%;
+  font-size: clamp(18px, min(5.5vw, 3dvh), 25px);
+  line-height: 1.2;
+  box-shadow:
+    0 4px #0c124f9e,
+    0 8px 18px #020d3344;
+}
+.rs-cue strong {
+  font-weight: 1000;
+}
+.rs-cue mark {
+  padding: 0 0.15em;
+  border-radius: 0.3em;
+  background: #ffd25c;
+  color: #39215c;
+}
+.rs-cue button {
+  flex: none;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #39429c;
+  color: white;
+  box-shadow: 0 3px #22154f;
+}
+.rs-cue button.playing {
+  background: #098076;
+}
+.rs-guide {
+  background: linear-gradient(#183767f7, #151d4ef7);
+  color: white;
+  width: 100%;
+  border: 1.5px solid #80caff;
+  min-height: 3.2em;
+  font-size: clamp(16px, min(4.4vw, 2.6dvh), 20px);
+  font-weight: 900;
+  padding: 5px 10px;
+}
+.rs-guide.right {
+  background: linear-gradient(#10726a, #034456);
+  border-color: #76ffce;
+}
+.rs-guide.wrong {
+  background: linear-gradient(#933157, #581845);
+  border-color: #ffacca;
+}
+.rs-board {
+  flex: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 225px;
+  border: 2px solid var(--edge);
+  border-radius: clamp(18px, 6vw, 34px);
+  box-shadow:
+    inset 0 0 32px #09184473,
+    0 4px #092351,
+    0 8px 20px #11122c42;
+  container-type: size;
+}
+.rs-board > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+}
+.rs-board line {
+  stroke: #fff39a;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px #ffe600);
+  stroke-dasharray: 1;
+  animation: rs-line 0.45s ease-out both;
+}
+.rs-board button {
+  font-size: clamp(14px, min(4.35cqw, 6.4cqh), 22px);
+  font-weight: 1000;
+  line-height: 1.1;
+}
+.rs-board button:disabled {
+  opacity: 1;
+}
+.rs-board button:active:enabled {
+  scale: 0.92;
+}
+.rs-sky {
+  background:
+    linear-gradient(#01093866, #14215c42),
+    url("/game/story-37.webp") center 23% / cover;
+}
+.rs-star,
+.rs-ray,
+.rs-medal {
+  position: absolute;
+  translate: -50% -50%;
+  flex-direction: column;
+}
+.rs-star {
+  gap: 1px;
+  min-width: 26%;
+  min-height: 50px;
+}
+.rs-star img {
+  width: clamp(36px, min(17cqw, 17cqh), 84px);
+  filter: hue-rotate(155deg) saturate(0.75) brightness(1.32) drop-shadow(0 3px 6px #2b4ff4);
+  animation: rs-glow 2.5s ease-in-out infinite alternate;
+}
+.rs-star:nth-child(odd) img {
+  animation-delay: -1s;
+}
+.rs-star span,
+.rs-gates span,
+.rs-ray {
+  border: 2px solid #adfafa;
+  border-radius: 55px;
+  padding: 0.42em 0.58em;
+  background: linear-gradient(#2c559b, #20225f);
+  box-shadow:
+    inset 0 2px #ffffff38,
+    0 4px #0c154b,
+    0 5px 13px #04043f6e;
+}
+.rs-star.lit img {
+  filter: drop-shadow(0 0 10px #ffdb1d);
+  animation: rs-flash 0.6s ease-out both;
+}
+.rs-lake {
+  background:
+    linear-gradient(#04284900 25%, #10609329 42%, #124e79a1 57%, #00627bce 88%, #097787cf),
+    url("/game/descanso.webp") 12% 35% / auto 155%;
+}
+.rs-waves {
+  position: absolute;
+  inset: 44% 0 0;
+  transition: opacity 0.8s;
+}
+.rs-waves i {
+  position: absolute;
+  width: 12%;
+  height: 2%;
+  border-radius: 100%;
+  background: #aaffef99;
+  box-shadow: 2px 5px #8cfbfc6e;
+  animation: rs-waves 2.5s ease-in-out infinite alternate;
+}
+.rs-lake.still .rs-waves {
+  opacity: 0.18;
+}
+.rs-sail {
+  position: absolute;
+  top: 76%;
+  translate: -50% -50%;
+  width: min(34cqw, 46cqh);
+  pointer-events: none;
+  transition:
+    left 0.47s ease-in-out,
+    top 0.48s ease-out;
+}
+.rs-sail.sailing {
+  top: 58%;
+}
+.rs-sail.bump {
+  animation: rs-bump 0.52s;
+}
+.rs-boat {
+  position: relative;
+  filter: drop-shadow(0 5px 7px #053958ab);
+  animation: rs-bob 3s infinite ease-in-out;
+}
+.rs-boat img {
+  position: absolute;
+  width: 58%;
+  bottom: 31%;
+  left: 21%;
+  filter: var(--lumi-effect);
+}
+.rs-boat svg {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+.rs-gates {
+  position: absolute;
+  top: 10%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.rs-gates button {
+  flex-direction: column;
+  gap: 7px;
+  min-height: 60px;
+}
+.rs-gates span {
+  min-width: 86%;
+  padding: 0.52em 0.19em;
+  background: linear-gradient(#005e75, #013b62);
+}
+.rs-gates svg {
+  color: #742948;
+  fill: #ff8d5a;
+  width: clamp(26px, 11cqh, 56px);
+  height: auto;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 8px #fffec7);
+}
+.rs-gates .lit svg {
+  color: #ffefb3;
+  fill: orange;
+  animation: rs-flash 0.5s both;
+}
+.rs-seal {
+  background:
+    radial-gradient(ellipse, #fdd98317, #1226648c 65%, #130d44b0),
+    url("/game/story-39.webp") center/cover;
+}
+.rs-seal ellipse {
+  fill: none;
+  stroke: #ffe8a7ba;
+  stroke-width: 0.46;
+}
+.rs-seal line:not(.lit) {
+  stroke: #fffa;
+  stroke-width: 0.52;
+  animation: none;
+  filter: none;
+}
+.rs-seal line.lit {
+  stroke-width: 1.9;
+  stroke: #fff0a6;
+  filter: drop-shadow(0 0 1.1px #ff8d00);
+}
+.rs-ray {
+  width: 29%;
+  max-width: 152px;
+  padding: 4px 0 6px;
+  min-height: 46px;
+  border-color: #ffdfa2;
+  background: linear-gradient(#7148a8, #352565);
+  border-radius: 18px;
+  gap: 3px;
+}
+.rs-ray svg {
+  width: clamp(14px, 5cqh, 25px);
+  height: auto;
+  color: #ffe786;
+}
+.rs-board .rs-medal {
+  left: 50%;
+  top: 50%;
+  width: min(29cqw, 32cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: min(15cqh, 14cqw, 76px);
+  color: #b4f9ff;
+  background: radial-gradient(#2f75a6 32%, #142f6a 48%, #4deded 50%, #172963 56%);
+  border: 3px solid #8ddbea;
+  box-shadow:
+    0 4px 0 #0b2251,
+    0 5px 16px #07154183;
+}
+.rs-medal svg {
+  position: absolute;
+  width: 99%;
+  height: auto;
+  stroke-width: 1;
+}
+.rs-medal b {
+  text-shadow: 0 3px 2px #06103766;
+  z-index: 1;
+  font-weight: 1000;
+}
+.rs-seal.full .rs-medal {
+  color: #fff7c3;
+  background: radial-gradient(#f58313 32%, #c45313 48%, #fff595 50%, #f3900a 55%, #bd3f15 64%);
+  border-color: #fff3ac;
+  box-shadow:
+    0 5px #994016,
+    0 0 34px 10px #ffd04d;
+  animation: rs-beacon 1.25s ease-in-out infinite alternate;
+}
+.rs-seal.full .rs-medal svg {
+  animation: rs-spin 14s linear infinite;
+}
+.rs-board button.lit span,
+.rs-board .rs-ray.lit {
+  border-color: #a0ffe0;
+  background: linear-gradient(#159381, #00494f);
+  box-shadow:
+    0 4px #052d45,
+    0 0 20px #6bffdc93;
+}
+.rs-board button.miss span,
+.rs-board .rs-ray.miss {
+  border-color: #ffbddc;
+  background: linear-gradient(#b73361, #730e36);
+  animation: rs-bump 0.45s both;
+}
+@keyframes rs-glow {
+  to {
+    scale: 1.07;
+  }
+}
+@keyframes rs-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rs-flash {
+  40% {
+    scale: 1.13;
+    filter: brightness(1.25) drop-shadow(0 0 10px #ffcf45);
+  }
+}
+@keyframes rs-bump {
+  25%,
+  75% {
+    transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+@keyframes rs-waves {
+  to {
+    transform: translate(40%, 40%);
+    opacity: 0.3;
+  }
+}
+@keyframes rs-bob {
+  25% {
+    transform: translateY(2%) rotate(2deg);
+  }
+  75% {
+    transform: translateY(-2%) rotate(-2deg);
+  }
+}
+@keyframes rs-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (max-height: 690px) {
+  .quest.rs-quest {
+    padding: 8px 10px max(12px, env(safe-area-inset-bottom));
+  }
+  .rs-quest .q-hud {
+    padding: 5px 7px;
+  }
+  .rs-game {
+    gap: 8px;
+    padding-top: 9px;
+  }
+  .rs-head h1 {
+    font-size: 24px;
+    margin-block: 4px;
+  }
+  .rs-head small {
+    font-size: 11px;
+    padding-block: 2px;
+  }
+  .rs-meter {
+    padding-block: 3px;
+  }
+  .rs-meter svg {
+    width: 17px;
+  }
+  .rs-cue {
+    font-size: 17px;
+    min-height: 44px;
+    padding: 4px 10px;
+  }
+  .rs-cue button {
+    width: 33px;
+    height: 33px;
+  }
+  .rs-guide {
+    font-size: 15px;
+    padding: 4px 8px;
+  }
+}
+@media (orientation: landscape) and (min-width: 536px) and (max-height: 500px) {
+  .quest.rs-quest {
+    display: grid;
+    grid-template-columns: minmax(220px, 36%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    padding: 7px max(11px, env(safe-area-inset-right)) max(11px, env(safe-area-inset-bottom))
+      max(11px, env(safe-area-inset-left));
+    gap: 6px 12px;
+  }
+  .rs-game {
+    display: contents;
+  }
+  .rs-quest .q-hud {
+    padding: 5px;
+    gap: 3px;
+  }
+  .rs-quest .q-middle {
+    font-size: 13px;
+  }
+  .rs-head h1 {
+    font-size: 20px;
+  }
+  .rs-board {
+    grid-area: 1/2/-1/3;
+    height: 100%;
+  }
+  .rs-cue {
+    min-height: 40px;
+    padding: 3px 6px;
+    font-size: 16px;
+  }
+  .rs-guide {
+    font-size: 14px;
+    padding: 3px;
+  }
+}
+@keyframes rs-beacon {
+  to {
+    box-shadow: 0 5px #994016, 0 0 54px 14px #fff2a3;
+    filter: brightness(1.15);
+  }
+}

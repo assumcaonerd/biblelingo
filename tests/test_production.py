@@ -66,6 +66,10 @@ class ProductionSafetyTests(unittest.TestCase):
             source = root / "source.db"
             backup = root / "backups" / "snapshot.sqlite"
             restored = root / "restored.db"
+            mastery = [
+                (1, "memorized", 3, "2026-01-15T00:00:00+00:00"),
+                (2, "heard", 0, None),
+            ]
 
             initialize_database(source)
             with connect(source) as connection:
@@ -80,6 +84,14 @@ class ProductionSafetyTests(unittest.TestCase):
                         "2026-01-01T00:00:00+00:00",
                     ),
                 )
+                connection.executemany(
+                    """INSERT INTO verse_mastery
+                       (user_id, book, chapter, verse, version, stage, review_count,
+                        needs_review, next_review, updated_at)
+                       VALUES ('user-1', 'genesis', ?, 1, 'web', ?, ?, 0, ?,
+                               '2026-01-01T00:00:00+00:00')""",
+                    mastery,
+                )
 
             created = create_backup(source, backup)
             self.assertEqual(created, backup.resolve())
@@ -92,9 +104,15 @@ class ProductionSafetyTests(unittest.TestCase):
                     "SELECT email, native_language FROM users WHERE id = ?",
                     ("user-1",),
                 ).fetchone()
+                restored_mastery = connection.execute(
+                    """SELECT chapter, stage, review_count, next_review FROM verse_mastery
+                       WHERE user_id = 'user-1' AND book = 'genesis' AND verse = 1
+                       AND version = 'web' ORDER BY chapter"""
+                ).fetchall()
                 integrity = connection.execute("PRAGMA integrity_check").fetchone()[0]
 
             self.assertEqual(row, ("backup@example.com", "pt"))
+            self.assertEqual(restored_mastery, mastery)
             self.assertEqual(integrity, "ok")
 
     def test_readiness_is_public_and_reports_ready(self):

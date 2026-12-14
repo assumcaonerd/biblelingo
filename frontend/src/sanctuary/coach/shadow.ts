@@ -1,9 +1,10 @@
-import { plain, type Book, type Place, type Version } from "../library";
+import { chapterKey, type ChapterKey } from "../chapters";
+import { plain, type Place, type Version } from "../library";
 
 type Hint = [phrase: string, cue: string];
 type Line = Hint | Record<Version, Hint>;
 
-const hints: Record<Book, Line[]> = {
+const hints: Record<ChapterKey, Line[]> = {
   psalms: [
     {
       web: ["I shall lack nothing", "Destaque “lack” e a primeira sílaba de “nothing”."],
@@ -117,10 +118,19 @@ const hints: Record<Book, Line[]> = {
       kjv: ["the sixth day", "Use a voz no th de “the”. No th final de “sixth”, deixe passar só o ar antes do d de “day”."],
     },
   ],
+  "genesis-2": [
+    ["were finished", "Diga “FIN-ished” em duas sílabas. Passe do som de sh ao t final sem acrescentar outra vogal."],
+    ["he rested on the seventh day", "Marque “REST-ed” em duas sílabas. Ligue o d ao começo de “on” e solte o ar no th de “seventh”."],
+    {
+      web: ["made it holy", "Ligue o d final de “made” à vogal de “it”. Dê força à primeira sílaba de “HO-ly”."],
+      kjv: ["sanctified it", "Marque a primeira sílaba de “SANC-ti-fied”. Ligue o som de d no final à vogal de “it”."],
+    },
+  ],
 };
 
-export function shadowHint({ book, version, verse }: Place, tokens: string[]) {
-  const line = hints[book][verse - 1];
+export function shadowHint(place: Place, tokens: string[]) {
+  const { version, verse } = place;
+  const line = hints[chapterKey(place)][verse - 1];
   if (!line) return;
   const [phrase, cue] = Array.isArray(line) ? line : line[version];
   const words = phrase.toLowerCase().split(" ");

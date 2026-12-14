@@ -1,24 +1,29 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { coverage } from "./lesson/progress";
-import { audioRoot, books, type Library, type Place } from "./library";
+import { audioRoot, type Library, type Place } from "./library";
+import { chapterKey, chapters, findChapter } from "./chapters";
 
-export const trackUrl = ({ book, version, verse }: Place) =>
-  `${audioRoot}${book}-${version}-${verse}.mp3`;
+export const trackUrl = (place: Place) =>
+  `${audioRoot}${chapterKey(place)}-${place.version}-${place.verse}.mp3`;
 
-const firstVerse: Place = { book: "psalms", verse: 1, version: "web" };
+const firstVerse: Place = { ...chapters.psalms, verse: 1, version: "web" };
+
+export function linkedPlace(params: URLSearchParams, library: Library): Place {
+  const book = params.get("livro") ?? firstVerse.book;
+  const chapter = params.get("capitulo");
+  const key = findChapter(book, chapter === null ? undefined : Number(chapter));
+  const verse = Number(params.get("verso") ?? 1);
+  return key && Number.isInteger(verse) && verse > 0 && verse <= library[key].web.text.length
+    ? { ...chapters[key], verse, version: "web" } : firstVerse;
+}
 
 export function useNarration(
   library: Library,
   onListen: (place: Place, fraction: number) => void,
 ) {
   const [params] = useSearchParams();
-  const [initial] = useState<Place>(() => {
-    const book = books.find((item) => item === params.get("livro")) ?? firstVerse.book;
-    const verse = Number(params.get("verso"));
-    return Number.isInteger(verse) && verse > 0 && verse <= library[book].web.text.length
-      ? { book, verse, version: "web" } : firstVerse;
-  });
+  const [initial] = useState(() => linkedPlace(params, library));
   const [place, setPlace] = useState<Place>(initial);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -26,8 +31,8 @@ export function useNarration(
   const [repeat, setRepeat] = useState(false);
   const [error, setError] = useState(false);
   const ref = useRef<HTMLAudioElement>(null);
-  const { book, version, verse } = place;
-  const { text, tracks } = library[book][version];
+  const { version, verse } = place;
+  const { text, tracks } = library[chapterKey(place)][version];
   const track = tracks[verse - 1];
   const offset = tracks.slice(0, verse - 1).reduce((n, t) => n + t.duration, 0);
   const total = tracks.reduce((n, t) => n + t.duration, 0);
@@ -73,7 +78,7 @@ export function useNarration(
     if (!resume) el.pause();
     el.currentTime = seconds;
     setTime(seconds);
-    setPlace({ book: target.book, version: target.version, verse: target.verse });
+    setPlace({ book: target.book, chapter: target.chapter, version: target.version, verse: target.verse });
     setError(false);
     if (resume) play();
   }

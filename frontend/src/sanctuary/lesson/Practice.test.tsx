@@ -5,19 +5,18 @@ import type { Library, Place } from "../library";
 import { Practice } from "./Practice";
 import { coverage, loadPractice, recordListen, submit, type Lesson } from "./progress";
 
-const place: Place = { book: "psalms", verse: 1, version: "web" };
+const place: Place = { book: "psalms", chapter: 23, verse: 1, version: "web" };
 const text = "Yahweh is my shepherd: I shall lack nothing.";
 const answer = "Nada me faltará.";
 const question = {
   ...place,
-  chapter: 23,
   question: "O que quer dizer “I shall lack nothing”?",
   options: [answer, "Nada esquecerei."],
   answer,
 };
 const sample = { text: [text], tracks: [{ duration: 4, starts: [0], ends: [4], peaks: [0.5] }] };
 const book = { web: sample, kjv: sample, complete: true };
-const library: Library = { psalms: book, genesis: book };
+const library: Library = { psalms: book, genesis: book, "genesis-2": { ...book, complete: false } };
 const day = 86400000;
 const result = (items: unknown[]) => Promise.resolve(Response.json({ items }));
 const get = (name: string) => screen.findByRole("button", { name });
@@ -141,9 +140,9 @@ it("limita intervalos a trinta dias e reinicia o intervalo após uma falha sem r
   expect(retry.item).toMatchObject({ stage: "memorized", review_count: 0, due: true });
 });
 
-it.each([[20, 23], [24, 25], [26, 28], [29, 31]])("preserva a revisão anterior e separa a memória de Gênesis 1:%i–%i por edição", async (first, last) => {
+it.each([[1, 20, 23], [1, 24, 25], [1, 26, 28], [1, 29, 31], [2, 1, 3]])("preserva a revisão anterior e separa a memória de Gênesis %i:%i–%i por edição", async (chapter, first, last) => {
   const catalog: (Lesson & { text: string })[] = JSON.parse(readFileSync("../data/phase2.json", "utf8"));
-  const next = catalog.filter((l) => l.book === "genesis" && l.verse >= first && l.verse <= last);
+  const next = catalog.filter((l) => l.book === "genesis" && l.chapter === chapter && l.verse >= first && l.verse <= last);
   expect(next).toHaveLength((last - first + 1) * 2);
   const start = Date.UTC(2026, 0, 1);
   const clock = vi.spyOn(Date, "now").mockReturnValue(start);
@@ -208,5 +207,47 @@ it("repete o mesmo evento se uma resposta da API se perder", async () => {
   fireEvent.click(await get("Tentar salvar de novo"));
   expect(await get("Praticar a pronúncia")).toBeEnabled();
   expect(api.mock.calls[2][1]?.body).toBe(api.mock.calls[3][1]?.body);
+  expect(localStorage.length).toBe(0);
+});
+
+it("mantém a data de revisão de Gênesis 1:1 ao estudar 2:1 com um registro antigo", async () => {
+  const first: Place = { book: "genesis", chapter: 1, verse: 1, version: "web" };
+  const second = { ...first, chapter: 2 };
+  const legacy = {
+    book: "genesis", verse: 1, version: "web",
+    stage: "memorized", review_count: 3, needs_review: false, due: false,
+    updated_at: "2026-01-02T00:00:00.000Z", next_review: "2026-01-16T00:00:00.000Z",
+  };
+  vi.spyOn(Date, "now").mockReturnValue(Date.UTC(2026, 0, 3));
+  localStorage.setItem("biblelingo.mastery.guest.v1", JSON.stringify([legacy]));
+  await recordListen(second, null, 1);
+  await recordListen(first, null, 1);
+  const { progress } = await loadPractice(null);
+  expect(progress).toHaveLength(2);
+  expect(progress).toContainEqual({ ...legacy, chapter: 1 });
+  expect(progress).toContainEqual(expect.objectContaining({ ...second, stage: "heard", next_review: null }));
+});
+
+it("abre no Altar da conta a pergunta de Gênesis 2:1 sem enviar a resposta para 1:1", async () => {
+  auth.token = "account-token";
+  vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+  const first: Place = { book: "genesis", chapter: 1, verse: 1, version: "web" };
+  const second = { ...first, chapter: 2 };
+  const lessons: Lesson[] = JSON.parse(readFileSync("../data/phase2.json", "utf8"));
+  const target = lessons.find((l) => l.book === "genesis" && l.chapter === 2 && l.verse === 1 && l.version === "web")!;
+  const api = vi.mocked(fetch);
+  api.mockResolvedValueOnce(Response.json({ items: lessons }))
+    .mockResolvedValueOnce(Response.json({ items: [{ ...second, stage: "heard", due: true }] }))
+    .mockResolvedValueOnce(Response.json({ item: { ...second, stage: "understood" }, correct: true }));
+  render(<Practice place={first} library={library} onRead={vi.fn()} />);
+  expect(await screen.findByText("Escuta atenta")).toBeVisible();
+  fireEvent.click(await get("Altar de revisão"));
+  fireEvent.click(await screen.findByRole("button", { name: /Gênesis 2:1/ }));
+  expect(await screen.findByText(target.question)).toBeVisible();
+  fireEvent.click(await get(target.answer));
+  expect(await get("Praticar a pronúncia")).toBeEnabled();
+  expect(JSON.parse(String(api.mock.calls[2][1]?.body))).toMatchObject({
+    ...second, kind: "understand", evidence: { answer: target.answer },
+  });
   expect(localStorage.length).toBe(0);
 });

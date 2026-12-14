@@ -74,7 +74,17 @@ src/
 
 ## Jornada
 
-O [catálogo](../CATALOGO.md) distribui 37 fases por dez mundos.
+O [catálogo](../CATALOGO.md) distribui 40 fases por 11 mundos.
+
+### Vale do Descanso
+
+Abra `/jogar?modo=descanso` em tela de celular para conferir as fases 38 a 40 de Gênesis 2:1–3.
+
+1. Em **Ligue as estrelas**, toque nas traduções de *heavens*, *earth*, *vast*, *array* e *finished*. Erre uma estrela e tente de novo. Confira se as demais mantêm as posições e se os traços já desenhados continuam visíveis. Cada pronúncia deve terminar sozinha.
+2. Em **Guie o barco**, toque nos cristais *seventh*, *finished*, *work* e *rested* para preencher as lacunas. Tente *sixth* na primeira rodada e confira a pista de correção. Depois do quarto acerto, as ondas devem se acalmar.
+3. Em **Acenda os sete raios**, complete os trechos com *blessed*, *seventh*, *day*, *made*, *holy*, *rested* e *creation*. Confira se o **7** central só é ativado com o último acerto. Toque nele para recolher o selo e seguir para os exercícios.
+4. Repita com o som desligado e em tela horizontal. Sem progresso anterior, confira se os erros de treino entram no Céu de Lumi e se as estrelas, o XP e a sequência de dias permanecem iguais.
+5. Retome uma partida com as 37 fases concluídas e 111 estrelas. Verifique a abertura da fase 38. A 112ª estrela libera **Lumi do Descanso**. Complete o mundo com três estrelas por fase e confira o total de 120. Recarregue e confira conquistas e datas de revisão.
 
 ### Colina da Colheita
 
@@ -84,7 +94,7 @@ Abra `/jogar?modo=colheita` para conferir Gênesis 1:29–31. Em `/jogar?modo=se
 2. Em **Rotas da vida**, siga as linhas do bezerro, da arara e do lagarto. Toque na folha no fim da trilha do animal indicado. Complete *every ___ herb* com *green*.
 3. Em **Os seis dias**, toque nas cenas embaralhadas para ouvir as palavras e anote as posições. Toque em **Virar cartas**. Encontre *light*, *sky*, *seed*, *stars*, *birds* e *man*, nessa ordem. Erre uma posição e use **Rever cartas**. Confirme que as posições e os acertos se mantêm. Ao final, confira se as cartas aparecem em ordem, de 1 a 6, e aceitam toques para repetir a pronúncia. Toque em **Continuar** e complete os cinco exercícios.
 4. Repita com o som desligado e em tela horizontal. Como visitante sem progresso, confira se os erros do treino entram na revisão sem alterar as estrelas, o XP e a sequência de dias. O primeiro atalho abre a Jornada a partir de 34 fases concluídas e o segundo a partir de 36.
-5. Retome um registro de 34 fases. Confira a abertura da fase 35, o desbloqueio de **Lumi da Colheita** com 103 estrelas e o máximo de 111 estrelas. Recarregue a página e confira as conquistas e as datas de revisão.
+5. Retome um registro de 34 fases. Confira a abertura da fase 35, o desbloqueio de **Lumi da Colheita** com 103 estrelas e a abertura da fase 38 ao concluir a fase 37. Recarregue a página e confira as conquistas e as datas de revisão.
 
 ### Vale dos Reflexos
 
@@ -117,7 +127,11 @@ Com 25 fases concluídas, o jogador entra na fase 26 da Jornada. Confira o desbl
 
 ### Testes da Jornada
 
-Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. Os testes de migração em `src/game/progress.test.ts` comparam os tamanhos dos registros antigos com o manifesto da API.
+Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. O teste `src/game/progress.test.ts` compara os tamanhos dos registros antigos com o manifesto da API. Para verificar os jogos do sétimo dia, os dados das leituras e a compatibilidade entre capítulos, execute estes testes de unidade em `frontend/`.
+
+```bash
+npm test -- src/game/rest.test.ts src/game/progress.test.ts src/sanctuary/chapters.test.ts src/sanctuary/content.test.ts src/sanctuary/coach/shadow.test.ts
+```
 
 ## Santuário · protótipo de leitura imersiva
 
@@ -133,15 +147,18 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 8. Abra `/santuario?livro=genesis&verso=26`, toque em **image** e compare *Let’s make* na WEB com *Let us make* na KJV. No versículo 27, toque em **him** e ouça *he created him* e *created he him*. No versículo 28, confira o destaque de **fill** na WEB e **replenish** na KJV.
 9. Abra `/santuario?livro=genesis&verso=29`. Compare *food* e *meat* e ouça *I have given you*. No versículo 30, confira a tradução de *green* e os ensaios de *every green herb for food* e *every green herb for meat*.
 10. Em 1:31, compare *a sixth day* e *the sixth day*. Teste as duas edições até o fim da narração. O leitor deve exibir **Capítulo concluído**, manter o último versículo e desativar **Próximo versículo**. Toque em **Ouvir narração** para voltar a 1:1 na edição escolhida.
+11. Abra `/santuario?livro=genesis&capitulo=2&verso=1`. Na **Biblioteca**, confira **Amostra 1–3** e os três versículos. Compare *array* na WEB com *host* na KJV. Em 2:2, ouça *he rested on the seventh day*. Em 2:3, compare *made it holy* e *sanctified it*.
+12. Ao fim da narração de 2:3, confira **Amostra concluída** e o botão **Próximo versículo** desativado. Reinicie o áudio e verifique se a faixa é a de 2:1 na mesma edição.
+13. Como visitante e depois com uma conta, salve cartões em 1:1 e 2:1. Troque de capítulo, alterne a edição e recarregue. Confira no diário as referências, os cartões e a faixa de cada favorito. Ouvir 2:1 na WEB deve liberar a compreensão apenas nessa leitura.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 
 ### Dados e limites
 
-- A WEB é obtida de `GET /v1/chapters`. Os textos da KJV e os cartões editoriais ficam em `src/sanctuary/content/`. As notas em português são de estudo. O hebraico mostra um lema, uma forma ou uma expressão do texto de origem. Nem toda palavra gramatical inglesa possui equivalente isolado.
+- O Santuário obtém a WEB em `GET /v1/chapters/{book}/{chapter}`. Os textos da KJV e os cartões editoriais ficam em `src/sanctuary/content/`. As notas em português são de estudo. O hebraico mostra um lema, uma forma ou uma expressão do texto de origem. Nem toda palavra gramatical inglesa possui equivalente isolado.
 - O áudio e suas marcações são locais. Consulte o [contrato das faixas](public/sanctuary/audio/README.md). Ao editar uma edição, confira a ordem das palavras, revise os cartões e gere o áudio e os tempos novamente. O teste `content.test.ts` confere a estrutura com os textos de `../data`.
-- O diário guarda referências à edição, ao versículo e à posição da palavra no navegador. Há listas separadas para o visitante e para cada conta. A remoção afeta só o diário local. Uma palavra WEB salva com login também entra no vocabulário via `/v1/vocabulary/seed`. A API preserva o primeiro contexto existente e só cria perguntas para palavras com tradução no dicionário. A KJV fica no dispositivo.
-- Antes de incluir Gênesis 2:1–3, acrescente o capítulo a `Place`, `idOf`, aos dados da biblioteca, aos índices e endereços de áudio e aos links da Jornada. Teste a [migração dos registros antigos](../CATALOGO.md#antes-de-abrir-gênesis-2) sem mesclar Gênesis 1:1 e 2:1.
+- O diário guarda no navegador o livro, o capítulo, o versículo, a edição e, para cada cartão, a posição da palavra. Há listas separadas para o visitante e para cada conta. A remoção afeta só o diário local. Uma palavra WEB salva com login também entra no vocabulário via `/v1/vocabulary/seed`. A API preserva o primeiro contexto existente e só cria perguntas para palavras com tradução no dicionário. A KJV fica no dispositivo.
+- O registro `src/sanctuary/chapters.ts` associa cada capítulo à chave usada nos textos, cartões, ensaios e prefixos de áudio. A faixa WEB de Gênesis 2:1 é `genesis-2-web-1.mp3`. Os prefixos `genesis` e `psalms` continuam reservados para Gênesis 1 e Salmo 23. Veja as [regras de compatibilidade](../CATALOGO.md#compatibilidade-entre-capítulos).
 - Faltam a escuta humana das narrações e a validação em iPhone físico, inclusive com o microfone. Antes da oferta comercial, valide hebraico, IPA e sincronização com revisores e confira os direitos territoriais de distribuição da KJV, especialmente no Reino Unido.
 
 ### Decisão de produto

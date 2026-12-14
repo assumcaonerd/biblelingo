@@ -1,13 +1,20 @@
 import { useState } from "react";
 import { useAuth } from "../auth";
+import { chapters, findChapter } from "./chapters";
 import { idOf, type Entry, type Library } from "./library";
 
 function readEntries(key: string, library: Library): Entry[] {
   try {
     const list: Entry[] = JSON.parse(localStorage.getItem(key) ?? "[]");
-    return list.filter(({ book, verse, version, index }) => {
-      const verseText = library[book]?.[version]?.text[verse - 1];
-      return verseText && (index === undefined || !!verseText.split(/\s+/)[index]);
+    if (!Array.isArray(list)) return [];
+    return list.flatMap((entry) => {
+      if (!entry) return [];
+      const { book, verse, version, index } = entry;
+      const chapter = findChapter(book, entry.chapter);
+      if (!chapter || !Number.isInteger(verse) || (version !== "web" && version !== "kjv")) return [];
+      const text = library[chapter][version].text[verse - 1];
+      if (!text || (index !== undefined && (!Number.isInteger(index) || !text.split(/\s+/)[index]))) return [];
+      return [{ ...entry, chapter: chapters[chapter].chapter }];
     });
   } catch {
     return [];

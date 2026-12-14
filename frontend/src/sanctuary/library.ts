@@ -1,11 +1,14 @@
 import { api } from "../api";
 import psalms from "./content/psalms-kjv.json";
 import genesis from "./content/genesis-kjv.json";
+import genesis2 from "./content/genesis2-kjv.json";
+import { genesis2Theme } from "./content/genesis2";
+import { chapterKey, chapterKeys, chapters, type ChapterKey, type ChapterRef } from "./chapters";
 
-const kjvTexts = { psalms, genesis };
-export type Book = keyof typeof kjvTexts;
+export { books, type Book } from "./chapters";
+export const kjvTexts: Record<ChapterKey, string[]> = { psalms, genesis, "genesis-2": genesis2 };
 export type Version = "web" | "kjv";
-export type Place = { book: Book; verse: number; version: Version };
+export type Place = ChapterRef & { verse: number; version: Version };
 export type Entry = Place & { index?: number };
 
 export type ChapterTheme = {
@@ -17,7 +20,7 @@ export type ChapterTheme = {
   comparison: string[];
 };
 
-export const themes: Record<Book, ChapterTheme> = {
+export const themes: Record<ChapterKey, ChapterTheme> = {
   psalms: {
     title: "Salmos",
     chapter: 23,
@@ -82,27 +85,27 @@ export const themes: Record<Book, ChapterTheme> = {
       "Compare “it was good”, no versículo 25, com “it was very good”, no 31. “Very” intensifica a avaliação. Ouça o final nas duas edições e observe “a sixth day” na WEB e “the sixth day” na KJV.",
     ],
   },
+  "genesis-2": genesis2Theme,
 };
 
-export const books = Object.keys(kjvTexts) as Book[];
-export function focusWord({ book, verse, version }: Place) {
-  const focus = themes[book].focus[verse - 1];
-  return typeof focus === "string" ? focus : focus[version];
+export function focusWord(place: Place) {
+  const focus = themes[chapterKey(place)].focus[place.verse - 1];
+  return typeof focus === "string" ? focus : focus[place.version];
 }
 export const versions: Version[] = ["web", "kjv"];
 export const editions = { web: "World English Bible", kjv: "King James Version" };
 export const audioRoot = "/sanctuary/audio/";
 // Refresh cached clips and waveforms together when the catalog expands.
-const audioEdition = books.map((book) => kjvTexts[book].length).join("-");
+const audioEdition = chapterKeys.map((key) => kjvTexts[key].length).join("-");
 export function wordAudio(word: string) {
   const key = word.toLowerCase().replace(/['’]/g, "");
   return `${audioRoot}words/${encodeURIComponent(key)}.mp3?v=${audioEdition}`;
 }
 export const wordIndex = `${audioRoot}words.json?v=${audioEdition}`;
-export const reference = ({ book, verse }: Place) =>
-  `${themes[book].title} ${themes[book].chapter}:${verse}`;
-export const idOf = ({ book, version, verse, index }: Entry) =>
-  `${book}-${version}-${verse}-${index ?? "verse"}`;
+export const reference = (place: Place) =>
+  `${themes[chapterKey(place)].title} ${place.chapter}:${place.verse}`;
+export const idOf = ({ book, chapter, version, verse, index }: Entry) =>
+  `${book}-${chapter}-${version}-${verse}-${index ?? "verse"}`;
 export const plain = (word: string) => word.replace(/^[^a-z]+|[^a-z]+$/gi, "");
 
 export type Track = {
@@ -112,14 +115,15 @@ export type Track = {
   peaks: number[];
 };
 type Reading = { text: string[]; tracks: Track[] };
-export type Library = Record<Book, Record<Version, Reading> & { complete: boolean }>;
+export type Library = Record<ChapterKey, Record<Version, Reading> & { complete: boolean }>;
 
 export async function loadLibrary(): Promise<Library> {
-  async function loadBook(book: Book) {
+  async function loadChapter(key: ChapterKey) {
+    const ref = chapters[key];
     const [chapter, web, kjv] = await Promise.all([
-      api.chapter(book, themes[book].chapter),
+      api.chapter(ref.book, ref.chapter),
       ...versions.map(async (version) => {
-        const res = await fetch(`${audioRoot}${book}-${version}.json`, { cache: "no-cache" });
+        const res = await fetch(`${audioRoot}${key}-${version}.json`, { cache: "no-cache" });
         if (!res.ok) throw new Error("Áudio indisponível");
         return res.json() as Promise<Track[]>;
       }),
@@ -130,12 +134,14 @@ export async function loadLibrary(): Promise<Library> {
     };
     const size = chapter.verses.length;
     if (
+      chapter.book !== ref.book ||
+      chapter.chapter !== ref.chapter ||
       !size ||
       size !== web.length ||
       size !== kjv.length ||
-      size !== kjvTexts[book].length ||
+      size !== kjvTexts[key].length ||
       chapter.verses.some((v, i) =>
-        v.verse_number !== i + 1 || !aligned(v.text, web[i]) || !aligned(kjvTexts[book][i], kjv[i])
+        v.verse_number !== i + 1 || !aligned(v.text, web[i]) || !aligned(kjvTexts[key][i], kjv[i])
       )
     ) {
       throw new Error("O áudio não corresponde ao texto deste capítulo.");
@@ -143,9 +149,9 @@ export async function loadLibrary(): Promise<Library> {
     return {
       complete: chapter.complete === true,
       web: { text: chapter.verses.map((v) => v.text), tracks: web },
-      kjv: { text: kjvTexts[book], tracks: kjv },
+      kjv: { text: kjvTexts[key], tracks: kjv },
     };
   }
-  const entries = await Promise.all(books.map(async (book) => [book, await loadBook(book)] as const));
+  const entries = await Promise.all(chapterKeys.map(async (key) => [key, await loadChapter(key)] as const));
   return Object.fromEntries(entries) as Library;
 }

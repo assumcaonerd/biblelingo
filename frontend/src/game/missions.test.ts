@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { insights } from "../sanctuary/content";
+import { chapterKeys } from "../sanctuary/chapters";
+import { chapterKey, insights } from "../sanctuary/content";
 import { audioRoot, books, plain } from "../sanctuary/library";
 import { missions } from "./missions";
 
-type Sample = { type: string; value: string; verseNumber: number };
+type Sample = { type: string; value: string; chapterNumber: number; verseNumber: number };
 type Clip = { start: number; end: number };
 
 function read<T>(path: string): T {
@@ -14,18 +15,27 @@ function read<T>(path: string): T {
 const passages = books.flatMap((book) =>
   read<Sample[]>(`../data/${book}_sample.json`)
     .filter(({ type }) => type === "paragraph text")
-    .map(({ verseNumber, value }) => ({ book, verse: verseNumber, text: value })),
+    .map(({ chapterNumber, verseNumber, value }) => ({
+      book,
+      chapter: chapterNumber,
+      verse: verseNumber,
+      text: value,
+    })),
 );
 
-it("cobre cada versículo publicado na ordem do mapa", () => {
-  expect(missions.map(({ book, verse }) => [book, verse])).toEqual(
-    passages.map(({ book, verse }) => [book, verse]),
+it("cobre cada versículo na ordem de publicação dos capítulos, mesmo ao voltar a um livro", () => {
+  const published = chapterKeys.flatMap((key) => passages.filter((row) => chapterKey(row) === key));
+  expect(published).toHaveLength(passages.length);
+  expect(missions.map(({ book, chapter, verse }) => [book, chapter, verse])).toEqual(
+    published.map(({ book, chapter, verse }) => [book, chapter, verse]),
   );
 });
 
 it("usa trechos contínuos da WEB com uma lacuna inequívoca e duas distrações distintas", () => {
-  for (const { title, phrase, decoys, pairs, book, verse } of missions) {
-    const passage = passages.find((row) => row.book === book && row.verse === verse);
+  for (const { title, phrase, decoys, pairs, book, chapter, verse } of missions) {
+    const passage = passages.find(
+      (row) => row.book === book && row.chapter === chapter && row.verse === verse,
+    );
     const words = phrase.split(" ");
     expect(passage?.text, title).toContain(phrase);
     expect(words.length, title).toBeGreaterThanOrEqual(3);
@@ -40,10 +50,12 @@ it("usa trechos contínuos da WEB com uma lacuna inequívoca e duas distrações
 
 it("usa três pares distintos por fase, com áudio e o sentido do cartão daquele versículo", () => {
   const clips = read<Record<string, Clip>>(`public${audioRoot}words.json`);
-  for (const { title, pairs, book, verse } of missions) {
-    const passage = passages.find((row) => row.book === book && row.verse === verse)!;
+  for (const { title, pairs, book, chapter, verse } of missions) {
+    const passage = passages.find(
+      (row) => row.book === book && row.chapter === chapter && row.verse === verse,
+    )!;
     const tokens = passage.text.trim().split(/\s+/).map(plain);
-    const cards = insights(book, "web", verse);
+    const cards = insights(chapterKey({ book, chapter }), "web", verse);
     expect(pairs, title).toHaveLength(3);
     expect(new Set(pairs.map((p) => p.en.toLowerCase())).size, title).toBe(pairs.length);
     expect(new Set(pairs.map((p) => p.pt.toLowerCase())).size, title).toBe(pairs.length);

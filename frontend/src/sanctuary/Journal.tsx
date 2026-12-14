@@ -4,9 +4,9 @@ import { useAudioElement } from "../useAudioElement";
 import { BookOpen, Bookmark, Check, NotebookPen, Pause, Play, Volume2 } from "lucide-react";
 import { useAuth } from "../auth";
 import { api } from "../api";
-import { wordAudio, wordIndex, idOf, plain, reference, themes, type Entry, type Library } from "./library";
+import { wordAudio, wordIndex, idOf, plain, reference, type Entry, type Library } from "./library";
 import { trackUrl } from "./useNarration";
-import { insights } from "./content";
+import { chapterKey, insights } from "./content";
 import { Wave } from "./Player";
 
 type Clip = { peaks: number[] };
@@ -83,9 +83,10 @@ function Pronunciation({ word }: { word: string }) {
 type Diary = ReturnType<typeof useJournal>;
 type WordProps = { entry: Entry & { index: number }; library: Library; diary: Diary };
 export function WordCard({ entry, library, diary }: WordProps) {
+  const key = chapterKey(entry);
   const { book, version, verse, index } = entry;
-  const word = plain(library[book][version].text[verse - 1].split(/\s+/)[index]);
-  const insight = insights(book, version, verse)[index];
+  const word = plain(library[key][version].text[verse - 1].split(/\s+/)[index]);
+  const insight = insights(key, version, verse)[index];
   const { token } = useAuth();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -97,7 +98,7 @@ export function WordCard({ entry, library, diary }: WordProps) {
     if (sync && !saved) {
       setBusy(true);
       try {
-        const result = await api.seedChapter(token, book, themes[book].chapter, {
+        const result = await api.seedChapter(token, book, entry.chapter, {
           verse_number: verse,
           words: [word],
         });
@@ -163,14 +164,15 @@ function JournalItem({
   diary: Diary;
   open: (entry: Entry) => void;
 }) {
-  const { book, version, verse, index } = entry;
-  const text = library[book][version].text[verse - 1];
+  const key = chapterKey(entry);
+  const { version, verse, index } = entry;
+  const text = library[key][version].text[verse - 1];
   const words = text.split(/\s+/);
   const [reveal, setReveal] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audio = useAudioElement();
   const [error, setError] = useState(false);
-  const insight = index !== undefined && insights(book, version, verse)[index];
+  const insight = index !== undefined && insights(key, version, verse)[index];
   return (
     <article className="entry">
       <div className="flex items-center justify-between">

@@ -128,17 +128,17 @@ class FullLearningFlowTests(unittest.TestCase):
         headers = self._headers(auth["access_token"])
         user = self.client.get("/v1/me", headers=headers).json()["id"]
 
-        def seed(verse, words):
+        def seed(verse, words, chapter=1):
             response = self.client.post(
                 "/v1/vocabulary/seed",
-                json={"book": "genesis", "chapter": 1, "verse_number": verse, "words": words},
+                json={"book": "genesis", "chapter": chapter, "verse_number": verse, "words": words},
                 headers=headers,
             )
             self.assertEqual(response.status_code, 200, response.text)
             return response.json()
 
-        translations = {"image": "imagem", "dominion": "domínio"}
-        self.assertEqual(seed(26, list(translations))["words_new"], 2)
+        translations = {"image": "imagem", "dominion": "domínio", "earth": "terra"}
+        self.assertEqual(seed(26, list(translations))["words_new"], len(translations))
         reviews = ReviewRepository()
         today = date.today()
         for streak, days in enumerate((1, 3, 7, 14, 30), start=1):
@@ -159,9 +159,10 @@ class FullLearningFlowTests(unittest.TestCase):
                 self.assertEqual(answer["next_review"], due.isoformat())
             self.assertEqual(seed(27, ["image"])["words_existing"], 1)
             self.assertEqual(seed(28, ["dominion"])["words_existing"], 1)
+            self.assertEqual(seed(1, ["earth"], chapter=2)["words_existing"], 1)
             early = reviews.list_due(user_id=user, today=due - timedelta(days=1))
             self.assertEqual(early["count"], 0)
-            self.assertEqual(reviews.list_due(user_id=user, today=due)["count"], 2)
+            self.assertEqual(reviews.list_due(user_id=user, today=due)["count"], len(translations))
             today = due
 
     def test_two_users_full_flow_remain_isolated(self) -> None:

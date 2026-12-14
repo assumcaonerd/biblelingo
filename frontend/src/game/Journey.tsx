@@ -67,7 +67,7 @@ function entryPage(mode: string | null): Page {
   return "map";
 }
 const maxStars = missions.length * 3;
-const sixDays = missions.findIndex((m) => m.book === "genesis" && m.verse === 31);
+const sixDays = missions.findIndex((m) => m.book === "genesis" && m.chapter === 1 && m.verse === 31);
 const asset = (name: string) => "/game/" + name + ".webp";
 const mainPath = {
   stops: [
@@ -120,6 +120,17 @@ const shortPath = {
 const illustratedPaths: Partial<Record<string, typeof mainPath>> = {
   arquipelago: islandPath,
   savana: savannaPath,
+  descanso: {
+    stops: [
+      [46, 74],
+      [56, 61],
+      [53, 29],
+    ],
+    curves: [
+      "M46 74 C46 68 50 64 56 61",
+      "M56 61 C66 57 82 54 82 48 C82 39 45 40 45 36 C45 34 57 33 51 31.5 Q49 31 53 29",
+    ],
+  },
   colheita: {
     stops: [
       [49, 74],
@@ -182,6 +193,12 @@ const variants = [
     cost: practiceWorld("colheita")!.first * 3 + 1,
     filter:
       "sepia(.5) saturate(2.3) hue-rotate(-26deg) drop-shadow(0 0 5px #fff5a0) drop-shadow(0 0 12px #ff8235)",
+  },
+  {
+    name: "Lumi do Descanso",
+    cost: practiceWorld("descanso")!.first * 3 + 1,
+    filter:
+      "hue-rotate(146deg) saturate(1.55) brightness(1.18) drop-shadow(0 0 6px #bcfffc) drop-shadow(0 0 15px #72d4ff)",
   },
 ];
 function sheet(title: string, content: ReactNode, onClose: () => void) {

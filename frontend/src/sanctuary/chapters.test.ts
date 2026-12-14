@@ -1,0 +1,81 @@
+import { readFileSync } from "node:fs";
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { api } from "../api";
+import { idOf, loadLibrary, reference, type Place } from "./library";
+import { useJournal } from "./useJournal";
+import { linkedPlace, trackUrl } from "./useNarration";
+
+const auth = vi.hoisted(() => ({ user: null as { id: string } | null }));
+vi.mock("../auth", () => ({ useAuth: () => auth }));
+
+const lessons: (Place & { text: string })[] = JSON.parse(readFileSync("../data/phase2.json", "utf8"));
+
+beforeEach(() => {
+  vi.spyOn(api, "chapter").mockImplementation(async (book, chapter) => ({
+    book,
+    chapter,
+    complete: chapter !== 2,
+    verses: lessons
+      .filter((l) => l.book === book && l.chapter === chapter && l.version === "web")
+      .map((l) => ({ verse_number: l.verse, text: l.text })),
+  }));
+  vi.stubGlobal("fetch", async (url: string) => new Response(readFileSync("public" + url, "utf8")));
+});
+
+afterEach(() => {
+  auth.user = null;
+  localStorage.clear();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+it("abre links antigos e limita a leitura e o áudio ao capítulo selecionado", async () => {
+  const library = await loadLibrary();
+  const open = (params: string) => linkedPlace(new URLSearchParams(params), library);
+  const first = open("livro=genesis&verso=1");
+  const second = open("livro=genesis&capitulo=2&verso=1");
+  const psalm = open("livro=psalms&verso=1");
+  expect(reference(first)).toBe("Gênesis 1:1");
+  expect(reference(second)).toBe("Gênesis 2:1");
+  expect(reference(psalm)).toBe("Salmos 23:1");
+  expect(open("livro=genesis&capitulo=1&verso=1")).toEqual(first);
+  expect(open("livro=psalms&capitulo=23&verso=1")).toEqual(psalm);
+  expect(open("livro=genesis&capitulo=2&verso=4")).toEqual(psalm);
+  expect(open("livro=genesis&capitulo=3&verso=1")).toEqual(psalm);
+  expect(library.genesis.complete).toBe(true);
+  expect(library["genesis-2"].complete).toBe(false);
+  expect(library["genesis-2"].web.text).toHaveLength(3);
+  expect(library["genesis-2"].web.text[0]).toContain("their vast array");
+  expect(library["genesis-2"].kjv.text[0]).toContain("the host of them");
+  expect(trackUrl(first)).toBe("/sanctuary/audio/genesis-web-1.mp3");
+  expect(trackUrl(psalm)).toBe("/sanctuary/audio/psalms-web-1.mp3");
+  expect(trackUrl(second)).toBe("/sanctuary/audio/genesis-2-web-1.mp3");
+  expect(trackUrl({ ...second, version: "kjv" })).toBe("/sanctuary/audio/genesis-2-kjv-1.mp3");
+});
+
+it.each(["guest", "aluno"])("migra o diário de %s e separa capítulos, edições e posições", async (id) => {
+  const library = await loadLibrary();
+  auth.user = id === "guest" ? null : { id };
+  const storage = "biblelingo.sanctuary.v1." + id;
+  const old = { book: "genesis", verse: 1, version: "web" } as const;
+  const psalm = { ...old, book: "psalms", index: 3 };
+  localStorage.setItem(storage, JSON.stringify([old, { ...old, index: 0 }, psalm, { ...old, chapter: 99 }]));
+  const first = { ...old, chapter: 1 };
+  const second = { ...old, chapter: 2 };
+  const initial = [first, { ...first, index: 0 }, { ...psalm, chapter: 23 }];
+  const view = renderHook(() => useJournal(library));
+  expect(view.result.current.entries).toEqual(initial);
+  const added = [second, { ...second, index: 0 }, { ...second, index: 1 }, { ...second, version: "kjv" as const }];
+  for (const entry of added) {
+    expect(view.result.current.has(entry)).toBe(false);
+    act(() => view.result.current.toggle(entry));
+  }
+  view.unmount();
+  const { result } = renderHook(() => useJournal(library));
+  expect(new Set(result.current.entries.map(idOf)).size).toBe(initial.length + added.length);
+  for (const entry of added) act(() => result.current.toggle(entry));
+  expect(result.current.entries).toEqual(initial);
+  expect(JSON.parse(localStorage.getItem(storage)!)).toEqual(initial);
+  expect(localStorage.length).toBe(1);
+});

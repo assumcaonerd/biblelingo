@@ -4,7 +4,7 @@ Protótipo com voz sintética em inglês americano, sem gravações comerciais o
 
 ## Fontes e preparação
 
-- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O catálogo cobre Salmos 23 e Gênesis 1 completos nas duas edições.
+- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O catálogo cobre o Salmo 23, Gênesis 1 e Gênesis 2:1–3 nas duas edições.
 - Modelo [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0), arquivos [kokoro-v1.0.onnx e voices-v1.0.bin](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0), kokoro-onnx 0.6.1, ONNX Runtime 1.32.0. O estilo mistura os vetores de am_michael (70%) e am_onyx (30%).
 - Pronúncia com o léxico americano [Misaki](https://github.com/hexgrad/misaki) 0.9.4 e ajustes manuais de ênfase, flexão e palavras ausentes. O texto para síntese trata LORD como Lord e preserva uma unidade por palavra. Velocidade padrão de 0,80 nos versículos e 0,87 nas palavras isoladas. Na expansão, algumas palavras usam velocidades de 0,84 a 0,95. A tomada de “whose” usa apenas am_michael. Alguns períodos usam tomadas por frase a 0,79 para alongar as pausas.
 - Para obter os tempos no modelo ONNX indicado, exponha `/encoder/Gather_output_0` como segunda saída `duration` via Identity (int64). Use `create_timed` com fonemas, sem corte ou pausas adicionais. Agrupe os intervalos dos fonemas por palavra, antecipe a transição visual interna em cerca de 90 ms e compense os cortes de silêncio e a junção de frases. Confira se cada intervalo contém sinal. A nova síntese exige novos tempos e picos.
@@ -14,10 +14,10 @@ Protótipo com voz sintética em inglês americano, sem gravações comerciais o
 
 Mantenha o gerador fora da API. No ambiente de áudio, use Python 3.12 com NumPy, kokoro-onnx, ONNX Runtime e FFmpeg. Prepare uma pasta com o modelo `timed.onnx` descrito acima, as vozes em `voices.bin` e o léxico americano de Misaki em `gold.json`. Conserve a pasta local `dict/` com as tomadas PCM originais para evitar recompressão do material antigo. Na ausência de uma tomada, o gerador usa o trecho já publicado de `words.mp3`.
 
-Após inserir as duas edições do novo trecho **no fim** das respectivas listas, execute os comandos abaixo na raiz do projeto.
+Após inserir as duas edições do novo trecho **no fim** das respectivas listas, execute os comandos abaixo na raiz do projeto. Para Gênesis 2, o gerador seleciona os registros WEB com `chapterNumber` igual a 2 e usa o arquivo KJV `frontend/src/sanctuary/content/genesis2-kjv.json`. Em ambas as edições, a lista do capítulo começa no versículo 1.
 
 ```sh
-python scripts/expand_audio.py --assets /caminho/dos/modelos --book genesis
+python scripts/expand_audio.py --assets /caminho/dos/modelos --book genesis --chapter 2
 python scripts/split_words.py
 cd frontend
 npm test -- src/sanctuary/content.test.ts
@@ -31,7 +31,9 @@ Para conferir a pasta de clipes sem criar arquivos, execute `python scripts/spli
 
 ## Contrato
 
-Cada arquivo `{livro}-{versão}.json` contém uma entrada por versículo, na ordem do texto. O MP3 correspondente usa o número do versículo a partir de 1. `duration`, `starts` e `ends` estão em segundos no áudio local. Os vetores seguem as palavras separadas por espaço em branco. `peaks` contém 100 valores de 0 a 1.
+Gênesis 1 e Salmo 23 mantêm os caminhos originais sem o número do capítulo e são os padrões quando se omite `--chapter`. Para os demais capítulos, use `{livro}-{capítulo}-{versão}.json` como índice de tempo e `{livro}-{capítulo}-{versão}-{versículo}.mp3` para cada leitura. Por exemplo, `genesis-2-web.json` reúne os tempos da WEB e `genesis-2-web-1.mp3` contém a leitura de Gênesis 2:1.
+
+Cada índice contém uma entrada por versículo, na ordem do texto. O MP3 correspondente usa o número do versículo a partir de 1. `duration`, `starts` e `ends` estão em segundos no áudio local. Os vetores seguem as palavras separadas por espaço em branco. `peaks` contém 100 valores de 0 a 1.
 
 `words.json` indexa tomadas individuais no arquivo `words.mp3`. Use a grafia em minúsculas, remova a pontuação externa e conserve o apóstrofo tipográfico interno. Cada entrada informa `start` e `end` em segundos e 48 valores em `peaks`. As tomadas têm 350 ms de silêncio entre si. Alguns sons isolados usam recortes da narração. Se trocar essas faixas, revise os intervalos em `EXCERPTS`.
 
@@ -54,3 +56,7 @@ As tomadas de *let’s* e *us* usam velocidade 0,84 e a palavra de apoio *God*. 
 Gênesis 1:29–31 conclui o capítulo com seis leituras e 200 marcadores, 94 na WEB e 106 na KJV. A palavra *everything* recebe um marcador na WEB e *every thing* recebe dois na KJV, tanto em 1:30 quanto em 1:31. As dez pronúncias novas completam o banco de 259 clipes. O desafio de memória reutiliza os arquivos de *light*, *sky*, *seed*, *stars*, *birds* e *man*.
 
 A tomada isolada de *had* usa velocidade 0,95 e uma pausa inicial em `CLIPS`. Os cartões de *meat* e *sixth* usam recortes da KJV em 1:30 e da WEB em 1:31, respectivamente. Se regenerar essas duas leituras, confira os limites de `EXCERPTS` para conservar o /t/ de *meat* e o final /ksθ/ de *sixth* sem incluir o início de *day*.
+
+Gênesis 2:1–3 acrescenta seis leituras e 129 marcadores, 62 na WEB e 67 na KJV. São 14 pronúncias novas no banco compartilhado. Preserve o final /t/ de *finished*, o /d/ de *sanctified* e a sílaba /ɪd/ de *ended* e *rested*. O ordinal *seventh* termina em /θ/ e se repete duas vezes em 2:2 nas duas edições.
+
+Os cartões de *finished* e *host* usam recortes da KJV de Gênesis 2:1. Ao regenerar a faixa, confira os intervalos de `EXCERPTS` para conservar o /f/ e o /h/ iniciais. Para as pronúncias individuais, `CLIPS` usa velocidade 0,84 em *vast*, 0,90 em *rested* e 0,95 em *ended*, *holy* e *seventh*.

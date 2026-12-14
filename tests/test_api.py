@@ -148,12 +148,40 @@ class ApiTests(unittest.TestCase):
         }
         self._assert_genesis_contexts(headers, selection)
 
-    def _assert_genesis_contexts(self, headers, selection):
-        chapter = self.client.get("/v1/chapters/genesis/1").json()
+    def test_genesis_two_selects_words_only_from_the_requested_web_chapter(self):
+        headers = self._auth_header(self._register("seventh@example.com")["access_token"])
+        chapter = self.client.get("/v1/chapters/genesis/2")
+        self.assertEqual(chapter.status_code, 200, chapter.text)
+        body = chapter.json()
+        self.assertEqual((body["book"], body["chapter"]), ("genesis", 2))
+        self.assertEqual(body["verse_range"], "1-3")
+        self.assertFalse(body["complete"])
+        self.assertEqual([v["verse_number"] for v in body["verses"]], [1, 2, 3])
+
+        # “Beginning” pertence a 1:1. “Host” está em 2:1 apenas na KJV.
+        for ch, word in [(1, "array"), (2, "beginning"), (2, "host")]:
+            payload = {"book": "genesis", "chapter": ch, "verse_number": 1, "words": [word]}
+            response = self.client.post("/v1/vocabulary/seed", json=payload, headers=headers)
+            self.assertEqual(response.status_code, 422, response.text)
+
+        selection = {
+            1: ["heavens", "vast", "array", "finished"],
+            2: ["seventh", "finished", "work", "done", "rested"],
+            3: ["blessed", "seventh", "holy", "rested", "creation"],
+        }
+        self._assert_genesis_contexts(headers, selection, chapter_number=2)
+
+    def _assert_genesis_contexts(self, headers, selection, chapter_number=1):
+        chapter = self.client.get(f"/v1/chapters/genesis/{chapter_number}").json()
         verses = {item["verse_number"]: item["text"] for item in chapter["verses"]}
         origins = {}
         for number, words in selection.items():
-            payload = {"book": "genesis", "chapter": 1, "verse_number": number, "words": words}
+            payload = {
+                "book": "genesis",
+                "chapter": chapter_number,
+                "verse_number": number,
+                "words": words,
+            }
             response = self.client.post("/v1/vocabulary/seed", json=payload, headers=headers)
             self.assertEqual(response.status_code, 200, response.text)
             # Ao rever uma palavra em outro versículo, o contexto inicial é preservado.
@@ -169,7 +197,7 @@ class ApiTests(unittest.TestCase):
         self.assertCountEqual([item["word"] for item in due["words"]], origins)
         for item in due["words"]:
             number = origins[item["word"]]
-            self.assertEqual(item["origin"], f"Genesis 1:{number}")
+            self.assertEqual(item["origin"], f"Genesis {chapter_number}:{number}")
             self.assertEqual(item["context"], verses[number])
 
     def test_creeping_and_creeps_are_reviewed_in_their_own_web_contexts(self):

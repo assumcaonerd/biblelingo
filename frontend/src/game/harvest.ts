@@ -9,8 +9,9 @@ const games = {
 
 export type Harvest = (typeof games)[keyof typeof games];
 
-export function harvestFor({ book, verse }: Mission): Harvest | undefined {
-  if (book === "genesis" && (verse === 29 || verse === 30 || verse === 31)) return games[verse];
+export function harvestFor({ book, chapter, verse }: Mission): Harvest | undefined {
+  if (book === "genesis" && chapter === 1 && (verse === 29 || verse === 30 || verse === 31))
+    return games[verse];
 }
 
 export const crops = [

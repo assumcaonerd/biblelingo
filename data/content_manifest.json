@@ -1,7 +1,7 @@
 {
   "translation": "WEB",
   "edition": "sample-dev",
-  "journey_legacy_sizes": [16, 19, 22, 25, 29, 31, 34],
+  "journey_legacy_sizes": [16, 19, 22, 25, 29, 31, 34, 37],
   "license": "public-domain",
   "note": "World English Bible text is public domain; samples may be partial chapters.",
   "books": [
@@ -15,6 +15,12 @@
           "verse_range": "1-31",
           "complete": true,
           "label": "Gênesis 1"
+        },
+        {
+          "number": 2,
+          "verse_range": "1-3",
+          "complete": false,
+          "label": "Gênesis 2:1-3 (amostra)"
         }
       ]
     },

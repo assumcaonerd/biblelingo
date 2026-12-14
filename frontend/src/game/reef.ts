@@ -17,8 +17,8 @@ const games = {
 } as const;
 export type Reef = (typeof games)[keyof typeof games];
 
-export function reefFor({ book, verse }: Mission): Reef | undefined {
-  if (book === "genesis" && (verse === 20 || verse === 21 || verse === 22 || verse === 23))
+export function reefFor({ book, chapter, verse }: Mission): Reef | undefined {
+  if (book === "genesis" && chapter === 1 && (verse === 20 || verse === 21 || verse === 22 || verse === 23))
     return games[verse];
 }
 

@@ -11,6 +11,7 @@ export type Mission = {
   tip: string;
   decoys: string[];
   book: "psalms" | "genesis";
+  chapter: number;
   verse: number;
 };
 
@@ -19,6 +20,7 @@ export type Mission = {
 export const missions: Mission[] = [
   {
     book: "psalms",
+    chapter: 23,
     verse: 1,
     title: "O bom pastor",
     goal: "Ajude Lumi a encontrar o pastor.",
@@ -34,6 +36,7 @@ export const missions: Mission[] = [
   },
   {
     book: "psalms",
+    chapter: 23,
     verse: 2,
     title: "Pastos verdes",
     goal: "Leve Lumi até a relva fresca.",
@@ -49,6 +52,7 @@ export const missions: Mission[] = [
   },
   {
     book: "psalms",
+    chapter: 23,
     verse: 3,
     title: "Fôlego novo",
     goal: "Guie Lumi pelos caminhos de justiça.",
@@ -64,6 +68,7 @@ export const missions: Mission[] = [
   },
   {
     book: "psalms",
+    chapter: 23,
     verse: 4,
     title: "Vale das sombras",
     goal: "Atravesse o vale com Lumi.",
@@ -79,6 +84,7 @@ export const missions: Mission[] = [
   },
   {
     book: "psalms",
+    chapter: 23,
     verse: 5,
     title: "A mesa posta",
     goal: "Ajude Lumi a achar a mesa do banquete.",
@@ -94,6 +100,7 @@ export const missions: Mission[] = [
   },
   {
     book: "psalms",
+    chapter: 23,
     verse: 6,
     title: "O caminho de casa",
     goal: "Acompanhe Lumi até a casa do Senhor.",
@@ -109,6 +116,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 1,
     title: "No princípio",
     goal: "Volte com Lumi ao início da criação.",
@@ -124,6 +132,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 2,
     title: "Sobre o abismo",
     goal: "Mostre a Lumi como era a terra.",
@@ -139,6 +148,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 3,
     title: "Haja luz",
     goal: "Ajude Lumi a descobrir a primeira luz.",
@@ -154,6 +164,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 4,
     title: "Luz e escuridão",
     goal: "Mostre a Lumi onde a luz termina.",
@@ -169,6 +180,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 5,
     title: "O primeiro dia",
     goal: "Veja a primeira manhã com Lumi.",
@@ -184,6 +196,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 6,
     title: "Entre as águas",
     goal: "Encontre com Lumi o espaço entre as águas.",
@@ -199,6 +212,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 7,
     title: "Acima e abaixo",
     goal: "Ajude Lumi a localizar as águas de cima.",
@@ -214,6 +228,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 8,
     title: "O segundo amanhecer",
     goal: "Conte com Lumi os dias da criação.",
@@ -229,6 +244,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 9,
     title: "Terra à vista",
     goal: "Encontre terra seca para Lumi pisar.",
@@ -244,6 +260,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 10,
     title: "À beira dos mares",
     goal: "Leve Lumi à margem dos mares reunidos.",
@@ -259,6 +276,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 11,
     title: "As primeiras sementes",
     goal: "Ajude Lumi a semear o campo.",
@@ -274,6 +292,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 12,
     title: "Os primeiros frutos",
     goal: "Mostre a Lumi o que brotou na terra.",
@@ -289,6 +308,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 13,
     title: "O terceiro dia",
     goal: "Ponha os três dias da criação em ordem com Lumi.",
@@ -304,6 +324,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 14,
     title: "O relógio do céu",
     goal: "Encontre as luzes que marcam a passagem do tempo.",
@@ -319,6 +340,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 15,
     title: "O caminho da luz",
     goal: "Ajude Lumi a iluminar a terra.",
@@ -334,6 +356,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 16,
     title: "Os dois luminares",
     goal: "Encontre a luz maior, que governa o dia.",
@@ -349,6 +372,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 17,
     title: "O voo de Lumi",
     goal: "Leve as luzes para o alto do céu.",
@@ -364,6 +388,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 18,
     title: "Luz e sombra",
     goal: "Separe a luz da escuridão.",
@@ -379,6 +404,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 19,
     title: "O quarto dia",
     goal: "Toque a melodia que encerra o quarto dia.",
@@ -394,6 +420,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 20,
     title: "Voo rasante",
     goal: "Guie a arara por cima das águas.",
@@ -409,6 +436,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 21,
     title: "Canto das baleias",
     goal: "Encontre as pérolas da baleia usando o sonar.",
@@ -424,6 +452,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 22,
     title: "O grande cardume",
     goal: "Faça o cardume crescer e encher o recife.",
@@ -439,6 +468,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 23,
     title: "A quinta ilha",
     goal: "Navegue pelos cinco dias da criação.",
@@ -454,6 +484,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 24,
     title: "Safári de fotos",
     goal: "Fotografe os bichos que combinam com cada pista.",
@@ -469,6 +500,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 25,
     title: "Ponte dos filhotes",
     goal: "Leve os filhotes até suas famílias pelas pedras do rio.",
@@ -489,6 +521,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 26,
     title: "Prisma de luz",
     goal: "Ligue o cristal às palavras do versículo.",
@@ -504,6 +537,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 27,
     title: "Vitral da criação",
     goal: "Restaure a cena da criação do homem e da mulher.",
@@ -519,6 +553,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 28,
     title: "A bênção",
     goal: "Faça o vale florescer seguindo a sequência em inglês.",
@@ -534,6 +569,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 29,
     title: "Cesta da provisão",
     goal: "Recolha as palavras do pomar e descubra o alimento prometido.",
@@ -550,6 +586,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 30,
     title: "Rotas da vida",
     goal: "Siga as trilhas até o alimento dos animais.",
@@ -569,6 +606,7 @@ export const missions: Mission[] = [
   },
   {
     book: "genesis",
+    chapter: 1,
     verse: 31,
     title: "Os seis dias",
     goal: "Relembre a criação, do primeiro ao sexto dia.",
@@ -582,5 +620,54 @@ export const missions: Mission[] = [
     translation: "um sexto dia",
     tip: "“Six” conta quantos dias houve. “Sixth” indica a posição do último dia da criação. No fim, “very” intensifica “good”. Deus viu que tudo era muito bom.",
     decoys: ["six", "sixty"],
+  },
+  {
+    book: "genesis",
+    chapter: 2,
+    verse: 1,
+    title: "Constelação final",
+    goal: "Ligue as estrelas para completar o céu da criação.",
+    pairs: [
+      { en: "array", pt: "conjunto" },
+      { en: "vast", pt: "vasto" },
+      { en: "heavens", pt: "céus" },
+    ],
+    review: [{ en: "finished", pt: "concluídos" }],
+    phrase: "their vast array",
+    translation: "seu vasto conjunto",
+    tip: "Em “vast array”, o adjetivo vem antes do nome. “Were finished” diz o que aconteceu com os céus, a terra e tudo o que há neles.",
+    decoys: ["away", "arise"],
+  },
+  {
+    book: "genesis",
+    chapter: 2,
+    verse: 2,
+    title: "Lago do repouso",
+    goal: "Conduza o barco até as águas tranquilas do sétimo dia.",
+    pairs: [
+      { en: "rested", pt: "descansou" },
+      { en: "seventh", pt: "sétimo" },
+      { en: "work", pt: "obra" },
+    ],
+    phrase: "he rested on the seventh day",
+    translation: "ele descansou no sétimo dia",
+    tip: "“God finished his work” indica que Deus concluiu sua obra. Depois vem “he rested”. Ouça o final de “rested” em uma sílaba a mais.",
+    decoys: ["rests", "resting"],
+  },
+  {
+    book: "genesis",
+    chapter: 2,
+    verse: 3,
+    title: "Selo do sétimo dia",
+    goal: "Desperte os sete raios com as palavras da bênção.",
+    pairs: [
+      { en: "holy", pt: "santo" },
+      { en: "blessed", pt: "abençoou" },
+      { en: "creation", pt: "criação" },
+    ],
+    phrase: "and made it holy",
+    translation: "e o tornou santo",
+    tip: "“It” retoma o sétimo dia. Onde a WEB diz “made it holy”, a KJV usa “sanctified it”. As duas expressões dizem que Deus santificou o dia.",
+    decoys: ["wholly", "holly"],
   },
 ];

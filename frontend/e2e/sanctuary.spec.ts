@@ -67,13 +67,17 @@ test("navegação e repetição da narração respeitam o relógio do áudio", a
   await expect(button(page, "Sons de ambiente")).toHaveAttribute("aria-pressed", "true");
 });
 
-test("palavra WEB entra na revisão da conta com o versículo de origem", async ({ page }) => {
+async function createAccount(page: Page) {
   await page.goto("/auth");
   await button(page, "Criar conta").click();
   await page.getByLabel("Email").fill(uniqueEmail("sanctuary"));
   await page.getByLabel("Senha").fill("secret123");
   await page.locator("form").getByRole("button", { name: "Criar conta" }).click();
   await expect(page.getByRole("heading", { name: /Olá/ })).toBeVisible();
+}
+
+test("palavra WEB entra na revisão da conta com o versículo de origem", async ({ page }) => {
+  await createAccount(page);
   await page.getByRole("link", { name: "Santuário" }).click();
   await button(page, "Próximo versículo").click();
   await button(page, "pastures").click();
@@ -133,18 +137,21 @@ type GenesisPassage = GenesisCard & {
   kjv: string;
 };
 
-async function checkGenesis(page: Page, passages: GenesisPassage[]) {
+async function checkGenesis(page: Page, passages: GenesisPassage[], chapter = 1) {
   test.setTimeout(120000);
   await page.setViewportSize({ width: 375, height: 667 });
-  await page.goto(`/santuario?livro=genesis&verso=${passages[0].verse - 1}`);
+  const prefix = chapter === 1 ? "genesis-" : `genesis-${chapter}-`;
+  const query = chapter === 1 ? "" : `&capitulo=${chapter}`;
+  const start = Math.max(1, passages[0].verse - 1);
+  await page.goto(`/santuario?livro=genesis${query}&verso=${start}`);
   const panel = page.getByRole("dialog");
   const track = page.locator("footer audio");
   for (const passage of passages) {
-    await button(page, "Próximo versículo").click();
+    if (passage.verse !== start) await button(page, "Próximo versículo").click();
     for (const version of ["web", "kjv"] as const) {
       await button(page, version.toUpperCase()).click();
       const card = version === "kjv" && passage.kjvCard ? passage.kjvCard : passage;
-      const src = `/sanctuary/audio/genesis-${version}-${passage.verse}.mp3`;
+      const src = `/sanctuary/audio/${prefix}${version}-${passage.verse}.mp3`;
       await expect(track).toHaveAttribute("src", src);
       await expect(page.locator(".passage h1")).toContainText(passage[version]);
       await expect(page.locator(".translation")).toContainText(passage.translation);
@@ -294,7 +301,9 @@ test("a biblioteca oferece os 31 versículos e a narração só recomeça quando
   await button(page, "Biblioteca").click();
   const library = page.getByRole("dialog");
   await expect(library.getByRole("button", { name: /^Gênesis 1:\d+$/ })).toHaveCount(31);
-  await expect(library).not.toContainText("Amostra");
+  const firstChapter = library.locator(".collection").filter({ has: button(page, "Gênesis 1:1") });
+  await expect(firstChapter).toHaveCount(1);
+  await expect(firstChapter).not.toContainText("Amostra");
   await button(page, "Gênesis 1:31").click();
 
   const track = page.locator("footer audio");
@@ -313,4 +322,146 @@ test("a biblioteca oferece os 31 versículos e a narração só recomeça quando
   await expect(track).toHaveAttribute("src", "/sanctuary/audio/genesis-kjv-1.mp3");
   await expect(button(page, "Versículo anterior")).toBeDisabled();
   await button(page, "Pausar").click();
+});
+
+test("Gênesis 2:1–3 abre as seis leituras do sétimo dia com seus cartões e sua prática", async ({ page }) => {
+  await checkGenesis(page, [
+    {
+      verse: 1,
+      word: "array",
+      pt: "conjunto",
+      kjvCard: { word: "host", pt: "conjunto" },
+      translation: "os céus e a terra",
+      web: "all their vast array were finished",
+      kjv: "all the host of them",
+    },
+    {
+      verse: 2,
+      word: "rested",
+      pt: "descansou",
+      translation: "No sétimo dia, Deus concluiu sua obra",
+      web: "God finished his work",
+      kjv: "God ended his work",
+    },
+    {
+      verse: 3,
+      word: "holy",
+      pt: "santo",
+      kjvCard: { word: "sanctified", pt: "santificou" },
+      translation: "Deus abençoou o sétimo dia e o tornou santo",
+      web: "made it holy",
+      kjv: "sanctified it",
+    },
+  ], 2);
+});
+
+const genesisTwoStart = "/santuario?livro=genesis&capitulo=2&verso=1";
+
+test("a biblioteca mantém a edição ao trocar de capítulo e o áudio para no fim da amostra", async ({ page }) => {
+  await page.goto("/santuario?livro=genesis&verso=1");
+  const track = page.locator("footer audio");
+  await expect(track).toHaveAttribute("src", "/sanctuary/audio/genesis-web-1.mp3");
+  await button(page, "KJV").click();
+  await button(page, "Biblioteca").click();
+  const panel = page.getByRole("dialog");
+  const chapter = panel.locator(".collection").filter({ has: button(page, "Gênesis 2:1") });
+  await expect(chapter).toContainText("Amostra 1–3");
+  await expect(chapter.getByRole("button", { name: /^Gênesis 2:\d+$/ })).toHaveCount(3);
+  await button(page, "Gênesis 2:1").click();
+  await expect(track).toHaveAttribute("src", "/sanctuary/audio/genesis-2-kjv-1.mp3");
+  await expect(button(page, "Versículo anterior")).toBeDisabled();
+  await button(page, "Notas de leitura").click();
+  await expect(panel).toContainText("vast array");
+  await expect(panel).toContainText("host of them");
+  await button(page, "Fechar").click();
+  await button(page, "Biblioteca").click();
+  await expect(button(page, "Gênesis 1:1")).toHaveAttribute("aria-pressed", "false");
+  await expect(button(page, "Gênesis 2:1")).toHaveAttribute("aria-pressed", "true");
+  await button(page, "Gênesis 2:3").click();
+  await expect(button(page, "Próximo versículo")).toBeDisabled();
+  await button(page, "Ouvir narração").click();
+  await expect(page.getByRole("status")).toHaveText("Amostra concluída · King James Version", { timeout: 24000 });
+  await expect(track).toHaveJSProperty("ended", true);
+  await button(page, "Ouvir narração").click();
+  await expect(track).toHaveAttribute("src", "/sanctuary/audio/genesis-2-kjv-1.mp3");
+  await button(page, "Pausar").click();
+  await button(page, "Biblioteca").click();
+  await button(page, "Gênesis 1:1").click();
+  await expect(track).toHaveAttribute("src", "/sanctuary/audio/genesis-kjv-1.mp3");
+});
+
+test("o diário antigo e os novos favoritos distinguem Gênesis 1:1 de 2:1 após recarregar", async ({ page }) => {
+  await page.goto("/santuario");
+  await page.evaluate(() => {
+    localStorage.setItem("biblelingo.sanctuary.v1.guest", JSON.stringify([
+      { book: "genesis", verse: 1, version: "web" },
+    ]));
+  });
+  await page.goto(genesisTwoStart);
+  const marker = button(page, "Marcar versículo");
+  await expect(marker).toHaveAttribute("aria-pressed", "false");
+  await marker.click();
+  await expect(marker).toHaveAttribute("aria-pressed", "true");
+  await button(page, "KJV").click();
+  await expect(marker).toHaveAttribute("aria-pressed", "false");
+  await button(page, "host").click();
+  await button(page, "Salvar no diário").click();
+  await button(page, "Fechar").click();
+  await page.reload();
+  await expect(marker).toHaveAttribute("aria-pressed", "true");
+  await button(page, "Diário").click();
+  const entries = page.locator("article.entry");
+  await expect(entries).toHaveCount(3);
+  const old = entries.filter({ hasText: "In the beginning" });
+  await expect(old).toContainText("Gênesis 1:1");
+  await expect(old.locator("audio")).toHaveAttribute("src", "/sanctuary/audio/genesis-web-1.mp3");
+  const recent = entries.filter({ hasText: "vast array" });
+  await expect(recent).toContainText("Gênesis 2:1");
+  await expect(recent.locator("audio")).toHaveAttribute("src", "/sanctuary/audio/genesis-2-web-1.mp3");
+  const saved = entries.filter({ hasText: "host of them" });
+  await expect(saved).toContainText("Gênesis 2:1");
+  await saved.getByRole("button", { name: "Ver significado" }).click();
+  await expect(saved).toContainText("conjunto");
+  await saved.getByRole("button", { name: "Abrir" }).click();
+  await expect(page.getByRole("dialog").locator("h3")).toHaveText("conjunto");
+  await expect(page.locator("footer audio")).toHaveAttribute("src", "/sanctuary/audio/genesis-2-kjv-1.mp3");
+});
+
+test("a conta guarda o vocabulário e retoma o treino de voz de Gênesis 2:1 no capítulo certo", async ({ page }) => {
+  await createAccount(page);
+  await page.goto(genesisTwoStart);
+  await button(page, "array").click();
+  const adding = page.waitForResponse((response) =>
+    response.url().endsWith("/v1/vocabulary/seed") && response.request().method() === "POST"
+  );
+  await button(page, "Salvar no diário").click();
+  const result = await adding;
+  expect(result.ok()).toBe(true);
+  expect(result.request().postDataJSON()).toMatchObject({
+    book: "genesis",
+    chapter: 2,
+    verse_number: 1,
+    words: ["array"],
+  });
+  await expect(button(page, "Salva no diário")).toBeVisible();
+  await button(page, "Fechar").click();
+  await button(page, "Prática").click();
+  await button(page, "Ouvir versículo").click();
+  await button(page, "Aos céus e à terra").click();
+  await button(page, "Praticar a pronúncia").click();
+  await button(page, "Ensaiar trecho: were finished").click();
+  await expect(page.locator(".coach-graph")).toBeVisible();
+  await page.reload();
+  await button(page, "Prática").click();
+  await expect(page.getByRole("heading", { name: "Voz e ritmo" })).toBeVisible();
+  await button(page, "Fechar").click();
+  await button(page, "Biblioteca").click();
+  await button(page, "Gênesis 1:1").click();
+  await button(page, "Prática").click();
+  await expect(page.getByRole("heading", { name: "Escuta atenta" })).toBeVisible();
+  await button(page, "Fechar").click();
+  await button(page, "Minha conta").click();
+  await page.getByRole("link", { name: "Praticar vocabulário" }).click();
+  await expect(page.getByText(/Genesis 2:1/)).toBeVisible();
+  await expect(page.getByText(/all their vast array were finished/)).toBeVisible();
 });

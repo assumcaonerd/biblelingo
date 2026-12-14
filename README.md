@@ -4,11 +4,11 @@
 
 Aprenda inglês em uma aventura por Salmos e Gênesis com a **World English Bible (WEB)**.
 
-[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Colina da Colheita](https://biblelingo-production.up.railway.app/jogar?modo=colheita) · [Os seis dias](https://biblelingo-production.up.railway.app/jogar?modo=seisdias) · [Vale dos Reflexos](https://biblelingo-production.up.railway.app/jogar?modo=reflexos) · [Savana das Pegadas](https://biblelingo-production.up.railway.app/jogar?modo=savana) · [Arquipélago da Vida](https://biblelingo-production.up.railway.app/jogar?modo=arquipelago) · [Vale da Aurora](https://biblelingo-production.up.railway.app/jogar?modo=aurora) · [Céu dos Luminares](https://biblelingo-production.up.railway.app/jogar?modo=luminares) · [Jardim da Criação](https://biblelingo-production.up.railway.app/jogar?modo=jardim) · [Rio de Luz](https://biblelingo-production.up.railway.app/jogar?modo=rio) · [Guardiões](https://biblelingo-production.up.railway.app/jogar?modo=guardioes) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
+[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Vale do Descanso](https://biblelingo-production.up.railway.app/jogar?modo=descanso) · [Colina da Colheita](https://biblelingo-production.up.railway.app/jogar?modo=colheita) · [Os seis dias](https://biblelingo-production.up.railway.app/jogar?modo=seisdias) · [Vale dos Reflexos](https://biblelingo-production.up.railway.app/jogar?modo=reflexos) · [Savana das Pegadas](https://biblelingo-production.up.railway.app/jogar?modo=savana) · [Arquipélago da Vida](https://biblelingo-production.up.railway.app/jogar?modo=arquipelago) · [Vale da Aurora](https://biblelingo-production.up.railway.app/jogar?modo=aurora) · [Céu dos Luminares](https://biblelingo-production.up.railway.app/jogar?modo=luminares) · [Jardim da Criação](https://biblelingo-production.up.railway.app/jogar?modo=jardim) · [Rio de Luz](https://biblelingo-production.up.railway.app/jogar?modo=rio) · [Guardiões](https://biblelingo-production.up.railway.app/jogar?modo=guardioes) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
 
 ## Como jogar
 
-Toque em **Jogar** para guiar Lumi por 37 fases em dez mundos. Cada fase tem pelo menos cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Seis fases incluem a ponte da memória e a fase 37 reúne os seis dias da criação. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12, 32, 49, 58, 67, 76, 88, 94 e 103 estrelas. A meta máxima é de 111 estrelas.
+Toque em **Jogar** para guiar Lumi por 40 fases em 11 mundos. Cada fase tem pelo menos cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Seis fases incluem a ponte da memória e a fase 37 reúne os seis dias da criação. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12, 32, 49, 58, 67, 76, 88, 94, 103 e 112 estrelas. A meta máxima é de 120 estrelas.
 
 No **Jardim da Criação**, ouça as palavras e toque ou arraste os cartões para plantar, colher e organizar os três dias. Cada fase começa com três ações que mudam a cena. O [atalho do Jardim](https://biblelingo-production.up.railway.app/jogar?modo=jardim) abre a fase 17. Se você ainda não concluiu a fase 16, pode experimentar as três fases em treino. Os erros entram na revisão e o mapa, o XP e as estrelas ficam como estavam.
 
@@ -26,7 +26,9 @@ Na [Colina da Colheita](https://biblelingo-production.up.railway.app/jogar?modo=
 
 No mapa, toque em **Escolher mundo** e abra o desafio [Os seis dias](https://biblelingo-production.up.railway.app/jogar?modo=seisdias). Toque em cada cena para ouvir a palavra em inglês e memorizar a posição. Escolha **Virar cartas** e encontre as cenas na ordem dos dias, de *first* a *sixth*. Se precisar, use **Rever cartas** sem perder os acertos. Depois do sexto acerto, as cartas aparecem na ordem da criação. Toque em cada uma para ouvir a palavra e rever o sentido. Se a fase ainda estiver bloqueada no seu mapa, o atalho abre o treino.
 
-Toque no barco para jogar **Rio de Luz**. Ouça o comando em inglês, deslize pela água para pegar pérolas e toque no portal que traduz a última palavra. Escolher um portal encerra a coleta daquela rodada. Três acertos seguidos acendem o rastro dourado e aumentam o alcance da coleta. Acerte pelo menos quatro de seis para avançar. Em **Sem pressa**, a correnteza leva as pérolas, mas os portais ficam abertos até você responder. No teclado, mova o barco com as setas, escolha com 1 ou 2 e pause com P.
+No [Vale do Descanso](https://biblelingo-production.up.railway.app/jogar?modo=descanso), ouça as palavras e toque nas estrelas com as traduções para desenhar uma constelação. Depois, guie o barco de Lumi até o cristal que completa cada trecho em inglês. Ao chegar ao sétimo dia, acenda os sete raios da bênção e toque no **7** para recolher o selo. Quem ainda não concluiu a fase 37 pode experimentar as três fases em treino. A 112ª estrela da Jornada libera **Lumi do Descanso**.
+
+Toque no barco do mapa para jogar **Rio de Luz**. Ouça o comando em inglês, deslize pela água para pegar pérolas e toque no portal que traduz a última palavra. Escolher um portal encerra a coleta daquela rodada. Três acertos seguidos acendem o rastro dourado e aumentam o alcance da coleta. Acerte pelo menos quatro de seis para avançar. Em **Sem pressa**, a correnteza leva as pérolas, mas os portais ficam abertos até você responder. No teclado, mova o barco com as setas, escolha com 1 ou 2 e pause com P.
 
 No **Diário de bordo**, ouça as frases da partida e abra as palavras no Santuário. As instruções do jogo são originais. O Santuário permite comparar as passagens da WEB e da KJV.
 
@@ -42,7 +44,7 @@ Toque no nível da Lumi no canto superior direito para trocar de forma sem perde
 
 Na **Corrida**, escolha a pista com a tradução certa antes de a placa chegar a Lumi. Use o toque ou as teclas 1, 2 e 3. A tecla P pausa a partida. O treino sem tempo permite experimentar à vontade. Apenas o modo cronometrado registra recordes.
 
-No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. O jogo escolhe entre 122 palavras. Ganham prioridade as que você errou na Jornada, na Corrida, em Guardiões ou no Rio de Luz e as que exigiram dicas de letras. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
+No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. O jogo escolhe entre 131 palavras. Ganham prioridade as que você errou na Jornada, na Corrida, em Guardiões ou no Rio de Luz e as que exigiram dicas de letras. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
 
 No iPhone, abra o jogo no Safari e escolha **Compartilhar → Adicionar à Tela de Início**. O jogo precisa de conexão. Uma partida do Céu em andamento pode ser retomada no mesmo navegador durante o dia, a partir da última palavra concluída.
 
@@ -54,11 +56,13 @@ Licença: **[MIT](LICENSE)** · Conteúdo bíblico: WEB (domínio público)
 
 [Abrir o Santuário](https://biblelingo-production.up.railway.app/santuario) · [Operação no Railway](PRODUCTION_RUNBOOK.md)
 
-Gênesis 1 e Salmo 23 estão completos. As 37 passagens oferecem 74 leituras com narração sintética sincronizada e exercícios na World English Bible (WEB) e na King James Version (KJV).
+Gênesis 1 e Salmo 23 estão completos. A amostra de Gênesis 2 cobre os versículos 1 a 3. As 40 passagens oferecem 80 leituras com narração sintética sincronizada e exercícios na World English Bible (WEB) e na King James Version (KJV).
 
 Abra [Gênesis 1:29](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=29) e toque em *food*. Troque para a KJV e procure *meat*. Aqui as duas palavras significam “alimento”. Ao fim da narração de [Gênesis 1:31](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=31), o leitor mostra **Capítulo concluído**.
 
-Em **Prática**, cada edição tem seu próprio progresso.
+Em [Gênesis 2:1](https://biblelingo-production.up.railway.app/santuario?livro=genesis&capitulo=2&verso=1), compare *their vast array* na WEB com *the host of them* na KJV. Os dois trechos se referem ao conjunto de tudo o que há nos céus e na terra. Em 2:3, treine a pronúncia de *made it holy* ou *sanctified it*. A narração para no fim de 2:3 com o aviso **Amostra concluída**.
+
+Em **Prática**, o progresso de cada leitura é independente por capítulo, versículo e edição.
 
 | Marco | Atividade |
 | --- | --- |
@@ -141,7 +145,7 @@ Variáveis: [`.env.example`](.env.example), [`api/.env.example`](api/.env.exampl
 | Etapa | Comportamento |
 | --- | --- |
 | Conta | Registro, login e revalidação JWT em `/v1/me` |
-| Leitura | Gênesis 1 / Salmos 23, áudio por versículo ou capítulo |
+| Leitura | Gênesis 1, Gênesis 2:1–3 e Salmo 23, com áudio por versículo ou em sequência |
 | Vocabulário | `POST /v1/vocabulary/seed` (idempotente) |
 | Prática | `GET /v1/reviews/due` → `POST /v1/study-sessions` → `POST /v1/reviews/answer` |
 | Progresso | XP, streak, dashboard (`GET /v1/dashboard`) |
@@ -153,9 +157,10 @@ Variáveis: [`.env.example`](.env.example), [`api/.env.example`](api/.env.exampl
 | Lição | Conteúdo |
 | --- | --- |
 | Gênesis 1:1–31 | Capítulo completo em WEB e KJV, com dicionário e narrações nas duas edições |
-| Salmos 23:1–6 | Capítulo completo em WEB e KJV |
+| Gênesis 2:1–3 | Amostra do capítulo em WEB e KJV, com dicionário e narrações nas duas edições |
+| Salmo 23:1–6 | Capítulo completo em WEB e KJV |
 
-Traduções: português, espanhol, inglês, árabe e hebraico.
+As traduções de estudo dos versículos estão em português. O dicionário traz explicações em português, espanhol, inglês, árabe e hebraico.
 
 ## API principal
 
@@ -181,6 +186,8 @@ cd frontend && npm ci && npm run lint && npm test && npm run build
 ```
 
 Para os testes de ponta a ponta, inicie a API local na porta 8000. Em `frontend/`, instale o Chromium com `npx playwright install chromium` e execute `npm run test:e2e`.
+
+Para verificar a expansão, confira a preservação das conquistas de um registro com 37 fases e a abertura da fase 38. No Santuário, alterne entre Gênesis 1:1 e 2:1 e confirme que os áudios, favoritos e exercícios abrem no capítulo escolhido. Veja o [roteiro de teste no celular](frontend/README.md#vale-do-descanso) e as [pendências de validação](CATALOGO.md#fontes-e-pendências).
 
 O [fluxo de integração contínua](.github/workflows/ci.yml) roda nos envios para `main` e `production/santuario` e nas solicitações de integração em `main`. Ele verifica o backend com SQLite e PostgreSQL, o frontend, os testes Playwright e as dependências com `npm audit` e `pip-audit`.
 

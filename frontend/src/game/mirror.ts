@@ -8,8 +8,9 @@ const games = {
 } as const;
 export type Mirror = (typeof games)[keyof typeof games];
 
-export function mirrorFor({ book, verse }: Mission): Mirror | undefined {
-  if (book === "genesis" && (verse === 26 || verse === 27 || verse === 28)) return games[verse];
+export function mirrorFor({ book, chapter, verse }: Mission): Mirror | undefined {
+  if (book === "genesis" && chapter === 1 && (verse === 26 || verse === 27 || verse === 28))
+    return games[verse];
 }
 
 type Clue = { word: string; phrase: string; answer: string; feedback: string };

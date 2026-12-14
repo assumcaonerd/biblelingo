@@ -1,20 +1,23 @@
 import { genesis } from "./genesis";
+import { genesis2, genesis2Translations } from "./genesis2";
+import type { ChapterKey } from "../chapters";
 import { psalms } from "./psalms";
 import type { ChapterInsights, WordInsight } from "./word";
 
 export type { WordInsight } from "./word";
+export { chapterKey } from "../chapters";
 
-const chapters = { psalms, genesis };
-type Book = keyof typeof chapters;
+const chapters: Record<ChapterKey, ChapterInsights> = { psalms, genesis, "genesis-2": genesis2 };
 
 // Verse numbers are one-based. Each entry corresponds to a whitespace-delimited
 // token, including contractions like “name’s”, in the selected edition.
-export function insights(book: Book, version: keyof ChapterInsights, verse: number): WordInsight[] {
-  return chapters[book][version][verse - 1] ?? [];
+export function insights(key: ChapterKey, version: keyof ChapterInsights, verse: number): WordInsight[] {
+  return chapters[key][version][verse - 1] ?? [];
 }
 
 // Portuguese study renderings, shared by the English editions.
-export const translations: Record<Book, string[]> = {
+export const translations: Record<ChapterKey, string[]> = {
+  "genesis-2": genesis2Translations,
   psalms: [
     "O Senhor é meu pastor. Nada me faltará.",
     "Ele me faz deitar em pastos verdejantes e me conduz junto a águas tranquilas.",

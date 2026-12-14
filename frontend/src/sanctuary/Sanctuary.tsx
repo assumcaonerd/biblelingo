@@ -30,7 +30,7 @@ import {
   type Entry,
   type Library,
 } from "./library";
-import { translations } from "./content";
+import { chapterKey, translations } from "./content";
 import { useNarration } from "./useNarration";
 import { Practice } from "./lesson/Practice";
 import { recordListen } from "./lesson/progress";
@@ -91,6 +91,7 @@ function Reader({ library }: { library: Library }) {
   const { mute } = ambience;
   const diary = useJournal(library);
   const place = n.place;
+  const key = chapterKey(place);
   const { book, version, verse } = place;
   const [menu, setMenu] = useState<Menu | null>(null);
   useEffect(() => {
@@ -149,11 +150,12 @@ function Reader({ library }: { library: Library }) {
       <div
         className="sanctuary"
         data-theme={book}
+        data-chapter={key}
         data-density={density}
         style={{ "--scale": size } as CSSProperties}
       >
         <motion.div
-          key={book}
+          key={key}
           aria-hidden="true"
           className="landscape"
           initial={{ opacity: 0 }}
@@ -257,7 +259,7 @@ function Reader({ library }: { library: Library }) {
                   </span>
                 ))}
               </h1>
-              {translated && <p className="translation">{translations[book][verse - 1]}</p>}
+              {translated && <p className="translation">{translations[key][verse - 1]}</p>}
             </motion.div>
             <button
               onClick={() => move(1)}
@@ -314,7 +316,7 @@ function Reader({ library }: { library: Library }) {
           <Player narration={n} ambience={ambience} configure={() => show("ambience")} />
           {n.complete ? (
             <div className="hint text-center" role="status">
-              {!library[book].complete
+              {!library[key].complete
                 ? "Amostra concluída"
                 : book === "psalms" ? "Salmo concluído" : "Capítulo concluído"} · {editions[version]}
             </div>

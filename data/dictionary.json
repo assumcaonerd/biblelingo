@@ -1069,5 +1069,110 @@
     "ar": "الذي فيه",
     "he": "אשר בו",
     "en": "an older way of saying in which"
+  },
+  "vast": {
+    "pt": "vasto",
+    "es": "vasto",
+    "ar": "شاسع",
+    "he": "עצום",
+    "en": "very large in size or extent"
+  },
+  "array": {
+    "pt": "conjunto",
+    "es": "conjunto",
+    "ar": "مجموعة",
+    "he": "מכלול",
+    "en": "a large collection of things considered together"
+  },
+  "finished": {
+    "pt": "concluídos / concluiu",
+    "es": "terminados / terminó",
+    "ar": "اكتملت / أتمّ",
+    "he": "הושלמו / השלים",
+    "en": "brought to completion"
+  },
+  "seventh": {
+    "pt": "sétimo",
+    "es": "séptimo",
+    "ar": "السابع",
+    "he": "שביעי",
+    "en": "in position seven, following the sixth"
+  },
+  "work": {
+    "pt": "obra",
+    "es": "obra",
+    "ar": "عمل",
+    "he": "מלאכה",
+    "en": "the task performed or what was produced by it"
+  },
+  "done": {
+    "pt": "feito",
+    "es": "hecho",
+    "ar": "مُنجَز",
+    "he": "עשוי",
+    "en": "the past participle of do"
+  },
+  "rested": {
+    "pt": "descansou",
+    "es": "descansó",
+    "ar": "استراح",
+    "he": "שבת",
+    "en": "stopped working and took rest"
+  },
+  "holy": {
+    "pt": "santo",
+    "es": "santo",
+    "ar": "مقدّس",
+    "he": "קדוש",
+    "en": "sacred or set apart for God"
+  },
+  "because": {
+    "pt": "porque",
+    "es": "porque",
+    "ar": "لأنّ",
+    "he": "כי",
+    "en": "a word that introduces a reason"
+  },
+  "creation": {
+    "pt": "criação",
+    "es": "creación",
+    "ar": "خَلْق",
+    "he": "בריאה",
+    "en": "the act of bringing something into existence"
+  },
+  "thus": {
+    "pt": "assim",
+    "es": "así",
+    "ar": "هكذا",
+    "he": "כך",
+    "en": "in this way"
+  },
+  "host": {
+    "pt": "conjunto",
+    "es": "conjunto",
+    "ar": "جَمْع",
+    "he": "צבא",
+    "en": "a great multitude, here all that fills the heavens and the earth"
+  },
+  "ended": {
+    "pt": "concluiu",
+    "es": "terminó",
+    "ar": "أنهى",
+    "he": "סיים",
+    "en": "brought an activity to an end"
+  },
+  "sanctified": {
+    "pt": "santificou",
+    "es": "santificó",
+    "ar": "قدّس",
+    "he": "קידש",
+    "en": "made holy or set apart as sacred"
+  },
+  "which": {
+    "pt": "que",
+    "es": "que",
+    "ar": "الذي",
+    "he": "אשר",
+    "en": "a relative pronoun introducing a detail about something just mentioned"
   }
 }

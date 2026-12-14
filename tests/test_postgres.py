@@ -16,6 +16,7 @@ import psycopg
 from fastapi.testclient import TestClient
 from psycopg import sql
 
+from api.catalog import passages
 from api.database import connect, connect_readonly, initialize_database
 from api.main import app
 from api.repositories.review_repo import ReviewRepository
@@ -158,6 +159,7 @@ class PostgresTests(unittest.TestCase):
             (29, "creeps"),
             (31, "subdue"),
             (34, "sixth"),
+            (37, "seventh"),
         ):
             with self.subTest(width=width):
                 self._check_delayed_sync(width, word)
@@ -175,7 +177,9 @@ class PostgresTests(unittest.TestCase):
             "best": 897,
             "sky": {"words": {"light": {"at": 11, "box": 4}}, "charts": {}},
         }
-        last_verse = width - 6  # As seis primeiras fases são do Salmo 23.
+        # A numeração dos versículos recomeça em cada capítulo.
+        trail = [key for key in passages() if key[3] == "kjv"]
+        last_passage = trail[width - 1]
         last_review = datetime(2026, 1, 2, tzinfo=UTC)
         next_review = last_review + timedelta(days=14)
         with connect() as conn:
@@ -187,8 +191,8 @@ class PostgresTests(unittest.TestCase):
                 """INSERT INTO verse_mastery
                    (user_id, book, chapter, verse, version, stage, review_count,
                     needs_review, next_review, updated_at)
-                   VALUES (?, 'genesis', 1, ?, 'kjv', 'memorized', 3, 0, ?, ?)""",
-                (user_id, last_verse, next_review.isoformat(), last_review.isoformat()),
+                   VALUES (?, ?, ?, ?, ?, 'memorized', 3, 0, ?, ?)""",
+                (user_id, *last_passage, next_review.isoformat(), last_review.isoformat()),
             )
         url = "/v1/journey"
         expanded = self.client.get(url, headers=headers).json()
@@ -216,7 +220,9 @@ class PostgresTests(unittest.TestCase):
         self.assertEqual(self.client.post(url, headers=headers, json=delayed).json(), expected)
         self.assertEqual(self.client.get(url, headers=headers).json(), expected)
         (mastery,) = self.client.get("/v1/mastery", headers=headers).json()["items"]
-        self.assertEqual((mastery["verse"], mastery["version"]), (last_verse, "kjv"))
+        self.assertEqual(
+            tuple(mastery[k] for k in ("book", "chapter", "verse", "version")), last_passage
+        )
         self.assertEqual((mastery["stage"], mastery["review_count"]), ("memorized", 3))
         self.assertEqual(datetime.fromisoformat(mastery["next_review"]), next_review)
 

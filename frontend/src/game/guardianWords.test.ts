@@ -6,7 +6,7 @@ import { guardianPhrases, guardianWords } from "./guardianWords";
 import { regions } from "./guardians";
 import { missions } from "./missions";
 
-type Sample = { type: string; verseNumber: number; value: string };
+type Sample = { type: string; chapterNumber: number; verseNumber: number; value: string };
 type Clip = { start: number; end: number };
 
 function read<T>(file: string): T {
@@ -17,15 +17,15 @@ const clips = read<Record<string, Clip>>(`public${audioRoot}words.json`);
 const verses = books.flatMap((book) =>
   read<Sample[]>(`../data/${book}_sample.json`)
     .filter((row) => row.type === "paragraph text")
-    .map((row) => ({ book, verse: row.verseNumber, text: row.value })),
+    .map((row) => ({ book, chapter: row.chapterNumber, verse: row.verseNumber, text: row.value })),
 );
 
 function passage(group: number, level: number) {
-  const { book, verse } = missions[level];
+  const { book, chapter, verse } = missions[level];
   if (group === 0) expect(book).toBe("psalms");
   if (group === 2) expect(book).toBe("genesis");
   if (group === 1 && book === "genesis") expect(verse).toBeLessThanOrEqual(5);
-  return verses.find((v) => v.book === book && v.verse === verse)!;
+  return verses.find((v) => v.book === book && v.chapter === chapter && v.verse === verse)!;
 }
 
 function checkClip(word: string) {

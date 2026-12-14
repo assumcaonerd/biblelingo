@@ -5,6 +5,8 @@ import { missions, type Mission } from "./missions";
 import { linkTo, passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
+import RestGame from "./RestGame";
+import { restFor } from "./rest";
 import HarvestGame from "./HarvestGame";
 import { harvestFor } from "./harvest";
 import MirrorGame from "./MirrorGame";
@@ -39,6 +41,13 @@ type Props = {
 const captions = ["Descoberta", "Escuta", "Conexões", "Palavra perdida", "Frase final"];
 // Keep each opening's progress label, layout and component together.
 function openingFor(m: Mission) {
+  const rest = restFor(m);
+  if (rest)
+    return {
+      name: rest.name,
+      layout: "rs-quest",
+      render: (props: OpeningProps) => <RestGame game={rest} {...props} />,
+    };
   const harvest = harvestFor(m);
   if (harvest)
     return {
@@ -647,7 +656,7 @@ export default function Quest({
           <h1>
             {training
               ? "Treino concluído!"
-              : m.book === "genesis" && m.verse === 31
+              : m.book === "genesis" && m.chapter === 1 && m.verse === 31
                 ? "Gênesis 1 completo!"
                 : last
                   ? "Jornada completa!"

@@ -6,8 +6,8 @@ const games = {
   25: { kind: "bridge", name: "Ponte dos filhotes" },
 } as const;
 export type Savanna = (typeof games)[keyof typeof games];
-export function savannaFor({ book, verse }: Mission): Savanna | undefined {
-  if (book === "genesis" && (verse === 24 || verse === 25)) return games[verse];
+export function savannaFor({ book, chapter, verse }: Mission): Savanna | undefined {
+  if (book === "genesis" && chapter === 1 && (verse === 24 || verse === 25)) return games[verse];
 }
 
 export const animals = {
