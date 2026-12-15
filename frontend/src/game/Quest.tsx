@@ -5,6 +5,8 @@ import { missions, type Mission } from "./missions";
 import { linkTo, passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
+import MistGame from "./MistGame";
+import { mistFor } from "./mist";
 import RestGame from "./RestGame";
 import { restFor } from "./rest";
 import HarvestGame from "./HarvestGame";
@@ -41,6 +43,13 @@ type Props = {
 const captions = ["Descoberta", "Escuta", "Conexões", "Palavra perdida", "Frase final"];
 // Keep each opening's progress label, layout and component together.
 function openingFor(m: Mission) {
+  const mist = mistFor(m);
+  if (mist)
+    return {
+      name: mist.name,
+      layout: "rs-quest mg-quest",
+      render: (props: OpeningProps) => <MistGame game={mist} {...props} />,
+    };
   const rest = restFor(m);
   if (rest)
     return {

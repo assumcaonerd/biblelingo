@@ -41,13 +41,19 @@ it("abre links antigos e limita a leitura e o áudio ao capítulo selecionado", 
   expect(reference(psalm)).toBe("Salmos 23:1");
   expect(open("livro=genesis&capitulo=1&verso=1")).toEqual(first);
   expect(open("livro=psalms&capitulo=23&verso=1")).toEqual(psalm);
-  expect(open("livro=genesis&capitulo=2&verso=4")).toEqual(psalm);
+  expect(open("livro=genesis&capitulo=2&verso=3")).toEqual({ ...second, verse: 3 });
+  expect(open("livro=genesis&capitulo=2&verso=4")).toEqual({ ...second, verse: 4 });
+  const last = open("livro=genesis&capitulo=2&verso=7");
+  expect(reference(last)).toBe("Gênesis 2:7");
+  expect(open("livro=genesis&capitulo=2&verso=8")).toEqual(psalm);
   expect(open("livro=genesis&capitulo=3&verso=1")).toEqual(psalm);
   expect(library.genesis.complete).toBe(true);
   expect(library["genesis-2"].complete).toBe(false);
-  expect(library["genesis-2"].web.text).toHaveLength(3);
+  expect(library["genesis-2"].web.text).toHaveLength(7);
   expect(library["genesis-2"].web.text[0]).toContain("their vast array");
   expect(library["genesis-2"].kjv.text[0]).toContain("the host of them");
+  expect(trackUrl(last)).toBe("/sanctuary/audio/genesis-2-web-7.mp3");
+  expect(trackUrl({ ...last, version: "kjv" })).toBe("/sanctuary/audio/genesis-2-kjv-7.mp3");
   expect(trackUrl(first)).toBe("/sanctuary/audio/genesis-web-1.mp3");
   expect(trackUrl(psalm)).toBe("/sanctuary/audio/psalms-web-1.mp3");
   expect(trackUrl(second)).toBe("/sanctuary/audio/genesis-2-web-1.mp3");
@@ -66,7 +72,10 @@ it.each(["guest", "aluno"])("migra o diário de %s e separa capítulos, ediçõe
   const initial = [first, { ...first, index: 0 }, { ...psalm, chapter: 23 }];
   const view = renderHook(() => useJournal(library));
   expect(view.result.current.entries).toEqual(initial);
-  const added = [second, { ...second, index: 0 }, { ...second, index: 1 }, { ...second, version: "kjv" as const }];
+  const added = [
+    second, { ...second, index: 0 }, { ...second, index: 1 }, { ...second, version: "kjv" as const },
+    { ...second, verse: 7, index: 17 }, { ...second, verse: 7, index: 18, version: "kjv" as const },
+  ];
   for (const entry of added) {
     expect(view.result.current.has(entry)).toBe(false);
     act(() => view.result.current.toggle(entry));

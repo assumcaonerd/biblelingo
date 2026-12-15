@@ -93,6 +93,7 @@ function Reader({ library }: { library: Library }) {
   const place = n.place;
   const key = chapterKey(place);
   const { book, version, verse } = place;
+  const landscape = key === "genesis-2" && verse >= 4 ? "mist" : key;
   const [menu, setMenu] = useState<Menu | null>(null);
   useEffect(() => {
     if (menu === "practice") return mute();
@@ -155,7 +156,8 @@ function Reader({ library }: { library: Library }) {
         style={{ "--scale": size } as CSSProperties}
       >
         <motion.div
-          key={key}
+          key={landscape}
+          data-scene={landscape}
           aria-hidden="true"
           className="landscape"
           initial={{ opacity: 0 }}

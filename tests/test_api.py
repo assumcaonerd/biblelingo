@@ -154,13 +154,16 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(chapter.status_code, 200, chapter.text)
         body = chapter.json()
         self.assertEqual((body["book"], body["chapter"]), ("genesis", 2))
-        self.assertEqual(body["verse_range"], "1-3")
+        self.assertEqual(body["verse_range"], "1-7")
         self.assertFalse(body["complete"])
-        self.assertEqual([v["verse_number"] for v in body["verses"]], [1, 2, 3])
+        self.assertEqual([v["verse_number"] for v in body["verses"]], list(range(1, 8)))
 
-        # “Beginning” pertence a 1:1. “Host” está em 2:1 apenas na KJV.
-        for ch, word in [(1, "array"), (2, "beginning"), (2, "host")]:
-            payload = {"book": "genesis", "chapter": ch, "verse_number": 1, "words": [word]}
+        # A seleção precisa pertencer ao versículo WEB, mesmo havendo outra edição.
+        for ch, verse, word in [
+            (1, 1, "array"), (2, 1, "beginning"), (2, 1, "host"),
+            (2, 5, "grew"), (2, 6, "face"), (2, 7, "mist"),
+        ]:
+            payload = {"book": "genesis", "chapter": ch, "verse_number": verse, "words": [word]}
             response = self.client.post("/v1/vocabulary/seed", json=payload, headers=headers)
             self.assertEqual(response.status_code, 422, response.text)
 
@@ -168,6 +171,10 @@ class ApiTests(unittest.TestCase):
             1: ["heavens", "vast", "array", "finished"],
             2: ["seventh", "finished", "work", "done", "rested"],
             3: ["blessed", "seventh", "holy", "rested", "creation"],
+            4: ["history", "generations", "heavens", "created", "lord"],
+            5: ["plant", "field", "sprung", "rain", "till", "ground"],
+            6: ["mist", "watered", "whole", "surface", "ground"],
+            7: ["formed", "dust", "ground", "breathed", "nostrils", "breath", "life", "soul"],
         }
         self._assert_genesis_contexts(headers, selection, chapter_number=2)
 

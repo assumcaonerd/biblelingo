@@ -140,7 +140,7 @@ it("limita intervalos a trinta dias e reinicia o intervalo após uma falha sem r
   expect(retry.item).toMatchObject({ stage: "memorized", review_count: 0, due: true });
 });
 
-it.each([[1, 20, 23], [1, 24, 25], [1, 26, 28], [1, 29, 31], [2, 1, 3]])("preserva a revisão anterior e separa a memória de Gênesis %i:%i–%i por edição", async (chapter, first, last) => {
+it.each([[1, 20, 23], [1, 24, 25], [1, 26, 28], [1, 29, 31], [2, 1, 3], [2, 4, 7]])("preserva a revisão anterior e separa a memória de Gênesis %i:%i–%i por edição", async (chapter, first, last) => {
   const catalog: (Lesson & { text: string })[] = JSON.parse(readFileSync("../data/phase2.json", "utf8"));
   const next = catalog.filter((l) => l.book === "genesis" && l.chapter === chapter && l.verse >= first && l.verse <= last);
   expect(next).toHaveLength((last - first + 1) * 2);
@@ -159,6 +159,10 @@ it.each([[1, 20, 23], [1, 24, 25], [1, 26, 28], [1, 29, 31], [2, 1, 3]])("preser
   }
   clock.mockReturnValue(start + 2 * day);
   for (const lesson of next) {
+    if (lesson.chapter === 2 && lesson.verse === 7) {
+      const wrong = { kind: "recall" as const, evidence: { answer: lesson.text.replace("the breath of life", "the breathed of life") } };
+      expect((await submit(lesson, null, wrong, "wrong-noun", lesson.text)).correct).toBe(false);
+    }
     if (lesson.verse === 31) {
       const wrong = { kind: "recall" as const, evidence: { answer: lesson.text.replace("sixth", "fifth") } };
       expect((await submit(lesson, null, wrong, "wrong-day", lesson.text)).correct).toBe(false);

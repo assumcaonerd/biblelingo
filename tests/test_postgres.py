@@ -160,6 +160,7 @@ class PostgresTests(unittest.TestCase):
             (31, "subdue"),
             (34, "sixth"),
             (37, "seventh"),
+            (40, "breath"),
         ):
             with self.subTest(width=width):
                 self._check_delayed_sync(width, word)
@@ -176,6 +177,8 @@ class PostgresTests(unittest.TestCase):
             "days": ["2024-01-01"],
             "best": 897,
             "sky": {"words": {"light": {"at": 11, "box": 4}}, "charts": {}},
+            "guardians": [3, 2, 1] + [0] * 6,
+            "river": [{"hits": 5, "pearls": 10, "score": 800}] * 3,
         }
         # A numeração dos versículos recomeça em cada capítulo.
         trail = [key for key in passages() if key[3] == "kjv"]
@@ -210,13 +213,17 @@ class PostgresTests(unittest.TestCase):
         }
         result = self.client.post(url, headers=headers, json=updated)
         self.assertEqual(result.status_code, 200, result.text)
-        delayed = dict(old, stars=[2] * (width - 1) + [3])
-        expected = dict(
+        merged = dict(
             updated,
-            stars=delayed["stars"] + updated["stars"][width:],
+            stars=old["stars"] + updated["stars"][width:],
             best=old["best"],
             days=old["days"] + updated["days"],
+            guardians=old["guardians"],
+            river=old["river"],
         )
+        self.assertEqual(result.json(), merged)
+        delayed = dict(old, stars=[2] * (width - 1) + [3])
+        expected = dict(merged, stars=delayed["stars"] + updated["stars"][width:])
         self.assertEqual(self.client.post(url, headers=headers, json=delayed).json(), expected)
         self.assertEqual(self.client.get(url, headers=headers).json(), expected)
         (mastery,) = self.client.get("/v1/mastery", headers=headers).json()["items"]

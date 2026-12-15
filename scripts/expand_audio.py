@@ -52,6 +52,14 @@ PHONES = {
     "finished": "fˈɪnɪʃt",
     "rested": "ɹˈɛstᵻd",
     "sanctified": "sˈæŋktəfˌId",
+    # Em Gênesis 2:7, “breathed” é o passado de “breathe”, com /i/ e /ð/.
+    "breathed": "bɹˈiðd",
+    "caused": "kˈɔzd",
+    "formed": "fˈɔɹmd",
+    "generations": "ʤˌɛnəɹˈAʃənz",
+    "nostrils": "nˈɑstɹᵊlz",
+    "watered": "wˈɔTəɹd",
+    "went": "wˈɛnt",
 }
 # Cada entrada é uma tomada da palavra isolada. Não altera os fonemas do versículo.
 CLIPS = {
@@ -84,9 +92,20 @@ CLIPS = {
     "rested": ("ɹˈɛstᵻd!", 0.9),
     "seventh": ("sˈɛvənθ.", 0.95),
     "vast": ("vˈæst.", 0.84),
+    "breathed": ("bɹˈiðd.", 0.95),
+    "field": ("fˈild.", 0.95),
+    "history": ("hˈɪstəɹi.", 0.95),
+    "rain": ("ɹˈAn.", 0.95),
+    "these": ("ðˈiz.", 0.95),
+    "this": ("ðˈɪs.", 0.95),
+    "till": ("tˈɪl.", 0.95),
+    "up": ("ɡˈɑd, ˈʌp.", 0.84),
+    "watered": ("wˈɔTəɹd.", 1.0),
+    "went": ("wˈɛnt.", 0.95),
+    "whole": ("hˈOl.", 0.95),
 }
 # Nas tomadas com “God,” remova a palavra de apoio e preserve o início do cartão.
-CLIP_STARTS = {"set": 0.840, "let’s": 0.835, "us": 0.910}
+CLIP_STARTS = {"set": 0.840, "let’s": 0.835, "us": 0.910, "up": 0.925}
 
 # Recortes conferidos onde o sintetizador perdeu consoantes no modo isolado.
 EXCERPTS = {
@@ -107,6 +126,7 @@ EXCERPTS = {
     "sixth": ("genesis-web-31.mp3", 7.515, 8.065),
     "finished": ("genesis-2-kjv-1.mp3", 2.130, 2.865),
     "host": ("genesis-2-kjv-1.mp3", 3.780, 4.290),
+    "mist": ("genesis-2-web-6.mp3", 0.405, 0.880),
 }
 
 
@@ -147,6 +167,9 @@ def sentence(lexicon, text, track):
         # Uma pequena pausa entre sujeito e verbo ajuda a distinguir earth e grass.
         if track in {"genesis-kjv-11", "genesis-kjv-12"} and token == "earth" and i < 10:
             value += ","
+        # Realce o /t/ antes de “of” para distinguir “plant” de “plan”.
+        if track in {"genesis-2-web-5", "genesis-2-kjv-5"} and token == "plant":
+            value += "t"
         punctuation = part[len(token) :]
         # A pausa depois de “night” separa as duas orações da KJV.
         if track == "genesis-kjv-16" and token == "night":

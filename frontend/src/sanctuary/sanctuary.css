@@ -349,6 +349,9 @@
   background-size: cover;
   background-position: center;
 }
+.sanctuary .landscape[data-scene="mist"] {
+  background-image: linear-gradient(#150d32a3, #150d32cc 33%, #0f1738bb 56%, #180d304d), url(/game/neblina.webp);
+}
 @media (max-width: 760px) {
   .sanctuary { --bar: 110px; }
   .sanctuary header {
@@ -397,12 +400,17 @@
 }
 @media (max-height: 740px) and (max-width: 760px) {
   .sanctuary main { padding-top: 4svh; }
+  .sanctuary[data-density=long] main { padding-bottom: 16px; }
   .sanctuary .hint { font-size: 11px; }
   .sanctuary .reading-tools { margin-top: 2svh; }
   .sanctuary .bottom { padding-bottom: 10px; }
   .sanctuary .passage { margin-top: 12px; }
   .sanctuary .arrow { top: -32px; }
   .sanctuary .translation { margin-top: 12px; }
+}
+@media (max-height: 640px) and (max-width: 760px) {
+  .sanctuary[data-density=long] main { padding-block: 8px 12px; }
+  .sanctuary[data-density=long] h1 { font-size: calc(var(--scale) * clamp(19px, 3.5svh, 23px)); }
 }
 @media (max-width: 355px) {
   .sanctuary .reference::before, .sanctuary .reference::after { width: 20px; }

@@ -34,7 +34,7 @@
   "comfort": {"pt": "consolam", "es": "consuelan", "ar": "يواسون", "he": "מנחמים", "en": "give comfort or relief"},
   "prepare": {"pt": "preparar", "es": "preparar", "ar": "يجهز", "he": "מכין", "en": "make ready"},
   "table": {"pt": "mesa", "es": "mesa", "ar": "مائدة", "he": "שולחן", "en": "furniture with a flat top"},
-  "before": {"pt": "diante de", "es": "delante de", "ar": "أمام", "he": "לפני", "en": "in front of or earlier than"},
+  "before": {"pt": "diante de / antes de", "es": "delante de / antes de", "ar": "أمام / قبل", "he": "לפני", "en": "in front of or earlier than"},
   "presence": {"pt": "presença", "es": "presencia", "ar": "حضور", "he": "נוכחות", "en": "the state of being present"},
   "enemies": {"pt": "inimigos", "es": "enemigos", "ar": "أعداء", "he": "אויבים", "en": "people who oppose or harm someone"},
   "anoint": {"pt": "ungir", "es": "ungir", "ar": "يمسح", "he": "מושח", "en": "apply oil in a ceremonial way"},

@@ -44,6 +44,7 @@ describe("api client", () => {
 
   it.each([
     { chapter: 1, label: "Gênesis 1", verse_range: "1-31", complete: true },
+    { chapter: 2, label: "Gênesis 2:1-7 (amostra)", verse_range: "1-7", complete: false },
     { chapter: 2, label: "Gênesis 2:1-3 (amostra)", verse_range: "1-3", complete: false },
     { chapter: 1, label: "Gênesis 1:1-10 (amostra)", verse_range: "1-10", complete: false },
   ])("chapter preserva o intervalo e a conclusão de $label", async (metadata) => {

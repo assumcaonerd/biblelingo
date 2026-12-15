@@ -1118,5 +1118,117 @@
     ],
     "answer": "He made it holy.",
     "text": "And God blessed the seventh day, and sanctified it: because that in it he had rested from all his work which God created and made."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 4,
+    "version": "web",
+    "question": "A que se refere “they” em “when they were created”?",
+    "options": [
+      "Ao dia e à noite",
+      "Aos céus e à terra",
+      "Às plantas e aos animais"
+    ],
+    "answer": "Aos céus e à terra",
+    "text": "This is the history of the generations of the heavens and of the earth when they were created, in the day that the LORD God made the earth and the heavens."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 5,
+    "version": "web",
+    "question": "Por que ainda não havia plantas do campo, segundo o relato?",
+    "options": [
+      "Faltavam chuva e alguém para cultivar o solo.",
+      "A chuva tinha coberto toda a terra.",
+      "O campo já havia dado fruto."
+    ],
+    "answer": "Faltavam chuva e alguém para cultivar o solo.",
+    "text": "No plant of the field was yet on the earth, and no herb of the field had yet sprung up; for the LORD God had not caused it to rain on the earth. There was not a man to till the ground,"
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 6,
+    "version": "web",
+    "question": "Em “a mist went up”, como a névoa se moveu?",
+    "options": [
+      "Desceu do céu.",
+      "Ficou parada sobre a água.",
+      "Subiu da terra."
+    ],
+    "answer": "Subiu da terra.",
+    "text": "but a mist went up from the earth, and watered the whole surface of the ground."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 7,
+    "version": "web",
+    "question": "Qual é a diferença entre “breathed” e “breath” neste trecho?",
+    "options": [
+      "Ambas as palavras nomeiam uma parte do corpo.",
+      "“Breathed” é a ação de soprar e “breath” é o fôlego.",
+      "“Breathed” é o pó e “breath” é o solo."
+    ],
+    "answer": "“Breathed” é a ação de soprar e “breath” é o fôlego.",
+    "text": "The LORD God formed man from the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 4,
+    "version": "kjv",
+    "question": "Por que a KJV usa “These are” em “These are the generations”?",
+    "options": [
+      "Porque “generations” está no plural.",
+      "Porque a criação já terminou.",
+      "Porque “day” está no singular."
+    ],
+    "answer": "Porque “generations” está no plural.",
+    "text": "These are the generations of the heavens and of the earth when they were created, in the day that the LORD God made the earth and the heavens,"
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 5,
+    "version": "kjv",
+    "question": "Que atividade “to till the ground” descreve?",
+    "options": [
+      "Esperar pela chuva",
+      "Colher o grão",
+      "Cultivar o solo"
+    ],
+    "answer": "Cultivar o solo",
+    "text": "And every plant of the field before it was in the earth, and every herb of the field before it grew: for the LORD God had not caused it to rain upon the earth, and there was not a man to till the ground."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 6,
+    "version": "kjv",
+    "question": "Qual frase conserva o sentido de “there went up a mist”?",
+    "options": [
+      "The rain came down.",
+      "A mist went up.",
+      "A man went up."
+    ],
+    "answer": "A mist went up.",
+    "text": "But there went up a mist from the earth, and watered the whole face of the ground."
+  },
+  {
+    "book": "genesis",
+    "chapter": 2,
+    "verse": 7,
+    "version": "kjv",
+    "question": "Em “man became a living soul”, o que “became” indica?",
+    "options": [
+      "Uma mudança de estado",
+      "Um lugar de origem",
+      "Uma ação futura"
+    ],
+    "answer": "Uma mudança de estado",
+    "text": "And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul."
   }
 ]

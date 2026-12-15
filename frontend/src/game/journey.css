@@ -909,6 +909,10 @@
   }
 }
 @container (aspect-ratio < 6 / 5) {
+  .j-map[data-world="neblina"] .j-scenery {
+    left: 50%;
+    width: min(154cqw, 114cqh);
+  }
   .j-map[data-world="descanso"] .j-scenery {
     left: 50%;
     width: min(138cqw, 114cqh);

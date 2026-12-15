@@ -67,8 +67,10 @@ class ProductionSafetyTests(unittest.TestCase):
             backup = root / "backups" / "snapshot.sqlite"
             restored = root / "restored.db"
             mastery = [
-                (1, "memorized", 3, "2026-01-15T00:00:00+00:00"),
-                (2, "heard", 0, None),
+                (1, 1, "web", "memorized", 3, "2026-01-15T00:00:00+00:00"),
+                (2, 1, "web", "heard", 0, None),
+                (2, 7, "kjv", "memorized", 1, "2026-01-04T00:00:00+00:00"),
+                (2, 7, "web", "memorized", 2, "2026-01-08T00:00:00+00:00"),
             ]
 
             initialize_database(source)
@@ -88,7 +90,7 @@ class ProductionSafetyTests(unittest.TestCase):
                     """INSERT INTO verse_mastery
                        (user_id, book, chapter, verse, version, stage, review_count,
                         needs_review, next_review, updated_at)
-                       VALUES ('user-1', 'genesis', ?, 1, 'web', ?, ?, 0, ?,
+                       VALUES ('user-1', 'genesis', ?, ?, ?, ?, ?, 0, ?,
                                '2026-01-01T00:00:00+00:00')""",
                     mastery,
                 )
@@ -105,9 +107,9 @@ class ProductionSafetyTests(unittest.TestCase):
                     ("user-1",),
                 ).fetchone()
                 restored_mastery = connection.execute(
-                    """SELECT chapter, stage, review_count, next_review FROM verse_mastery
-                       WHERE user_id = 'user-1' AND book = 'genesis' AND verse = 1
-                       AND version = 'web' ORDER BY chapter"""
+                    """SELECT chapter, verse, version, stage, review_count, next_review
+                       FROM verse_mastery WHERE user_id = 'user-1' AND book = 'genesis'
+                       ORDER BY chapter, verse, version"""
                 ).fetchall()
                 integrity = connection.execute("PRAGMA integrity_check").fetchone()[0]
 

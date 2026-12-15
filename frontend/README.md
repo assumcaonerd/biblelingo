@@ -74,7 +74,18 @@ src/
 
 ## Jornada
 
-O [catálogo](../CATALOGO.md) distribui 40 fases por 11 mundos.
+O [catálogo](../CATALOGO.md) distribui 44 fases por 12 mundos.
+
+### Vale da Neblina
+
+Abra `/jogar?modo=neblina` em tela de celular para conferir as fases 41 a 44 de Gênesis 2:4–7.
+
+1. Em **Revele as origens**, toque em “relato”, “céus”, “terra” e “criados” para retirar as peças do mosaico. Erre uma tradução e confira se as peças anteriores continuam fora do mosaico.
+2. Em **É o que diz o texto?**, julgue as quatro frases em inglês. Para *God had not sent rain yet*, deslize o cartão para a direita. Para *A plant of the field was already growing*, deslize para a esquerda. Use a tradução e os botões **Sim** e **Não** nas outras duas frases.
+3. Em **Eleve a névoa**, comece pela fileira de baixo. Tente *storm*, leia a dica e escolha *mist*. Suba pelas pedras *up*, *watered* e *ground*. Verifique se cada pronúncia termina após a palavra escolhida.
+4. Em **Guie o sopro**, arraste a luz até *formed* e toque em *dust*. Tente *breath* na lacuna de *breathed into his nostrils*. Confira a correção e termine com *breathed*, *breath* e *soul*. Repita o desafio usando apenas toques.
+5. Repita sem som e com a tela na horizontal. Como visitante sem progresso, confira se os erros do treino entram no Céu de Lumi e se as estrelas, o XP e a sequência de dias permanecem iguais.
+6. Retome uma partida com as 40 fases concluídas e 120 estrelas. Verifique a abertura da fase 41. A 121ª estrela libera **Lumi da Neblina**. Conclua as quatro fases com três estrelas cada e confira o total de 132. Recarregue e confira as conquistas anteriores e as datas de revisão.
 
 ### Vale do Descanso
 
@@ -84,7 +95,7 @@ Abra `/jogar?modo=descanso` em tela de celular para conferir as fases 38 a 40 de
 2. Em **Guie o barco**, toque nos cristais *seventh*, *finished*, *work* e *rested* para preencher as lacunas. Tente *sixth* na primeira rodada e confira a pista de correção. Depois do quarto acerto, as ondas devem se acalmar.
 3. Em **Acenda os sete raios**, complete os trechos com *blessed*, *seventh*, *day*, *made*, *holy*, *rested* e *creation*. Confira se o **7** central só é ativado com o último acerto. Toque nele para recolher o selo e seguir para os exercícios.
 4. Repita com o som desligado e em tela horizontal. Sem progresso anterior, confira se os erros de treino entram no Céu de Lumi e se as estrelas, o XP e a sequência de dias permanecem iguais.
-5. Retome uma partida com as 37 fases concluídas e 111 estrelas. Verifique a abertura da fase 38. A 112ª estrela libera **Lumi do Descanso**. Complete o mundo com três estrelas por fase e confira o total de 120. Recarregue e confira conquistas e datas de revisão.
+5. Retome uma partida com as 37 fases concluídas e 111 estrelas. Verifique a abertura da fase 38. A 112ª estrela libera **Lumi do Descanso**. Complete o mundo com três estrelas por fase e confira as 120 estrelas e a abertura da fase 41. Recarregue e confira conquistas e datas de revisão.
 
 ### Colina da Colheita
 
@@ -127,10 +138,11 @@ Com 25 fases concluídas, o jogador entra na fase 26 da Jornada. Confira o desbl
 
 ### Testes da Jornada
 
-Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. O teste `src/game/progress.test.ts` compara os tamanhos dos registros antigos com o manifesto da API. Para verificar os jogos do sétimo dia, os dados das leituras e a compatibilidade entre capítulos, execute estes testes de unidade em `frontend/`.
+Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. O teste `src/game/progress.test.ts` compara os tamanhos dos registros antigos com o manifesto da API. Para verificar os jogos de Gênesis 2, as leituras e a compatibilidade entre capítulos, execute estes testes em `frontend/`.
 
 ```bash
 npm test -- src/game/rest.test.ts src/game/progress.test.ts src/sanctuary/chapters.test.ts src/sanctuary/content.test.ts src/sanctuary/coach/shadow.test.ts
+npx playwright test e2e/rest.spec.ts e2e/mist.spec.ts e2e/word-audio.spec.ts e2e/sanctuary.spec.ts
 ```
 
 ## Santuário · protótipo de leitura imersiva
@@ -147,9 +159,10 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 8. Abra `/santuario?livro=genesis&verso=26`, toque em **image** e compare *Let’s make* na WEB com *Let us make* na KJV. No versículo 27, toque em **him** e ouça *he created him* e *created he him*. No versículo 28, confira o destaque de **fill** na WEB e **replenish** na KJV.
 9. Abra `/santuario?livro=genesis&verso=29`. Compare *food* e *meat* e ouça *I have given you*. No versículo 30, confira a tradução de *green* e os ensaios de *every green herb for food* e *every green herb for meat*.
 10. Em 1:31, compare *a sixth day* e *the sixth day*. Teste as duas edições até o fim da narração. O leitor deve exibir **Capítulo concluído**, manter o último versículo e desativar **Próximo versículo**. Toque em **Ouvir narração** para voltar a 1:1 na edição escolhida.
-11. Abra `/santuario?livro=genesis&capitulo=2&verso=1`. Na **Biblioteca**, confira **Amostra 1–3** e os três versículos. Compare *array* na WEB com *host* na KJV. Em 2:2, ouça *he rested on the seventh day*. Em 2:3, compare *made it holy* e *sanctified it*.
-12. Ao fim da narração de 2:3, confira **Amostra concluída** e o botão **Próximo versículo** desativado. Reinicie o áudio e verifique se a faixa é a de 2:1 na mesma edição.
-13. Como visitante e depois com uma conta, salve cartões em 1:1 e 2:1. Troque de capítulo, alterne a edição e recarregue. Confira no diário as referências, os cartões e a faixa de cada favorito. Ouvir 2:1 na WEB deve liberar a compreensão apenas nessa leitura.
+11. Abra `/santuario?livro=genesis&capitulo=2&verso=1`. Na **Biblioteca**, confira **Amostra 1–7** e os sete versículos. Compare *array* na WEB com *host* na KJV. Em 2:2, ouça *he rested on the seventh day*. Em 2:3, compare *made it holy* e *sanctified it*.
+12. Deixe a narração de 2:3 avançar para 2:4 e compare com a abertura direta de `/santuario?livro=genesis&capitulo=2&verso=4`. Confira *history* na WEB e *generations* na KJV. Em 2:5, pratique *to till the ground*. Em 2:6, escute *a mist went up* e *there went up a mist*. Confira a nota sobre *springs* na NLT.
+13. Em 2:7, toque em *breathed* e *breath* e ouça as duas pronúncias. Pratique *the breath of life*. Ao fim da narração de 2:7, confira **Amostra concluída** e o botão **Próximo versículo** desativado. Reinicie o áudio e verifique se a faixa é a de 2:1 na mesma edição.
+14. Como visitante e depois com uma conta, salve cartões em 1:1 e 2:1. Troque de capítulo, alterne a edição e recarregue. Confira no diário as referências, os cartões e a faixa de cada favorito. Ouvir 2:1 na WEB deve liberar a compreensão apenas nessa leitura.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 

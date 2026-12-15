@@ -29,6 +29,14 @@ test("registrar, ver dashboard e abrir leitor", async ({ page }) => {
   await expect(page).toHaveURL(/\/read/);
   await expect(page.getByRole("heading", { name: /Gênesis 1/i })).toBeVisible();
   await expect(page.getByText(/In the beginning/i)).toBeVisible();
+
+  const lessons = page.getByLabel("Lição");
+  await expect(lessons.locator('option[value="genesis:2"]')).toHaveText("Gênesis 2:1–7");
+  await lessons.selectOption("genesis:2");
+  await expect(page.getByRole("heading", { name: "Gênesis 2:1-7 (amostra)" })).toBeVisible();
+  await expect(page.locator(".verse-list .verse")).toHaveCount(7);
+  await expect(page.locator(".verse-list .verse").last()).toContainText("the breath of life");
+  await expect(page.getByText(/amostra parcial/)).toBeVisible();
 });
 
 test("seed do capítulo e tela de prática", async ({ page }) => {

@@ -37,15 +37,19 @@ def genesis_references():
 
 
 class MasteryTests(unittest.TestCase):
-    def test_seventh_day_quiz_terms_cover_both_editions_in_all_languages(self):
+    def test_genesis_two_quiz_terms_cover_both_editions_in_all_languages(self):
         dictionary = load_dictionary()
         words = {
             word
-            for verse in (1, 2, 3)
+            for chapter, verse in genesis_references() if chapter == 2
             for edition in ("web", "kjv")
             for word in extract_words(passages()["genesis", 2, verse, edition].text)
         }
-        self.assertTrue({"array", "host", "seventh", "rested", "holy", "sanctified"} <= words)
+        self.assertTrue({
+            "array", "host", "seventh", "rested", "holy", "sanctified", "history",
+            "generations", "sprung", "grew", "till", "mist", "watered", "dust",
+            "formed", "breathed", "nostrils", "breath", "soul",
+        } <= words)
         for word in sorted(words):
             for lang in SUPPORTED_NATIVE_LANGUAGES:
                 with self.subTest(word=word, lang=lang):

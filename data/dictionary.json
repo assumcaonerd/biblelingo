@@ -14,11 +14,11 @@
     "en": "the supreme being in the Bible"
   },
   "created": {
-    "pt": "criou",
-    "es": "creó",
-    "ar": "خلق",
-    "he": "ברא",
-    "en": "made something new"
+    "pt": "criou / criados",
+    "es": "creó / creados",
+    "ar": "خَلَقَ / خُلِقُوا",
+    "he": "ברא / נבראו",
+    "en": "made or brought into existence"
   },
   "heavens": {
     "pt": "céus",
@@ -385,10 +385,10 @@
     "en": "used to introduce a command or request"
   },
   "there": {
-    "pt": "haja (em “let there be”)",
-    "es": "haya (en “let there be”)",
-    "ar": "ليكن",
-    "he": "יהי",
+    "pt": "indica existência (haja / havia)",
+    "es": "indica existencia (haya / había)",
+    "ar": "ليكن / كان هناك",
+    "he": "יהי / היה",
     "en": "part of an expression that says something exists"
   },
   "lights": {
@@ -532,10 +532,10 @@
     "en": "to be full of something in great numbers"
   },
   "living": {
-    "pt": "vivas / vivos",
-    "es": "vivas / vivos",
+    "pt": "vivas / vivos / vivente",
+    "es": "vivas / vivos / viviente",
     "ar": "حيّة",
-    "he": "חיים",
+    "he": "חיים / חיה",
     "en": "alive and able to grow"
   },
   "creatures": {
@@ -1174,5 +1174,173 @@
     "ar": "الذي",
     "he": "אשר",
     "en": "a relative pronoun introducing a detail about something just mentioned"
+  },
+  "history": {
+    "pt": "relato",
+    "es": "relato",
+    "ar": "رواية",
+    "he": "תיאור",
+    "en": "an account of what happened in the past"
+  },
+  "generations": {
+    "pt": "gerações / origens",
+    "es": "generaciones / orígenes",
+    "ar": "أجيال / أصول",
+    "he": "דורות / תולדות",
+    "en": "in this passage, an account of how things came to be"
+  },
+  "when": {
+    "pt": "quando",
+    "es": "cuando",
+    "ar": "عندما",
+    "he": "כאשר",
+    "en": "at the time that"
+  },
+  "lord": {
+    "pt": "Senhor",
+    "es": "Señor",
+    "ar": "الرَّبّ",
+    "he": "אדוני",
+    "en": "a title for God, printed in capitals here in place of the divine name"
+  },
+  "plant": {
+    "pt": "planta",
+    "es": "planta",
+    "ar": "نبتة",
+    "he": "צמח",
+    "en": "a living thing such as a shrub, tree or grass"
+  },
+  "field": {
+    "pt": "campo",
+    "es": "campo",
+    "ar": "حقل",
+    "he": "שדה",
+    "en": "an open area of land where plants grow"
+  },
+  "yet": {
+    "pt": "ainda",
+    "es": "todavía",
+    "ar": "بعد",
+    "he": "עדיין",
+    "en": "up to the time being described"
+  },
+  "sprung": {
+    "pt": "brotado",
+    "es": "brotado",
+    "ar": "نَبَتَ",
+    "he": "נבט",
+    "en": "the past participle of spring, here followed by up to describe new growth"
+  },
+  "not": {
+    "pt": "não",
+    "es": "no",
+    "ar": "لا",
+    "he": "לא",
+    "en": "a word that makes a statement negative"
+  },
+  "caused": {
+    "pt": "fez acontecer",
+    "es": "hizo que ocurriera",
+    "ar": "تسبّب في",
+    "he": "גרם",
+    "en": "made something happen"
+  },
+  "rain": {
+    "pt": "chover",
+    "es": "llover",
+    "ar": "تُمْطِرُ",
+    "he": "לרדת גשם",
+    "en": "to fall in drops of water from clouds"
+  },
+  "till": {
+    "pt": "cultivar",
+    "es": "cultivar",
+    "ar": "يحرث",
+    "he": "לעבד",
+    "en": "to prepare and work soil for growing crops"
+  },
+  "mist": {
+    "pt": "névoa",
+    "es": "neblina",
+    "ar": "ضباب خفيف",
+    "he": "אד",
+    "en": "tiny drops of water suspended in the air near the ground"
+  },
+  "went": {
+    "pt": "foi / subiu (com “up”)",
+    "es": "fue / subió (con “up”)",
+    "ar": "ذهب / صعد (مع up)",
+    "he": "הלך / עלה (עם up)",
+    "en": "the past tense of go, here paired with “up” to mean rose"
+  },
+  "watered": {
+    "pt": "regou",
+    "es": "regó",
+    "ar": "سقى",
+    "he": "השקה",
+    "en": "supplied water to the soil or to plants"
+  },
+  "whole": {
+    "pt": "toda / inteira",
+    "es": "toda / entera",
+    "ar": "كامل",
+    "he": "כל",
+    "en": "including every part"
+  },
+  "formed": {
+    "pt": "formou",
+    "es": "formó",
+    "ar": "شكّل",
+    "he": "יצר",
+    "en": "gave shape to something"
+  },
+  "dust": {
+    "pt": "pó",
+    "es": "polvo",
+    "ar": "تراب",
+    "he": "עפר",
+    "en": "very fine dry particles of earth"
+  },
+  "breathed": {
+    "pt": "soprou",
+    "es": "sopló",
+    "ar": "نفخ",
+    "he": "נפח",
+    "en": "here, sent air into someone's nostrils"
+  },
+  "nostrils": {
+    "pt": "narinas",
+    "es": "fosas nasales",
+    "ar": "فتحتا الأنف",
+    "he": "נחיריים",
+    "en": "the two openings of the nose"
+  },
+  "breath": {
+    "pt": "fôlego",
+    "es": "aliento",
+    "ar": "نَفَس",
+    "he": "נשימה",
+    "en": "the air taken in or let out in breathing"
+  },
+  "became": {
+    "pt": "tornou-se",
+    "es": "se convirtió en",
+    "ar": "صار",
+    "he": "הפך ל־",
+    "en": "the past tense of become, describing a change of state"
+  },
+  "grew": {
+    "pt": "cresceu",
+    "es": "creció",
+    "ar": "نما",
+    "he": "גדל",
+    "en": "the past tense of grow, here describing a developing plant"
+  },
+  "upon": {
+    "pt": "sobre",
+    "es": "sobre",
+    "ar": "على",
+    "he": "על",
+    "en": "on or onto a surface"
   }
 }

@@ -132,6 +132,7 @@ type GenesisPassage = GenesisCard & {
   focus?: string;
   kjvCard?: GenesisCard;
   extraCard?: GenesisCard;
+  playWord?: boolean;
   translation: string;
   web: string;
   kjv: string;
@@ -165,6 +166,13 @@ async function checkGenesis(page: Page, passages: GenesisPassage[], chapter = 1)
         await expect(track).toHaveJSProperty("paused", true);
         await expect(panel.locator("h3")).toHaveText(target.pt);
         await expect(button(page, "Ouvir palavra")).toBeEnabled();
+        if (passage.playWord) {
+          const clip = panel.locator("audio");
+          await expect(clip).toHaveAttribute("src", new RegExp(`/words/${target.word}\\.mp3\\?`));
+          await button(page, "Ouvir palavra").click();
+          await expect(clip).toHaveJSProperty("ended", true);
+          await expect(track).toHaveJSProperty("paused", true);
+        }
         await button(page, "Fechar").click();
       }
       await button(page, "Prática").click();
@@ -355,9 +363,50 @@ test("Gênesis 2:1–3 abre as seis leituras do sétimo dia com seus cartões e 
   ], 2);
 });
 
+test("Gênesis 2:4–7 liga as oito leituras às práticas e distingue breathed de breath", async ({ page }) => {
+  await checkGenesis(page, [
+    {
+      verse: 4,
+      word: "history",
+      pt: "relato",
+      kjvCard: { word: "generations", pt: "gerações" },
+      translation: "relato das origens",
+      web: "This is the history of the generations",
+      kjv: "These are the generations",
+    },
+    {
+      verse: 5,
+      word: "till",
+      pt: "cultivar",
+      translation: "ninguém para cultivar o solo",
+      web: "no herb of the field had yet sprung up",
+      kjv: "every herb of the field before it grew",
+    },
+    {
+      verse: 6,
+      word: "mist",
+      pt: "névoa",
+      translation: "uma névoa subiu da terra",
+      web: "a mist went up from the earth",
+      kjv: "there went up a mist from the earth",
+    },
+    {
+      verse: 7,
+      word: "breath",
+      pt: "fôlego",
+      extraCard: { word: "breathed", pt: "soprou" },
+      playWord: true,
+      translation: "soprou em suas narinas o fôlego de vida",
+      web: "formed man from the dust",
+      kjv: "formed man of the dust",
+    },
+  ], 2);
+});
+
 const genesisTwoStart = "/santuario?livro=genesis&capitulo=2&verso=1";
 
 test("a biblioteca mantém a edição ao trocar de capítulo e o áudio para no fim da amostra", async ({ page }) => {
+  test.setTimeout(90000);
   await page.goto("/santuario?livro=genesis&verso=1");
   const track = page.locator("footer audio");
   await expect(track).toHaveAttribute("src", "/sanctuary/audio/genesis-web-1.mp3");
@@ -365,8 +414,8 @@ test("a biblioteca mantém a edição ao trocar de capítulo e o áudio para no 
   await button(page, "Biblioteca").click();
   const panel = page.getByRole("dialog");
   const chapter = panel.locator(".collection").filter({ has: button(page, "Gênesis 2:1") });
-  await expect(chapter).toContainText("Amostra 1–3");
-  await expect(chapter.getByRole("button", { name: /^Gênesis 2:\d+$/ })).toHaveCount(3);
+  await expect(chapter).toContainText("Amostra 1–7");
+  await expect(chapter.getByRole("button", { name: /^Gênesis 2:\d+$/ })).toHaveCount(7);
   await button(page, "Gênesis 2:1").click();
   await expect(track).toHaveAttribute("src", "/sanctuary/audio/genesis-2-kjv-1.mp3");
   await expect(button(page, "Versículo anterior")).toBeDisabled();
@@ -378,10 +427,19 @@ test("a biblioteca mantém a edição ao trocar de capítulo e o áudio para no 
   await expect(button(page, "Gênesis 1:1")).toHaveAttribute("aria-pressed", "false");
   await expect(button(page, "Gênesis 2:1")).toHaveAttribute("aria-pressed", "true");
   await button(page, "Gênesis 2:3").click();
-  await expect(button(page, "Próximo versículo")).toBeDisabled();
-  await button(page, "Ouvir narração").click();
-  await expect(page.getByRole("status")).toHaveText("Amostra concluída · King James Version", { timeout: 24000 });
-  await expect(track).toHaveJSProperty("ended", true);
+  await button(page, "Próximo versículo").click();
+  await expect(track).toHaveAttribute("src", "/sanctuary/audio/genesis-2-kjv-4.mp3");
+  await button(page, "Biblioteca").click();
+  await button(page, "Gênesis 2:7").click();
+  const editions = { web: "World English Bible", kjv: "King James Version" };
+  for (const version of ["web", "kjv"] as const) {
+    await button(page, version.toUpperCase()).click();
+    await expect(button(page, "Próximo versículo")).toBeDisabled();
+    await expect(track).toHaveAttribute("src", `/sanctuary/audio/genesis-2-${version}-7.mp3`);
+    await button(page, "Ouvir narração").click();
+    await expect(page.getByRole("status")).toHaveText(`Amostra concluída · ${editions[version]}`, { timeout: 24000 });
+    await expect(track).toHaveJSProperty("ended", true);
+  }
   await button(page, "Ouvir narração").click();
   await expect(track).toHaveAttribute("src", "/sanctuary/audio/genesis-2-kjv-1.mp3");
   await button(page, "Pausar").click();

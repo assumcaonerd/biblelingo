@@ -152,3 +152,46 @@ test("o safári espera a foto certa antes de tocar a próxima pista uma única v
   await expect(audio).toHaveAttribute("data-play", "2");
   expect(bank).toEqual([]);
 });
+
+test("o mosaico espera a tradução certa e respeita o som desligado ao avançar", async ({ page }) => {
+  const bank = await open(page, "/jogar?modo=neblina");
+  const audio = page.locator(".quest audio");
+  await button(page, "Ligar som").tap();
+  await finished(audio, "history", 1);
+  await button(page, "céus").tap();
+  await expect(page.getByRole("status")).toContainText("relato");
+  await expect(audio).toHaveAttribute("data-play", "1");
+  await button(page, "relato").tap();
+  await finished(audio, "heavens", 2);
+  await button(page, "Desligar som").tap();
+  await button(page, "céus").tap();
+  await expect(page.locator(".rs-cue mark")).toHaveText("earth");
+  await expect(audio).toHaveAttribute("data-play", "2");
+  await expect(audio).toHaveJSProperty("paused", true);
+  expect(bank).toEqual([]);
+});
+
+test("a luz pronuncia breathed e breath em clipes distintos e para em cada lacuna", async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "biblelingo.journey.1.guest",
+      JSON.stringify({ stars: [...Array(43).fill(3), 0], days: [], best: 0 }),
+    ),
+  );
+  const bank = await open(page, "/jogar");
+  await button(page, "Jogar").tap();
+  await expect(page.locator(".mg-wind")).toBeVisible();
+  const audio = page.locator(".quest audio");
+  await button(page, "Ligar som").tap();
+  for (const [i, word] of ["formed", "dust", "breathed", "breath"].entries()) {
+    await finished(audio, word, i + 1);
+    await expect(audio).toHaveAttribute("data-play", String(i + 1));
+    if (word === "breathed") {
+      await button(page, "breath").tap();
+      await expect(page.getByRole("status")).toContainText("breathed");
+      await expect(audio).toHaveJSProperty("ended", true);
+    }
+    if (word !== "breath") await button(page, word).tap();
+  }
+  expect(bank).toEqual([]);
+});

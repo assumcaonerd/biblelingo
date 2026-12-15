@@ -159,7 +159,8 @@ class FullLearningFlowTests(unittest.TestCase):
                 self.assertEqual(answer["next_review"], due.isoformat())
             self.assertEqual(seed(27, ["image"])["words_existing"], 1)
             self.assertEqual(seed(28, ["dominion"])["words_existing"], 1)
-            self.assertEqual(seed(1, ["earth"], chapter=2)["words_existing"], 1)
+            for verse in (1, 4, 5, 6):
+                self.assertEqual(seed(verse, ["earth"], chapter=2)["words_existing"], 1)
             early = reviews.list_due(user_id=user, today=due - timedelta(days=1))
             self.assertEqual(early["count"], 0)
             self.assertEqual(reviews.list_due(user_id=user, today=due)["count"], len(translations))

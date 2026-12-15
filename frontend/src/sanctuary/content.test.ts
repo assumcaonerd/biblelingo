@@ -265,3 +265,18 @@ it.each(versions)("distingue a conclusão da obra e o descanso de Gênesis 2:1�
   expect(cards(3, "blessed")).toMatchObject([{ meaning: "abençoou" }]);
   expect(cards(3, holy)).toMatchObject([{ meaning: web ? "santo" : "santificou", hebrew: "קִדֵּשׁ" }]);
 });
+
+it.each(versions)("liga o relato, a terra e o fôlego aos cartões de Gênesis 2:4–7 na %s", (version) => {
+  const { lessons, cards } = genesisLessons(version, 4, 7, 2);
+  const web = version === "web";
+  const account = web ? "history" : "generations";
+  expect(lessons.map(focusWord)).toEqual([account, "till", "mist", "breath"]);
+  expect(cards(4, account)).toMatchObject([{ meaning: web ? "relato" : "gerações", hebrew: "תּוֹלְדוֹת" }]);
+  expect(cards(4, "day")).toMatchObject([{ meaning: "dia", hebrew: "יוֹם" }]);
+  expect(cards(4, "heavens").map((card) => card.meaning)).toEqual(["céus", "céus"]);
+  expect(cards(5, "till")).toMatchObject([{ meaning: "cultivar", hebrew: "עָבַד", ipa: "/tɪl/" }]);
+  expect(cards(6, "mist")).toMatchObject([{ meaning: "névoa", hebrew: "אֵד", ipa: "/mɪst/" }]);
+  expect(themes["genesis-2"].comparison[5]).toContain("springs");
+  expect(cards(7, "breathed")).toMatchObject([{ meaning: "soprou", hebrew: "נָפַח", ipa: "/briːðd/" }]);
+  expect(cards(7, "breath")).toMatchObject([{ meaning: "fôlego", hebrew: "נְשָׁמָה", ipa: "/brɛθ/" }]);
+});

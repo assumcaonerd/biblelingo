@@ -20,6 +20,7 @@ export const vocabulary = [...lookup.values()];
 // Different target words can share a translation, e.g. yield and produce.
 // Keep pronoun clues tied to the saved passage when later verses change the referent.
 const contexts = new Map<string, string>([
+  ["created", "God ___ the heavens · criou (1:1)"],
   ["finished", "were ___ · foram concluídos (2:1)"],
   ["made", "God ___ the expanse · fez (1:7)"],
   ["them", "God set ___ · as luzes (1:17)"],

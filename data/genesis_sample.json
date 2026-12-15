@@ -299,5 +299,39 @@
   },
   {
     "type": "paragraph end"
+  },
+  {
+    "type": "paragraph start"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 2,
+    "verseNumber": 4,
+    "sectionNumber": 1,
+    "value": "This is the history of the generations of the heavens and of the earth when they were created, in the day that the LORD God made the earth and the heavens."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 2,
+    "verseNumber": 5,
+    "sectionNumber": 1,
+    "value": "No plant of the field was yet on the earth, and no herb of the field had yet sprung up; for the LORD God had not caused it to rain on the earth. There was not a man to till the ground,"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 2,
+    "verseNumber": 6,
+    "sectionNumber": 1,
+    "value": "but a mist went up from the earth, and watered the whole surface of the ground."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 2,
+    "verseNumber": 7,
+    "sectionNumber": 1,
+    "value": "The LORD God formed man from the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul."
+  },
+  {
+    "type": "paragraph end"
   }
 ]

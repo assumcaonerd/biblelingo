@@ -1,0 +1,314 @@
+.quest.mg-quest {
+  --navy: #142648;
+  background:
+    linear-gradient(#0d214cb3, #1821433b 50%, #08122ba8),
+    var(--biome) center/cover;
+}
+.mg-quest .q-hud,
+.mg-quest .rs-guide:not(.right, .wrong) {
+  background: linear-gradient(#164764, #0c2749);
+  border-color: #91f2e6;
+}
+.mg-quest .q-hud button,
+.mg-quest .rs-cue button {
+  background: #146885;
+  box-shadow: 0 3px #0b2745;
+}
+.mg-quest .rs-cue button.playing {
+  background: #038575;
+}
+.mg-quest .rs-board button:not(.open) {
+  box-shadow:
+    inset 0 2px #ffffff45,
+    0 4px #09233f,
+    0 7px 12px #07152870;
+}
+.mg-mosaic {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  padding: 2%;
+  gap: 2%;
+  perspective: 900px;
+  background: url("/game/story-40.webp") center/cover;
+}
+.mg-mosaic button {
+  position: relative;
+  flex-direction: column;
+  gap: 6cqh;
+  border-radius: 21px;
+  border: 2px solid #fce5a3;
+  background:
+    repeating-conic-gradient(from 10deg at 50% 40%, #6afaed10 0 8deg, transparent 9deg 16deg),
+    radial-gradient(ellipse at 50% 32%, #168f9d, #174279 64%, #211846);
+  outline: 1px solid #ffeba563;
+  outline-offset: -7px;
+  transition:
+    transform 0.55s,
+    opacity 0.55s;
+}
+.mg-mosaic button:nth-child(2),
+.mg-mosaic button:nth-child(3) {
+  background:
+    repeating-conic-gradient(from 10deg at 50% 40%, #c7baff12 0 8deg, transparent 9deg 16deg),
+    radial-gradient(ellipse at 50% 32%, #8266c6, #423985 64%, #1e1850);
+}
+.mg-mosaic svg {
+  width: min(21cqw, 17cqh);
+  height: auto;
+  color: #ffea9e;
+  stroke-width: 1.1;
+  filter: drop-shadow(0 2px #7a4118) drop-shadow(0 0 9px #ffd076ad);
+}
+.mg-mosaic span {
+  background: #0b1a4d99;
+  border: 1px solid #bdfeff66;
+  padding: 0.2em 0.7em;
+  border-radius: 30px;
+  font-size: 1.18em;
+}
+.mg-mosaic button.open:disabled {
+  opacity: 0;
+  transform: rotateY(95deg) scale(0.7);
+  pointer-events: none;
+}
+.mg-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  background: url("/game/story-41.webp") center 27% / cover;
+}
+.mg-paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  padding: 2cqh 5cqw;
+  gap: 1.9cqh;
+  top: 16%;
+  height: 55%;
+  width: 86%;
+  background: linear-gradient(#fffefa, #ffefc8);
+  border: 2px solid white;
+  outline: 1px solid #e3b466;
+  outline-offset: -6px;
+  border-radius: 22px;
+  color: #352342;
+  box-shadow:
+    0 5px #b15819,
+    0 10px 25px #67240966;
+  touch-action: none;
+  cursor: grab;
+  animation: mg-arrive 0.25s ease-out;
+}
+.mg-paper svg {
+  color: #906035;
+  width: min(12cqw, 9cqh);
+  height: auto;
+}
+.mg-paper strong {
+  font-size: clamp(16px, min(6cqw, 7.8cqh), 31px);
+  font-weight: 1000;
+  line-height: 1.14;
+}
+.mg-paper mark {
+  color: #662519;
+  background: #ffd662;
+  border-radius: 0.25em;
+}
+.mg-paper span {
+  font-size: clamp(13px, min(4.6cqw, 5.9cqh), 22px);
+  line-height: 1.14;
+  color: #784122;
+}
+.mg-quest .mg-paper button:not(.open) {
+  color: #0d4668;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: min(40px, 13cqh);
+  padding-inline: 8px;
+  box-shadow: none;
+}
+.mg-votes,
+.mg-lanes {
+  width: 100%;
+  display: flex;
+  gap: 3%;
+  padding-inline: 5%;
+}
+.mg-votes {
+  padding-bottom: 5cqh;
+}
+.mg-votes button,
+.mg-lanes button,
+.mg-trail button {
+  flex: 1;
+  border: 2px solid #ffefa4;
+  background: linear-gradient(#354983, #161e50);
+  border-radius: 24px;
+  height: clamp(44px, 17cqh, 65px);
+}
+.mg-votes button {
+  background: linear-gradient(#cd416c, #89234e);
+  border-color: #ffbec5;
+  font-size: clamp(17px, min(5.6cqw, 8cqh), 26px);
+  gap: 0.3em;
+}
+.mg-votes button + button {
+  background: linear-gradient(#128878, #045063);
+  border-color: #87ffe2;
+}
+.mg-trail {
+  background:
+    linear-gradient(#07324f4a, #08314e63),
+    url("/game/story-42.webp") center/cover;
+}
+.mg-fog {
+  position: absolute;
+  z-index: -2;
+  width: 100%;
+  height: 39%;
+  background: radial-gradient(ellipse, #cefffe 0, #b4ffff70 36%, transparent 72%);
+  transition: bottom 0.83s ease;
+  animation: mg-float 2.4s ease-in-out infinite alternate;
+}
+.mg-trail > svg path,
+.mg-wind > svg path {
+  fill: none;
+  stroke: #fffda6;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 1px #ffba23);
+  animation: rs-line 0.47s ease-out both;
+}
+.mg-trail button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 39%;
+  border-color: #b5e0f2;
+  background: linear-gradient(#254869e8, #0f2540ed);
+  color: #cee3f1;
+}
+.mg-trail .active {
+  border-color: #fff9b8;
+  background: linear-gradient(#fff8c2, #ffc443);
+  color: #43204a;
+  animation: mg-signal 1.2s infinite alternate;
+}
+.mg-trail button svg {
+  width: 1em;
+  margin-right: 0.2em;
+}
+.mg-wind {
+  background: linear-gradient(#0f2345, #185470);
+  touch-action: none;
+}
+.mg-wind::before {
+  content: "";
+  position: absolute;
+  inset: 17% 0 0;
+  z-index: -2;
+  background:
+    linear-gradient(#123150, transparent 11%, transparent 70%, #0b24483d),
+    url("/game/story-43.webp") 62% top/cover;
+}
+.mg-lanes {
+  position: absolute;
+  z-index: 1;
+  top: 13%;
+  translate: 0 -50%;
+  gap: 1%;
+  padding-inline: 1.5%;
+}
+.mg-lanes button {
+  min-width: 0;
+  border-radius: 17px;
+}
+.mg-orb {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 85%;
+  left: 50%;
+  translate: -50% -50%;
+  width: clamp(52px, min(21cqw, 22cqh), 99px);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: radial-gradient(circle at 45% 33%, #fff, #fff2a8 47%, #ffba33 68%, #f77715);
+  border: 3px solid #fffcc5;
+  box-shadow:
+    inset 0 -4px #fec65d,
+    0 0 24px 8px #ffdb50ae,
+    0 0 0 8px #fff8a362;
+  color: #983c14;
+  cursor: grab;
+  pointer-events: none;
+  animation: mg-signal 0.95s ease-in-out infinite alternate;
+}
+.mg-orb svg {
+  width: 60%;
+  height: auto;
+}
+.mg-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+.mg-burst i {
+  position: absolute;
+  width: 2cqw;
+  height: 2cqw;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 11px 7px #ffbf29;
+  animation: mg-spark 0.9s ease-out both;
+}
+.mg-quest .rs-board button.lit {
+  color: white;
+  background: linear-gradient(#129b84, #055158);
+  border-color: #8bffe0;
+  animation: rs-flash 0.55s ease-out;
+}
+.mg-quest .rs-board button.miss {
+  border-color: #ffd4e0;
+  background: linear-gradient(#b63661, #741238);
+  color: white;
+  animation: rs-bump 0.42s both;
+}
+@container (max-height: 270px) {
+  .mg-paper {
+    height: 60%;
+    top: 11%;
+  }
+  .mg-paper svg {
+    display: none;
+  }
+}
+@keyframes mg-arrive {
+  from {
+    translate: 0 16%;
+    opacity: 0.3;
+  }
+}
+@keyframes mg-signal {
+  to {
+    filter: brightness(1.1) drop-shadow(0 0 8px #fff26d);
+  }
+}
+@keyframes mg-spark {
+  to {
+    transform: translateY(55cqmin) scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes mg-float {
+  from {
+    translate: -20%;
+  }
+  to {
+    translate: 20%;
+  }
+}

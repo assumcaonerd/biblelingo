@@ -125,6 +125,13 @@ const hints: Record<ChapterKey, Line[]> = {
       web: ["made it holy", "Ligue o d final de “made” à vogal de “it”. Dê força à primeira sílaba de “HO-ly”."],
       kjv: ["sanctified it", "Marque a primeira sílaba de “SANC-ti-fied”. Ligue o som de d no final à vogal de “it”."],
     },
+    ["when they were created", "Ligue “when” a “they”. Marque a sílaba do meio de “cre-A-ted” e termine com uma sílaba curta."],
+    ["to till the ground", "Diga “to” de leve e acentue “till”. Em “ground”, use a vogal de “sound”."],
+    {
+      web: ["a mist went up", "Diga “a” de leve. Termine “mist” com st e ligue o t de “went” a “up”."],
+      kjv: ["there went up a mist", "Ligue “went” a “up”. Marque “mist” no fim e deixe o s aparecer antes do t."],
+    },
+    ["the breath of life", "Em “breath”, encurte a vogal e solte o ar no th, sem voz. Diga “of” de leve e marque “life”."],
   ],
 };
 
