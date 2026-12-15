@@ -1400,3 +1400,114 @@
     display: none;
   }
 }
+
+/* Trial controls stay visible inside the existing map and bottom sheets. */
+.j-pane .j-trial-option {
+  background: linear-gradient(110deg, #e9fcff, #ddf8ee);
+  border-color: #80d6ce;
+  color: #104b59;
+  font-size: 17px;
+  font-weight: 950;
+  padding: 12px;
+  gap: 12px;
+  box-shadow: 0 3px #99d2ce;
+}
+.j-areas .j-trial-option {
+  margin: 0;
+}
+.j-trial-option > svg:first-child {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  padding: 9px;
+  background: linear-gradient(150deg, #1d928f, #07586c);
+  color: white;
+  box-shadow:
+    inset 0 2px #58c7b9,
+    0 3px #06394d;
+}
+.j-trial-option small,
+.j-trial-scene small {
+  color: #087675;
+  margin-bottom: 3px;
+  font-size: 10px;
+}
+.j-trial-scene {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  background: #e0f3f5;
+  border-radius: 18px;
+}
+.j-trial-scene img {
+  width: 25%;
+  max-width: 82px;
+  border-radius: 12px;
+}
+.j-trial-scene h3 {
+  font-size: 20px;
+}
+.j-trial-exit {
+  min-height: 40px;
+  gap: 6px;
+  border: 1px solid #ffde8e;
+  border-radius: 14px;
+  padding: 0 12px;
+  color: #ffdf8c;
+  font-size: 15px;
+  font-weight: 950;
+  background: #332c49;
+  white-space: nowrap;
+}
+@media (max-width: 375px), (max-height: 500px) {
+  .j-trial-exit {
+    padding-inline: 7px;
+    font-size: 13px;
+    gap: 3px;
+  }
+  .j-pane .j-trial-option {
+    padding: 10px;
+    font-size: 16px;
+  }
+}
+@media (max-height: 500px) and (max-width: 664px) {
+  .j-hud:has(.j-trial-exit) .j-meter {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  .j-pane:has(.j-trial-scene) {
+    padding: 8px 15px 14px;
+  }
+  .j-pane:has(.j-trial-scene) header {
+    margin: 0;
+  }
+  .j-pane:has(.j-trial-scene) h2 {
+    font-size: 20px;
+  }
+  .j-trial-scene {
+    padding: 5px 10px;
+  }
+  .j-trial-scene img {
+    width: 40px;
+  }
+  .j-trial-scene h3 {
+    font-size: 17px;
+  }
+  .j-trial-scene ~ p {
+    margin: 5px 0;
+    font-size: 14px;
+    line-height: 1.18;
+  }
+  .j-trial-scene ~ .j-gold {
+    min-height: 42px;
+    margin-top: 4px;
+    font-size: 17px;
+  }
+  .j-trial-scene ~ .j-text {
+    padding: 10px 6px 4px;
+    font-size: 14px;
+  }
+}

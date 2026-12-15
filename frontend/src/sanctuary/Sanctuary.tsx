@@ -19,6 +19,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useAuth } from "../auth";
+import { trialMap, useTrial } from "../trial";
 import {
   editions,
   focusWord,
@@ -73,6 +74,7 @@ function Brand() {
 
 function Reader({ library }: { library: Library }) {
   const { user, token, logout } = useAuth();
+  const trial = useTrial();
   const [syncError, setSyncError] = useState(false);
   // Reader is keyed by account. Repeating a verse needs only one successful sync.
   const heard = useRef(new Set<string>());
@@ -80,7 +82,7 @@ function Reader({ library }: { library: Library }) {
     const key = idOf(passage);
     if (fraction < 0.9 || heard.current.has(key)) return;
     heard.current.add(key);
-    void recordListen(passage, token, fraction)
+    void recordListen(passage, trial ? null : token, fraction, trial)
       .then(() => setSyncError(false))
       .catch(() => {
         heard.current.delete(key);
@@ -167,7 +169,9 @@ function Reader({ library }: { library: Library }) {
         <header>
           <Brand />
           <nav className="flex items-center" aria-label="Santuário">
-            <Link className="play-game" to="/jogar"><Gamepad2 />Jogar</Link>
+            <Link className="play-game" to={trial ? trialMap : "/jogar"}>
+              <Gamepad2 />Jogar
+            </Link>
             <button aria-label="Biblioteca" onClick={() => show("library")}>
               <LibraryBig />
               <span>Biblioteca</span>
@@ -208,8 +212,12 @@ function Reader({ library }: { library: Library }) {
               </button>
             )}
             <span className="rule" />
-            <button className="profile" aria-label="Minha conta" onClick={() => show("account")}>
-              {user ? user.email[0].toUpperCase() : <UserRound size={19} />}
+            <button
+              className={trial ? "profile trial" : "profile"}
+              aria-label={trial ? "Modo de teste" : "Minha conta"}
+              onClick={() => show("account")}
+            >
+              {trial ? "Teste" : user ? user.email[0].toUpperCase() : <UserRound size={19} />}
             </button>
           </div>
         </header>
@@ -370,7 +378,15 @@ function Reader({ library }: { library: Library }) {
                 </small>
               </>
             )}
-            {menu === "account" && (
+            {menu === "account" && trial && (
+              <>
+                <span className="eyebrow">BibleLingo</span>
+                <h2 id="panel-title">Modo de teste</h2>
+                <p>O diário e a prática deste teste ficam só nesta aba. Seu progresso principal continua intacto.</p>
+                <Link to="/jogar" replace className="primary">Sair do teste</Link>
+              </>
+            )}
+            {menu === "account" && !trial && (
               <>
                 <span className="eyebrow">BibleLingo</span>
                 <h2 id="panel-title">{user ? "Minha conta" : "Leitura livre"}</h2>

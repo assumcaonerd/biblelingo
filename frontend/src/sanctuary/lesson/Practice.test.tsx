@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { TrialContext } from "../../trial";
 import type { Library, Place } from "../library";
 import { Practice } from "./Practice";
 import { coverage, loadPractice, recordListen, submit, type Lesson } from "./progress";
@@ -41,6 +42,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   localStorage.clear();
+  sessionStorage.clear();
 });
 
 it("soma só intervalos reproduzidos e mantém progresso separado por edição", async () => {
@@ -58,6 +60,30 @@ it("soma só intervalos reproduzidos e mantém progresso separado por edição",
   const { progress } = await loadPractice(null);
   expect(progress).toHaveLength(2);
   expect(progress.map((p) => p.version).sort()).toEqual(["kjv", "web"]);
+});
+
+it.each(["guest", "aluno"])("isola a escuta e o Altar do teste de %s mesmo com a sessão ativa", async (id) => {
+  auth.token = id === "guest" ? null : "token";
+  await recordListen(place, null, 1);
+  const original = (await loadPractice(null)).progress;
+  expect((await loadPractice(auth.token, id)).progress).toEqual([]);
+
+  await recordListen(place, auth.token, 1, id);
+  render(
+    <TrialContext.Provider value={id}>
+      <Practice place={place} library={library} onRead={vi.fn()} />
+    </TrialContext.Provider>,
+  );
+  fireEvent.click(await get("Nada esquecerei."));
+  expect(await screen.findByText(/Tente outra opção/)).toBeVisible();
+  expect((await loadPractice(auth.token, id)).progress).toMatchObject([{ stage: "heard", due: true }]);
+  expect((await loadPractice(null, "outra-conta")).progress).toEqual([]);
+  expect((await loadPractice(null)).progress).toEqual(original);
+  for (const [url, options] of vi.mocked(fetch).mock.calls) {
+    expect(url).toMatch(/\/mastery\/lessons$/);
+    expect(options).toMatchObject({ method: "GET", headers: {} });
+    expect(options?.headers).not.toHaveProperty("Authorization");
+  }
 });
 
 it("leva um erro ao Altar, permite retomada, exige espera e faz recuperação sem pistas", async () => {

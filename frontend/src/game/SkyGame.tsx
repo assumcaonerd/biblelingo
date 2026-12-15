@@ -1,7 +1,8 @@
+import { readLocal, removeLocal, useTrial, writeLocal } from "../trial";
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
-import { Link } from "react-router-dom";
+import PassageLink from "./PassageLink";
 import { BookOpen, ChevronRight, Sparkles, Star, Volume2, VolumeX, X } from "lucide-react";
-import { dateKey, linkTo, passage, saveKey, type Save } from "./progress";
+import { dateKey, passage, saveKey, type Save } from "./progress";
 import { chartDays, finishSky, isDue, lookup, playlist, remember, signOf, type SkyWord } from "./sky";
 import { signs } from "./constellations";
 import Constellation from "./Constellation";
@@ -20,11 +21,17 @@ type Props = {
 };
 type Round = { day: string; keys: string[]; scores: boolean[]; assisted: boolean };
 
-function begin(save: Save, key: string, replay = false, skip: string[] = []): Round {
+function begin(
+  save: Save,
+  key: string,
+  trial: string | undefined,
+  replay = false,
+  skip: string[] = [],
+): Round {
   const day = dateKey();
   if (!replay) {
     try {
-      const data = JSON.parse(localStorage.getItem(key) ?? "null") as Round;
+      const data = JSON.parse(readLocal(key, trial) ?? "null") as Round;
       if (
         data?.day === day &&
         Array.isArray(data.keys) &&
@@ -43,10 +50,10 @@ function begin(save: Save, key: string, replay = false, skip: string[] = []): Ro
   }
   return { day, keys: playlist(save, day, Date.now(), skip).map((w) => w.key), scores: [], assisted: false };
 }
-function keep(key: string, round: Round) {
+function keep(key: string, round: Round, trial?: string) {
   try {
-    if (round.scores.length >= 5) localStorage.removeItem(key);
-    else localStorage.setItem(key, JSON.stringify(round));
+    if (round.scores.length >= 5) removeLocal(key, trial);
+    else writeLocal(key, JSON.stringify(round), trial);
   } catch {
     /* Leave the in-memory game active. */
   }
@@ -95,8 +102,9 @@ function Gallery({ save, leave }: { save: Save; leave: () => void }) {
 }
 
 export default function SkyGame({ save, id, update, sound, toggle, exit }: Props) {
+  const trial = useTrial();
   const key = saveKey(id) + ".sky.round";
-  const [round, setRound] = useState(() => begin(save, key));
+  const [round, setRound] = useState(() => begin(save, key, trial));
   const [gallery, show] = useState(false);
   const [pending, setPending] = useState<Round | null>(null);
   const won = pending !== null;
@@ -121,7 +129,7 @@ export default function SkyGame({ save, id, update, sound, toggle, exit }: Props
   function help() {
     if (round.assisted) return;
     const data = { ...round, assisted: true };
-    keep(key, data);
+    keep(key, data, trial);
     setRound(data);
   }
   function solve(clean: boolean) {
@@ -130,7 +138,7 @@ export default function SkyGame({ save, id, update, sound, toggle, exit }: Props
     const scores = [...round.scores, clean];
     const at = Date.now();
     const next = { ...round, scores, assisted: false };
-    keep(key, next);
+    keep(key, next, trial);
     update((prev) => {
       const logged = remember(prev, active.key, clean, at);
       return scores.length === 5 ? finishSky(logged, round.day, scores.filter(Boolean).length) : logged;
@@ -228,9 +236,9 @@ export default function SkyGame({ save, id, update, sound, toggle, exit }: Props
                     <b lang="en">{w.en}</b>
                     <span>{w.pt}</span>
                   </button>
-                  <Link to={linkTo(w.level)} aria-label={"Ler " + passage(w.level)}>
+                  <PassageLink level={w.level} aria-label={"Ler " + passage(w.level)}>
                     <BookOpen />
-                  </Link>
+                  </PassageLink>
                   <span
                     className={round.scores[i] ? "direct" : "again"}
                     aria-label={round.scores[i] ? "De primeira" : "Revisar"}
@@ -248,6 +256,7 @@ export default function SkyGame({ save, id, update, sound, toggle, exit }: Props
                   begin(
                     save,
                     key,
+                    trial,
                     true,
                     round.keys.filter((_, i) => round.scores[i]),
                   ),

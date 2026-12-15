@@ -1,8 +1,9 @@
+import { useTrial } from "../trial";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Check, ChevronRight, Lightbulb, Map, Play, Volume2, VolumeX, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import PassageLink from "./PassageLink";
 import { missions, type Mission } from "./missions";
-import { linkTo, passage, ranking, region, reward, story, xp, type Save } from "./progress";
+import { passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
 import MistGame from "./MistGame";
@@ -145,6 +146,7 @@ export default function Quest({
   onExit,
   onMiss,
 }: Props) {
+  const trial = useTrial();
   const m = missions[level];
   const [focus, spoken] = m.pairs;
   const [deck] = useState(() => makeDeck(level));
@@ -335,6 +337,7 @@ export default function Quest({
             </button>
             <div className="q-middle">
               <b>
+                {trial && "Teste · "}
                 {training ? "Treino" : "Fase"} {level + 1} · {m.title}
               </b>
               <div className="q-pips">
@@ -676,6 +679,7 @@ export default function Quest({
                       : "Rodada perfeita!"}
           </h1>
           <p>
+            {trial && "Teste · "}
             {training ? (
               "Jogue pelo mapa para ganhar estrelas e XP."
             ) : (
@@ -723,10 +727,10 @@ export default function Quest({
                 <img src="/game/trophy.webp" alt="" width="24" />
                 Desafiar o relógio na corrida
               </button>
-              <Link className="q-listen" to={linkTo(level)}>
+              <PassageLink className="q-listen" level={level}>
                 <Play size={15} />
                 Ouvir o versículo e praticar a voz
-              </Link>
+              </PassageLink>
             </>
           )}
           <button className="q-back" onClick={onExit}>

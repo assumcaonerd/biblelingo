@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "../../auth";
+import { useTrial } from "../../trial";
 import { Coach } from "../coach/Coach";
 import { chapterKey } from "../chapters";
 import { idOf, reference, type Library, type Place, type Track } from "../library";
@@ -142,6 +143,8 @@ function Listen({
 }
 
 type StudyProps = Props & {
+  token: string | null;
+  trial?: string;
   lesson: Lesson;
   item?: Progress;
   saved: (item: Progress) => void;
@@ -149,8 +152,7 @@ type StudyProps = Props & {
   busy: boolean;
 };
 
-function Study({ place, library, onRead, item, lesson, saved, busy, setBusy }: StudyProps) {
-  const { token } = useAuth();
+function Study({ place, library, onRead, token, trial, item, lesson, saved, busy, setBusy }: StudyProps) {
   const { text, tracks } = library[chapterKey(place)][place.version];
   const verse = text[place.verse - 1];
   const track = tracks[place.verse - 1];
@@ -174,7 +176,7 @@ function Study({ place, library, onRead, item, lesson, saved, busy, setBusy }: S
     setRetry(undefined);
     try {
       const target = attempt.kind === "recall" ? verse : lesson.answer;
-      const result = await submit(place, token, attempt, eventId, target);
+      const result = await submit(place, token, attempt, eventId, target, trial);
       saved(result.item);
       if (result.correct && (step === "listen" || step === "recall")) {
         proceed(stepFor(result.item));
@@ -184,7 +186,7 @@ function Study({ place, library, onRead, item, lesson, saved, busy, setBusy }: S
     } catch (err) {
       const reason =
         !token && err instanceof DOMException
-          ? "Ative o armazenamento local para salvar como visitante."
+          ? "Ative o armazenamento do navegador para salvar a prática."
           : err instanceof Error && !(err instanceof TypeError)
             ? err.message
             : "Sem conexão. Tente salvar novamente.";
@@ -341,7 +343,9 @@ function Study({ place, library, onRead, item, lesson, saved, busy, setBusy }: S
 type Data = Awaited<ReturnType<typeof loadPractice>>;
 
 export function Practice({ place, library, onRead }: Props) {
-  const { token } = useAuth();
+  const { token: accountToken } = useAuth();
+  const trial = useTrial();
+  const token = trial ? null : accountToken;
   const [selected, setSelected] = useState(place);
   const [data, setData] = useState<Data>();
   const [error, setError] = useState(false);
@@ -352,7 +356,7 @@ export function Practice({ place, library, onRead }: Props) {
   useEffect(() => {
     let active = true;
     setError(false);
-    loadPractice(token)
+    loadPractice(token, trial)
       .then((result) => {
         if (active) setData(result);
       })
@@ -362,7 +366,7 @@ export function Practice({ place, library, onRead }: Props) {
     return () => {
       active = false;
     };
-  }, [token, reload]);
+  }, [token, trial, reload]);
 
   const lesson = data?.lessons.find((q) => idOf(q) === idOf(selected));
   if (error || (data && !lesson))
@@ -428,7 +432,7 @@ export function Practice({ place, library, onRead }: Props) {
       ) : (
         <Study
           key={idOf(selected)}
-          {...{ place: selected, library, onRead, item, lesson, busy, setBusy }}
+          {...{ place: selected, library, onRead, token, trial, item, lesson, busy, setBusy }}
           saved={(next) =>
             setData({
               ...data,
@@ -448,7 +452,11 @@ export function Practice({ place, library, onRead }: Props) {
           </>
         )}
       </button>
-      {!token && <small className="guest">Progresso de visitante salvo neste navegador.</small>}
+      {!token && (
+        <small className="guest">
+          {trial ? "Progresso do teste salvo só nesta aba." : "Progresso de visitante salvo neste navegador."}
+        </small>
+      )}
     </div>
   );
 }

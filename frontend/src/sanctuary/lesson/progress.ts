@@ -1,3 +1,4 @@
+import { readLocal, writeLocal } from "../../trial";
 import { chapters } from "../chapters";
 import { idOf, type Place } from "../library";
 
@@ -50,8 +51,8 @@ const normalized = (text: string) =>
     .replace(/[^\p{L}\p{N}_]+/gu, " ")
     .trim();
 
-function readGuest(): Progress[] {
-  const items: Progress[] = JSON.parse(localStorage.getItem(guestKey) ?? "[]");
+function readGuest(trial?: string): Progress[] {
+  const items: Progress[] = JSON.parse(readLocal(guestKey, trial) ?? "[]");
   return items.map((item) => ({
     ...item,
     chapter: item.chapter ?? chapters[item.book].chapter,
@@ -130,8 +131,9 @@ export async function submit(
   attempt: Attempt,
   eventId: string,
   target = "",
+  trial?: string,
 ): Promise<Result> {
-  if (token) {
+  if (token && trial === undefined) {
     const { book, verse, version } = place;
     return request<Result>("", token, {
       event_id: eventId,
@@ -142,7 +144,7 @@ export async function submit(
       ...attempt,
     });
   }
-  const items = readGuest();
+  const items = readGuest(trial);
   const other = items.filter((item) => idOf(item) !== idOf(place));
   const result = gradeGuest(
     place,
@@ -150,7 +152,7 @@ export async function submit(
     attempt,
     target,
   );
-  localStorage.setItem(guestKey, JSON.stringify([result.item, ...other]));
+  writeLocal(guestKey, JSON.stringify([result.item, ...other]), trial);
   return result;
 }
 
@@ -162,16 +164,21 @@ export function coverage(audio: HTMLAudioElement): number {
   return Math.min(1, total / audio.duration);
 }
 
-export async function recordListen(place: Place, token: string | null, coverage: number): Promise<void> {
+export async function recordListen(
+  place: Place,
+  token: string | null,
+  coverage: number,
+  trial?: string,
+): Promise<void> {
   if (coverage >= 0.9) {
-    await submit(place, token, { kind: "listen", evidence: { coverage } }, crypto.randomUUID());
+    await submit(place, token, { kind: "listen", evidence: { coverage } }, crypto.randomUUID(), "", trial);
   }
 }
 
-export async function loadPractice(token: string | null) {
+export async function loadPractice(token: string | null, trial?: string) {
   const [lessons, progress] = await Promise.all([
     request<{ items: Lesson[] }>("/lessons"),
-    token ? request<{ items: Progress[] }>("", token) : { items: readGuest() },
+    token && trial === undefined ? request<{ items: Progress[] }>("", token) : { items: readGuest(trial) },
   ]);
   return { lessons: lessons.items, progress: progress.items };
 }

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useAuth } from "../auth";
+import { readLocal, useTrial, writeLocal } from "../trial";
 import { chapters, findChapter } from "./chapters";
 import { idOf, type Entry, type Library } from "./library";
 
-function readEntries(key: string, library: Library): Entry[] {
+function readEntries(key: string, library: Library, trial?: string): Entry[] {
   try {
-    const list: Entry[] = JSON.parse(localStorage.getItem(key) ?? "[]");
+    const list: Entry[] = JSON.parse(readLocal(key, trial) ?? "[]");
     if (!Array.isArray(list)) return [];
     return list.flatMap((entry) => {
       if (!entry) return [];
@@ -23,8 +24,9 @@ function readEntries(key: string, library: Library): Entry[] {
 
 export function useJournal(library: Library) {
   const { user } = useAuth();
+  const trial = useTrial();
   const key = "biblelingo.sanctuary.v1." + (user?.id ?? "guest");
-  const [entries, setEntries] = useState(() => readEntries(key, library));
+  const [entries, setEntries] = useState(() => readEntries(key, library, trial));
   const [localError, setLocalError] = useState(false);
   const has = (entry: Entry) => entries.some((other) => idOf(other) === idOf(entry));
   function toggle(entry: Entry) {
@@ -32,7 +34,7 @@ export function useJournal(library: Library) {
       ? entries.filter((other) => idOf(other) !== idOf(entry))
       : [entry, ...entries];
     try {
-      localStorage.setItem(key, JSON.stringify(next));
+      writeLocal(key, JSON.stringify(next), trial);
       setLocalError(false);
     } catch {
       setLocalError(true);

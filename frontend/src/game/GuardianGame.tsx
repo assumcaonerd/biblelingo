@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type Dispatch, type SetStateAction } from "react";
-import { Link } from "react-router-dom";
+import PassageLink from "./PassageLink";
 import {
   ArrowLeft,
   BookOpen,
@@ -37,7 +37,6 @@ import {
   grantSeal,
   guardianCount,
   guardianTier,
-  linkTo,
   passage,
   ranking,
   xp,
@@ -785,10 +784,10 @@ export default function GuardianGame({ save, update, sound, toggle, form, wear, 
                   <RotateCcw />
                   Rejogar
                 </button>
-                <Link to={linkTo(victory.level)}>
+                <PassageLink level={victory.level}>
                   <BookOpen />
                   {passage(victory.level)}
-                </Link>
+                </PassageLink>
               </div>
             </>
           )}

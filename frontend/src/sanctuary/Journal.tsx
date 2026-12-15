@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useAudioElement } from "../useAudioElement";
 import { BookOpen, Bookmark, Check, NotebookPen, Pause, Play, Volume2 } from "lucide-react";
 import { useAuth } from "../auth";
+import { useTrial } from "../trial";
 import { api } from "../api";
 import { wordAudio, wordIndex, idOf, plain, reference, type Entry, type Library } from "./library";
 import { trackUrl } from "./useNarration";
@@ -88,9 +89,10 @@ export function WordCard({ entry, library, diary }: WordProps) {
   const word = plain(library[key][version].text[verse - 1].split(/\s+/)[index]);
   const insight = insights(key, version, verse)[index];
   const { token } = useAuth();
+  const trial = useTrial();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
-  const sync = !!token && version === "web";
+  const sync = trial === undefined && !!token && version === "web";
   const saved = diary.has(entry);
 
   async function save() {
@@ -145,9 +147,11 @@ export function WordCard({ entry, library, diary }: WordProps) {
       </button>
       <small role="status">
         {status ||
-          (sync
-            ? "O diário fica neste navegador. A palavra também vai para a sua conta."
-            : "O diário fica salvo neste navegador.")}
+          (trial
+            ? "O diário do teste fica só nesta aba."
+            : sync
+              ? "O diário fica neste navegador. A palavra também vai para a sua conta."
+              : "O diário fica salvo neste navegador.")}
       </small>
     </>
   );
@@ -238,9 +242,10 @@ export function Journal({
   diary: Diary;
   open: (entry: Entry) => void;
 }) {
+  const trial = useTrial();
   return (
     <>
-      <span className="eyebrow">Neste navegador</span>
+      <span className="eyebrow">{trial ? "Teste · nesta aba" : "Neste navegador"}</span>
       <h2 id="panel-title">Meu diário</h2>
       {!diary.entries.length && (
         <p>

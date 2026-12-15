@@ -1,3 +1,4 @@
+import { readLocal, useTrial, writeLocal } from "../trial";
 import { mergeRiver, riverXP, type RiverRecord } from "./river";
 import { useEffect, useState } from "react";
 import { missions } from "./missions";
@@ -175,9 +176,9 @@ function validStars(stars: number[]) {
     stars.every((s, i) => Number.isInteger(s) && s >= 0 && s <= 3 && (!s || !i || !!stars[i - 1]))
   );
 }
-export function readSave(id?: string): Save {
+export function readSave(id?: string, trial?: string): Save {
   try {
-    const data = JSON.parse(localStorage.getItem(saveKey(id)) ?? "null") as Save;
+    const data = JSON.parse(readLocal(saveKey(id), trial) ?? "null") as Save;
     if (
       !validStars(data.stars) ||
       !Number.isInteger(data.best) ||
@@ -199,32 +200,39 @@ export function readSave(id?: string): Save {
     return empty();
   }
 }
-export function useSave(token: string | null, id?: string) {
-  const [save, update] = useState(() => readSave(id));
-  const [sync, setSync] = useState(token ? "Sincronizando…" : "Visitante · salvo neste navegador");
+export function useSave(accountToken: string | null, id?: string) {
+  const trial = useTrial();
+  const token = trial ? null : accountToken;
+  const [save, update] = useState(() => readSave(id, trial));
+  const [sync, setSync] = useState(
+    trial ? "Teste salvo somente nesta aba" : token ? "Sincronizando…" : "Visitante · salvo neste navegador",
+  );
   const [loading, setLoading] = useState(Boolean(token));
   const [round, retry] = useState(0);
+  const [canLeave, setCanLeave] = useState(true);
   useEffect(() => {
+    if (trial) return;
     const key = saveKey(id);
     const onChange = (ev: StorageEvent) => {
       if (ev.key === key) update((old) => merge(old, readSave(id)));
     };
     window.addEventListener("storage", onChange);
     return () => window.removeEventListener("storage", onChange);
-  }, [id]);
+  }, [id, trial]);
   const payload = JSON.stringify(save);
   useEffect(() => {
     let cached = true;
     try {
-      localStorage.setItem(saveKey(id), payload);
+      writeLocal(saveKey(id), payload, trial);
     } catch {
       cached = false;
       setSync("Sem armazenamento neste navegador");
     }
-    if (!token) return;
-    let alive = true;
     const anyProgress =
       save.days.length || save.best || count(save) || save.sky || save.guardians || save.river;
+    setCanLeave(cached || !anyProgress);
+    if (!token) return;
+    let alive = true;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10000);
     const run = async () => {
@@ -243,6 +251,7 @@ export function useSave(token: string | null, id?: string) {
           const combined = merge(old, remote);
           return JSON.stringify(combined) === JSON.stringify(old) ? old : combined;
         });
+        setCanLeave(true);
         setSync("Salvo na sua conta");
       } catch {
         if (alive) setSync(cached ? "Salvo aqui · sincronização pendente" : "Não foi possível salvar");
@@ -257,6 +266,6 @@ export function useSave(token: string | null, id?: string) {
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [payload, token, id, round, save]);
-  return { save, update, sync, loading, retry: () => retry((n) => n + 1) };
+  }, [payload, token, id, round, save, trial]);
+  return { save, update, sync, loading, canLeave, retry: () => retry((n) => n + 1) };
 }

@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import PassageLink from "./PassageLink";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Check,
   ChevronDown,
   ChevronRight,
   CircleHelp,
+  FlaskConical,
+  LogOut,
   LockKeyhole,
   Play,
   Settings,
@@ -13,6 +16,8 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import TrialStart from "./TrialStart";
+import { readLocal, useTrial, writeLocal } from "../trial";
 import { useAuth } from "../auth";
 import { missions } from "./missions";
 import {
@@ -20,7 +25,6 @@ import {
   guardianCount,
   guardianTier,
   dateKey,
-  linkTo,
   merge,
   passage,
   practiceWorld,
@@ -53,6 +57,7 @@ type Page =
   | "chest"
   | "guardians"
   | "river"
+  | "trial"
   | "settings"
   | "sky"
   | "stats"
@@ -256,16 +261,16 @@ function Window({ title, children, onClose }: { title: string; children: ReactNo
     </dialog>
   );
 }
-function pref(key: string) {
+function pref(key: string, trial?: string) {
   try {
-    return localStorage.getItem("biblelingo.game." + key);
+    return readLocal("biblelingo.game." + key, trial);
   } catch {
     return null;
   }
 }
-function store(key: string, value: string) {
+function store(key: string, value: string, trial?: string) {
   try {
-    localStorage.setItem("biblelingo.game." + key, value);
+    writeLocal("biblelingo.game." + key, value, trial);
   } catch {
     /* In-memory state still works. */
   }
@@ -276,19 +281,27 @@ export default function Journey() {
 }
 function Game() {
   const { user, token } = useAuth();
-  const { save, update, sync, retry, loading } = useSave(token, user?.id);
-  const [sound, setSound] = useState(() => pref("audio") !== "off");
-  const [query, changeQuery] = useSearchParams();
+  const trial = useTrial();
+  const navigate = useNavigate();
+  const { save, update, sync, retry, loading, canLeave } = useSave(token, user?.id);
+  const [sound, setSound] = useState(() => (pref("audio", trial) ?? pref("audio")) !== "off");
+  const [query, setQuery] = useSearchParams();
+  function changeMode(modo?: string) {
+    setQuery({ ...(trial ? { teste: "1" } : {}), ...(modo ? { modo } : {}) }, { replace: true });
+  }
+  function leaveTrial() {
+    navigate("/jogar", { replace: true });
+  }
   const mode = query.get("modo");
   const finale = mode === "seisdias";
   const shortcut = practiceWorld(finale ? "colheita" : mode);
   const [page, setPage] = useState<Page>(() => (shortcut ? "quest" : entryPage(mode)));
   const [selected, select] = useState<number | null>(() => (finale ? sixDays : (shortcut?.first ?? null)));
   const [inspect, look] = useState(0);
-  const [skin, setSkin] = useState(() => Number(pref("lumi")) || 0);
+  const [skin, setSkin] = useState(() => Number(pref("lumi", trial)) || 0);
 
   const tier = guardianTier(save);
-  const [chosenForm, setForm] = useState(() => pref("form"));
+  const [chosenForm, setForm] = useState(() => pref("form", trial));
   const form =
     chosenForm !== null &&
     Number.isInteger(Number(chosenForm)) &&
@@ -298,10 +311,10 @@ function Game() {
       : tier;
   function wear(n: number) {
     const key = String(n);
-    store("form", key);
+    store("form", key, trial);
     setForm(key);
   }
-  const [guest] = useState(() => (user ? readSave() : null));
+  const [guest] = useState(() => (user && !trial ? readSave() : null));
   const done = count(save);
   const next = Math.min(done, missions.length - 1);
   const current = selected ?? next;
@@ -317,15 +330,15 @@ function Game() {
   const started = save.days.includes(dateKey());
   const open = (name: Page) => {
     if (sound) chime("tap");
-    if (name === "race") changeQuery({ modo: "corrida" }, { replace: true });
-    if (name === "sky") changeQuery({ modo: "estrelas" }, { replace: true });
-    if (name === "guardians") changeQuery({ modo: "guardioes" }, { replace: true });
-    if (name === "river") changeQuery({ modo: "rio" }, { replace: true });
-    if (name === "album" && shortcut) changeQuery({}, { replace: true });
+    if (name === "race") changeMode("corrida");
+    if (name === "sky") changeMode("estrelas");
+    if (name === "guardians") changeMode("guardioes");
+    if (name === "river") changeMode("rio");
+    if (name === "album" && shortcut) changeMode();
     setPage(name);
   };
   const close = () => {
-    if (query.has("modo")) changeQuery({}, { replace: true });
+    if (query.has("modo")) changeMode();
     setPage("map");
   };
   const leaveQuest = () => {
@@ -338,12 +351,12 @@ function Game() {
       open("locked");
       return;
     }
-    if (shortcut && worlds[region(i)] !== shortcut) changeQuery({}, { replace: true });
+    if (shortcut && worlds[region(i)] !== shortcut) changeMode();
     select(i);
     open("quest");
   };
   const toggle = () => {
-    store("audio", sound ? "off" : "on");
+    store("audio", sound ? "off" : "on", trial);
     if (!sound) chime("link");
     setSound(!sound);
   };
@@ -361,6 +374,19 @@ function Game() {
     update((old) => remember(old, word, false, at));
   }
   const due = Object.values(save.sky?.words ?? {}).filter((w) => isDue(w, Date.now())).length;
+  const trialOption = trial ? (
+    <button className="j-row j-trial-option" onClick={leaveTrial}>
+      <LogOut /> Sair do teste <ChevronRight />
+    </button>
+  ) : (
+    <button className="j-row j-trial-option" aria-label="Jogar desde o início" onClick={() => open("trial")}>
+      <FlaskConical />
+      <span>
+        <small>Modo de teste</small>Jogar desde o início
+      </span>
+      <ChevronRight />
+    </button>
+  );
   const mapView = !["race", "quest", "sky", "guardians", "river"].includes(page);
   return (
     <div
@@ -370,16 +396,22 @@ function Game() {
       {mapView && (
         <>
           <header className="j-hud">
-            <button
-              className="j-logo"
-              aria-label="BibleLingo, voltar à fase atual"
-              onClick={() => select(null)}
-            >
-              <img src={asset("book")} alt="" />
-              <span>
-                Bible<b>Lingo</b>
-              </span>
-            </button>
+            {trial ? (
+              <button className="j-trial-exit" onClick={leaveTrial}>
+                <LogOut size={18} /> Sair do teste
+              </button>
+            ) : (
+              <button
+                className="j-logo"
+                aria-label="BibleLingo, voltar à fase atual"
+                onClick={() => select(null)}
+              >
+                <img src={asset("book")} alt="" />
+                <span>
+                  Bible<b>Lingo</b>
+                </span>
+              </button>
+            )}
             <nav aria-label="Jogo">
               <button aria-current="page" onClick={() => open("worlds")}>
                 <img src={asset("map")} alt="" />
@@ -398,10 +430,10 @@ function Game() {
                 <img src={asset("chest")} alt="" />
                 Coleção
               </button>
-              <Link to={linkTo(current)}>
+              <PassageLink level={current}>
                 <img src={asset("book")} alt="" />
                 Santuário
-              </Link>
+              </PassageLink>
             </nav>
             <div className="j-utils">
               <button
@@ -638,6 +670,7 @@ function Game() {
         sheet(
           "Sua jornada",
           <div className="j-areas">
+            {trialOption}
             <button onClick={() => open("river")}>
               <img alt="" src="/game/river/route-0.webp" />
               <div>
@@ -658,7 +691,7 @@ function Game() {
             </button>
             <button
               onClick={() => {
-                changeQuery({ modo: "seisdias" }, { replace: true });
+                changeMode("seisdias");
                 select(sixDays);
                 open("quest");
               }}
@@ -721,7 +754,7 @@ function Game() {
                 <button
                   className="j-row"
                   onClick={() => {
-                    changeQuery({ modo: destination.image }, { replace: true });
+                    changeMode(destination.image);
                     select(destination.first);
                     open("quest");
                   }}
@@ -735,10 +768,14 @@ function Game() {
           </>,
           close,
         )}
+      {page === "trial" &&
+        !trial &&
+        sheet("Modo de teste", <TrialStart id={user?.id} canLeave={canLeave} />, close)}
       {page === "settings" &&
         sheet(
           "Opções do jogo",
           <>
+            {trialOption}
             <button className="j-row" onClick={toggle}>
               {sound ? <Volume2 /> : <VolumeX />} Som do jogo <b>{sound ? "Ligado" : "Desligado"}</b>
             </button>
@@ -746,11 +783,15 @@ function Game() {
               <CircleHelp /> Como jogar e pontuar <ChevronRight />
             </button>
             <p>
-              {user?.email}
-              <br />
+              {!trial && user && (
+                <>
+                  {user.email}
+                  <br />
+                </>
+              )}
               {sync}
             </p>
-            {token && (
+            {token && !trial && (
               <button className="j-text" onClick={retry}>
                 Sincronizar agora
               </button>
@@ -760,9 +801,11 @@ function Game() {
                 Trazer conquistas de visitante deste aparelho
               </button>
             )}
-            <Link className="j-gold" to={user ? "/" : "/auth?de=jogo"}>
-              {user ? "Minha conta" : "Entrar ou criar conta"}
-            </Link>
+            {!trial && (
+              <Link className="j-gold" to={user ? "/" : "/auth?de=jogo"}>
+                {user ? "Minha conta" : "Entrar ou criar conta"}
+              </Link>
+            )}
           </>,
           close,
         )}
@@ -832,7 +875,7 @@ function Game() {
                   disabled={stars < v.cost}
                   onClick={() => {
                     setSkin(i);
-                    store("lumi", String(i));
+                    store("lumi", String(i), trial);
                     if (sound) chime("win");
                   }}
                 >
@@ -897,9 +940,9 @@ function Game() {
             <img className="j-collect" src={story(inspect)} alt={exhibit.title} />
             <h3 lang="en">{exhibit.phrase}</h3>
             <p>{exhibit.translation}</p>
-            <Link to={linkTo(inspect)} className="j-gold">
+            <PassageLink level={inspect} className="j-gold">
               Ouvir {passage(inspect)}
-            </Link>
+            </PassageLink>
             <button className="j-text" onClick={() => start(inspect)}>
               Jogar de novo
             </button>

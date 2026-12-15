@@ -8,6 +8,8 @@ Aprenda inglês em uma aventura por Salmos e Gênesis com a **World English Bibl
 
 ## Como jogar
 
+Para voltar à fase 1 sem mexer no seu progresso, abra **Jornada → Jogar desde o início → Começar teste**. A opção também fica na engrenagem do mapa. O [modo de teste](https://biblelingo-production.up.railway.app/jogar?teste=1) guarda estrelas, XP, recordes, diário e revisões separadamente nesta aba. Toque em **Sair do teste** para voltar à partida principal. Enquanto a aba estiver aberta, você pode escolher **Continuar teste** ou **Novo teste desde o início**.
+
 Toque em **Jogar** para guiar Lumi por 44 fases em 12 mundos. Cada fase tem pelo menos cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Seis fases incluem a ponte da memória e a fase 37 reúne os seis dias da criação. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12, 32, 49, 58, 67, 76, 88, 94, 103, 112 e 121 estrelas. A meta máxima é de 132 estrelas.
 
 No **Jardim da Criação**, ouça as palavras e toque ou arraste os cartões para plantar, colher e organizar os três dias. Cada fase começa com três ações que mudam a cena. O [atalho do Jardim](https://biblelingo-production.up.railway.app/jogar?modo=jardim) abre a fase 17. Se você ainda não concluiu a fase 16, pode experimentar as três fases em treino. Os erros entram na revisão e o mapa, o XP e as estrelas ficam como estavam.

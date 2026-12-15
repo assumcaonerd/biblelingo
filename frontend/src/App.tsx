@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
-import { Navigate, NavLink, Route, Routes } from "react-router-dom";
+import { Navigate, NavLink, Route, Routes, useSearchParams } from "react-router-dom";
+import { TrialContext } from "./trial";
 import { AuthProvider, useAuth } from "./auth";
 import { AuthPage } from "./pages/AuthPage";
 import { Dashboard } from "./pages/Dashboard";
@@ -90,9 +91,13 @@ function Shell() {
   );
 }
 
-export default function App() {
+function AppRoutes() {
+  const { user } = useAuth();
+  const [query] = useSearchParams();
+  const trial = query.get("teste") === "1" ? user?.id ?? "guest" : undefined;
+  // Remount on mode changes so a running game or reader never inherits the other save.
   return (
-    <AuthProvider>
+    <TrialContext.Provider key={trial ? "trial:" + trial : "main"} value={trial}>
       <Routes>
         <Route
           path="/santuario"
@@ -109,6 +114,14 @@ export default function App() {
         } />
         <Route path="*" element={<Shell />} />
       </Routes>
+    </TrialContext.Provider>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppRoutes />
     </AuthProvider>
   );
 }

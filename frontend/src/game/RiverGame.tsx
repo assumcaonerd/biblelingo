@@ -7,7 +7,7 @@ import {
   type SetStateAction,
   type PointerEvent,
 } from "react";
-import { Link } from "react-router-dom";
+import PassageLink from "./PassageLink";
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,7 +33,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { dateKey, guardianTier, linkTo, passage, type Save } from "./progress";
+import { dateKey, guardianTier, passage, type Save } from "./progress";
 import { remember } from "./sky";
 import { chime } from "./sound";
 import {
@@ -119,10 +119,10 @@ function Logbook({
           <span>
             <strong lang="en">{line.en}</strong>
             {line.pt}
-            <Link to={linkTo(target.level)}>
+            <PassageLink level={target.level}>
               <BookOpen size={14} />
               {passage(target.level)} <ChevronRight size={14} />
-            </Link>
+            </PassageLink>
           </span>
           {answers[i].ok ? (
             <Check size={19} color="#60f3c4" aria-label="Acerto" />

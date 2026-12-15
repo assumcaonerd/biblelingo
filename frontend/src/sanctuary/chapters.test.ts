@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
+import { createElement, type ReactNode } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { api } from "../api";
+import { TrialContext } from "../trial";
 import { idOf, loadLibrary, reference, type Place } from "./library";
 import { useJournal } from "./useJournal";
 import { linkedPlace, trackUrl } from "./useNarration";
@@ -26,6 +28,7 @@ beforeEach(() => {
 afterEach(() => {
   auth.user = null;
   localStorage.clear();
+  sessionStorage.clear();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -58,6 +61,24 @@ it("abre links antigos e limita a leitura e o áudio ao capítulo selecionado", 
   expect(trackUrl(psalm)).toBe("/sanctuary/audio/psalms-web-1.mp3");
   expect(trackUrl(second)).toBe("/sanctuary/audio/genesis-2-web-1.mp3");
   expect(trackUrl({ ...second, version: "kjv" })).toBe("/sanctuary/audio/genesis-2-kjv-1.mp3");
+});
+
+it.each(["guest", "aluno"])("mantém o diário do teste de %s nesta aba", async (id) => {
+  const library = await loadLibrary();
+  auth.user = id === "guest" ? null : { id };
+  const key = "biblelingo.sanctuary.v1." + id;
+  const original = { book: "genesis", chapter: 2, verse: 7, version: "web" } as const;
+  const trialWord = { ...original, index: 18 };
+  localStorage.setItem(key, JSON.stringify([original]));
+  const wrapper = ({ children }: { children: ReactNode }) =>
+    createElement(TrialContext.Provider, { value: id }, children);
+  const trial = renderHook(() => useJournal(library), { wrapper });
+  expect(trial.result.current.entries).toEqual([]);
+  act(() => trial.result.current.toggle(trialWord));
+  trial.unmount();
+  const resumed = renderHook(() => useJournal(library), { wrapper });
+  expect(resumed.result.current.entries).toEqual([trialWord]);
+  expect(renderHook(() => useJournal(library)).result.current.entries).toEqual([original]);
 });
 
 it.each(["guest", "aluno"])("migra o diário de %s e separa capítulos, edições e posições", async (id) => {
