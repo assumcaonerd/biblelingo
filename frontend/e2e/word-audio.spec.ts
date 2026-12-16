@@ -195,3 +195,43 @@ test("a luz pronuncia breathed e breath em clipes distintos e para em cada lacun
   }
   expect(bank).toEqual([]);
 });
+
+test("o atalho de teste do Salmo 1 isola a revisão e toca sit e seat uma vez por rodada", async ({
+  page,
+}) => {
+  const key = "biblelingo.journey.1.guest";
+  const main = JSON.stringify({
+    stars: Array(44).fill(3),
+    days: ["2025-12-10"],
+    best: 350,
+    sky: { words: { walk: { box: 5, at: 1555 } }, charts: {} },
+  });
+  await page.addInitScript(({ key, main }) => localStorage.setItem(key, main), { key, main });
+  const bank = await open(page, "/jogar?teste=1&modo=ribeiros");
+  await expect(page.locator(".q-middle")).toContainText("Teste · Treino 45");
+  const audio = page.locator(".quest audio");
+  await button(page, "Ligar som").tap();
+  for (const [i, word] of ["walk", "counsel", "stand", "path", "sit", "seat"].entries()) {
+    await finished(audio, word, i + 1);
+    if (i === 0) {
+      await page.locator(".bk-fork button").filter({ hasNotText: "andar" }).tap();
+      await expect(page.getByRole("status")).toContainText("andar");
+      await expect
+        .poll(() =>
+          page.evaluate(
+            (key) =>
+              JSON.parse(sessionStorage.getItem("biblelingo.test.v1.guest:" + key) ?? "{}").sky?.words?.walk
+                ?.box,
+            key,
+          ),
+        )
+        .toBe(0);
+    }
+    await expect(audio).toHaveAttribute("data-play", String(i + 1));
+    if (word !== "seat")
+      await button(page, ["andar", "conselho", "ficar de pé", "caminho", "sentar-se"][i]).tap();
+  }
+  expect(await page.evaluate((key) => localStorage.getItem(key), key)).toBe(main);
+  expect(await page.evaluate(() => localStorage.getItem("biblelingo.game.audio"))).toBe("off");
+  expect(bank).toEqual([]);
+});

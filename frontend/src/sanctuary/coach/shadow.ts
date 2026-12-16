@@ -133,6 +133,17 @@ const hints: Record<ChapterKey, Line[]> = {
     },
     ["the breath of life", "Em “breath”, encurte a vogal e solte o ar no th, sem voz. Diga “of” de leve e marque “life”."],
   ],
+  "psalms-1": [
+    {
+      web: ["in the counsel of the wicked", "Acentue “COUN-sel” e ligue o l à vogal de “of”. Em “WICK-ed”, pronuncie as duas sílabas."],
+      kjv: ["in the counsel of the ungodly", "Marque “COUN-sel” e encurte “of the”. Dê mais força à sílaba do meio de “un-GOD-ly”."],
+    },
+    ["day and night", "Dê uma batida a “day” e outra a “night”. Diga “and” bem curto entre as duas."],
+    {
+      web: ["a tree planted by the streams of water", "Diga “PLAN-ted” em duas sílabas. Comece “streams” direto no s e ligue o z final a “of”."],
+      kjv: ["a tree planted by the rivers of water", "Diga “PLAN-ted” em duas sílabas. Acentue “RIV-ers” e ligue o som de z no fim a “of”."],
+    },
+  ],
 };
 
 export function shadowHint(place: Place, tokens: string[]) {

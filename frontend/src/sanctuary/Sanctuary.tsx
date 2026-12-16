@@ -257,7 +257,7 @@ function Reader({ library }: { library: Library }) {
               <h1 lang="en">
                 {tokens.map((token, i) => (
                   <span key={i}>
-                    {i > 0 && (book === "psalms" && verse === 1 && token === "I" ? <br /> : " ")}
+                    {i > 0 && (key === "psalms" && verse === 1 && token === "I" ? <br /> : " ")}
                     <button
                       aria-label={plain(token)}
                       onClick={() => show(i)}

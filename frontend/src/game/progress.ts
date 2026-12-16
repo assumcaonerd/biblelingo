@@ -82,6 +82,13 @@ export const worlds = [
     first: 40,
     practice: "Treinar no Vale da Neblina",
   },
+  {
+    name: "Vale dos Riachos",
+    image: "ribeiros",
+    chapter: "Salmos 1",
+    first: 44,
+    practice: "Treinar no Vale dos Riachos",
+  },
 ].map((area, i, list) => ({ ...area, size: (list[i + 1]?.first ?? missions.length) - area.first }));
 // Only worlds with a practice button allow guest entry ahead of the unlocked path.
 export const practiceWorld = (mode: string | null) => worlds.find((w) => w.practice && w.image === mode);

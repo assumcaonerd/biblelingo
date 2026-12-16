@@ -1230,5 +1230,89 @@
     ],
     "answer": "Uma mudança de estado",
     "text": "And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 1,
+    "version": "web",
+    "question": "Que sequência de ações aparece em “walk”, “stand” e “sit”?",
+    "options": [
+      "Andar, sentar-se e ficar de pé",
+      "Andar, ficar de pé e sentar-se",
+      "Ficar de pé, andar e sentar-se"
+    ],
+    "answer": "Andar, ficar de pé e sentar-se",
+    "text": "Blessed is the man who doesn’t walk in the counsel of the wicked, nor stand on the path of sinners, nor sit in the seat of scoffers;"
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 2,
+    "version": "web",
+    "question": "Em “his delight is in the LORD’s law”, em que o homem encontra prazer?",
+    "options": [
+      "Na lei do Senhor",
+      "Na chegada da noite",
+      "No conselho dos ímpios"
+    ],
+    "answer": "Na lei do Senhor",
+    "text": "but his delight is in the LORD’s law. On his law he meditates day and night."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 3,
+    "version": "web",
+    "question": "O que acontece com a folha em “whose leaf also does not wither”?",
+    "options": [
+      "Ela cai na água.",
+      "Ela muda de cor.",
+      "Ela não murcha."
+    ],
+    "answer": "Ela não murcha.",
+    "text": "He will be like a tree planted by the streams of water, that produces its fruit in its season, whose leaf also does not wither. Whatever he does shall prosper."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 1,
+    "version": "kjv",
+    "question": "Como dizer “walketh not” no inglês de hoje?",
+    "options": [
+      "does not walk",
+      "did not walk",
+      "will not walk"
+    ],
+    "answer": "does not walk",
+    "text": "Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners, nor sitteth in the seat of the scornful."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 2,
+    "version": "kjv",
+    "question": "Qual frase mantém o sentido de “doth he meditate day and night”?",
+    "options": [
+      "He meditates only at night.",
+      "He meditated day and night.",
+      "He meditates day and night."
+    ],
+    "answer": "He meditates day and night.",
+    "text": "But his delight is in the law of the LORD; and in his law doth he meditate day and night."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 3,
+    "version": "kjv",
+    "question": "Em “bringeth forth his fruit in his season”, quando a árvore dá fruto?",
+    "options": [
+      "Durante a noite",
+      "Na época certa",
+      "Ao ser plantada"
+    ],
+    "answer": "Na época certa",
+    "text": "And he shall be like a tree planted by the rivers of water, that bringeth forth his fruit in his season; his leaf also shall not wither; and whatsoever he doeth shall prosper."
   }
 ]

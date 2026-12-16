@@ -1,12 +1,15 @@
 import { api } from "../api";
 import psalms from "./content/psalms-kjv.json";
+import psalms1 from "./content/psalms1-kjv.json";
 import genesis from "./content/genesis-kjv.json";
 import genesis2 from "./content/genesis2-kjv.json";
 import { genesis2Theme } from "./content/genesis2";
 import { chapterKey, chapterKeys, chapters, type ChapterKey, type ChapterRef } from "./chapters";
 
 export { books, type Book } from "./chapters";
-export const kjvTexts: Record<ChapterKey, string[]> = { psalms, genesis, "genesis-2": genesis2 };
+export const kjvTexts: Record<ChapterKey, string[]> = {
+  psalms, genesis, "genesis-2": genesis2, "psalms-1": psalms1,
+};
 export type Version = "web" | "kjv";
 export type Place = ChapterRef & { verse: number; version: Version };
 export type Entry = Place & { index?: number };
@@ -15,6 +18,7 @@ export type ChapterTheme = {
   title: string;
   chapter: number;
   subtitle: string;
+  cover?: string;
   focus: (string | Record<Version, string>)[];
   history: string;
   comparison: string[];
@@ -85,7 +89,21 @@ export const themes: Record<ChapterKey, ChapterTheme> = {
       "Compare “it was good”, no versículo 25, com “it was very good”, no 31. “Very” intensifica a avaliação. Ouça o final nas duas edições e observe “a sixth day” na WEB e “the sixth day” na KJV.",
     ],
   },
-  "genesis-2": genesis2Theme,
+  "genesis-2": { ...genesis2Theme, cover: "/game/descanso.webp" },
+  "psalms-1": {
+    title: "Salmos",
+    chapter: 1,
+    subtitle: "A árvore junto aos ribeiros",
+    cover: "/game/ribeiros.webp",
+    focus: ["counsel", "delight", { web: "streams", kjv: "rivers" }],
+    history:
+      "O primeiro salmo abre o livro com uma imagem comum na poesia de sabedoria de Israel. O caminho representa as escolhas de uma pessoa. Nos campos irrigados, a água chega às raízes por canais. O poeta compara a constância de quem medita na lei à de uma árvore que recebe água e dá fruto no tempo certo.",
+    comparison: [
+      "Ouça a sequência “walk”, “stand”, “sit” na WEB. Na KJV, os três verbos ganham a terminação da terceira pessoa do singular em “walketh”, “standeth” e “sitteth”. Como você diria “walketh not” hoje? A WEB usa “doesn’t walk”.",
+      "A WEB diz “the LORD’s law” e a KJV, “the law of the LORD”. As duas formas significam “a lei do Senhor”. Procure “day and night” nas duas edições. Com que frequência ele medita?",
+      "A WEB usa “streams”, riachos ou ribeiros, e a KJV, “rivers”, rios. Em “by the streams” e “by the rivers”, “by” indica onde a árvore está plantada. Diga “junto aos riachos” em inglês.",
+    ],
+  },
 };
 
 export function focusWord(place: Place) {
@@ -97,11 +115,18 @@ export const editions = { web: "World English Bible", kjv: "King James Version" 
 export const audioRoot = "/sanctuary/audio/";
 // Refresh cached clips and waveforms together when the catalog expands.
 const audioEdition = chapterKeys.map((key) => kjvTexts[key].length).join("-");
+export function wordRecording(word: string, chapter: ChapterKey) {
+  // Psalm 1 opens with the two-syllable adjective. Genesis uses the verb.
+  if (chapter === "psalms-1" && word.toLowerCase() === "blessed") {
+    const prefix = audioRoot + "psalms-1-blessed";
+    return { src: prefix + ".mp3", index: prefix + ".json" };
+  }
+  return { src: wordAudio(word), index: `${audioRoot}words.json?v=${audioEdition}` };
+}
 export function wordAudio(word: string) {
   const key = word.toLowerCase().replace(/['’]/g, "");
   return `${audioRoot}words/${encodeURIComponent(key)}.mp3?v=${audioEdition}`;
 }
-export const wordIndex = `${audioRoot}words.json?v=${audioEdition}`;
 export const reference = (place: Place) =>
   `${themes[chapterKey(place)].title} ${place.chapter}:${place.verse}`;
 export const idOf = ({ book, chapter, version, verse, index }: Entry) =>

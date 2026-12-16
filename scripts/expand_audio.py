@@ -60,7 +60,21 @@ PHONES = {
     "nostrils": "nˈɑstɹᵊlz",
     "watered": "wˈɔTəɹd",
     "went": "wˈɛnt",
+    "bringeth": "bɹˈɪŋəθ",
+    "doesn’t": "dˈʌzənt",
+    "lord’s": "lˈɔɹdz",
+    "meditates": "mˈɛdətˌAts",
+    "planted": "plˈæntᵻd",
+    "rivers": "ɹˈɪvəɹz",
+    "scoffers": "skˈɔfəɹz",
+    "sinners": "sˈɪnəɹz",
+    "sitteth": "sˈɪtəθ",
+    "standeth": "stˈændəθ",
+    "streams": "stɹˈimz",
+    "walketh": "wˈɔkəθ",
 }
+# Em Salmo 1:1 o adjetivo tem duas sílabas. Em Gênesis o verbo mantém /blɛst/.
+BLESSED_ADJECTIVE = "blˈɛsɪd"
 # Cada entrada é uma tomada da palavra isolada. Não altera os fonemas do versículo.
 CLIPS = {
     "stars": ("stˈɑɹz!", 0.9),
@@ -103,9 +117,32 @@ CLIPS = {
     "watered": ("wˈɔTəɹd.", 1.0),
     "went": ("wˈɛnt.", 0.95),
     "whole": ("hˈOl.", 0.95),
+    "by": ("bˈI.", 0.95),
+    "doeth": ("dˈuəθ.", 1.0),
+    "doth": ("dˈʌθ.", 0.84),
+    "leaf": ("ɡˈɑd, lˈif.", 0.95),
+    "produces": ("pɹədˈusᵻz.", 0.95),
+    "scoffers": ("skˈɔfəɹz.", 1.0),
+    "season": ("sˈizᵊn.", 0.95),
+    # O /t/ bem marcado no fim distingue “seat” de “seed”.
+    "seat": ("ɡˈɑd, sˈitt.", 0.88),
+    "sinners": ("ɡˈɑd, sˈɪnəɹz.", 0.84),
+    "sit": ("ɡˈɑd, sˈɪt.", 0.84),
+    "sitteth": ("ɡˈɑd, sˈɪtəθ.", 0.84),
+    "walketh": ("wˈɔkəθ.", 0.95),
 }
 # Nas tomadas com “God,” remova a palavra de apoio e preserve o início do cartão.
-CLIP_STARTS = {"set": 0.840, "let’s": 0.835, "us": 0.910, "up": 0.925}
+CLIP_STARTS = {
+    "set": 0.840,
+    "let’s": 0.835,
+    "us": 0.910,
+    "up": 0.925,
+    "leaf": 0.765,
+    "seat": 0.810,
+    "sinners": 0.855,
+    "sit": 0.845,
+    "sitteth": 0.865,
+}
 
 # Recortes conferidos onde o sintetizador perdeu consoantes no modo isolado.
 EXCERPTS = {
@@ -127,6 +164,9 @@ EXCERPTS = {
     "finished": ("genesis-2-kjv-1.mp3", 2.130, 2.865),
     "host": ("genesis-2-kjv-1.mp3", 3.780, 4.290),
     "mist": ("genesis-2-web-6.mp3", 0.405, 0.880),
+    "standeth": ("psalms-1-kjv-1.mp3", 5.690, 6.415),
+    "meditates": ("psalms-1-web-2.mp3", 3.930, 4.680),
+    "streams": ("psalms-1-web-3.mp3", 2.435, 3.030),
 }
 
 
@@ -158,6 +198,8 @@ def sentence(lexicon, text, track):
     for i, part in enumerate(parts):
         token = part.rstrip(".,;:")
         value = phones(lexicon, token)
+        if track in {"psalms-1-web-1", "psalms-1-kjv-1"} and token == "blessed":
+            value = BLESSED_ADJECTIVE
         if (
             token == "the"
             and i + 1 < len(parts)
@@ -354,6 +396,20 @@ def sprite(model, voice, lexicon, words, folder, cache):
     dump(folder / "words.json", index)
 
 
+def blessed_adjective(model, voice, folder):
+    """Preserva a tomada verbal de Gênesis no banco comum."""
+    name = "psalms-1-blessed"
+    if (AUDIO / f"{name}.mp3").exists():
+        if not (AUDIO / f"{name}.json").exists():
+            raise ValueError(f"Faltam os picos de {name}")
+        return
+    raw, _ = render(model, voice, BLESSED_ADJECTIVE + ".", 0.95)
+    clip = prepare(raw, 24, 30)[0]
+    encode(folder / f"{name}.mp3", clip)
+    entry = dict(start=0, end=sec(len(clip) / RATE), peaks=peaks(clip, 48))
+    dump(folder / f"{name}.json", {"blessed": entry})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, required=True)
@@ -405,6 +461,8 @@ def main():
                 words.update(w.lower().strip('.,:;"“”') for w in line.split())
             dump(folder / f"{name}.json", tracks)
         sprite(model, voice, lexicon, words, folder, cache)
+        if prefix == "psalms-1":
+            blessed_adjective(model, voice, folder)
         for path in folder.iterdir():
             path.replace(AUDIO / path.name)
 

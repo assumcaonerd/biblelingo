@@ -5,13 +5,15 @@ import { BookOpen, Bookmark, Check, NotebookPen, Pause, Play, Volume2 } from "lu
 import { useAuth } from "../auth";
 import { useTrial } from "../trial";
 import { api } from "../api";
-import { wordAudio, wordIndex, idOf, plain, reference, type Entry, type Library } from "./library";
+import { wordRecording, idOf, plain, reference, type Entry, type Library } from "./library";
+import type { ChapterKey } from "./chapters";
 import { trackUrl } from "./useNarration";
 import { chapterKey, insights } from "./content";
 import { Wave } from "./Player";
 
 type Clip = { peaks: number[] };
-function Pronunciation({ word }: { word: string }) {
+function Pronunciation({ word, chapter }: { word: string; chapter: ChapterKey }) {
+  const { src, index } = wordRecording(word, chapter);
   const [clip, setClip] = useState<Clip>();
   const [error, setError] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -20,7 +22,7 @@ function Pronunciation({ word }: { word: string }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(wordIndex, { signal: controller.signal })
+    fetch(index, { signal: controller.signal })
       .then((res) => res.json())
       .then((data) => {
         const segment = data[word.toLowerCase()];
@@ -33,7 +35,7 @@ function Pronunciation({ word }: { word: string }) {
     return () => {
       controller.abort();
     };
-  }, [word]);
+  }, [word, index]);
 
   function pronounce() {
     if (!clip) return;
@@ -49,7 +51,7 @@ function Pronunciation({ word }: { word: string }) {
     <div className="pronounce flex items-center gap-4">
       <audio
         ref={ref}
-        src={wordAudio(word)}
+        src={src}
         preload="auto"
         onTimeUpdate={(e) => {
           const { currentTime, duration } = e.currentTarget;
@@ -126,7 +128,7 @@ export function WordCard({ entry, library, diary }: WordProps) {
       <h2 id="panel-title" lang="en">
         {word} <small>{insight.ipa}</small>
       </h2>
-      <Pronunciation key={word} word={word} />
+      <Pronunciation key={idOf(entry)} word={word} chapter={key} />
       <h3>{insight.meaning}</h3>
       <p>{insight.note}</p>
       {insight.hebrew && (

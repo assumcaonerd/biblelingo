@@ -2,7 +2,7 @@ import { readFileSync, statSync } from "node:fs";
 import { expect, it } from "vitest";
 import { insights, translations } from "./content";
 import { chapterKey, chapters, chapterKeys } from "./chapters";
-import { audioRoot, kjvTexts, focusWord, plain, themes, versions, wordAudio, type Track, type Version } from "./library";
+import { audioRoot, kjvTexts, focusWord, plain, themes, versions, wordAudio, wordRecording, type Track, type Version } from "./library";
 import type { Lesson } from "./lesson/progress";
 import { trackUrl } from "./useNarration";
 
@@ -128,9 +128,9 @@ it("distingue as luzes do céu e a expressão que descreve sua função nas duas
   }
 });
 
-function genesisLessons(version: Version, first: number, last: number, chapter = 1) {
+function passageLessons(version: Version, first: number, last: number, chapter = 1, book = "genesis") {
   const lessons = json<(Lesson & { text: string })[]>("../data/phase2.json")
-    .filter((l) => l.book === "genesis" && l.chapter === chapter && l.version === version && l.verse >= first && l.verse <= last);
+    .filter((l) => l.book === book && l.chapter === chapter && l.version === version && l.verse >= first && l.verse <= last);
   expect(lessons.map((l) => l.verse)).toEqual(Array.from({ length: last - first + 1 }, (_, i) => first + i));
   for (const lesson of lessons) {
     expect(new Set(lesson.options).size).toBe(3);
@@ -144,7 +144,7 @@ function genesisLessons(version: Version, first: number, last: number, chapter =
 }
 
 it.each(versions)("distingue os seres, as ações e as duas ordens do quinto dia em %s", (version) => {
-  const { lessons, cards } = genesisLessons(version, 20, 23);
+  const { lessons, cards } = passageLessons(version, 20, 23);
   const web = version === "web";
   expect(lessons.map(focusWord)).toEqual(["fly", web ? "creatures" : "whales", "fill", "fifth"]);
   expect(cards(20, "fly")).toMatchObject([{ meaning: "voar", hebrew: "עוּף", ipa: "/flaɪ/" }]);
@@ -168,7 +168,7 @@ it.each(versions)("distingue os seres, as ações e as duas ordens do quinto dia
 });
 
 it.each(versions)("distingue grupos, espécies e formas de rastejar em Gênesis 1:24–25 na %s", (version) => {
-  const { lessons, cards } = genesisLessons(version, 24, 25);
+  const { lessons, cards } = passageLessons(version, 24, 25);
   const web = version === "web";
   expect(lessons.map(focusWord)).toEqual(web ? ["produce", "creeps"] : ["cattle", "creepeth"]);
   expect(lessons[0].text).not.toContain("¶");
@@ -194,7 +194,7 @@ it.each(versions)("distingue grupos, espécies e formas de rastejar em Gênesis 
 });
 
 it.each(versions)("distingue quem cria, quem recebe a ação e a bênção em Gênesis 1:26–28 na %s", (version) => {
-  const { lessons, cards } = genesisLessons(version, 26, 28);
+  const { lessons, cards } = passageLessons(version, 26, 28);
   const web = version === "web";
   const fill = web ? "fill" : "replenish";
   expect(lessons.map(focusWord)).toEqual(["image", "him", fill]);
@@ -224,7 +224,7 @@ it.each(versions)("distingue quem cria, quem recebe a ação e a bênção em G�
 });
 
 it.each(versions)("distingue o alimento, a vida e a conclusão do sexto dia em Gênesis 1:29–31 na %s", (version) => {
-  const { lessons, cards } = genesisLessons(version, 29, 31);
+  const { lessons, cards } = passageLessons(version, 29, 31);
   const web = version === "web";
   const food = web ? "food" : "meat";
   expect(lessons.map(focusWord)).toEqual([food, "green", "sixth"]);
@@ -251,7 +251,7 @@ it.each(versions)("distingue o alimento, a vida e a conclusão do sexto dia em G
 });
 
 it.each(versions)("distingue a conclusão da obra e o descanso de Gênesis 2:1–3 na %s", (version) => {
-  const { lessons, cards } = genesisLessons(version, 1, 3, 2);
+  const { lessons, cards } = passageLessons(version, 1, 3, 2);
   const web = version === "web";
   const group = web ? "array" : "host";
   const holy = web ? "holy" : "sanctified";
@@ -267,7 +267,7 @@ it.each(versions)("distingue a conclusão da obra e o descanso de Gênesis 2:1�
 });
 
 it.each(versions)("liga o relato, a terra e o fôlego aos cartões de Gênesis 2:4–7 na %s", (version) => {
-  const { lessons, cards } = genesisLessons(version, 4, 7, 2);
+  const { lessons, cards } = passageLessons(version, 4, 7, 2);
   const web = version === "web";
   const account = web ? "history" : "generations";
   expect(lessons.map(focusWord)).toEqual([account, "till", "mist", "breath"]);
@@ -279,4 +279,25 @@ it.each(versions)("liga o relato, a terra e o fôlego aos cartões de Gênesis 2
   expect(themes["genesis-2"].comparison[5]).toContain("springs");
   expect(cards(7, "breathed")).toMatchObject([{ meaning: "soprou", hebrew: "נָפַח", ipa: "/briːðd/" }]);
   expect(cards(7, "breath")).toMatchObject([{ meaning: "fôlego", hebrew: "נְשָׁמָה", ipa: "/brɛθ/" }]);
+});
+
+it.each(versions)("distingue o adjetivo de Salmos 1 e o verbo de Gênesis na %s", (version) => {
+  const { lessons, cards } = passageLessons(version, 1, 3, 1, "psalms");
+  const web = version === "web";
+  const water = web ? "streams" : "rivers";
+  expect(lessons.map(focusWord)).toEqual(["counsel", "delight", water]);
+  expect(cards(1, "Blessed")).toMatchObject([{ meaning: "feliz", hebrew: "אַשְׁרֵי", ipa: "/ˈblɛsɪd/" }]);
+  expect(cards(1, "counsel")).toMatchObject([{ meaning: "conselho", hebrew: "עֵצָה" }]);
+  expect(cards(2, "delight")).toMatchObject([{ meaning: "prazer", hebrew: "חֵפֶץ" }]);
+  expect(cards(3, water)).toMatchObject([{ meaning: web ? "riachos" : "rios", hebrew: "פַּלְגֵי" }]);
+  expect(cards(3, "wither")).toMatchObject([{ meaning: "murchar", hebrew: "נָבֵל" }]);
+  const creation = passageLessons(version, 3, 3, 2);
+  expect(creation.cards(3, "blessed")).toMatchObject([{ meaning: "abençoou", ipa: "/blɛst/" }]);
+  expect(wordRecording("blessed", "genesis-2").src).toBe(wordAudio("blessed"));
+  const adjective = wordRecording("Blessed", "psalms-1");
+  expect(adjective.src).toBe(audioRoot + "psalms-1-blessed.mp3");
+  expect(statSync("public" + adjective.src).size).toBeGreaterThan(0);
+  const clip = json<Record<string, Clip>>("public" + adjective.index).blessed;
+  expect(hasWaveform(clip.peaks)).toBe(true);
+  expect(clip.end).toBeGreaterThan(clip.start);
 });

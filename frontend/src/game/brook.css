@@ -1,0 +1,288 @@
+.quest.bk-quest {
+  --edge: #ffe69a;
+  background:
+    linear-gradient(#061c45b5, #17346640 44%, #08254dba),
+    var(--biome) center/cover;
+}
+.bk-quest .rs-cue button {
+  width: 44px;
+  height: 44px;
+}
+.bk-quest .rs-guide {
+  min-height: 3.1em;
+  text-wrap: balance;
+}
+.bk-paths {
+  background:
+    linear-gradient(transparent 60%, #19133e6b),
+    url("/game/story-44.webp") center/100% 100%;
+}
+.bk-fork,
+.bk-lanes,
+.bk-steps {
+  position: absolute;
+  inset: 40% 0 auto;
+  display: flex;
+  justify-content: space-around;
+  transform: translateY(-50%);
+}
+.bk-fork button,
+.bk-lanes button,
+.bk-memory button {
+  min-height: 44px;
+  height: min(16cqh, 74px);
+  border: 2px solid #ffe095;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(#4059a3, #20214f);
+  box-shadow:
+    inset 0 3px #ffffff36,
+    0 4px #281032,
+    0 6px 15px #15133b9c;
+}
+.bk-fork button {
+  position: relative;
+  width: 42%;
+  font-size: clamp(17px, min(5.2cqw, 7cqh), 26px);
+  border-radius: 8px;
+  background: linear-gradient(#994a25, #612718);
+  border-color: #ffda83;
+  text-shadow: 0 2px #421318;
+}
+.bk-fork button:before,
+.bk-fork button:after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #ffcf75;
+  box-shadow: 0 1px 2px #451300;
+  border-radius: 50%;
+  left: 5px;
+}
+.bk-fork button:after {
+  left: auto;
+  right: 5px;
+}
+.bk-lumi {
+  position: absolute;
+  left: 50%;
+  top: 71%;
+  transform: translate(-50%, -50%);
+  height: 32%;
+  max-width: 35%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px #341925) drop-shadow(0 0 9px #ffe79c);
+  transition:
+    left 0.65s,
+    top 0.65s,
+    height 0.65s;
+}
+.bk-lumi:is([data-side="0"], [data-side="1"]) {
+  height: 24%;
+  top: 64%;
+  left: 25%;
+}
+.bk-lumi[data-side="1"] {
+  left: 75%;
+}
+.bk-steps {
+  top: 92%;
+  justify-content: center;
+  gap: 1.5cqw;
+}
+.bk-steps span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid #ffd67b80;
+  width: 27cqw;
+  padding: 3px;
+  color: #fff8d3;
+  background: #192151ed;
+  border-radius: 25px;
+  font-size: clamp(12px, min(4.2cqw, 5.5cqh), 20px);
+}
+.bk-steps svg {
+  width: 1em;
+  height: 1em;
+  color: #ffdc79;
+}
+.bk-steps .earned {
+  background: #016056;
+  border-color: #69ffe1;
+}
+.bk-paths > svg path,
+.bk-roots > svg path {
+  fill: none;
+  stroke: #fff0ae;
+  stroke-dasharray: 0.04 0.055;
+  stroke-linecap: round;
+  stroke-width: 1.15;
+  filter: drop-shadow(0 0 1px #d87a00);
+}
+.bk-paths > svg path.flow,
+.bk-roots > svg path.flow {
+  stroke-dasharray: 1;
+  stroke-width: 2;
+  stroke: #fff99f;
+  filter: drop-shadow(0 0 2px #ffce00);
+  animation: rs-line 0.56s ease-out both;
+}
+.bk-memory {
+  background: url("/game/story-45.webp") center/100% 100%;
+}
+.bk-memory .bk-peek {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 13cqh;
+  min-width: 32%;
+  border-radius: 40px;
+  gap: 6px;
+  padding: 0 12px;
+}
+.bk-peek[aria-pressed="true"] {
+  background: #135468;
+}
+.bk-grid {
+  position: absolute;
+  inset: 30% 3% 10%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(9px, 3cqh, 22px) 2cqw;
+}
+.bk-grid button {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1cqh;
+  font-size: clamp(13px, 4.15cqw, 22px);
+  color: #ffe694;
+  background: radial-gradient(ellipse at center, #446698, #191552);
+}
+.bk-grid svg {
+  width: min(11cqw, 12cqh);
+  height: min(11cqw, 12cqh);
+  fill: #ffbf3b;
+  filter: drop-shadow(0 0 6px #ffa914);
+}
+.bk-grid button:nth-child(even) svg {
+  color: #d5f2ff;
+  fill: #80beff;
+  filter: drop-shadow(0 0 6px #71d3ff);
+}
+.bk-grid button.open {
+  background: linear-gradient(#fffee8, #ffdd91);
+  color: #42204a;
+  border-color: white;
+  animation: bk-turn 0.25s ease-out;
+}
+.bk-grid button:is(.open, .miss, .lit) svg {
+  width: min(6cqw, 7cqh);
+  height: min(6cqw, 7cqh);
+  stroke: #814029;
+  filter: none;
+}
+.bk-grid button:is(.lit, .miss) svg {
+  stroke: white;
+  fill: none;
+}
+.bk-roots {
+  touch-action: none;
+  cursor: grab;
+  background: #174975;
+}
+.bk-tree {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 46%, #14205d33 56%, #05205e88),
+    url("/game/story-46.webp") center / 100% 100%;
+  z-index: -2;
+  transition: filter 0.7s ease;
+}
+.bk-fruit {
+  position: absolute;
+  width: clamp(19px, min(8cqw, 8cqh), 44px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 46% 48% 55% 50%;
+  color: #fff9bb;
+  font-size: clamp(13px, min(5cqw, 5cqh), 28px);
+  background: radial-gradient(circle at 35% 28%, #ffe582, #f32c15 38%, #8a0b27);
+  box-shadow:
+    inset 0 0 0 2px #ffe986,
+    0 0 11px 3px #ffd64e;
+  display: grid;
+  place-items: center;
+  animation: bk-pop 0.6s both;
+}
+.bk-lanes {
+  top: 62%;
+}
+.bk-lanes button {
+  width: 31%;
+  background: linear-gradient(#076b90, #0e255e);
+  border: 2px solid #87f7ff;
+  border-radius: 45px;
+}
+.bk-roots > svg path {
+  stroke: #93fcff;
+  stroke-width: 1.7;
+  filter: drop-shadow(0 0 1px #0646bc);
+}
+.bk-drop {
+  pointer-events: none;
+  position: absolute;
+  top: 86%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: clamp(45px, min(20cqw, 21cqh), 98px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #ecffff, #33dffe 27%, #124ac3 70%);
+  border: 2px solid #fff;
+  box-shadow:
+    0 0 0 4px #39edff6b,
+    0 0 15px 7px #04ebffad;
+}
+.bk-drop svg {
+  width: 65%;
+  height: 65%;
+  fill: #46d9ff;
+  stroke-width: 2;
+}
+.bk-quest .rs-board button.lit {
+  color: #fff;
+  background: linear-gradient(#119479, #014556);
+  text-shadow: 0 2px #143239;
+  border-color: #afffeb;
+  box-shadow:
+    0 4px #102853,
+    0 0 19px 3px #6effd9;
+}
+.bk-quest .rs-board button.miss {
+  color: white;
+  background: linear-gradient(#c23656, #891843);
+  border-color: #ffb483;
+  animation: rs-bump 0.28s both;
+}
+@keyframes bk-turn {
+  from {
+    transform: rotateY(85deg);
+  }
+}
+@keyframes bk-pop {
+  from {
+    scale: 0;
+  }
+  70% {
+    scale: 1.3;
+  }
+}

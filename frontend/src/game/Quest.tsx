@@ -6,6 +6,8 @@ import { missions, type Mission } from "./missions";
 import { passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
+import BrookGame from "./BrookGame";
+import { brookFor } from "./brook";
 import MistGame from "./MistGame";
 import { mistFor } from "./mist";
 import RestGame from "./RestGame";
@@ -44,6 +46,13 @@ type Props = {
 const captions = ["Descoberta", "Escuta", "Conexões", "Palavra perdida", "Frase final"];
 // Keep each opening's progress label, layout and component together.
 function openingFor(m: Mission) {
+  const brook = brookFor(m);
+  if (brook)
+    return {
+      name: brook.name,
+      layout: "rs-quest bk-quest",
+      render: (props: OpeningProps) => <BrookGame game={brook} {...props} />,
+    };
   const mist = mistFor(m);
   if (mist)
     return {

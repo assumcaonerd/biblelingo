@@ -4,7 +4,7 @@ Protótipo com voz sintética em inglês americano, sem gravações comerciais o
 
 ## Fontes e preparação
 
-- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O catálogo cobre o Salmo 23, Gênesis 1 e Gênesis 2:1–7 nas duas edições.
+- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O catálogo cobre Gênesis 1, Gênesis 2:1–7, Salmo 1:1–3 e Salmo 23 nas duas edições.
 - Modelo [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0), arquivos [kokoro-v1.0.onnx e voices-v1.0.bin](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0), kokoro-onnx 0.6.1, ONNX Runtime 1.32.0. O estilo mistura os vetores de am_michael (70%) e am_onyx (30%).
 - Pronúncia com o léxico americano [Misaki](https://github.com/hexgrad/misaki) 0.9.4 e ajustes manuais de ênfase, flexão e palavras ausentes. O texto para síntese trata LORD como Lord e preserva uma unidade por palavra. Velocidade padrão de 0,80 nos versículos e 0,87 nas palavras isoladas. Na expansão, algumas palavras usam velocidades de 0,84 a 1,00. A tomada de “whose” usa apenas am_michael. Alguns períodos usam tomadas por frase a 0,79 para alongar as pausas.
 - Para obter os tempos no modelo ONNX indicado, exponha `/encoder/Gather_output_0` como segunda saída `duration` via Identity (int64). Use `create_timed` com fonemas, sem corte ou pausas adicionais. Agrupe os intervalos dos fonemas por palavra, antecipe a transição visual interna em cerca de 90 ms e compense os cortes de silêncio e a junção de frases. Confira se cada intervalo contém sinal. A nova síntese exige novos tempos e picos.
@@ -14,10 +14,10 @@ Protótipo com voz sintética em inglês americano, sem gravações comerciais o
 
 Mantenha o gerador fora da API. No ambiente de áudio, use Python 3.12 com NumPy, kokoro-onnx, ONNX Runtime e FFmpeg. Prepare uma pasta com o modelo `timed.onnx` descrito acima, as vozes em `voices.bin` e o léxico americano de Misaki em `gold.json`. Conserve a pasta local `dict/` com as tomadas PCM originais para evitar recompressão do material antigo. Na ausência de uma tomada, o gerador usa o trecho já publicado de `words.mp3`.
 
-Após inserir as duas edições do novo trecho **no fim** das respectivas listas, execute os comandos abaixo na raiz do projeto. Para Gênesis 2, o gerador seleciona os registros WEB com `chapterNumber` igual a 2 e usa o arquivo KJV `frontend/src/sanctuary/content/genesis2-kjv.json`. Em ambas as edições, a lista do capítulo começa no versículo 1.
+Após inserir as duas edições do novo trecho **no fim** das respectivas listas, execute os comandos abaixo na raiz do projeto. Para o Salmo 1, o gerador seleciona os registros WEB com `chapterNumber` igual a 1 e usa o arquivo KJV `frontend/src/sanctuary/content/psalms1-kjv.json`. Em ambas as edições, a lista do capítulo começa no versículo 1. Para Gênesis 2, use `--book genesis --chapter 2`.
 
 ```sh
-python scripts/expand_audio.py --assets /caminho/dos/modelos --book genesis --chapter 2
+python scripts/expand_audio.py --assets /caminho/dos/modelos --book psalms --chapter 1
 python scripts/split_words.py
 cd frontend
 npm test -- src/sanctuary/content.test.ts
@@ -64,3 +64,9 @@ Os cartões de *finished* e *host* usam recortes da KJV de Gênesis 2:1. Ao rege
 Gênesis 2:4–7 acrescenta oito leituras e 231 marcadores, 115 na WEB e 116 na KJV. As 26 pronúncias novas completam 299 clipes. Em 2:6, a ordem de *a mist went up* na WEB muda para *there went up a mist* na KJV. Em 2:7, confira a vogal e a consoante final de *breath* /brɛθ/ em contraste com a forma verbal *breathed* /briːðd/. A entrada em `PHONES` fornece a pronúncia do verbo em ambas as edições.
 
 Em 2:5, as duas leituras realçam o /t/ de *plant* antes de *of* para evitar confusão com *plan*. O cartão de *mist* usa um recorte de 2:6 na WEB, de 0,405 s a 0,880 s. Ao regenerar a faixa, confira em `EXCERPTS` se o recorte preserva o /st/ final e termina antes de *went*. O cartão de *up* usa a tomada “God, up” a 0,84, com corte em `CLIP_STARTS` a 0,925 s para conservar apenas *up*. O cartão de *watered* usa velocidade 1,00.
+
+Salmo 1:1–3 acrescenta seis leituras, com 73 marcadores na WEB e 81 na KJV. As 39 novas entradas completam 338 palavras no banco. Na WEB, *doesn’t* e *LORD’s* têm um marcador cada e usam `words/doesnt.mp3` e `words/lords.mp3`. Na KJV, confira o /θ/ final em *walketh*, *standeth*, *sitteth*, *doth*, *bringeth* e *doeth*.
+
+Em Salmo 1:1, o adjetivo *blessed* /ˈblɛsɪd/ tem duas sílabas em ambas as leituras. O cartão usa uma tomada contextual a 0,95 em `psalms-1-blessed.mp3`, com os 48 picos em `psalms-1-blessed.json`. Esse clipe fica fora do banco de palavras para preservar a pronúncia verbal /blɛst/ de Gênesis em `words/blessed.mp3`.
+
+Ao regenerar Salmo 1, confira em `EXCERPTS` os cortes de *standeth* (KJV, 1:1), *meditates* (WEB, 1:2) e *streams* (WEB, 1:3). Para *leaf*, *seat*, *sinners*, *sit* e *sitteth*, a síntese usa a palavra de apoio *God*, removida em `CLIP_STARTS`. Verifique a vogal curta em *sit* /sɪt/, a longa em *seat* /siːt/ e o /t/ final que distingue *seat* de *seed*.

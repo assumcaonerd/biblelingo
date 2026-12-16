@@ -74,7 +74,18 @@ src/
 
 ## Jornada
 
-O [catálogo](../CATALOGO.md) distribui 44 fases por 12 mundos.
+O [catálogo](../CATALOGO.md) distribui 47 fases por 13 mundos.
+
+### Vale dos Riachos
+
+Abra `/jogar?teste=1&modo=ribeiros` no celular para experimentar as fases 45 a 47 de Salmo 1:1–3 em uma partida de teste.
+
+1. Em **Guie Lumi pela trilha**, ouça cada palavra e toque na placa que a traduz. Procure “andar”, “conselho”, “ficar de pé”, “caminho”, “sentar-se” e “assento”. Erre uma vez e confira a dica antes de continuar.
+2. Em **Decifre o pergaminho**, memorize as posições. Encontre *delight*, *law*, *meditates*, *day* e *night* nessa ordem. Tente *light* no lugar de *law*, toque em **Espiar** e verifique se os acertos e as posições se mantêm.
+3. Em **Regue as raízes**, arraste a gota até *planted* e toque em *streams*. Complete os trechos seguintes com *fruit* e *leaf*. Tente *withers*, leia a correção e escolha *wither*. Termine com *prosper*. Repita usando apenas toques.
+4. Confira se o áudio de cada pista termina sozinho. Repita com o som desligado e em tela horizontal. Toque em **Sair do teste** e confira se o progresso e as revisões da partida principal continuam iguais.
+5. Como visitante em um navegador sem progresso, abra `/jogar?modo=ribeiros`. Verifique se os erros do treino entram no Céu de Lumi sem mudar as estrelas, o XP ou a sequência de dias.
+6. Retome uma partida com 44 fases concluídas e 132 estrelas. A fase 45 deve estar aberta. Conquiste a 133ª estrela para liberar **Lumi dos Riachos**. Complete as três fases com três estrelas cada e confira o total de 141. Recarregue a página e confira as conquistas e as datas de revisão.
 
 ### Vale da Neblina
 
@@ -85,7 +96,7 @@ Abra `/jogar?modo=neblina` em tela de celular para conferir as fases 41 a 44 de 
 3. Em **Eleve a névoa**, comece pela fileira de baixo. Tente *storm*, leia a dica e escolha *mist*. Suba pelas pedras *up*, *watered* e *ground*. Verifique se cada pronúncia termina após a palavra escolhida.
 4. Em **Guie o sopro**, arraste a luz até *formed* e toque em *dust*. Tente *breath* na lacuna de *breathed into his nostrils*. Confira a correção e termine com *breathed*, *breath* e *soul*. Repita o desafio usando apenas toques.
 5. Repita sem som e com a tela na horizontal. Como visitante sem progresso, confira se os erros do treino entram no Céu de Lumi e se as estrelas, o XP e a sequência de dias permanecem iguais.
-6. Retome uma partida com as 40 fases concluídas e 120 estrelas. Verifique a abertura da fase 41. A 121ª estrela libera **Lumi da Neblina**. Conclua as quatro fases com três estrelas cada e confira o total de 132. Recarregue e confira as conquistas anteriores e as datas de revisão.
+6. Retome uma partida com as 40 fases concluídas e 120 estrelas. Verifique a abertura da fase 41. A 121ª estrela libera **Lumi da Neblina**. Conclua as quatro fases com três estrelas cada e confira o total de 132 e a abertura da fase 45. Recarregue e confira as conquistas anteriores e as datas de revisão.
 
 ### Vale do Descanso
 
@@ -138,11 +149,11 @@ Com 25 fases concluídas, o jogador entra na fase 26 da Jornada. Confira o desbl
 
 ### Testes da Jornada
 
-Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. O teste `src/game/progress.test.ts` compara os tamanhos dos registros antigos com o manifesto da API. Para verificar os jogos de Gênesis 2, as leituras e a compatibilidade entre capítulos, execute estes testes em `frontend/`.
+Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. O teste `src/game/progress.test.ts` compara os tamanhos dos registros antigos com o manifesto da API. Para verificar os jogos de Gênesis 2 e Salmo 1, as leituras e a compatibilidade entre capítulos, execute estes testes em `frontend/`.
 
 ```bash
-npm test -- src/game/rest.test.ts src/game/progress.test.ts src/sanctuary/chapters.test.ts src/sanctuary/content.test.ts src/sanctuary/coach/shadow.test.ts
-npx playwright test e2e/rest.spec.ts e2e/mist.spec.ts e2e/word-audio.spec.ts e2e/sanctuary.spec.ts
+npm test -- src/game/brook.test.ts src/game/sky.test.ts src/game/rest.test.ts src/game/progress.test.ts src/sanctuary/chapters.test.ts src/sanctuary/content.test.ts src/sanctuary/coach/shadow.test.ts
+npx playwright test e2e/brook.spec.ts e2e/rest.spec.ts e2e/mist.spec.ts e2e/word-audio.spec.ts e2e/sanctuary.spec.ts
 ```
 
 ## Santuário · protótipo de leitura imersiva
@@ -163,6 +174,8 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 12. Deixe a narração de 2:3 avançar para 2:4 e compare com a abertura direta de `/santuario?livro=genesis&capitulo=2&verso=4`. Confira *history* na WEB e *generations* na KJV. Em 2:5, pratique *to till the ground*. Em 2:6, escute *a mist went up* e *there went up a mist*. Confira a nota sobre *springs* na NLT.
 13. Em 2:7, toque em *breathed* e *breath* e ouça as duas pronúncias. Pratique *the breath of life*. Ao fim da narração de 2:7, confira **Amostra concluída** e o botão **Próximo versículo** desativado. Reinicie o áudio e verifique se a faixa é a de 2:1 na mesma edição.
 14. Como visitante e depois com uma conta, salve cartões em 1:1 e 2:1. Troque de capítulo, alterne a edição e recarregue. Confira no diário as referências, os cartões e a faixa de cada favorito. Ouvir 2:1 na WEB deve liberar a compreensão apenas nessa leitura.
+15. Abra `/santuario?livro=psalms&capitulo=1&verso=1`. Toque em *Blessed* nas duas edições e confira as duas sílabas do adjetivo. Em Gênesis 2:3, o cartão de *blessed* deve tocar o verbo com uma sílaba. Abra `/santuario?livro=psalms&verso=1` e verifique se o link antigo leva a Salmo 23:1.
+16. Em Salmo 1:2, ensaie *day and night*. Em 1:3, compare *streams* na WEB com *rivers* na KJV. Sem repetição, confira o aviso **Amostra concluída** ao fim de 1:3. Reinicie a narração e verifique se ela volta a 1:1 na mesma edição. Salve palavras de Salmo 1 e Salmo 23 e retome cada uma pelo diário.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 
@@ -171,7 +184,7 @@ A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, va
 - O Santuário obtém a WEB em `GET /v1/chapters/{book}/{chapter}`. Os textos da KJV e os cartões editoriais ficam em `src/sanctuary/content/`. As notas em português são de estudo. O hebraico mostra um lema, uma forma ou uma expressão do texto de origem. Nem toda palavra gramatical inglesa possui equivalente isolado.
 - O áudio e suas marcações são locais. Consulte o [contrato das faixas](public/sanctuary/audio/README.md). Ao editar uma edição, confira a ordem das palavras, revise os cartões e gere o áudio e os tempos novamente. O teste `content.test.ts` confere a estrutura com os textos de `../data`.
 - O diário guarda no navegador o livro, o capítulo, o versículo, a edição e, para cada cartão, a posição da palavra. Há listas separadas para o visitante e para cada conta. A remoção afeta só o diário local. Uma palavra WEB salva com login também entra no vocabulário via `/v1/vocabulary/seed`. A API preserva o primeiro contexto existente e só cria perguntas para palavras com tradução no dicionário. A KJV fica no dispositivo.
-- O registro `src/sanctuary/chapters.ts` associa cada capítulo à chave usada nos textos, cartões, ensaios e prefixos de áudio. A faixa WEB de Gênesis 2:1 é `genesis-2-web-1.mp3`. Os prefixos `genesis` e `psalms` continuam reservados para Gênesis 1 e Salmo 23. Veja as [regras de compatibilidade](../CATALOGO.md#compatibilidade-entre-capítulos).
+- O registro `src/sanctuary/chapters.ts` associa cada capítulo à chave usada nos textos, cartões, ensaios e prefixos de áudio. As faixas WEB de Gênesis 2:1 e Salmo 1:1 são `genesis-2-web-1.mp3` e `psalms-1-web-1.mp3`. Os prefixos `genesis` e `psalms` continuam reservados para Gênesis 1 e Salmo 23. Veja as [regras de compatibilidade](../CATALOGO.md#compatibilidade-entre-capítulos).
 - Faltam a escuta humana das narrações e a validação em iPhone físico, inclusive com o microfone. Antes da oferta comercial, valide hebraico, IPA e sincronização com revisores e confira os direitos territoriais de distribuição da KJV, especialmente no Reino Unido.
 
 ### Decisão de produto

@@ -37,6 +37,17 @@ test("registrar, ver dashboard e abrir leitor", async ({ page }) => {
   await expect(page.locator(".verse-list .verse")).toHaveCount(7);
   await expect(page.locator(".verse-list .verse").last()).toContainText("the breath of life");
   await expect(page.getByText(/amostra parcial/)).toBeVisible();
+  await expect(lessons.locator('option[value="psalms:1"]')).toHaveText("Salmos 1:1–3");
+  await lessons.selectOption("psalms:1");
+  await expect(page.getByRole("heading", { name: "Salmos 1:1-3 (amostra)" })).toBeVisible();
+  await expect(page.locator(".verse-list .verse")).toHaveCount(3);
+  await expect(page.locator(".verse-list .verse").last()).toContainText("the streams of water");
+  await expect(page.getByText(/amostra parcial/)).toBeVisible();
+  await lessons.selectOption("psalms:23");
+  await expect(page.getByRole("heading", { name: "Salmos 23" })).toBeVisible();
+  await expect(page.locator(".verse-list .verse")).toHaveCount(6);
+  await expect(page.locator(".verse-list .verse").first()).toContainText("Yahweh is my shepherd");
+  await expect(page.getByText(/amostra parcial/)).toHaveCount(0);
 });
 
 test("seed do capítulo e tela de prática", async ({ page }) => {

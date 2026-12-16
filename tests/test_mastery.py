@@ -30,26 +30,36 @@ def attempt(kind: str, *, place: dict | None = None, **evidence):
     return {**(place or PLACE), "event_id": uuid4().hex, "kind": kind, "evidence": evidence}
 
 
-def genesis_references():
-    return [
-        (ch, v) for book, ch, v, edition in passages() if book == "genesis" and edition == "web"
-    ]
+def chapter_words(book, chapter):
+    return {
+        word
+        for card in passages().values()
+        if (card.book, card.chapter) == (book, chapter)
+        for word in extract_words(card.text)
+    }
 
 
 class MasteryTests(unittest.TestCase):
     def test_genesis_two_quiz_terms_cover_both_editions_in_all_languages(self):
-        dictionary = load_dictionary()
-        words = {
-            word
-            for chapter, verse in genesis_references() if chapter == 2
-            for edition in ("web", "kjv")
-            for word in extract_words(passages()["genesis", 2, verse, edition].text)
-        }
+        words = chapter_words("genesis", 2)
         self.assertTrue({
             "array", "host", "seventh", "rested", "holy", "sanctified", "history",
             "generations", "sprung", "grew", "till", "mist", "watered", "dust",
             "formed", "breathed", "nostrils", "breath", "soul",
         } <= words)
+        self._assert_translated(words)
+
+    def test_psalm_one_quiz_terms_cover_both_editions_in_all_languages(self):
+        words = chapter_words("psalms", 1)
+        self.assertTrue({
+            "doesn't", "walketh", "standeth", "sitteth", "scoffers", "scornful",
+            "delight", "lord", "law", "meditates", "meditate", "streams", "rivers",
+            "planted", "leaf", "wither", "prosper",
+        } <= words)
+        self._assert_translated(words)
+
+    def _assert_translated(self, words):
+        dictionary = load_dictionary()
         for word in sorted(words):
             for lang in SUPPORTED_NATIVE_LANGUAGES:
                 with self.subTest(word=word, lang=lang):
@@ -116,11 +126,12 @@ class MasteryApiTests(unittest.TestCase):
             self.assertIn(card["answer"], card["options"])
             self.assertNotIn("text", card)
 
-        expected = set()
+        expected = []
         for book, chapter, source in (
             ("psalms", 23, "psalms"),
             ("genesis", 1, "genesis"),
             ("genesis", 2, "genesis2"),
+            ("psalms", 1, "psalms1"),
         ):
             kjv_file = Path(f"frontend/src/sanctuary/content/{source}-kjv.json")
             kjv = json.loads(kjv_file.read_text(encoding="utf-8"))
@@ -130,86 +141,84 @@ class MasteryApiTests(unittest.TestCase):
                 self.assertEqual(item["verse_number"], i)
                 self.assertEqual(passages()[book, chapter, i, "web"].text, item["text"])
                 self.assertEqual(passages()[book, chapter, i, "kjv"].text, kjv[i - 1])
-                for version in ("web", "kjv"):
-                    expected.add((book, chapter, i, version))
-        self.assertEqual(
-            {(c["book"], c["chapter"], c["verse"], c["version"]) for c in cards}, expected
-        )
+                expected.append((book, chapter, i))
+        # A expansão é no fim da trilha. A posição de cada estrela antiga é estável.
+        for edition in ("web", "kjv"):
+            trail = [
+                (c["book"], c["chapter"], c["verse"]) for c in cards if c["version"] == edition
+            ]
+            self.assertEqual(trail, expected)
 
-    def test_genesis_stores_each_chapter_verse_and_edition_independently(self):
+    def test_stores_each_book_chapter_verse_and_edition_independently(self):
         headers = self.register()
         expected = []
-        for chapter, verse in genesis_references():
-            for version in ("web", "kjv"):
-                card = passages()["genesis", chapter, verse, version]
-                expected.append((chapter, verse, version, "understood"))
-                place = {"book": "genesis", "chapter": chapter, "verse": verse, "version": version}
-                for event, stage in [
-                    (attempt("listen", place=place, coverage=1), "heard"),
-                    (attempt("understand", place=place, answer=card.answer), "understood"),
-                ]:
-                    response = self.client.post("/v1/mastery", json=event, headers=headers)
-                    self.assertEqual(response.status_code, 200, response.text)
-                    self.assertEqual(response.json()["item"]["stage"], stage)
+        for card in passages().values():
+            expected.append((*card.key, "understood"))
+            place = card.model_dump(include={"book", "chapter", "verse", "version"})
+            for event, stage in [
+                (attempt("listen", place=place, coverage=1), "heard"),
+                (attempt("understand", place=place, answer=card.answer), "understood"),
+            ]:
+                response = self.client.post("/v1/mastery", json=event, headers=headers)
+                self.assertEqual(response.status_code, 200, response.text)
+                self.assertEqual(response.json()["item"]["stage"], stage)
         saved = self.client.get("/v1/mastery", headers=headers).json()["items"]
         self.assertCountEqual(
-            [(v["chapter"], v["verse"], v["version"], v["stage"]) for v in saved], expected
+            [(v["book"], v["chapter"], v["verse"], v["version"], v["stage"]) for v in saved],
+            expected,
         )
 
-    def test_delayed_listening_event_cannot_be_reused_in_another_chapter(self):
+    def test_delayed_listening_event_cannot_be_reused_for_another_passage(self):
         headers = self.register()
         url = "/v1/mastery"
         first = {"book": "genesis", "chapter": 1, "verse": 1, "version": "web"}
         event = attempt("listen", place=first, coverage=1)
         saved = self.client.post(url, headers=headers, json=event)
         self.assertEqual(saved.status_code, 200, saved.text)
-        collision = self.client.post(url, headers=headers, json=dict(event, chapter=2))
-        self.assertEqual(collision.status_code, 409, collision.text)
+        for change in ({"chapter": 2}, {"book": "psalms"}, {"version": "kjv"}):
+            collision = self.client.post(url, headers=headers, json={**event, **change})
+            self.assertEqual(collision.status_code, 409, collision.text)
         replay = self.client.post(url, headers=headers, json=event)
         self.assertTrue(replay.json()["already_processed"])
         self.assertEqual(
             self.client.get(url, headers=headers).json()["items"], [saved.json()["item"]]
         )
 
-    def test_genesis_memory_review_requires_the_studied_edition(self):
+    def test_memory_review_requires_the_studied_passage_and_edition(self):
         start = datetime(2026, 1, 2, tzinfo=UTC)
         due = start + timedelta(days=1)
         user = uuid4().hex
-        for chapter, verse in genesis_references():
-            for version, other in (("web", "kjv"), ("kjv", "web")):
-                with self.subTest(chapter=chapter, verse=verse, version=version):
-                    place = {
-                        "book": "genesis",
-                        "chapter": chapter,
-                        "verse": verse,
-                        "version": version,
-                    }
-                    card = passages()["genesis", chapter, verse, version]
-                    other_text = passages()["genesis", chapter, verse, other].text
-                    listen = ListenEvent(**attempt("listen", place=place, coverage=1))
-                    answer = AnswerEvent(**attempt("understand", place=place, answer=card.answer))
-                    voice = PronounceEvent(**attempt("pronounce", place=place, score=92))
-                    practice(user, listen, now=start)
-                    practice(user, answer, now=start)
-                    self.assertEqual(practice(user, voice, now=start).item.next_review, due)
-                    correct = AnswerEvent(**attempt("recall", place=place, answer=card.text))
-                    with self.assertRaises(InvalidPractice):
-                        practice(user, correct, now=due - timedelta(seconds=1))
-                    if chapter == 2:
-                        old_text = passages()["genesis", 1, verse, version].text
-                        old = AnswerEvent(**attempt("recall", place=place, answer=old_text))
+        for card in passages().values():
+            book, chapter, verse, version = card.key
+            with self.subTest(book=book, chapter=chapter, verse=verse, version=version):
+                place = card.model_dump(include={"book", "chapter", "verse", "version"})
+                other = "kjv" if version == "web" else "web"
+                other_text = passages()[book, chapter, verse, other].text
+                listen = ListenEvent(**attempt("listen", place=place, coverage=1))
+                answer = AnswerEvent(**attempt("understand", place=place, answer=card.answer))
+                voice = PronounceEvent(**attempt("pronounce", place=place, score=92))
+                practice(user, listen, now=start)
+                practice(user, answer, now=start)
+                self.assertEqual(practice(user, voice, now=start).item.next_review, due)
+                correct = AnswerEvent(**attempt("recall", place=place, answer=card.text))
+                with self.assertRaises(InvalidPractice):
+                    practice(user, correct, now=due - timedelta(seconds=1))
+                for old_book, old_chapter in (("genesis", 1), ("psalms", 23)):
+                    previous = passages().get((old_book, old_chapter, verse, version))
+                    if previous and previous.key != card.key:
+                        old = AnswerEvent(**attempt("recall", place=place, answer=previous.text))
                         self.assertFalse(practice(user, old, now=due).correct)
-                    wrong = AnswerEvent(**attempt("recall", place=place, answer=other_text))
-                    self.assertFalse(practice(user, wrong, now=due).correct)
-                    result = practice(user, correct, now=due)
-                    self.assertEqual(result.item.stage, "memorized")
-                    self.assertEqual(result.item.next_review, due + timedelta(days=3))
-                    review_at = due + timedelta(days=3)
-                    for days in (7, 14, 30):
-                        recall = AnswerEvent(**attempt("recall", place=place, answer=card.text))
-                        result = practice(user, recall, now=review_at)
-                        review_at += timedelta(days=days)
-                        self.assertEqual(result.item.next_review, review_at)
+                wrong = AnswerEvent(**attempt("recall", place=place, answer=other_text))
+                self.assertFalse(practice(user, wrong, now=due).correct)
+                result = practice(user, correct, now=due)
+                self.assertEqual(result.item.stage, "memorized")
+                self.assertEqual(result.item.next_review, due + timedelta(days=3))
+                review_at = due + timedelta(days=3)
+                for days in (7, 14, 30):
+                    recall = AnswerEvent(**attempt("recall", place=place, answer=card.text))
+                    result = practice(user, recall, now=review_at)
+                    review_at += timedelta(days=days)
+                    self.assertEqual(result.item.next_review, review_at)
 
     def test_auth_evidence_and_prerequisites(self):
         url = "/v1/mastery"

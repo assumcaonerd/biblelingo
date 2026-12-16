@@ -109,6 +109,51 @@ class ApiTests(unittest.TestCase):
         )
         self.assertEqual(seeded.status_code, 200, seeded.text)
 
+    def test_psalm_one_preserves_context_across_psalms_and_normalizes_apostrophes(self):
+        headers = self._auth_header(self._register("tree@example.com")["access_token"])
+        chapter = self.client.get("/v1/chapters/psalms/1")
+        self.assertEqual(chapter.status_code, 200, chapter.text)
+        body = chapter.json()
+        self.assertEqual((body["book"], body["chapter"]), ("psalms", 1))
+        self.assertEqual(body["verse_range"], "1-3")
+        self.assertFalse(body["complete"])
+        self.assertEqual([v["verse_number"] for v in body["verses"]], [1, 2, 3])
+
+        def seed(chapter, verse, words):
+            return self.client.post(
+                "/v1/vocabulary/seed",
+                json={"book": "psalms", "chapter": chapter, "verse_number": verse, "words": words},
+                headers=headers,
+            )
+
+        # As palavras salvas precisam pertencer ao Salmo e ao texto WEB escolhidos.
+        for ch, verse, word in (
+            (23, 1, "counsel"), (1, 1, "shepherd"), (1, 1, "walketh"),
+            (1, 2, "meditate"), (1, 3, "rivers"),
+        ):
+            self.assertEqual(seed(ch, verse, [word]).status_code, 422)
+        self.assertEqual(seed(23, 4, ["walk"]).json()["words_new"], 1)
+        selection = {
+            1: ["doesn't", "walk", "counsel", "wicked", "scoffers"],
+            2: ["delight", "LORD’s", "law", "meditates"],
+            3: ["planted", "streams", "leaf", "wither", "prosper"],
+        }
+        old_text = self.client.get("/v1/chapters/psalms/23").json()["verses"][3]["text"]
+        contexts = {"walk": ("Psalms 23:4", old_text)}
+        for verse, words in selection.items():
+            response = seed(1, verse, words)
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(response.json()["words_with_translation"], len(words))
+            text = body["verses"][verse - 1]["text"]
+            for word in words:
+                key = "lord" if word == "LORD’s" else word
+                contexts.setdefault(key, (f"Psalms 1:{verse}", text))
+        self.assertEqual(seed(1, 1, ["doesn’t"]).json()["words_existing"], 1)
+        due = self.client.get("/v1/reviews/due?limit=50", headers=headers).json()["words"]
+        self.assertEqual(
+            {item["word"]: (item["origin"], item["context"]) for item in due}, contexts
+        )
+
     def test_genesis_vocabulary_keeps_the_selected_context(self):
         headers = self._auth_header(self._register("garden@example.com")["access_token"])
         selection = {

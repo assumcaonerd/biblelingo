@@ -57,7 +57,7 @@ export function Collection({
         return (
           <section key={key} className="collection">
             <button onClick={() => go({ ...place, ...chapter, verse: 1 })}>
-              <img src={key === "genesis-2" ? "/game/descanso.webp" : `/sanctuary/${chapter.book}.webp`} alt="" />
+              <img src={theme.cover ?? `/sanctuary/${chapter.book}.webp`} alt="" />
               <span>
                 {theme.title} {chapter.chapter}
                 <small>

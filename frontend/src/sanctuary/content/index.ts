@@ -2,12 +2,15 @@ import { genesis } from "./genesis";
 import { genesis2, genesis2Translations } from "./genesis2";
 import type { ChapterKey } from "../chapters";
 import { psalms } from "./psalms";
+import { psalms1 } from "./psalms1";
 import type { ChapterInsights, WordInsight } from "./word";
 
 export type { WordInsight } from "./word";
 export { chapterKey } from "../chapters";
 
-const chapters: Record<ChapterKey, ChapterInsights> = { psalms, genesis, "genesis-2": genesis2 };
+const chapters: Record<ChapterKey, ChapterInsights> = {
+  psalms, genesis, "genesis-2": genesis2, "psalms-1": psalms1,
+};
 
 // Verse numbers are one-based. Each entry corresponds to a whitespace-delimited
 // token, including contractions like “name’s”, in the selected edition.
@@ -18,6 +21,11 @@ export function insights(key: ChapterKey, version: keyof ChapterInsights, verse:
 // Portuguese study renderings, shared by the English editions.
 export const translations: Record<ChapterKey, string[]> = {
   "genesis-2": genesis2Translations,
+  "psalms-1": [
+    "Feliz o homem que não segue o conselho dos ímpios, nem se detém no caminho dos pecadores, nem se senta na roda dos zombadores,",
+    "mas encontra prazer na lei do Senhor e nela medita dia e noite.",
+    "Ele será como uma árvore plantada junto a riachos, que dá fruto na estação certa e cuja folha não murcha. Tudo o que ele fizer prosperará.",
+  ],
   psalms: [
     "O Senhor é meu pastor. Nada me faltará.",
     "Ele me faz deitar em pastos verdejantes e me conduz junto a águas tranquilas.",

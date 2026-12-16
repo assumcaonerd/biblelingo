@@ -17,7 +17,8 @@ const question = {
 };
 const sample = { text: [text], tracks: [{ duration: 4, starts: [0], ends: [4], peaks: [0.5] }] };
 const book = { web: sample, kjv: sample, complete: true };
-const library: Library = { psalms: book, genesis: book, "genesis-2": { ...book, complete: false } };
+const partial = { ...book, complete: false };
+const library: Library = { psalms: book, genesis: book, "genesis-2": partial, "psalms-1": partial };
 const day = 86400000;
 const result = (items: unknown[]) => Promise.resolve(Response.json({ items }));
 const get = (name: string) => screen.findByRole("button", { name });
@@ -204,6 +205,49 @@ it.each([[1, 20, 23], [1, 24, 25], [1, 26, 28], [1, 29, 31], [2, 1, 3], [2, 4, 7
   const { progress } = await loadPractice(null);
   expect(progress).toHaveLength(next.length + 1);
   expect(progress).toContainEqual(previous.item);
+});
+
+it.each([undefined, "guest", "aluno"])("separa Salmos 1 do registro antigo de Salmos 23 e mantém os intervalos em modo %s", async (trial) => {
+  const catalog: (Lesson & { text: string })[] = JSON.parse(readFileSync("../data/phase2.json", "utf8"));
+  const tree = catalog.filter((l) => l.book === "psalms" && l.chapter === 1);
+  expect(tree).toHaveLength(6);
+  const start = Date.UTC(2026, 0, 1);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(start);
+  const key = "biblelingo.mastery.guest.v1";
+  const legacy = {
+    book: "psalms", verse: 1, version: "web", stage: "memorized", review_count: 3,
+    updated_at: new Date(start).toISOString(), next_review: new Date(start + 14 * day).toISOString(),
+    needs_review: false, due: false,
+  };
+  localStorage.setItem(key, JSON.stringify([legacy]));
+  const token = trial === "aluno" ? "account-token" : null;
+  for (const lesson of tree) {
+    await recordListen(lesson, token, 1, trial);
+    await submit(lesson, token, { kind: "understand", evidence: { answer: lesson.answer } }, "answer", lesson.answer, trial);
+    const result = await submit(lesson, token, { kind: "pronounce", evidence: { score: 79 } }, "score", "", trial);
+    expect(result.item.next_review).toBe(new Date(start + day).toISOString());
+    await expect(submit(lesson, token, { kind: "recall", evidence: { answer: lesson.text } }, "early", lesson.text, trial)).rejects.toThrow();
+  }
+  let now = start + day;
+  for (const interval of [3, 7, 14, 30]) {
+    clock.mockReturnValue(now);
+    for (const lesson of tree) {
+      if (lesson.verse === 3 && interval === 3) {
+        const swapped = lesson.text.replace(/streams|rivers/, lesson.version === "web" ? "rivers" : "streams");
+        const miss = await submit(lesson, token, { kind: "recall", evidence: { answer: swapped } }, "swap", lesson.text, trial);
+        expect(miss.correct).toBe(false);
+      }
+      const attempt = { kind: "recall", evidence: { answer: lesson.text.replace(/’/g, "'") } } as const;
+      const { item } = await submit(lesson, token, attempt, "recall", lesson.text, trial);
+      expect(item).toMatchObject({ stage: "memorized", next_review: new Date(now + interval * day).toISOString() });
+    }
+    now += interval * day;
+  }
+  const { progress } = await loadPractice(token, trial);
+  expect(progress).toHaveLength(trial ? 6 : 7);
+  expect((await loadPractice(null)).progress).toContainEqual({ ...legacy, chapter: 23, due: true });
+  if (trial) expect(localStorage.getItem(key)).toBe(JSON.stringify([legacy]));
+  for (const [, options] of vi.mocked(fetch).mock.calls) expect(options?.method).toBe("GET");
 });
 
 it("envia somente a nota e o identificador da tentativa para a conta", async () => {

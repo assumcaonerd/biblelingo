@@ -121,30 +121,30 @@ test("Gênesis passa dos mares ao terceiro dia com notas e áudio nas duas ediç
   await expect(track).toHaveAttribute("src", /genesis-web-13\.mp3$/);
 });
 
-type GenesisCard = {
+type PassageCard = {
   word: string;
   pt: string;
   occurrences?: number;
+  recording?: string;
 };
 
-type GenesisPassage = GenesisCard & {
+type Passage = PassageCard & {
   verse: number;
   focus?: string;
-  kjvCard?: GenesisCard;
-  extraCard?: GenesisCard;
+  kjvCard?: PassageCard;
+  extraCard?: PassageCard;
   playWord?: boolean;
   translation: string;
   web: string;
   kjv: string;
 };
 
-async function checkGenesis(page: Page, passages: GenesisPassage[], chapter = 1) {
+async function checkPassage(page: Page, passages: Passage[], chapter = 1, book = "genesis") {
   test.setTimeout(120000);
   await page.setViewportSize({ width: 375, height: 667 });
-  const prefix = chapter === 1 ? "genesis-" : `genesis-${chapter}-`;
-  const query = chapter === 1 ? "" : `&capitulo=${chapter}`;
+  const prefix = book === "genesis" && chapter === 1 ? "genesis-" : `${book}-${chapter}-`;
   const start = Math.max(1, passages[0].verse - 1);
-  await page.goto(`/santuario?livro=genesis${query}&verso=${start}`);
+  await page.goto(`/santuario?livro=${book}&capitulo=${chapter}&verso=${start}`);
   const panel = page.getByRole("dialog");
   const track = page.locator("footer audio");
   for (const passage of passages) {
@@ -168,7 +168,7 @@ async function checkGenesis(page: Page, passages: GenesisPassage[], chapter = 1)
         await expect(button(page, "Ouvir palavra")).toBeEnabled();
         if (passage.playWord) {
           const clip = panel.locator("audio");
-          await expect(clip).toHaveAttribute("src", new RegExp(`/words/${target.word}\\.mp3\\?`));
+          await expect(clip).toHaveAttribute("src", target.recording ?? new RegExp(`/words/${target.word}\\.mp3\\?`));
           await button(page, "Ouvir palavra").click();
           await expect(clip).toHaveJSProperty("ended", true);
           await expect(track).toHaveJSProperty("paused", true);
@@ -184,7 +184,7 @@ async function checkGenesis(page: Page, passages: GenesisPassage[], chapter = 1)
 }
 
 test("Gênesis 1:14–16 mantém texto, narração, cartões e prática na edição escolhida", async ({ page }) => {
-  await checkGenesis(page, [
+  await checkPassage(page, [
     { verse: 14, word: "seasons", pt: "estações", translation: "as estações", web: "expanse of the sky", kjv: "firmament of the heaven" },
     { verse: 15, word: "give", pt: "dar", translation: "iluminar a terra", web: "give light on the earth", kjv: "give light upon the earth" },
     { verse: 16, word: "stars", pt: "estrelas", focus: "greater", translation: "as estrelas", web: "He also made the stars", kjv: "he made the stars also" },
@@ -192,7 +192,7 @@ test("Gênesis 1:14–16 mantém texto, narração, cartões e prática na ediç
 });
 
 test("Gênesis 1:17–19 mantém texto, narração, cartões e prática na edição escolhida", async ({ page }) => {
-  await checkGenesis(page, [
+  await checkPassage(page, [
     { verse: 17, word: "set", pt: "colocou", translation: "colocou", web: "give light to the earth", kjv: "give light upon the earth" },
     { verse: 18, word: "rule", pt: "governar", translation: "governar", web: "darkness. God saw", kjv: "darkness: and God saw" },
     { verse: 19, word: "fourth", pt: "quarto", translation: "quarto dia", web: "morning, a fourth day", kjv: "morning were the fourth day" },
@@ -200,7 +200,7 @@ test("Gênesis 1:17–19 mantém texto, narração, cartões e prática na ediç
 });
 
 test("Gênesis 1:20–23 alterna o foco entre creatures e whales e mantém a prática do quinto dia", async ({ page }) => {
-  await checkGenesis(page, [
+  await checkPassage(page, [
     { verse: 20, word: "fly", pt: "voar", translation: "aves voem acima da terra", web: "let birds fly above the earth", kjv: "fowl that may fly above the earth" },
     {
       verse: 21,
@@ -217,7 +217,7 @@ test("Gênesis 1:20–23 alterna o foco entre creatures e whales e mantém a pr�
 });
 
 test("Gênesis 1:24–25 acompanha a criação dos animais em WEB e KJV", async ({ page }) => {
-  await checkGenesis(page, [
+  await checkPassage(page, [
     {
       verse: 24,
       word: "produce",
@@ -240,7 +240,7 @@ test("Gênesis 1:24–25 acompanha a criação dos animais em WEB e KJV", async 
 });
 
 test("Gênesis 1:26–28 distingue a segunda ocorrência de image e compara fill com replenish", async ({ page }) => {
-  await checkGenesis(page, [
+  await checkPassage(page, [
     {
       verse: 26,
       word: "image",
@@ -271,7 +271,7 @@ test("Gênesis 1:26–28 distingue a segunda ocorrência de image e compara fill
 });
 
 test("Gênesis 1:29–31 compara food e meat e acompanha a conclusão do sexto dia", async ({ page }) => {
-  await checkGenesis(page, [
+  await checkPassage(page, [
     {
       verse: 29,
       word: "food",
@@ -333,7 +333,7 @@ test("a biblioteca oferece os 31 versículos e a narração só recomeça quando
 });
 
 test("Gênesis 2:1–3 abre as seis leituras do sétimo dia com seus cartões e sua prática", async ({ page }) => {
-  await checkGenesis(page, [
+  await checkPassage(page, [
     {
       verse: 1,
       word: "array",
@@ -364,7 +364,7 @@ test("Gênesis 2:1–3 abre as seis leituras do sétimo dia com seus cartões e 
 });
 
 test("Gênesis 2:4–7 liga as oito leituras às práticas e distingue breathed de breath", async ({ page }) => {
-  await checkGenesis(page, [
+  await checkPassage(page, [
     {
       verse: 4,
       word: "history",
@@ -522,4 +522,98 @@ test("a conta guarda o vocabulário e retoma o treino de voz de Gênesis 2:1 no 
   await page.getByRole("link", { name: "Praticar vocabulário" }).click();
   await expect(page.getByText(/Genesis 2:1/)).toBeVisible();
   await expect(page.getByText(/all their vast array were finished/)).toBeVisible();
+});
+
+test("Salmos 1:1–3 alinha as seis leituras, a pronúncia de Blessed e os dois cursos de água", async ({ page }) => {
+  await checkPassage(page, [
+    {
+      verse: 1, word: "counsel", pt: "conselho",
+      extraCard: { word: "Blessed", pt: "feliz", recording: "/sanctuary/audio/psalms-1-blessed.mp3" },
+      playWord: true,
+      translation: "o conselho dos ímpios",
+      web: "who doesn’t walk in the counsel of the wicked",
+      kjv: "that walketh not in the counsel of the ungodly",
+    },
+    {
+      verse: 2, word: "delight", pt: "prazer",
+      translation: "medita dia e noite",
+      web: "his delight is in the LORD’s law",
+      kjv: "his delight is in the law of the LORD",
+    },
+    {
+      verse: 3, word: "streams", pt: "riachos",
+      kjvCard: { word: "rivers", pt: "rios" },
+      extraCard: { word: "wither", pt: "murchar" },
+      playWord: true,
+      translation: "cuja folha não murcha",
+      web: "by the streams of water",
+      kjv: "by the rivers of water",
+    },
+  ], 1, "psalms");
+  await expect(button(page, "Próximo versículo")).toBeDisabled();
+  await button(page, "Notas de leitura").click();
+  await expect(page.getByRole("dialog").locator("p").first()).toContainText("“by the rivers”");
+  await button(page, "Fechar").click();
+  await button(page, "Ouvir narração").click();
+  await expect(page.getByText("Amostra concluída · King James Version")).toBeVisible({ timeout: 25000 });
+  await expect(page.locator("footer audio")).toHaveJSProperty("paused", true);
+  await button(page, "Biblioteca").click();
+  const list = page.getByRole("dialog");
+  await expect(list.getByRole("button", { name: /^Salmos 1:\d+$/ })).toHaveCount(3);
+  await expect(list.getByRole("button", { name: /^Salmos 23:\d+$/ })).toHaveCount(6);
+  await button(page, "Salmos 23:1").click();
+  await expect(page.locator("footer audio")).toHaveAttribute("src", "/sanctuary/audio/psalms-kjv-1.mp3");
+  await expect(button(page, "want")).toBeVisible();
+});
+
+test("a conta sincroniza Salmos 1:2 e o teste em outra edição preserva sua prática e seu diário", async ({ page }) => {
+  await createAccount(page);
+  const url = "/santuario?livro=psalms&capitulo=1&verso=2";
+  await page.goto(url);
+  const saved = page.waitForRequest((req) => req.url().endsWith("/v1/vocabulary/seed") && req.method() === "POST");
+  await button(page, "delight").click();
+  await button(page, "Salvar no diário").click();
+  expect((await saved).postDataJSON()).toMatchObject({
+    book: "psalms", chapter: 1, verse_number: 2, words: ["delight"],
+  });
+  await expect(button(page, "Salva no diário")).toBeVisible();
+  await button(page, "Fechar").click();
+  await button(page, "Prática").click();
+  await button(page, "Ouvir versículo").click();
+  await button(page, "Na lei do Senhor").click();
+  await button(page, "Praticar a pronúncia").click();
+  await button(page, "Ensaiar trecho: day and night").click();
+  await expect(page.locator(".coach-graph")).toBeVisible();
+
+  const writes: string[] = [];
+  page.on("request", (req) => {
+    if (req.method() === "POST") writes.push(req.url());
+  });
+  await page.goto(url + "&teste=1");
+  await expect(button(page, "Modo de teste")).toBeVisible();
+  await button(page, "Prática").click();
+  await expect(page.getByRole("heading", { name: "Escuta atenta" })).toBeVisible();
+  await button(page, "Fechar").click();
+  await button(page, "delight").click();
+  await button(page, "Salvar no diário").click();
+  await expect(button(page, "Salva no diário")).toBeVisible();
+  await button(page, "Fechar").click();
+  await button(page, "KJV").click();
+  await button(page, "Prática").click();
+  await button(page, "Ouvir versículo").click();
+  await button(page, "He meditates day and night.").click();
+  await expect(button(page, "Praticar a pronúncia")).toBeVisible();
+  expect(writes).toEqual([]);
+
+  await page.goto(url);
+  await button(page, "Prática").click();
+  await expect(page.getByRole("heading", { name: "Voz e ritmo" })).toBeVisible();
+  await button(page, "Fechar").click();
+  await button(page, "KJV").click();
+  await button(page, "Prática").click();
+  await expect(page.getByRole("heading", { name: "Escuta atenta" })).toBeVisible();
+  await button(page, "Fechar").click();
+  await button(page, "Diário").click();
+  await expect(page.locator("article.entry")).toHaveCount(1);
+  await expect(page.locator("article.entry audio")).toHaveAttribute("src", "/sanctuary/audio/psalms-1-web-2.mp3");
 });

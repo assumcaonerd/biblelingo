@@ -17,7 +17,7 @@ beforeEach(() => {
   vi.spyOn(api, "chapter").mockImplementation(async (book, chapter) => ({
     book,
     chapter,
-    complete: chapter !== 2,
+    complete: book === "genesis" ? chapter === 1 : chapter === 23,
     verses: lessons
       .filter((l) => l.book === book && l.chapter === chapter && l.version === "web")
       .map((l) => ({ verse_number: l.verse, text: l.text })),
@@ -44,6 +44,17 @@ it("abre links antigos e limita a leitura e o áudio ao capítulo selecionado", 
   expect(reference(psalm)).toBe("Salmos 23:1");
   expect(open("livro=genesis&capitulo=1&verso=1")).toEqual(first);
   expect(open("livro=psalms&capitulo=23&verso=1")).toEqual(psalm);
+  const tree = open("livro=psalms&capitulo=1&verso=1");
+  expect(reference(tree)).toBe("Salmos 1:1");
+  expect(open("livro=psalms&capitulo=1&verso=3")).toEqual({ ...tree, verse: 3 });
+  expect(open("livro=psalms&capitulo=1&verso=4")).toEqual(psalm);
+  expect(library["psalms-1"].complete).toBe(false);
+  expect(library["psalms-1"].web.text).toHaveLength(3);
+  expect(library["psalms-1"].web.text[2]).toContain("the streams of water");
+  expect(library["psalms-1"].kjv.text[2]).toContain("the rivers of water");
+  expect(library.psalms.complete).toBe(true);
+  expect(trackUrl(tree)).toBe("/sanctuary/audio/psalms-1-web-1.mp3");
+  expect(trackUrl({ ...tree, version: "kjv", verse: 3 })).toBe("/sanctuary/audio/psalms-1-kjv-3.mp3");
   expect(open("livro=genesis&capitulo=2&verso=3")).toEqual({ ...second, verse: 3 });
   expect(open("livro=genesis&capitulo=2&verso=4")).toEqual({ ...second, verse: 4 });
   const last = open("livro=genesis&capitulo=2&verso=7");
@@ -68,7 +79,7 @@ it.each(["guest", "aluno"])("mantém o diário do teste de %s nesta aba", async 
   auth.user = id === "guest" ? null : { id };
   const key = "biblelingo.sanctuary.v1." + id;
   const original = { book: "genesis", chapter: 2, verse: 7, version: "web" } as const;
-  const trialWord = { ...original, index: 18 };
+  const trialWord = { book: "psalms", chapter: 1, verse: 3, version: "web", index: 8 } as const;
   localStorage.setItem(key, JSON.stringify([original]));
   const wrapper = ({ children }: { children: ReactNode }) =>
     createElement(TrialContext.Provider, { value: id }, children);
@@ -86,7 +97,7 @@ it.each(["guest", "aluno"])("migra o diário de %s e separa capítulos, ediçõe
   auth.user = id === "guest" ? null : { id };
   const storage = "biblelingo.sanctuary.v1." + id;
   const old = { book: "genesis", verse: 1, version: "web" } as const;
-  const psalm = { ...old, book: "psalms", index: 3 };
+  const psalm = { ...old, book: "psalms", index: 3 } as const;
   localStorage.setItem(storage, JSON.stringify([old, { ...old, index: 0 }, psalm, { ...old, chapter: 99 }]));
   const first = { ...old, chapter: 1 };
   const second = { ...old, chapter: 2 };
@@ -96,6 +107,8 @@ it.each(["guest", "aluno"])("migra o diário de %s e separa capítulos, ediçõe
   const added = [
     second, { ...second, index: 0 }, { ...second, index: 1 }, { ...second, version: "kjv" as const },
     { ...second, verse: 7, index: 17 }, { ...second, verse: 7, index: 18, version: "kjv" as const },
+    { ...psalm, chapter: 1 }, { ...psalm, chapter: 1, version: "kjv" as const },
+    { ...psalm, chapter: 1, verse: 3, index: 8 },
   ];
   for (const entry of added) {
     expect(view.result.current.has(entry)).toBe(false);

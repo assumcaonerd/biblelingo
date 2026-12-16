@@ -161,6 +161,7 @@ class PostgresTests(unittest.TestCase):
             (34, "sixth"),
             (37, "seventh"),
             (40, "breath"),
+            (44, "delight"),
         ):
             with self.subTest(width=width):
                 self._check_delayed_sync(width, word)
