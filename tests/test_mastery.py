@@ -55,6 +55,8 @@ class MasteryTests(unittest.TestCase):
             "doesn't", "walketh", "standeth", "sitteth", "scoffers", "scornful",
             "delight", "lord", "law", "meditates", "meditate", "streams", "rivers",
             "planted", "leaf", "wither", "prosper",
+            "chaff", "wind", "drives", "driveth", "away", "therefore", "judgment",
+            "congregation", "knows", "knoweth", "way", "righteous", "perish",
         } <= words)
         self._assert_translated(words)
 

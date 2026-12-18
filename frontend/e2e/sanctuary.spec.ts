@@ -550,23 +550,22 @@ test("Salmos 1:1–3 alinha as seis leituras, a pronúncia de Blessed e os dois 
       kjv: "by the rivers of water",
     },
   ], 1, "psalms");
-  await expect(button(page, "Próximo versículo")).toBeDisabled();
+  await expect(button(page, "Próximo versículo")).toBeEnabled();
   await button(page, "Notas de leitura").click();
   await expect(page.getByRole("dialog").locator("p").first()).toContainText("“by the rivers”");
   await button(page, "Fechar").click();
-  await button(page, "Ouvir narração").click();
-  await expect(page.getByText("Amostra concluída · King James Version")).toBeVisible({ timeout: 25000 });
-  await expect(page.locator("footer audio")).toHaveJSProperty("paused", true);
   await button(page, "Biblioteca").click();
   const list = page.getByRole("dialog");
-  await expect(list.getByRole("button", { name: /^Salmos 1:\d+$/ })).toHaveCount(3);
+  const firstPsalm = list.locator(".collection").filter({ has: button(page, "Salmos 1:1") });
+  await expect(firstPsalm.getByRole("button", { name: /^Salmos 1:\d+$/ })).toHaveCount(6);
+  await expect(firstPsalm).not.toContainText("Amostra");
   await expect(list.getByRole("button", { name: /^Salmos 23:\d+$/ })).toHaveCount(6);
   await button(page, "Salmos 23:1").click();
   await expect(page.locator("footer audio")).toHaveAttribute("src", "/sanctuary/audio/psalms-kjv-1.mp3");
   await expect(button(page, "want")).toBeVisible();
 });
 
-test("a conta sincroniza Salmos 1:2 e o teste em outra edição preserva sua prática e seu diário", async ({ page }) => {
+test("a conta sincroniza Salmos 1:2 e 1:4 e o teste em outra edição preserva sua prática e seu diário", async ({ page }) => {
   await createAccount(page);
   const url = "/santuario?livro=psalms&capitulo=1&verso=2";
   await page.goto(url);
@@ -616,4 +615,82 @@ test("a conta sincroniza Salmos 1:2 e o teste em outra edição preserva sua pr�
   await button(page, "Diário").click();
   await expect(page.locator("article.entry")).toHaveCount(1);
   await expect(page.locator("article.entry audio")).toHaveAttribute("src", "/sanctuary/audio/psalms-1-web-2.mp3");
+
+  await page.goto("/santuario?livro=psalms&capitulo=1&verso=4");
+  await button(page, "Prática").click();
+  await button(page, "Ouvir versículo").click();
+  const record = page.waitForRequest((req) =>
+    req.url().endsWith("/v1/mastery") && req.method() === "POST" && req.postDataJSON().kind === "understand",
+  );
+  await button(page, "A palha").click();
+  expect((await record).postDataJSON()).toMatchObject({
+    book: "psalms", chapter: 1, verse: 4, version: "web", kind: "understand",
+  });
+  await expect(button(page, "Praticar a pronúncia")).toBeVisible();
+  await page.reload();
+  await button(page, "Prática").click();
+  await expect(page.getByRole("heading", { name: "Voz e ritmo" })).toBeVisible();
+  await button(page, "Ensaiar trecho: the wind drives away").click();
+  await expect(page.locator(".coach-graph")).toBeVisible();
 });
+
+test("Salmos 1:4–6 liga as duas edições à palha, ao juízo e aos dois caminhos", async ({ page }) => {
+  await checkPassage(page, [
+    {
+      verse: 4, word: "chaff", pt: "palha",
+      extraCard: { word: "wind", pt: "vento" },
+      playWord: true,
+      translation: "a palha que o vento leva para longe",
+      web: "the chaff which the wind drives away",
+      kjv: "the chaff which the wind driveth away",
+    },
+    {
+      verse: 5, word: "judgment", pt: "juízo",
+      extraCard: { word: "congregation", pt: "assembleia" },
+      translation: "na assembleia dos justos",
+      web: "the wicked shall not stand in the judgment",
+      kjv: "the ungodly shall not stand in the judgment",
+    },
+    {
+      verse: 6, word: "way", pt: "caminho", occurrences: 2,
+      extraCard: { word: "perish", pt: "perecer" },
+      playWord: true,
+      translation: "o caminho dos ímpios perecerá",
+      web: "the LORD knows the way of the righteous",
+      kjv: "the LORD knoweth the way of the righteous",
+    },
+  ], 1, "psalms");
+  await button(page, "Notas de leitura").click();
+  const note = page.getByRole("dialog").locator("p").first();
+  await expect(note).toContainText("knows");
+  await expect(note).toContainText("knoweth");
+});
+
+for (const [version, edition] of [["web", "World English Bible"], ["kjv", "King James Version"]]) {
+  test(`Salmos 1 na ${version} narra de 1:3 até 1:6 e só recomeça a pedido`, async ({ page }) => {
+    test.setTimeout(80000);
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto("/santuario?livro=psalms&capitulo=1&verso=3");
+    const track = page.locator("footer audio");
+    const file = (verse: number) => `/sanctuary/audio/psalms-1-${version}-${verse}.mp3`;
+    await button(page, version.toUpperCase()).click();
+    await expect(track).toHaveAttribute("src", file(3));
+    await button(page, "Velocidade da narração, 1 vezes").click();
+    await button(page, "Velocidade da narração, 1.25 vezes").click();
+    await button(page, "Ouvir narração").click();
+    for (const verse of [4, 5, 6]) {
+      await expect(track).toHaveAttribute("src", file(verse), { timeout: 20000 });
+      await expect(button(page, "Escolher passagem, Salmos 1:" + verse)).toBeVisible();
+      await expect(track).toHaveJSProperty("paused", false);
+      await expect(button(page, "Pausar")).toBeInViewport({ ratio: 0.99 });
+    }
+    await expect(button(page, "Próximo versículo")).toBeDisabled();
+    await expect(page.getByRole("status")).toHaveText("Salmo concluído · " + edition, { timeout: 15000 });
+    await expect(track).toHaveJSProperty("ended", true);
+    await expect(track).toHaveJSProperty("paused", true);
+    await button(page, "Ouvir narração").click();
+    await expect(track).toHaveAttribute("src", file(1));
+    await expect(button(page, "Versículo anterior")).toBeDisabled();
+    await button(page, "Pausar").click();
+  });
+}

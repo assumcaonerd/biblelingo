@@ -6,6 +6,8 @@ import { missions, type Mission } from "./missions";
 import { passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
+import WindGame from "./WindGame";
+import { windFor } from "./wind";
 import BrookGame from "./BrookGame";
 import { brookFor } from "./brook";
 import MistGame from "./MistGame";
@@ -46,6 +48,13 @@ type Props = {
 const captions = ["Descoberta", "Escuta", "Conexões", "Palavra perdida", "Frase final"];
 // Keep each opening's progress label, layout and component together.
 function openingFor(m: Mission) {
+  const wind = windFor(m);
+  if (wind)
+    return {
+      name: wind.name,
+      layout: "rs-quest wd-quest",
+      render: (props: OpeningProps) => <WindGame game={wind} {...props} />,
+    };
   const brook = brookFor(m);
   if (brook)
     return {

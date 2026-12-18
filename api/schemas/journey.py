@@ -12,8 +12,9 @@ MISSIONS = JOURNEY_SIZES[-1]
 GUARDIAN_STAGES = 9
 RIVER_ROUTES = 3
 MAX_DAYS = 365
-# Até três novos pares por fase, mais as 18 palavras dos Guardiões.
-MAX_WORDS = 3 * MISSIONS + 18
+# Além dos três pares por fase, os jogos de abertura acrescentam termos de
+# revisão ao Céu. Reserve em média mais um por fase e 18 para os Guardiões.
+MAX_WORDS = 4 * MISSIONS + 18
 
 
 def _activity_day(value: str) -> str:

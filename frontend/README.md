@@ -74,7 +74,18 @@ src/
 
 ## Jornada
 
-O [catálogo](../CATALOGO.md) distribui 47 fases por 13 mundos.
+O [catálogo](../CATALOGO.md) distribui 50 fases por 14 mundos.
+
+### Colina dos Ventos
+
+Abra `/jogar?teste=1&modo=ventos` no celular. O atalho permite testar as fases 48 a 50 sem alterar o progresso nem as revisões da partida principal.
+
+1. Em **Palha ao vento**, deslize a palha para o lado da palavra que falta em cada trecho. Repita tocando nas opções em inglês. Erre uma vez e confira a dica. Cada gravação deve terminar sozinha.
+2. Em **A balança do juízo**, toque em “ficar de pé” para traduzir *stand* e confira o movimento dos pratos. Troque a tradução de uma palavra de propósito e confira se o jogo mantém os pares já resolvidos.
+3. Em **Os dois caminhos**, siga as pistas de áudio. Em **Reconstrua o salmo**, escolha *counsel*, *delight*, *streams*, *chaff*, *judgment* e *way*, na ordem dos seis versículos. Confira se há uma pista visual suficiente para jogar também com o som desligado.
+4. Experimente as três fases em pé e na horizontal. Toque em **Sair do teste** e confirme que a partida principal mantém as estrelas, os dias e as datas de revisão.
+5. Em um navegador sem progresso, acesse `/jogar?modo=ventos`. Os erros do treino devem entrar no Céu de Lumi sem alterar estrelas, XP ou sequência de dias.
+6. Retome uma partida com 47 fases concluídas e 141 estrelas. A fase 48 deve estar aberta. A 142ª estrela libera **Lumi dos Ventos**. Complete as três fases sem errar, recarregue a página e confira as 150 estrelas, as conquistas anteriores e as revisões. Na coleção, a carta 50 deve abrir a narração de Salmo 1:6.
 
 ### Vale dos Riachos
 
@@ -85,7 +96,7 @@ Abra `/jogar?teste=1&modo=ribeiros` no celular para experimentar as fases 45 a 4
 3. Em **Regue as raízes**, arraste a gota até *planted* e toque em *streams*. Complete os trechos seguintes com *fruit* e *leaf*. Tente *withers*, leia a correção e escolha *wither*. Termine com *prosper*. Repita usando apenas toques.
 4. Confira se o áudio de cada pista termina sozinho. Repita com o som desligado e em tela horizontal. Toque em **Sair do teste** e confira se o progresso e as revisões da partida principal continuam iguais.
 5. Como visitante em um navegador sem progresso, abra `/jogar?modo=ribeiros`. Verifique se os erros do treino entram no Céu de Lumi sem mudar as estrelas, o XP ou a sequência de dias.
-6. Retome uma partida com 44 fases concluídas e 132 estrelas. A fase 45 deve estar aberta. Conquiste a 133ª estrela para liberar **Lumi dos Riachos**. Complete as três fases com três estrelas cada e confira o total de 141. Recarregue a página e confira as conquistas e as datas de revisão.
+6. Retome uma partida com 44 fases concluídas e 132 estrelas. A fase 45 deve estar aberta. Conquiste a 133ª estrela para liberar **Lumi dos Riachos**. Complete as três fases com três estrelas cada e confira o total de 141 e a abertura da fase 48. Recarregue a página e confira as conquistas e as datas de revisão.
 
 ### Vale da Neblina
 
@@ -152,8 +163,8 @@ Com 25 fases concluídas, o jogador entra na fase 26 da Jornada. Confira o desbl
 Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. O teste `src/game/progress.test.ts` compara os tamanhos dos registros antigos com o manifesto da API. Para verificar os jogos de Gênesis 2 e Salmo 1, as leituras e a compatibilidade entre capítulos, execute estes testes em `frontend/`.
 
 ```bash
-npm test -- src/game/brook.test.ts src/game/sky.test.ts src/game/rest.test.ts src/game/progress.test.ts src/sanctuary/chapters.test.ts src/sanctuary/content.test.ts src/sanctuary/coach/shadow.test.ts
-npx playwright test e2e/brook.spec.ts e2e/rest.spec.ts e2e/mist.spec.ts e2e/word-audio.spec.ts e2e/sanctuary.spec.ts
+npm test -- src/game/wind.test.ts src/game/brook.test.ts src/game/sky.test.ts src/game/rest.test.ts src/game/progress.test.ts src/sanctuary/chapters.test.ts src/sanctuary/content.test.ts src/sanctuary/coach/shadow.test.ts
+npx playwright test e2e/wind.spec.ts e2e/brook.spec.ts e2e/rest.spec.ts e2e/mist.spec.ts e2e/word-audio.spec.ts e2e/sanctuary.spec.ts
 ```
 
 ## Santuário · protótipo de leitura imersiva
@@ -175,7 +186,9 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 13. Em 2:7, toque em *breathed* e *breath* e ouça as duas pronúncias. Pratique *the breath of life*. Ao fim da narração de 2:7, confira **Amostra concluída** e o botão **Próximo versículo** desativado. Reinicie o áudio e verifique se a faixa é a de 2:1 na mesma edição.
 14. Como visitante e depois com uma conta, salve cartões em 1:1 e 2:1. Troque de capítulo, alterne a edição e recarregue. Confira no diário as referências, os cartões e a faixa de cada favorito. Ouvir 2:1 na WEB deve liberar a compreensão apenas nessa leitura.
 15. Abra `/santuario?livro=psalms&capitulo=1&verso=1`. Toque em *Blessed* nas duas edições e confira as duas sílabas do adjetivo. Em Gênesis 2:3, o cartão de *blessed* deve tocar o verbo com uma sílaba. Abra `/santuario?livro=psalms&verso=1` e verifique se o link antigo leva a Salmo 23:1.
-16. Em Salmo 1:2, ensaie *day and night*. Em 1:3, compare *streams* na WEB com *rivers* na KJV. Sem repetição, confira o aviso **Amostra concluída** ao fim de 1:3. Reinicie a narração e verifique se ela volta a 1:1 na mesma edição. Salve palavras de Salmo 1 e Salmo 23 e retome cada uma pelo diário.
+16. Em Salmo 1:2, ensaie *day and night*. Em 1:3, compare *streams* na WEB com *rivers* na KJV. Com a repetição desligada, deixe a narração passar de 1:3 a 1:4 em cada edição. Na **Biblioteca**, verifique se o Salmo 1 tem seis versículos e aparece como capítulo completo.
+17. Abra `/santuario?livro=psalms&capitulo=1&verso=4`. Toque em *chaff* e compare *the wind drives away* com *the wind driveth away*. Em 1:5, abra *judgment* e pratique *shall not stand in the judgment*. Em 1:6, toque nas duas ocorrências de *way* e compare *knows* com *knoweth*.
+18. Nas duas edições, confira o aviso **Salmo concluído** ao fim de 1:6 e o botão **Próximo versículo** desativado. Reinicie a narração e verifique se ela volta a 1:1 na mesma edição. Salve palavras do Salmo 1 e do Salmo 23 e retome cada uma pelo diário.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 

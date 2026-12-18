@@ -61,5 +61,26 @@
     "verseNumber": 3,
     "sectionNumber": 1,
     "value": "He will be like a tree planted by the streams of water, that produces its fruit in its season, whose leaf also does not wither. Whatever he does shall prosper."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 4,
+    "sectionNumber": 1,
+    "value": "The wicked are not so, but are like the chaff which the wind drives away."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 5,
+    "sectionNumber": 1,
+    "value": "Therefore the wicked shall not stand in the judgment, nor sinners in the congregation of the righteous."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 1,
+    "verseNumber": 6,
+    "sectionNumber": 1,
+    "value": "For the LORD knows the way of the righteous, but the way of the wicked shall perish."
   }
 ]

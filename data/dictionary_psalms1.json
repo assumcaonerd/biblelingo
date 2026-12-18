@@ -36,5 +36,17 @@
   "bringeth": {"pt": "produz, em “bringeth forth”", "es": "produce, en “bringeth forth”", "ar": "يثمر في عبارة bringeth forth", "he": "מניב בביטוי bringeth forth", "en": "an older form of brings, used with forth to mean produces"},
   "forth": {"pt": "para fora, em “bring forth”", "es": "hacia fuera, en “bring forth”", "ar": "إلى الخارج", "he": "החוצה", "en": "out or forward, used with bring to mean produce"},
   "whatsoever": {"pt": "tudo o que", "es": "todo lo que", "ar": "كل ما", "he": "כל מה ש", "en": "an emphatic form of whatever"},
-  "doeth": {"pt": "faz", "es": "hace", "ar": "يفعل", "he": "עושה", "en": "an older form of does, meaning performs an action"}
+  "doeth": {"pt": "faz", "es": "hace", "ar": "يفعل", "he": "עושה", "en": "an older form of does, meaning performs an action"},
+  "chaff": {"pt": "palha", "es": "paja", "ar": "عصافة", "he": "מוץ", "en": "light husks separated from grain"},
+  "wind": {"pt": "vento", "es": "viento", "ar": "ريح", "he": "רוח", "en": "air moving outdoors"},
+  "drives": {"pt": "leva, em “drives away”", "es": "arrastra, en “drives away”", "ar": "يذرو في عبارة drives away", "he": "מעיף בצירוף drives away", "en": "moves something by force, here the wind blowing chaff away"},
+  "away": {"pt": "para longe", "es": "lejos", "ar": "بعيدًا", "he": "הרחק", "en": "at or toward a distance"},
+  "therefore": {"pt": "por isso", "es": "por eso", "ar": "لذلك", "he": "לכן", "en": "for that reason"},
+  "judgment": {"pt": "juízo", "es": "juicio", "ar": "دينونة", "he": "משפט", "en": "a decision about what is right or wrong"},
+  "congregation": {"pt": "assembleia", "es": "asamblea", "ar": "جماعة", "he": "עדה", "en": "a group of people gathered together"},
+  "righteous": {"pt": "justos", "es": "justos", "ar": "الأبرار", "he": "צדיקים", "en": "people who do what is right"},
+  "knows": {"pt": "conhece", "es": "conoce", "ar": "يعرف", "he": "יודע", "en": "is familiar with someone or something"},
+  "perish": {"pt": "perecer", "es": "perecer", "ar": "يهلك", "he": "לאבוד", "en": "to die or come to an end"},
+  "driveth": {"pt": "leva, forma antiga de “drives”", "es": "arrastra, forma antigua de “drives”", "ar": "صيغة قديمة من drives بمعنى يذرو", "he": "צורה ישנה של drives שפירושה מעיף", "en": "an older form of drives"},
+  "knoweth": {"pt": "conhece, forma antiga de “knows”", "es": "conoce, forma antigua de “knows”", "ar": "صيغة قديمة من knows بمعنى يعرف", "he": "צורה ישנה של knows שפירושה יודע", "en": "an older form of knows"}
 }

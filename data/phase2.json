@@ -1314,5 +1314,89 @@
     ],
     "answer": "Na época certa",
     "text": "And he shall be like a tree planted by the rivers of water, that bringeth forth his fruit in his season; his leaf also shall not wither; and whatsoever he doeth shall prosper."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 4,
+    "version": "web",
+    "question": "Em “the chaff which the wind drives away”, o que o vento leva?",
+    "options": [
+      "A folha da árvore",
+      "A palha",
+      "O fruto da estação"
+    ],
+    "answer": "A palha",
+    "text": "The wicked are not so, but are like the chaff which the wind drives away."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 5,
+    "version": "web",
+    "question": "Que relação “Therefore” estabelece entre a imagem da palha e o juízo?",
+    "options": [
+      "Apresenta uma consequência.",
+      "Apresenta uma exceção.",
+      "Indica uma condição."
+    ],
+    "answer": "Apresenta uma consequência.",
+    "text": "Therefore the wicked shall not stand in the judgment, nor sinners in the congregation of the righteous."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 6,
+    "version": "web",
+    "question": "Em “the way of the wicked shall perish”, o que o salmo diz que perecerá?",
+    "options": [
+      "O caminho dos justos",
+      "A árvore junto aos riachos",
+      "O caminho dos ímpios"
+    ],
+    "answer": "O caminho dos ímpios",
+    "text": "For the LORD knows the way of the righteous, but the way of the wicked shall perish."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 4,
+    "version": "kjv",
+    "question": "Como dizer “the wind driveth away” no inglês de hoje?",
+    "options": [
+      "The wind died away.",
+      "The wind stays away.",
+      "The wind drives away."
+    ],
+    "answer": "The wind drives away.",
+    "text": "The ungodly are not so: but are like the chaff which the wind driveth away."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 5,
+    "version": "kjv",
+    "question": "Em “nor sinners in the congregation of the righteous”, o que “nor” indica?",
+    "options": [
+      "Os pecadores se levantarão primeiro.",
+      "Os pecadores também não ficarão de pé.",
+      "Os pecadores ficarão de pé com os justos."
+    ],
+    "answer": "Os pecadores também não ficarão de pé.",
+    "text": "Therefore the ungodly shall not stand in the judgment, nor sinners in the congregation of the righteous."
+  },
+  {
+    "book": "psalms",
+    "chapter": 1,
+    "verse": 6,
+    "version": "kjv",
+    "question": "Qual é a forma atual de “the LORD knoweth the way of the righteous”?",
+    "options": [
+      "The LORD knows the way of the righteous.",
+      "The LORD knew the way of the righteous.",
+      "The LORD shows the way of the righteous."
+    ],
+    "answer": "The LORD knows the way of the righteous.",
+    "text": "For the LORD knoweth the way of the righteous: but the way of the ungodly shall perish."
   }
 ]

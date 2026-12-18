@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, expect, it } from "vitest";
 import { guardianWords } from "./guardianWords";
 import { missions } from "./missions";
@@ -52,7 +53,7 @@ it("mantém um cartão por palavra da jornada e de Guardiões, ligado à passage
   const keys = new Set(pairs.map((p) => p.en.toLowerCase()));
   expect(vocabulary).toHaveLength(keys.size);
   // Keep all cards inside the PostgreSQL sync limit (api/schemas/journey.py).
-  expect(vocabulary.length).toBeLessThanOrEqual(3 * missions.length + 18);
+  expect(vocabulary.length).toBeLessThanOrEqual(4 * missions.length + 18);
   expect(new Set(vocabulary.map((w) => w.key))).toEqual(keys);
   expect(lookup.get("evening")).toMatchObject({ level: 10, pt: "tarde" });
   expect(lookup.get("morning")).toMatchObject({ level: 13, pt: "manhã" });
@@ -176,8 +177,15 @@ it("usa uma lacuna do versículo para distinguir palavras com a mesma tradução
   expect(skyContext("produce")).toBe("___ living creatures");
   expect(skyContext("yield")).toBe("Let the earth ___ grass");
   expect(skyContext("shepherd")).toBeUndefined();
+  expect(skyContext("path")).toBe("on the ___ of sinners");
+  expect(skyContext("way")).toBe("___ of the righteous");
   for (const card of vocabulary) {
     if (!vocabulary.some((other) => other.key !== card.key && other.pt === card.pt)) continue;
-    expect(skyContext(card.key)?.replace("___", card.en), card.key).toBe(missions[card.level].phrase);
+    const m = missions[card.level];
+    const passage = JSON.parse(readFileSync("../data/" + m.book + "_sample.json", "utf8")).find(
+      (row: { chapterNumber: number; verseNumber: number }) =>
+        row.chapterNumber === m.chapter && row.verseNumber === m.verse,
+    );
+    expect(passage.value, card.key).toContain(skyContext(card.key)!.replace("___", card.en));
   }
 });

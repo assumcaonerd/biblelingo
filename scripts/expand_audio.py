@@ -72,6 +72,9 @@ PHONES = {
     "standeth": "stˈændəθ",
     "streams": "stɹˈimz",
     "walketh": "wˈɔkəθ",
+    "drives": "dɹˈIvz",
+    "driveth": "dɹˈIvəθ",
+    "knows": "nˈOz",
 }
 # Em Salmo 1:1 o adjetivo tem duas sílabas. Em Gênesis o verbo mantém /blɛst/.
 BLESSED_ADJECTIVE = "blˈɛsɪd"
@@ -167,6 +170,9 @@ EXCERPTS = {
     "standeth": ("psalms-1-kjv-1.mp3", 5.690, 6.415),
     "meditates": ("psalms-1-web-2.mp3", 3.930, 4.680),
     "streams": ("psalms-1-web-3.mp3", 2.435, 3.030),
+    "chaff": ("psalms-1-kjv-4.mp3", 3.210, 3.720),
+    "judgment": ("psalms-1-web-5.mp3", 2.820, 3.905),
+    "knoweth": ("psalms-1-kjv-6.mp3", 0.915, 1.450),
 }
 
 
@@ -338,6 +344,46 @@ def verse(model, voice, ph, text, path):
     return dict(duration=sec(len(decoded) / RATE), starts=starts, ends=ends, peaks=peaks(out, 100))
 
 
+def preserve_sprite(folder, original):
+    """Sem o cache PCM, copie os quadros do banco publicado até a pausa final."""
+    # MP3 a 24 kHz tem 576 amostras por quadro. O corte fica no meio dos 350 ms
+    # de silêncio. Use o mesmo limite exato para a saída e a entrada do concat.
+    cut_ms = (len(original) // 576 - 8) * 24
+    bank = folder / "words.mp3"
+    with TemporaryDirectory(dir=folder) as tmp:
+        listing = Path(tmp) / "audio.ffconcat"
+        listing.write_text(
+            f"file '../../words.mp3'\noutpoint {cut_ms}ms\n"
+            f"file '../words.mp3'\ninpoint {cut_ms}ms\n",
+            encoding="utf8",
+        )
+        result = Path(tmp) / "joined.mp3"
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                listing,
+                "-c:a",
+                "copy",
+                result,
+            ],
+            check=True,
+        )
+        joined = decode(result)
+        end = len(original)
+        if not np.array_equal(joined[: end - 8400], original[:-8400]) or not np.array_equal(
+            joined[end:], decode(bank)[end:]
+        ):
+            raise ValueError("O corte do banco deve preservar as gravações e seus tempos.")
+        result.replace(bank)
+
+
 def sprite(model, voice, lexicon, words, folder, cache):
     index = load(AUDIO / "words.json")
     added = sorted(set(words) - index.keys())
@@ -346,11 +392,11 @@ def sprite(model, voice, lexicon, words, folder, cache):
     # O banco anterior já tem a pausa final de 350 ms. Se houver matrizes PCM,
     # reconstrua o trecho original para evitar perdas a cada nova compressão.
     old = decode(AUDIO / "words.mp3").copy()
-    if all((cache / f"{key}.npy").exists() for key in index):
+    missing_pcm = not all((cache / f"{key}.npy").exists() for key in index)
+    if not missing_pcm:
         old.fill(0)
-    for key, clip in index.items():
-        source = cache / f"{key}.npy"
-        if source.exists():
+        for key, clip in index.items():
+            source = cache / f"{key}.npy"
             part = prepare(np.load(source), 24, 30)[0]
             start = round(clip["start"] * RATE)
             if peaks(part, 48) != clip["peaks"] or start + len(part) != round(clip["end"] * RATE):
@@ -393,6 +439,8 @@ def sprite(model, voice, lexicon, words, folder, cache):
         parts.extend([out, np.zeros(8400, dtype="f")])
         offset += len(out) + 8400
     encode(folder / "words.mp3", np.concatenate(parts))
+    if missing_pcm:
+        preserve_sprite(folder, old)
     dump(folder / "words.json", index)
 
 

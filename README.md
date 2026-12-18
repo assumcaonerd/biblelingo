@@ -4,13 +4,13 @@
 
 Aprenda inglês em uma aventura por Salmos e Gênesis com a **World English Bible (WEB)**.
 
-[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Vale dos Riachos](https://biblelingo-production.up.railway.app/jogar?modo=ribeiros) · [Vale da Neblina](https://biblelingo-production.up.railway.app/jogar?modo=neblina) · [Vale do Descanso](https://biblelingo-production.up.railway.app/jogar?modo=descanso) · [Colina da Colheita](https://biblelingo-production.up.railway.app/jogar?modo=colheita) · [Os seis dias](https://biblelingo-production.up.railway.app/jogar?modo=seisdias) · [Vale dos Reflexos](https://biblelingo-production.up.railway.app/jogar?modo=reflexos) · [Savana das Pegadas](https://biblelingo-production.up.railway.app/jogar?modo=savana) · [Arquipélago da Vida](https://biblelingo-production.up.railway.app/jogar?modo=arquipelago) · [Vale da Aurora](https://biblelingo-production.up.railway.app/jogar?modo=aurora) · [Céu dos Luminares](https://biblelingo-production.up.railway.app/jogar?modo=luminares) · [Jardim da Criação](https://biblelingo-production.up.railway.app/jogar?modo=jardim) · [Rio de Luz](https://biblelingo-production.up.railway.app/jogar?modo=rio) · [Guardiões](https://biblelingo-production.up.railway.app/jogar?modo=guardioes) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
+[Começar a jornada](https://biblelingo-production.up.railway.app/jogar) · [Colina dos Ventos](https://biblelingo-production.up.railway.app/jogar?modo=ventos) · [Vale dos Riachos](https://biblelingo-production.up.railway.app/jogar?modo=ribeiros) · [Vale da Neblina](https://biblelingo-production.up.railway.app/jogar?modo=neblina) · [Vale do Descanso](https://biblelingo-production.up.railway.app/jogar?modo=descanso) · [Colina da Colheita](https://biblelingo-production.up.railway.app/jogar?modo=colheita) · [Os seis dias](https://biblelingo-production.up.railway.app/jogar?modo=seisdias) · [Vale dos Reflexos](https://biblelingo-production.up.railway.app/jogar?modo=reflexos) · [Savana das Pegadas](https://biblelingo-production.up.railway.app/jogar?modo=savana) · [Arquipélago da Vida](https://biblelingo-production.up.railway.app/jogar?modo=arquipelago) · [Vale da Aurora](https://biblelingo-production.up.railway.app/jogar?modo=aurora) · [Céu dos Luminares](https://biblelingo-production.up.railway.app/jogar?modo=luminares) · [Jardim da Criação](https://biblelingo-production.up.railway.app/jogar?modo=jardim) · [Rio de Luz](https://biblelingo-production.up.railway.app/jogar?modo=rio) · [Guardiões](https://biblelingo-production.up.railway.app/jogar?modo=guardioes) · [Correr com Lumi](https://biblelingo-production.up.railway.app/jogar?modo=corrida) · [Céu de Lumi](https://biblelingo-production.up.railway.app/jogar?modo=estrelas) · [Pesquisa e decisões de jogo](JORNADA.md)
 
 ## Como jogar
 
 Para voltar à fase 1 sem mexer no seu progresso, abra **Jornada → Jogar desde o início → Começar teste**. A opção também fica na engrenagem do mapa. O [modo de teste](https://biblelingo-production.up.railway.app/jogar?teste=1) guarda estrelas, XP, recordes, diário e revisões separadamente nesta aba. Toque em **Sair do teste** para voltar à partida principal. Enquanto a aba estiver aberta, você pode escolher **Continuar teste** ou **Novo teste desde o início**.
 
-Toque em **Jogar** para guiar Lumi por 47 fases em 13 mundos. Cada fase tem pelo menos cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Seis fases incluem a ponte da memória e a fase 37 reúne os seis dias da criação. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12, 32, 49, 58, 67, 76, 88, 94, 103, 112, 121 e 133 estrelas. Você pode conquistar até 141 estrelas.
+Toque em **Jogar** para guiar Lumi por 50 fases em 14 mundos. Cada fase tem pelo menos cinco desafios de inglês, uma passagem ilustrada e até três estrelas. Seis fases incluem a ponte da memória e a fase 37 reúne os seis dias da criação. A fase 50 termina o Salmo 1 com um desafio de memória sobre os seis versículos. Ao abrir um baú, você pode seguir para a próxima fase, jogar a corrida ou treinar a voz no Santuário. O baú do mapa libera novos visuais de Lumi com 3, 12, 32, 49, 58, 67, 76, 88, 94, 103, 112, 121, 133 e 142 estrelas. Você pode conquistar até 150 estrelas.
 
 No **Jardim da Criação**, ouça as palavras e toque ou arraste os cartões para plantar, colher e organizar os três dias. Cada fase começa com três ações que mudam a cena. O [atalho do Jardim](https://biblelingo-production.up.railway.app/jogar?modo=jardim) abre a fase 17. Se você ainda não concluiu a fase 16, pode experimentar as três fases em treino. Os erros entram na revisão e o mapa, o XP e as estrelas ficam como estavam.
 
@@ -34,6 +34,8 @@ No [Vale da Neblina](https://biblelingo-production.up.railway.app/jogar?modo=neb
 
 No [Vale dos Riachos](https://biblelingo-production.up.railway.app/jogar?modo=ribeiros), guie Lumi pelas placas da trilha. Ao ouvir *sit*, toque em “sentar-se”. Para *seat*, escolha “assento”. Decifre o pergaminho de memória e leve água à árvore do salmo. Arraste a gota ou toque na palavra em inglês. O atalho abre o treino até você concluir a fase 44. Para manter também as revisões da partida principal, abra o [Vale em modo de teste](https://biblelingo-production.up.railway.app/jogar?teste=1&modo=ribeiros). A 133ª estrela da Jornada libera **Lumi dos Riachos**.
 
+Na [Colina dos Ventos](https://biblelingo-production.up.railway.app/jogar?modo=ventos), ouça a palavra que falta e deslize a palha na direção dela ou toque na resposta. Depois, equilibre a balança com as traduções certas. Na bifurcação, siga a palavra que ouviu. Para concluir o salmo, lembre-se da ordem dos seis versículos. Até concluir a fase 47, o atalho abre o treino. A 142ª estrela libera **Lumi dos Ventos**. Para experimentar as três fases sem alterar suas revisões, use o [modo de teste](https://biblelingo-production.up.railway.app/jogar?teste=1&modo=ventos).
+
 Toque no barco do mapa para jogar **Rio de Luz**. Ouça o comando em inglês, deslize pela água para pegar pérolas e toque no portal que traduz a última palavra. Escolher um portal encerra a coleta daquela rodada. Três acertos seguidos acendem o rastro dourado e aumentam o alcance da coleta. Acerte pelo menos quatro de seis para avançar. Em **Sem pressa**, a correnteza leva as pérolas, mas os portais ficam abertos até você responder. No teclado, mova o barco com as setas, escolha com 1 ou 2 e pause com P.
 
 No **Diário de bordo**, ouça as frases da partida e abra as palavras no Santuário. As instruções do jogo são originais. O Santuário permite comparar as passagens da WEB e da KJV.
@@ -50,7 +52,7 @@ Toque no nível da Lumi no canto superior direito para trocar de forma sem perde
 
 Na **Corrida**, escolha a pista com a tradução certa antes de a placa chegar a Lumi. Use o toque ou as teclas 1, 2 e 3. A tecla P pausa a partida. O treino sem tempo permite experimentar à vontade. Apenas o modo cronometrado registra recordes.
 
-No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. O jogo escolhe entre 158 palavras. Ganham prioridade as que você errou na Jornada, na Corrida, em Guardiões ou no Rio de Luz e as que exigiram dicas de letras. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
+No **Céu de Lumi**, toque ou deslize pelas letras para escrever cinco palavras em inglês. O alto-falante toca a pronúncia. A dica revela uma letra. Para treinar outra vez, toque em **Mais cinco palavras**. O jogo escolhe entre 170 palavras. Ganham prioridade as que você errou na Jornada, na Corrida, em Guardiões ou no Rio de Luz e as que exigiram dicas de letras. Em **Meu céu**, descubra as sete constelações da semana. O placar registra o maior número de acertos de primeira em uma rodada naquele dia.
 
 No iPhone, abra o jogo no Safari e escolha **Compartilhar → Adicionar à Tela de Início**. O jogo precisa de conexão. Uma partida do Céu em andamento pode ser retomada no mesmo navegador durante o dia, a partir da última palavra concluída.
 
@@ -62,7 +64,7 @@ Licença: **[MIT](LICENSE)** · Conteúdo bíblico: WEB (domínio público)
 
 [Abrir o Santuário](https://biblelingo-production.up.railway.app/santuario) · [Operação no Railway](PRODUCTION_RUNBOOK.md)
 
-Gênesis 1 e Salmo 23 estão completos. As amostras cobrem Gênesis 2:1–7 e Salmo 1:1–3. As 47 passagens oferecem 94 leituras com narração sintética sincronizada e exercícios na World English Bible (WEB) e na King James Version (KJV).
+Gênesis 1 e os Salmos 1 e 23 estão completos. De Gênesis 2, estão disponíveis os versículos 1 a 7. As 50 passagens oferecem 100 leituras com narração sintética sincronizada e exercícios na World English Bible (WEB) e na King James Version (KJV).
 
 Abra [Gênesis 1:29](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=29) e toque em *food*. Troque para a KJV e procure *meat*. Aqui as duas palavras significam “alimento”. Ao fim da narração de [Gênesis 1:31](https://biblelingo-production.up.railway.app/santuario?livro=genesis&verso=31), o leitor mostra **Capítulo concluído**.
 
@@ -71,6 +73,8 @@ Em [Gênesis 2:1](https://biblelingo-production.up.railway.app/santuario?livro=g
 Em [Gênesis 2:4](https://biblelingo-production.up.railway.app/santuario?livro=genesis&capitulo=2&verso=4), ouça *when they were created*. Em 2:5, descubra o que significa *to till the ground*. Em 2:6, compare *mist* (névoa) na WEB e na KJV com *springs* (nascentes) na dica sobre a New Living Translation. Em 2:7, ouça a diferença entre *breathed* (soprou) e *breath* (fôlego). A narração para no fim de 2:7 com o aviso **Amostra concluída**.
 
 Em [Salmo 1:1](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=1&verso=1), toque em *Blessed* e ouça as duas sílabas do adjetivo “feliz”. Compare com a sílaba única do verbo “abençoou” em [Gênesis 2:3](https://biblelingo-production.up.railway.app/santuario?livro=genesis&capitulo=2&verso=3). Em Salmo 1:2, pratique *day and night*. Em 1:3, procure *streams* (riachos) na WEB e *rivers* (rios) na KJV.
+
+Em [Salmo 1:4](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=1&verso=4), ouça *chaff* (palha) e compare *drives* com *driveth*. Em 1:5, repita *shall not stand in the judgment*. Em 1:6, encontre *way* nos dois caminhos descritos pelo salmista. Com a repetição desligada, a narração termina com **Salmo concluído**.
 
 Em **Prática**, o progresso de cada leitura é independente por livro, capítulo, versículo e edição.
 
@@ -155,7 +159,7 @@ Variáveis: [`.env.example`](.env.example), [`api/.env.example`](api/.env.exampl
 | Etapa | Comportamento |
 | --- | --- |
 | Conta | Registro, login e revalidação JWT em `/v1/me` |
-| Leitura | Gênesis 1, Gênesis 2:1–7, Salmo 1:1–3 e Salmo 23, com áudio por versículo ou em sequência |
+| Leitura | Gênesis 1, Gênesis 2:1–7, Salmo 1 e Salmo 23, com áudio por versículo ou em sequência |
 | Vocabulário | `POST /v1/vocabulary/seed` (idempotente) |
 | Prática | `GET /v1/reviews/due` → `POST /v1/study-sessions` → `POST /v1/reviews/answer` |
 | Progresso | XP, streak, dashboard (`GET /v1/dashboard`) |
@@ -168,7 +172,7 @@ Variáveis: [`.env.example`](.env.example), [`api/.env.example`](api/.env.exampl
 | --- | --- |
 | Gênesis 1:1–31 | Capítulo completo em WEB e KJV, com dicionário e narrações nas duas edições |
 | Gênesis 2:1–7 | Amostra do capítulo em WEB e KJV, com dicionário e narrações nas duas edições |
-| Salmo 1:1–3 | Amostra do capítulo em WEB e KJV, com dicionário e narrações nas duas edições |
+| Salmo 1:1–6 | Capítulo completo em WEB e KJV, com dicionário e narrações nas duas edições |
 | Salmo 23:1–6 | Capítulo completo em WEB e KJV |
 
 As traduções de estudo dos versículos estão em português. O dicionário traz explicações em português, espanhol, inglês, árabe e hebraico.
@@ -198,7 +202,7 @@ cd frontend && npm ci && npm run lint && npm test && npm run build
 
 Para os testes de ponta a ponta, inicie a API local na porta 8000. Em `frontend/`, instale o Chromium com `npx playwright install chromium` e execute `npm run test:e2e`.
 
-Para verificar a expansão, confira a preservação das conquistas de um registro com 44 fases e a abertura da fase 45. No Santuário, alterne entre Salmo 23:1 e Salmo 1:1 e confirme que os áudios, favoritos e exercícios abrem no capítulo escolhido. Veja o [roteiro de teste no celular](frontend/README.md#vale-dos-riachos) e as [pendências de validação](CATALOGO.md#fontes-e-pendências).
+Para verificar a expansão, confira a preservação das conquistas de um registro com 47 fases e a abertura da fase 48. No Santuário, alterne entre Salmo 23:1 e Salmo 1:1 e confirme que os áudios, favoritos e exercícios abrem no capítulo escolhido. Veja o [roteiro de teste no celular](frontend/README.md#colina-dos-ventos) e as [pendências de validação](CATALOGO.md#fontes-e-pendências).
 
 O [fluxo de integração contínua](.github/workflows/ci.yml) roda nos envios para `main` e `production/santuario` e nas solicitações de integração em `main`. Ele verifica o backend com SQLite e PostgreSQL, o frontend, os testes Playwright e as dependências com `npm audit` e `pip-audit`.
 

@@ -1,6 +1,6 @@
 # Evolução dos versículos do BibleLingo
 
-Registro de 16 de dezembro de 2026. Gênesis 1 e Salmo 23 estão completos. As amostras cobrem Gênesis 2:1–7 e Salmo 1:1–3. A Jornada reúne 47 passagens em 13 mundos, com até 141 estrelas. Cada passagem tem uma fase, uma ilustração e duas lições narradas. O Santuário oferece 94 leituras com tradução de estudo, explicações por palavra e prática de escuta, compreensão, voz e memória. A maestria de cada versículo é independente por edição.
+Registro de 18 de dezembro de 2026. Gênesis 1 e os Salmos 1 e 23 estão completos. De Gênesis 2, estão disponíveis os versículos 1 a 7. A Jornada reúne 50 passagens em 14 mundos, com até 150 estrelas. Cada passagem tem uma fase, uma ilustração e duas lições narradas. O Santuário oferece 100 leituras com tradução de estudo, explicações por palavra e prática de escuta, compreensão, voz e memória. A maestria de cada versículo é independente por edição.
 
 | Fases | Mundo | Passagens | Leituras WEB e KJV |
 | --- | --- | --- | ---: |
@@ -17,6 +17,21 @@ Registro de 16 de dezembro de 2026. Gênesis 1 e Salmo 23 estão completos. As a
 | 38–40 | Vale do Descanso | Gênesis 2:1–3 | 6 |
 | 41–44 | Vale da Neblina | Gênesis 2:4–7 | 8 |
 | 45–47 | Vale dos Riachos | Salmo 1:1–3 | 6 |
+| 48–50 | Colina dos Ventos | Salmo 1:4–6 | 6 |
+
+## Colina dos Ventos
+
+A [Colina dos Ventos](https://biblelingo-production.up.railway.app/jogar?modo=ventos) encerra o Salmo 1. Enquanto a fase 48 estiver bloqueada, o atalho abre um treino. Ele registra os erros para revisão sem alterar as estrelas, o XP ou a sequência de dias. O [modo de teste](https://biblelingo-production.up.railway.app/jogar?teste=1&modo=ventos) mantém até as revisões separadas da partida principal. A 142ª estrela da Jornada libera **Lumi dos Ventos** no baú.
+
+| Passagem | Ação | Objetivo em inglês |
+| --- | --- | --- |
+| [Salmo 1:4](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=1&verso=4) | Deslizar a palha até a palavra que completa o trecho ou tocar na resposta | Identificar *chaff* (palha) e ouvir a diferença entre *the wind drives away* na WEB e *the wind driveth away* na KJV. |
+| [Salmo 1:5](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=1&verso=5) | Equilibrar a balança juntando palavras às traduções | Reconhecer a negação em *shall not stand in the judgment* e identificar o grupo em *the congregation of the righteous*. |
+| [Salmo 1:6](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=1&verso=6) | Guiar Lumi por dois caminhos e recuperar de memória a sequência dos seis versículos | Comparar *knows* na WEB com *knoweth* na KJV. Distinguir o caminho dos justos do caminho que perece. |
+
+As seis leituras acrescentam 98 ocorrências com cartões e marcas de áudio, 49 em cada edição. O catálogo soma 2.373 ocorrências sincronizadas. Com 12 novos clipes, o banco compartilhado reúne 350 pronúncias, além da gravação contextual de *blessed*. O dicionário ganhou 12 entradas. Os 23 termos dos exercícios deste lote fazem parte das 62 palavras do Salmo 1 disponíveis para estudo nos cinco idiomas de apoio.
+
+Na prática de voz, repita o trecho sobre o vento em 1:4 e *shall not stand in the judgment* em 1:5. Em 1:6, compare *the LORD knows the way* com *the LORD knoweth the way*. Nas duas edições, com a repetição desligada, a narração passa de 1:3 a 1:4 e termina em 1:6 com o aviso **Salmo concluído**.
 
 ## Vale dos Riachos
 
@@ -28,9 +43,9 @@ Registro de 16 de dezembro de 2026. Gênesis 1 e Salmo 23 estão completos. As a
 | [Salmo 1:2](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=1&verso=2) | Memorizar as posições das palavras e encontrar *delight*, *law*, *meditates*, *day* e *night* | Dizer *he meditates day and night* e reconhecer a mesma ideia em *doth he meditate day and night* na KJV. |
 | [Salmo 1:3](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=1&verso=3) | Arrastar a gota até a palavra que completa o trecho ou tocar nela | Localizar a árvore em *by the streams* na WEB e *by the rivers* na KJV. Explicar o que acontece com a folha em *does not wither*. |
 
-As seis leituras acrescentam 154 ocorrências de palavras com cartões e marcações de áudio, 73 na WEB e 81 na KJV. O catálogo soma 2.275 ocorrências sincronizadas. As 39 novas pronúncias elevam o banco compartilhado a 338 palavras. Um clipe separado distingue o adjetivo *blessed* (feliz, duas sílabas) do verbo *blessed* (abençoou, uma sílaba) de Gênesis. O dicionário ganhou 38 entradas e reúne traduções nos cinco idiomas de apoio para os 48 termos dos exercícios deste lote.
+As seis leituras acrescentam 154 ocorrências de palavras com cartões e marcações de áudio, 73 na WEB e 81 na KJV. Esse lote acrescentou 39 clipes de pronúncia. Um clipe separado distingue o adjetivo *blessed* (feliz, duas sílabas) do verbo *blessed* (abençoou, uma sílaba) de Gênesis. O dicionário ganhou 38 entradas e reúne traduções nos cinco idiomas de apoio para os 48 termos dos exercícios deste lote.
 
-Na prática de voz, repita *in the counsel of the wicked* ou *in the counsel of the ungodly*, depois *day and night*. Em 1:3, diga *a tree planted by the streams of water* e troque *streams* por *rivers* na KJV. Com a repetição desligada, a narração para em 1:3 e o leitor indica **Amostra concluída**.
+Na prática de voz, repita *in the counsel of the wicked* ou *in the counsel of the ungodly*, depois *day and night*. Em 1:3, diga *a tree planted by the streams of water* e troque *streams* por *rivers* na KJV. O trecho de 1:3 apresenta a árvore que dá fruto. Em 1:4, a palha levada pelo vento oferece o contraste.
 
 ## Vale da Neblina
 
@@ -153,7 +168,7 @@ Acesse o [Jardim](https://biblelingo-production.up.railway.app/jogar?modo=jardim
 
 ## Fontes e pendências
 
-Os textos do Salmo 1:1–3 foram conferidos com a [WEB](https://ebible.org/engwebp/PSA001.htm) e a [KJV](https://ebible.org/eng-kjv/PSA001.htm) do eBible. As notas dos cartões também usam o [texto hebraico](https://ebible.org/hbo/PSA001.htm).
+Os seis versículos do Salmo 1 foram conferidos com a [WEB](https://ebible.org/engwebp/PSA001.htm) e a [KJV](https://ebible.org/eng-kjv/PSA001.htm) do eBible. As notas dos cartões também usam o [texto hebraico](https://ebible.org/hbo/PSA001.htm).
 
 Os 31 versículos de Gênesis 1 foram conferidos com a [World English Bible](https://ebible.org/engwebp/GEN01.htm) e a [King James Version](https://ebible.org/eng-kjv/GEN01.htm). Para Gênesis 2:1–7, as fontes são a [WEB](https://ebible.org/engwebp/GEN02.htm) e a [KJV](https://ebible.org/eng-kjv/GEN02.htm) do eBible. Em 2:4–7, a [New Living Translation (NLT)](https://www.biblegateway.com/passage/?search=Genesis%202%3A4-7&version=NLT) aparece apenas em comparações breves nas dicas e no Santuário. Em 2:6, por exemplo, a WEB e a KJV usam *mist* (névoa) e a NLT usa *springs* (nascentes). As traduções em português são apoios de estudo. As narrações são sintéticas. Continuam pendentes a revisão humana de dicção e sincronia e a validação em iPhone físico, incluindo o microfone.
 
@@ -161,24 +176,25 @@ Os 31 versículos de Gênesis 1 foram conferidos com a [World English Bible](htt
 
 A rotina a cada dois dias deve comparar a versão publicada com este registro e retomar o primeiro lote incompleto. A frequência de revisão de conteúdo é independente dos intervalos de revisão de cada aluno, que seguem em 1, 3, 7, 14 e 30 dias.
 
-O próximo lote é **Salmo 1:4–6**. Ao concluir o salmo, atualize a Biblioteca para exibir o capítulo completo e verifique a passagem contínua de 1:3 para 1:4 nas duas edições. Depois vêm Salmo 91 e João 1, em grupos de dois a quatro versículos.
+O próximo lote é **Salmo 91:1–4**, sobre abrigo, refúgio e proteção. Abra o capítulo como amostra e preserve os links dos Salmos 1 e 23. Depois, conclua o Salmo 91 e avance para João 1 em grupos de dois a quatro versículos.
 
 ## Compatibilidade entre capítulos
 
-O Santuário identifica cada leitura por livro, capítulo, versículo e edição. Para um cartão, inclui também a posição da palavra. Assim, o diário, os favoritos, a maestria e as faixas de áudio distinguem Salmo 1:1 de Salmo 23:1 e Gênesis 1:1 de 2:1. Links e registros antigos sem capítulo continuam apontando para Gênesis 1 ou Salmo 23. No Céu de Lumi, *walk* em Salmo 1:1 mantém o histórico de Salmo 23:4, e *fruit* em Salmo 1:3 mantém o de Gênesis 1:12.
+O Santuário identifica cada leitura por livro, capítulo, versículo e edição. Para um cartão, inclui também a posição da palavra. Assim, o diário, os favoritos, a maestria e as faixas de áudio distinguem Salmo 1:1 de Salmo 23:1 e Gênesis 1:1 de 2:1. Links e registros antigos sem capítulo continuam apontando para Gênesis 1 ou Salmo 23. No Céu de Lumi, *walk* em Salmo 1:1 mantém o histórico de Salmo 23:4, e *fruit* em Salmo 1:3 mantém o de Gênesis 1:12. Em Salmo 1:5, *stand* conserva o cartão de 1:1. As pistas para *path* e *way* distinguem as duas palavras traduzidas por “caminho”.
 
 - `frontend/e2e/rest.spec.ts` cobre os três jogos por toque, a pronúncia isolada no barco e a abertura da fase 38 em um registro de 37 fases.
 - `frontend/e2e/mist.spec.ts` cobre os quatro desafios do Vale da Neblina por toque e arraste, os erros de treino, a passagem de 40 para 44 fases e o acesso à narração de 2:7 pela coleção.
 - `frontend/e2e/brook.spec.ts` cobre os três desafios do Vale dos Riachos e a passagem de 44 para 47 fases.
+- `frontend/e2e/wind.spec.ts` cobre os três jogos da Colina dos Ventos e a passagem de 47 para 50 fases.
 - `frontend/e2e/word-audio.spec.ts` verifica a pausa após cada pista, o avanço com o som desligado e os clipes individuais de *breathed* e *breath*, a diferença entre *sit* e *seat* e o isolamento da revisão no atalho de teste do Salmo 1.
-- `frontend/src/sanctuary/chapters.test.ts` cobre links antigos, seleção de áudio e migração do diário de visitantes e contas. `frontend/e2e/sanctuary.spec.ts` verifica a troca de capítulo, o fim da amostra e a retomada de palavras salvas.
+- `frontend/src/sanctuary/chapters.test.ts` cobre links antigos, seleção de áudio e migração do diário de visitantes e contas. `frontend/e2e/sanctuary.spec.ts` verifica a troca de capítulo, o fim da amostra de Gênesis 2, a conclusão do Salmo 1 e a retomada de palavras salvas.
 - `tests/test_mastery.py` verifica a maestria por capítulo e edição. `tests/test_api.py` confere o contexto das palavras salvas. `tests/test_postgres.py` cobre a sincronização de registros antigos após a conquista de novas estrelas.
 
 ## Como ampliar o catálogo com segurança
 
 1. Registre as passagens nas listas WEB e KJV do capítulo correspondente. Mantenha `psalms-1` para o Salmo 1 e `psalms` para o Salmo 23. Ao abrir outro capítulo, acrescente a chave ao fim de `frontend/src/sanctuary/chapters.ts` e use-a também no prefixo de áudio. Confira a ordem em `missions.test.ts`. Atualize o intervalo e o estado de conclusão do capítulo em `data/content_manifest.json`, o dicionário e as duas lições por versículo em `data/phase2.json`. A API calcula o total de fases a partir das referências únicas presentes nas duas edições e rejeita duplicatas e pares incompletos.
-2. Registre o tamanho publicado anterior em `journey_legacy_sizes`. Na próxima expansão, acrescente `47` ao fim da lista. O servidor completa com zeros as novas posições e guarda a melhor nota por fase. O navegador reconhece os mesmos tamanhos pelas fronteiras dos mundos. A verificação em `progress.test.ts` compara os dois conjuntos.
-3. Acrescente um mundo de até seis fases em `frontend/src/game/progress.ts`. Como a contagem dos índices começa em zero, use o índice 47 para a fase 48. Preserve os índices de `missions.ts`, os arquivos `story-N.webp` já publicados e as chaves das palavras do Céu. Inclua arte e atividade próprias para o novo lote. O mapa calcula a extensão de cada mundo e o total de estrelas. Ao incluir palavras extras em `review`, confira se o vocabulário do Céu cabe no limite da API. Hoje são 158 cartões distintos para um limite de 159 em `api/schemas/journey.py`.
+2. Registre o tamanho publicado anterior em `journey_legacy_sizes`. Na próxima expansão, acrescente `50` ao fim da lista. O servidor completa com zeros as novas posições e guarda a melhor nota por fase. O navegador reconhece os mesmos tamanhos pelas fronteiras dos mundos. A verificação em `progress.test.ts` compara os dois conjuntos.
+3. Acrescente um mundo de até seis fases em `frontend/src/game/progress.ts`. Como a contagem dos índices começa em zero, use o índice 50 para a fase 51. Preserve os índices de `missions.ts`, os arquivos `story-N.webp` já publicados e as chaves das palavras do Céu. Inclua arte e atividade próprias para o novo lote. O mapa calcula a extensão de cada mundo e o total de estrelas. Ao incluir palavras extras em `review`, confira se o vocabulário do Céu cabe no limite da API. Hoje, os 170 cartões distintos cabem no limite de 218 em `api/schemas/journey.py`. O cálculo reserva espaço para os três pares e uma palavra extra por fase, em média, mais 18 termos dos Guardiões.
 4. Confira os cartões contextuais, a tradução, os focos, as comparações e a prática de voz. Siga as [instruções de geração de áudio](frontend/public/sanctuary/audio/README.md). Confira os tempos por palavra, a pronúncia e a sincronia nas duas edições. Depois de ampliar o banco de pronúncias, gere e confira os MP3s individuais com `scripts/split_words.py`. O jogo e os cartões usam um arquivo por palavra para que a fala termine sozinha mesmo quando o navegador ignora saltos no áudio.
 5. Valide as duas bases de dados, a migração de visitantes e contas, as respostas de clientes antigos e o jogo em tela pequena. Execute as verificações de código, os testes de unidade e as partidas de ponta a ponta do [fluxo de integração contínua](.github/workflows/ci.yml).
 6. Confira em produção o commit no Railway, a conexão com PostgreSQL em `/health/ready`, as lições em `/api/v1/mastery/lessons`, a primeira e a última fase do lote e os áudios. Atualize a cobertura e registre as pendências de revisão.

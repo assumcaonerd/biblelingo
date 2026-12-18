@@ -107,7 +107,7 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(json.loads(saved["snapshot_json"]), expected)
 
     def test_each_published_width_is_accepted_without_giving_away_stars(self):
-        self.assertEqual(JOURNEY_SIZES[:11], (16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47))
+        self.assertEqual(JOURNEY_SIZES[:12], (16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50))
         for width in JOURNEY_SIZES:
             with self.subTest(width=width):
                 stars = [3] * width
@@ -257,7 +257,7 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/v1/progress", headers=self.headers).json()["xp"], 0)
 
     def test_constellation_bounds_at_validation_and_after_merge(self):
-        self.assertEqual(MAX_WORDS, 3 * MISSIONS + 18)
+        self.assertEqual(MAX_WORDS, 4 * MISSIONS + 18)
         days = [(date(2024, 1, 1) + timedelta(days=i)).isoformat() for i in range(366)]
         words = {
             chr(97 + i // 26) + chr(97 + i % 26): {"at": i + 1, "box": 3}
@@ -273,7 +273,8 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(self.sync(previous)["sky"], previous["sky"])
         for width in JOURNEY_SIZES[1:]:
             with self.subTest(width=width):
-                limit = 3 * width + 18
+                # Nas versões até 47 fases o teto não previa os termos extras da abertura.
+                limit = (3 if width <= 47 else 4) * width + 18
                 start = len(previous["sky"]["words"])
                 extra = {"words": dict(items[start:limit]), "charts": {}}
                 current = {"words": dict(items[:limit]), "charts": charts}

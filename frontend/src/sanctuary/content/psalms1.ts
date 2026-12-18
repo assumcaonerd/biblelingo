@@ -21,9 +21,10 @@ const norStand = grammar("nem", "A primeira ocorrência de “nor” estende a n
 const stand = word("ficar de pé", "Depois de andar, a pessoa para no caminho. Em “stand”, comece com o s e passe direto ao t.", "עָמַד", "amad", "parar, ficar de pé", "/stænd/");
 const thePath = grammar("o", "O artigo aponta para um caminho específico, descrito por “of sinners”.", "/ðə/");
 const path = word("caminho", "A imagem de um caminho representa um modo de viver. Para pronunciar “path”, solte o ar entre a língua e os dentes no final.", "דֶּרֶךְ", "derekh", "caminho, conduta", "/pæθ/");
+const sinnerGroup = word("pecadores", "“Sin” é pecado e “sinner” é quem peca. Em “sinners”, faça o s final soar como z.", "חַטָּאִים", "chattaim", "pecadores", "/ˈsɪnɚz/");
 const sinners = [
   grammar("dos", "Em “of sinners”, o inglês usa apenas a preposição. Em português, dizemos “dos pecadores”.", "/əv/"),
-  word("pecadores", "“Sin” é pecado e “sinner” é quem peca. Em “sinners”, faça o s final soar como z.", "חַטָּאִים", "chattaim", "pecadores", "/ˈsɪnɚz/"),
+  sinnerGroup,
 ];
 const norSit = grammar("nem", "O segundo “nor” fecha a sequência. Lembre as três posições do corpo para reconstruir a frase.", "/nɔr/");
 const sit = word("sentar-se", "“Sit” é o movimento de se sentar. Compare a vogal curta de “sit” com a vogal longa de “seat”.", "יָשַׁב", "yashav", "sentar-se, habitar", "/sɪt/");
@@ -35,8 +36,9 @@ const seat = [
 const scoffers = word("zombadores", "“To scoff” é zombar. O final de “scoffers” indica as pessoas que fazem isso.", "לֵצִים", "letsim", "zombadores", "/ˈskɔfɚz/");
 
 // Salmo 1:2
+const contrast = word("mas", "Depois das três ações que o homem evita, “but” introduz o que lhe dá alegria.", "כִּי אִם", "ki im", "mas, pelo contrário", "/bʌt/");
 const delight = [
-  word("mas", "Depois das três ações que o homem evita, “but” introduz o que lhe dá alegria.", "כִּי אִם", "ki im", "mas, pelo contrário", "/bʌt/"),
+  contrast,
   grammar("seu", "Em “his delight”, o prazer é do homem apresentado no primeiro versículo.", "/hɪz/"),
   word("prazer", "“His delight” é aquilo que o alegra. Acentue a segunda sílaba de “de-LIGHT”. O final soa como “night”.", "חֵפֶץ", "chefets", "prazer, desejo", "/dɪˈlaɪt/"),
   grammar("está", "O sujeito de “is” é “his delight”. Repare que “delight” está no singular.", "/ɪz/"),
@@ -96,6 +98,69 @@ const prosper = [
   word("prosperar", "“Prosper” significa ter êxito. O que prospera? Volte ao trecho que diz “tudo o que ele faz”.", "צָלַח", "tsalach", "prosperar, ter sucesso", "/ˈprɑspɚ/"),
 ];
 
+// Salmo 1:4
+const theWicked = grammar("os", "“The” com “wicked” nomeia um grupo. Por isso, em “the wicked are”, o verbo está no plural.", "/ðə/");
+const theUngodly = grammar("os", "Antes do som de vogal em “ungodly”, o artigo costuma terminar com som de i. O conjunto se refere a várias pessoas.", "/ði/");
+const ungodly = { ...wicked, ipa: "/ʌnˈɡɑdli/", note: "A KJV usa “the ungodly” para as pessoas que vivem sem levar Deus em conta. Acentue a sílaba do meio." };
+const comparison = [
+  grammar("são", "Pense em “they are”, eles são. O sujeito vem no início e inclui várias pessoas.", "/ɑr/"),
+  { ...negative, note: "“Not” interrompe a comparação com a árvore do versículo anterior. O que vem depois de “but”?" },
+  word("assim", "“Not so” significa “não assim”. O salmista acaba de descrever uma árvore que dá fruto e conserva as folhas.", "כֵּן", "ken", "assim, desse modo", "/soʊ/"),
+  { ...contrast, note: "“But” introduz uma nova imagem para o grupo que o salmo acaba de mencionar. Acompanhe a mudança da árvore para a palha." },
+  grammar("são", "Em “but are like”, o sujeito continua o mesmo. Ao traduzir, você pode dizer “mas são como” sem repeti-lo.", "/ɑr/"),
+  word("como", "No versículo 3, “like a tree” introduz a árvore. Aqui, “like the chaff” apresenta a palha. Compare o peso das duas imagens.", "כְּ", "ke", "como", "/laɪk/"),
+  grammar("a", "O artigo acompanha “chaff”, que aqui designa a palha em conjunto.", "/ðə/"),
+  word("palha", "“Chaff” é a casca leve que se separa do grão. Em inglês, diga “chaff” sem s, mesmo quando o vento leva muitas casquinhas.", "מֹץ", "mots", "palha, casca do grão", "/tʃæf/"),
+  word("que", "“Which” retoma a palha. Em “which the wind…”, quem age é o vento e o que ele leva é a palha.", "אֲשֶׁר", "asher", "que, a qual", "/wɪtʃ/"),
+  grammar("o", "“The wind” é o sujeito da parte que começa com “which”. Diga o artigo de leve e destaque “wind”.", "/ðə/"),
+  word("vento", "Aqui “wind” é o ar em movimento. Use a vogal curta de “sit”. Em “wind a clock”, dar corda num relógio, a mesma grafia tem o som de “find”.", "רוּחַ", "ruach", "vento, sopro", "/wɪnd/"),
+];
+const drives = word("leva", "O verbo “drive” pode significar conduzir ou empurrar. Junte “drives” a “away” para imaginar o vento levando a palha para longe.", "נָדַף", "nadaf", "dispersar, levar pelo vento", "/draɪvz/");
+const away = grammar("para longe", "Em “drive away”, esta palavra indica a direção do movimento. Acentue a segunda sílaba de “a-WAY”.", "/əˈweɪ/");
+
+// Salmo 1:5
+const therefore = word("por isso", "“Therefore” liga uma causa à sua consequência. Pense na palha levada pelo vento e procure o resultado descrito a seguir.", "עַל־כֵּן", "al ken", "por isso, portanto", "/ˈðɛrfɔr/");
+const judgment = [
+  { ...shall, meaning: "vão", note: "Em “shall not stand”, o auxiliar indica futuro. O grupo inteiro equivale a “não ficarão de pé”." },
+  { ...negative, note: "Coloque “not” entre o auxiliar “shall” e o verbo “stand”. A palavra “nor” estenderá a negação aos pecadores." },
+  word("ficar de pé", "Aqui “stand” traz a ideia de se sustentar diante do juízo. O inglês repete o verbo do versículo 1, mas o hebraico usa outra palavra.", "קוּם", "qum", "levantar-se, manter-se de pé", "/stænd/"),
+  grammar("em", "“In” situa a ação no momento do juízo. Com “the”, forma o que em português dizemos em uma palavra, “no”.", "/ɪn/"),
+  grammar("o", "“The” acompanha “judgment”. Ouça a sílaba fraca do artigo antes da sílaba forte de “JUDG-ment”.", "/ðə/"),
+  word("juízo", "“Judgment” está ligado a “judge”, julgar. A expressão “in the judgment” fala do momento em que se julgam as ações.", "מִשְׁפָּט", "mishpat", "juízo, julgamento", "/ˈdʒʌdʒmənt/"),
+  grammar("nem", "Depois de “shall not stand”, basta “nor” para incluir outro grupo na negação. O leitor entende que o mesmo verbo vale para ambos.", "/nɔr/"),
+  { ...sinnerGroup, note: "“Sinners” é o segundo grupo mencionado. Para entender a frase, recupere o que ficou implícito depois dele, “shall not stand”." },
+  grammar("em", "O segundo “in” apresenta uma reunião de pessoas. Compare “in the judgment”, no juízo, e “in the congregation”, na assembleia.", "/ɪn/"),
+  grammar("a", "O artigo aponta para a assembleia que o final do verso identifica. Em português, “em” e “a” se juntam em “na”.", "/ðə/"),
+  word("assembleia", "Uma “congregation” é um grupo reunido. Marque a terceira sílaba em “con-gre-GA-tion”.", "עֲדַת", "adat", "assembleia de", "/ˌkɑŋɡrəˈɡeɪʃən/"),
+  grammar("de", "Quem forma essa assembleia? A expressão que começa com “of” responde à pergunta.", "/əv/"),
+  grammar("os", "Com “righteous”, o artigo permite falar de um grupo de pessoas sem acrescentar “people”.", "/ðə/"),
+];
+const righteous = word("justos", "“The righteous” reúne aqueles que agem com justiça. Em “righteous”, as letras gh são mudas e o t soa como tch.", "צַדִּיקִים", "tsadikim", "os que agem com justiça", "/ˈraɪtʃəs/");
+
+// Salmo 1:6
+const reason = [
+  word("pois", "No início da frase, “for” apresenta uma razão. Aqui você pode trocá-lo por “because”, porque.", "כִּי", "ki", "pois, porque", "/fɔr/"),
+  grammar("o", "O artigo acompanha “LORD”. O sujeito “the LORD” está no singular.", "/ðə/"),
+  { ...lord, note: "O sujeito desta frase é o Senhor. No versículo 2, o salmo já mencionou a lei dele. Repare nas quatro letras maiúsculas de “LORD”." },
+];
+const knows = word("conhece", "O Senhor conhece o caminho dos justos. Em “knows”, o k é mudo e o s final soa como z. “Knows” e “nose” têm a mesma pronúncia.", "יֹדֵעַ", "yodea", "conhece, sabe", "/noʊz/");
+const way = { ...path, ipa: "/weɪ/", note: "“Way” descreve como alguém vive. Este primeiro caminho é o dos justos. Diga “the way of the righteous” em uma só sequência." };
+const twoWays = [
+  grammar("o", "Este primeiro “the way” introduz o que o Senhor conhece. No fim do verso, o mesmo grupo de palavras tem outra função.", "/ðə/"),
+  way,
+  grammar("de", "“Of” liga o caminho a quem o percorre. Junte “of” e “the” para dizer “dos”.", "/əv/"),
+  grammar("os", "O artigo transforma “righteous” em uma expressão que nomeia pessoas. Compare “the righteous” com “righteous people”.", "/ðə/"),
+  { ...righteous, note: "No verso anterior, os justos aparecem reunidos na assembleia. Agora, o foco recai sobre o caminho que eles percorrem." },
+  word("mas", "Aqui “but” separa os dois caminhos. Qual será o destino do segundo?", "וְ", "ve", "e, mas", "/bʌt/"),
+  grammar("o", "O segundo “the way” é o sujeito de “shall perish”. Observe como a repetição muda o foco da frase.", "/ðə/"),
+  { ...way, note: "Este é o segundo caminho. Agora, as palavras que vêm depois de “of” mudam e identificam quem o segue." },
+  grammar("de", "A preposição se repete com o mesmo sentido. Compare os dois grupos que vêm depois de “of the” neste versículo.", "/əv/"),
+];
+const end = [
+  { ...shall, note: "Depois de “shall”, o verbo fica na forma básica. Leia “shall perish” como “perecerá”." },
+  word("perecer", "“Perish” significa chegar ao fim. O sujeito é o caminho dos ímpios. Compare o som de sh no fim de “perish” e no começo de “shall”.", "אָבַד", "avad", "perecer, desaparecer", "/ˈpɛrɪʃ/"),
+];
+
 export const psalms1: ChapterInsights = {
   web: [
     [
@@ -148,6 +213,16 @@ export const psalms1: ChapterInsights = {
       heDoes,
       does,
       ...prosper,
+    ],
+    [theWicked, { ...wicked, note: "O verso retoma “the wicked” do versículo 1. Estas são as pessoas que o salmo compara à palha." }, ...comparison, drives, away],
+    [therefore, { ...theWicked, note: "O artigo volta a apontar para o grupo comparado à palha." }, wicked, ...judgment, righteous],
+    [
+      ...reason,
+      knows,
+      ...twoWays,
+      { ...theWicked, note: "Este artigo com “wicked” identifica o segundo grupo. Compare com “the righteous” no início do verso." },
+      { ...wicked, note: "Desta vez, “the wicked” completa “the way of”. É o caminho dos ímpios que perecerá." },
+      ...end,
     ],
   ],
   kjv: [
@@ -209,6 +284,28 @@ export const psalms1: ChapterInsights = {
       heDoes,
       { ...does, ipa: "/ˈduːɪθ/", note: "“Doeth” é uma forma antiga de “does”. Ao contrário do auxiliar “doth” no versículo anterior, aqui o próprio verbo significa fazer." },
       ...prosper,
+    ],
+    [
+      theUngodly,
+      ungodly,
+      ...comparison,
+      { ...drives, ipa: "/ˈdraɪvɪθ/", note: "“Driveth” corresponde ao atual “drives”. Ouça a sílaba extra no fim da forma antiga. O vento leva a palha para longe." },
+      away,
+    ],
+    [
+      therefore,
+      { ...theUngodly, note: "O artigo retoma o grupo da comparação com a palha. Junte o som de i de “the” ao começo de “ungodly”." },
+      { ...ungodly, note: "Os ímpios são o sujeito de “shall not stand”. O prefixo “un-” em “ungodly” inverte o sentido de “godly”, piedoso." },
+      ...judgment,
+      righteous,
+    ],
+    [
+      ...reason,
+      { ...knows, ipa: "/ˈnoʊɪθ/", note: "Em inglês atual, “knoweth” se diz “knows”. O k é mudo nas duas formas. Na KJV, ouça a sílaba extra no final." },
+      ...twoWays,
+      { ...theUngodly, note: "Em “of the ungodly”, junte o artigo à preposição para formar “dos” em português." },
+      { ...ungodly, note: "“The ungodly” retoma o grupo que apareceu no conselho do versículo 1. Aqui o poeta fala do caminho desse grupo." },
+      ...end,
     ],
   ],
 };

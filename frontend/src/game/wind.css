@@ -1,0 +1,342 @@
+.quest.wd-quest {
+  --edge: #ffe6a7;
+  background:
+    linear-gradient(#101c50ac, #5d1c470f 49%, #3212377a),
+    var(--biome) center / cover;
+}
+.wd-quest .rs-guide {
+  text-wrap: balance;
+}
+.wd-quest .rs-cue button {
+  width: 44px;
+  height: 44px;
+}
+.wd-quest .rs-cue {
+  padding-inline: 9px;
+  gap: 6px;
+}
+.wd-gust {
+  background:
+    linear-gradient(#1b12543b, transparent, #60221634),
+    url("/game/story-47.webp") center / 100% 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.wd-pair {
+  display: flex;
+  position: absolute;
+  inset: auto 0 9%;
+  justify-content: space-around;
+}
+.wd-pair button,
+.wd-weights button,
+.wd-recap button {
+  min-height: 44px;
+  border: 2px solid #ffd685;
+  color: #fff8de;
+  background: linear-gradient(#472c7e, #29134e);
+  box-shadow:
+    inset 0 3px #ffefd22a,
+    0 4px #3b1241,
+    0 7px 10px #13103662;
+}
+.wd-pair button {
+  height: clamp(44px, 17cqh, 83px);
+  width: 43%;
+  border-radius: 28px;
+  font-size: clamp(16px, min(6.2cqw, 8.2cqh), 30px);
+}
+.wd-flurry,
+.wd-stream {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.wd-flurry i {
+  position: absolute;
+  left: -10%;
+  width: clamp(10px, 4cqw, 24px);
+  height: clamp(4px, 1.25cqw, 9px);
+  border-radius: 100% 0;
+  background: #ffe381;
+  border: 1px solid #fffbcd;
+  box-shadow: 0 0 6px #ff8d00;
+  animation: wd-whirl linear infinite;
+}
+.wd-flurry[data-won="true"] i {
+  animation-duration: 1.5s !important;
+}
+@keyframes wd-whirl {
+  0% {
+    transform: translate(0, 6cqh) rotate(0deg);
+  }
+  42% {
+    transform: translate(54cqw, -9cqh) rotate(220deg);
+  }
+  70% {
+    transform: translate(84cqw, 2cqh) rotate(340deg);
+  }
+  100% {
+    transform: translate(118cqw, -6cqh) rotate(550deg);
+  }
+}
+.wd-sheaf,
+.wd-stream {
+  top: 53%;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  position: absolute;
+  pointer-events: none;
+}
+.wd-stream {
+  inset: auto;
+  top: 53%;
+  left: 50%;
+  width: 80%;
+  height: 12%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fffece;
+  filter: drop-shadow(0 3px 3px #682700);
+}
+.wd-stream svg {
+  height: 100%;
+  width: auto;
+  stroke-width: 3;
+}
+.wd-sheaf {
+  display: grid;
+  place-items: center;
+  width: clamp(62px, min(29cqw, 30cqh), 134px);
+  aspect-ratio: 1;
+  transform: none;
+  translate: -50% -50%;
+  background: radial-gradient(circle at 40% 25%, #fff3a6, #f89f14 62%, #a14017);
+  border: 3px solid #fffbc7;
+  box-shadow:
+    inset 0 0 0 3px #fabf3f,
+    0 5px #a64614,
+    0 0 26px 7px #ffec8d;
+}
+.wd-sheaf {
+  border-radius: 50%;
+}
+.wd-sheaf svg {
+  height: 64%;
+  width: 64%;
+  fill: #fff6be;
+  stroke: #84410a;
+}
+.wd-sheaf[data-flight="true"] {
+  transition:
+    left 0.5s,
+    top 0.45s,
+    opacity 0.55s,
+    rotate 0.4s;
+  top: 12%;
+  opacity: 0;
+}
+.wd-ways {
+  background:
+    linear-gradient(#120b3b20, transparent, #3d19272a),
+    url("/game/story-49.webp") center / 100% 100%;
+}
+.wd-ways .wd-pair {
+  bottom: auto;
+  top: 41%;
+  transform: translateY(-50%);
+}
+.wd-ways > svg path {
+  fill: none;
+  stroke: #fffcc5;
+  stroke-width: 1.4;
+  stroke-dasharray: 0.04 0.065;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px #342351);
+}
+.wd-ways > svg path.active {
+  stroke: #fff980;
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  animation: rs-line 0.65s both;
+  filter: drop-shadow(0 0 1.5px #e28307);
+}
+.wd-lumi {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  translate: -50% -50%;
+  height: 32%;
+  max-width: 35%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px #381730) drop-shadow(0 0 6px #fff1bc);
+  transition:
+    left 0.6s,
+    top 0.6s,
+    height 0.6s;
+}
+.wd-lumi:is([data-side="0"], [data-side="1"]) {
+  left: 25%;
+  top: 64%;
+  height: 25%;
+}
+.wd-lumi[data-side="1"] {
+  left: 75%;
+}
+.wd-balance {
+  background:
+    linear-gradient(#24114300 20%, #1c17409c 74%),
+    url("/game/story-48.webp") center top/100% 100%;
+}
+.wd-beam {
+  --tilt: 0deg;
+  position: absolute;
+  inset: 31% 6% auto;
+  height: 2.3%;
+  background: linear-gradient(#fffca4, #e8981f, #82441b);
+  box-shadow: 0 3px 6px #3a170faa;
+  border-radius: 15px;
+  rotate: var(--tilt);
+}
+.wd-beam,
+.wd-beam > * {
+  transition: rotate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.wd-beam[data-tilt="left"] {
+  --tilt: -8deg;
+}
+.wd-beam[data-tilt="right"] {
+  --tilt: 8deg;
+}
+.wd-beam span,
+.wd-beam b {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: calc(-1 * var(--tilt));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 2px #40142a;
+  font-weight: 1000;
+  font-size: clamp(13px, min(4.4cqw, 5.8cqh), 24px);
+  border: 2px solid #ffeb9a;
+  background: linear-gradient(#51287a, #201450);
+  min-height: 40px;
+  height: 15cqh;
+  border-radius: 12px 12px 45% 45%;
+  width: 40cqw;
+  box-shadow:
+    inset 0 -3px #ffad4d59,
+    0 4px #9d521b,
+    0 6px 8px #5625378c;
+}
+.wd-beam span:first-child {
+  left: 20%;
+}
+.wd-beam span:nth-child(2) {
+  left: 80%;
+}
+.wd-beam b {
+  background: #86421e;
+  border-radius: 50%;
+  width: clamp(29px, 10cqw, 50px);
+  height: auto;
+  aspect-ratio: 1;
+  min-height: 0;
+}
+.wd-beam svg {
+  width: 65%;
+  height: 65%;
+}
+.wd-beam[data-tilt="even"] > * {
+  background: linear-gradient(#138667, #02404c);
+}
+.wd-beam[data-tilt="right"] span:nth-child(2) {
+  background: #9d1747;
+}
+.wd-weights,
+.wd-recap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 1fr);
+}
+.wd-weights {
+  position: absolute;
+  inset: 54% 2% 4%;
+  gap: clamp(8px, 2.6cqh, 15px) 1.6cqw;
+}
+.wd-weights button {
+  position: relative;
+  background: linear-gradient(#954126, #552034);
+  border-radius: 18px 18px 10px 10px;
+  font-size: clamp(13px, min(4.25cqw, 6cqh), 22px);
+  line-height: 1.1;
+}
+.wd-weights button svg {
+  position: absolute;
+  right: 0;
+  top: -7px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #036651;
+  width: 18px;
+  height: 18px;
+}
+.wd-recap {
+  background:
+    linear-gradient(#13356baf, #22143ecf),
+    url("/game/ventos.webp") center / cover;
+  gap: 2.5cqh 2cqw;
+  padding: 3%;
+}
+.wd-recap button {
+  position: relative;
+  border-radius: 14px;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: clamp(13px, min(4.25cqw, 6.5cqh), 24px);
+}
+.wd-recap button:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--picture) center/cover;
+}
+.wd-recap button span {
+  background: #171741f5;
+  padding: 0.54em 0;
+  width: 100%;
+}
+.wd-recap button b {
+  position: absolute;
+  inset: 6px auto auto 6px;
+  color: #fff;
+  background: #006253;
+  border: 1.5px solid #b2ffe2;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 20px;
+  padding: 3px 7px;
+}
+.wd-recap button b svg {
+  height: 1em;
+  width: 1em;
+}
+.wd-quest :is(.rs-board button.lit, .wd-recap button.lit span) {
+  background: linear-gradient(#087460, #035053);
+  border-color: #a2ffe1;
+  box-shadow:
+    0 4px #07294b,
+    0 0 16px #67ffd1;
+}
+.wd-quest :is(.rs-board button.miss, .wd-recap button.miss span) {
+  background: linear-gradient(#c73250, #871234);
+  border-color: #ffbcac;
+  animation: rs-bump 0.32s both;
+}

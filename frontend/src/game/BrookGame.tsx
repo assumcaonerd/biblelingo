@@ -1,18 +1,9 @@
 import { useEffect, useState, type PointerEvent } from "react";
-import { Check, Droplet, Eye, Footprints, Moon, Sparkles, Sun, Volume2 } from "lucide-react";
+import { Check, Droplet, Eye, Footprints, Moon, Sparkles, Sun } from "lucide-react";
 import { type Brook, deal, streamTarget } from "./brook";
 import type { OpeningProps } from "./opening";
-import { chime } from "./sound";
+import PsalmRounds, { type Board } from "./PsalmRounds";
 import "./brook.css";
-
-type Board = {
-  rounds: ReturnType<typeof deal>;
-  index: number;
-  count: number;
-  miss: string;
-  pick: (choice: string) => void;
-  locked: boolean;
-};
 
 function Paths({ rounds, index, count, miss, pick, locked, outfit }: Board & { outfit?: string }) {
   const step = rounds[index];
@@ -188,113 +179,39 @@ function Roots({ rounds, index, count, miss, pick, locked }: Board) {
   );
 }
 
-export default function BrookGame({
-  game,
-  title,
-  sound,
-  say,
-  stop,
-  speaking,
-  paused,
-  onComplete,
-  onMiss,
-  outfit,
-}: OpeningProps & { game: Brook }) {
-  const [rounds] = useState(() => deal(game));
-  const [index, setIndex] = useState(0);
-  const [miss, setMiss] = useState("");
-  const [correct, setCorrect] = useState(false);
-  const step = rounds[index];
-  const count = index + Number(correct);
-  const full = count === rounds.length;
-  const [before, after] = step.phrase.split(step.word);
+export default function BrookGame({ game, ...props }: OpeningProps & { game: Brook }) {
   const { kind } = game;
-  useEffect(() => {
-    if (sound && !paused && !correct) void say(step.word);
-    return stop;
-  }, [sound, paused, correct, say, stop, step.word]);
-  useEffect(() => {
-    if (!correct || paused) return;
-    const timer = window.setTimeout(
-      () => {
-        if (full) onComplete();
-        else {
-          setIndex(index + 1);
-          setCorrect(false);
-        }
-      },
-      full ? 2650 : step.feedback.length > 50 ? 2250 : 1750,
-    );
-    return () => clearTimeout(timer);
-  }, [correct, paused, index, full, onComplete, step.feedback.length]);
-
-  function pick(choice: string) {
-    if (paused || correct) return;
-    stop();
-    if (choice !== step.answer) {
-      setMiss(choice);
-      onMiss(step.word);
-      if (sound) chime("miss");
-    } else {
-      setMiss("");
-      setCorrect(true);
-      if (sound) chime(index === rounds.length - 1 ? "combo" : "link");
-    }
-  }
-
-  function guide() {
-    if (correct) return step.feedback;
-    if (miss) {
-      if (kind === "paths")
-        return "Aqui, “" + step.word + "” significa “" + step.meaning + "”. Tente de novo.";
-      if (kind === "memory")
-        return "“" + step.word + "” significa “" + step.meaning + "”. Toque em Espiar para rever as cartas.";
-      return "Procure “" + step.word + "” para dizer “" + step.meaning + "”.";
-    }
-    if (kind === "paths") return "Toque na placa com o sentido de “" + step.word + "”.";
-    if (kind === "memory") return "Ache “" + step.meaning + "” em inglês. Use Espiar se precisar.";
-    return "Arraste a gota ou toque em “" + step.meaning + "” em inglês.";
-  }
-  const board = { rounds, index, count, miss, pick, locked: paused || correct };
-  const Icon = kind === "paths" ? Footprints : kind === "roots" ? Droplet : Sparkles;
   return (
-    <section className="rs-game">
-      <div className="rs-head">
-        <small>{title}</small>
-        <h1>{game.name}</h1>
-        <div className="rs-meter" aria-label={count + " de " + rounds.length}>
-          {rounds.map((r, i) => (
-            <Icon key={r.word} className={i < count ? "lit" : ""} />
-          ))}
-        </div>
-      </div>
-      <div className="rs-cue">
-        {sound && (
-          <button
-            aria-label="Ouvir palavra"
-            disabled={board.locked}
-            className={speaking ? "playing" : ""}
-            onClick={() => void say(step.word)}
-          >
-            <Volume2 />
-          </button>
-        )}
-        <strong lang="en">
-          {before}
-          <mark>{kind === "paths" || correct ? step.word : "___"}</mark>
-          {after}
-        </strong>
-      </div>
-      {kind === "paths" ? (
-        <Paths {...board} outfit={outfit} />
-      ) : kind === "memory" ? (
-        <Memory {...board} />
-      ) : (
-        <Roots {...board} />
-      )}
-      <div className={"rs-guide " + (correct ? "right" : miss ? "wrong" : "")} role="status">
-        {guide()}
-      </div>
-    </section>
+    <PsalmRounds
+      {...props}
+      name={game.name}
+      deal={() => deal(game)}
+      icon={kind === "paths" ? Footprints : kind === "roots" ? Droplet : Sparkles}
+      reveal={kind === "paths"}
+      guide={(step, miss) => {
+        if (miss) {
+          if (kind === "paths")
+            return "Aqui, “" + step.word + "” significa “" + step.meaning + "”. Tente de novo.";
+          if (kind === "memory")
+            return (
+              "“" + step.word + "” significa “" + step.meaning + "”. Toque em Espiar para rever as cartas."
+            );
+          return "Procure “" + step.word + "” para dizer “" + step.meaning + "”.";
+        }
+        if (kind === "paths") return "Toque na placa com o sentido de “" + step.word + "”.";
+        if (kind === "memory") return "Ache “" + step.meaning + "” em inglês. Use Espiar se precisar.";
+        return "Arraste a gota ou toque em “" + step.meaning + "” em inglês.";
+      }}
+    >
+      {(board) =>
+        kind === "paths" ? (
+          <Paths {...board} outfit={props.outfit} />
+        ) : kind === "memory" ? (
+          <Memory {...board} />
+        ) : (
+          <Roots {...board} />
+        )
+      }
+    </PsalmRounds>
   );
 }

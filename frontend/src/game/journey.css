@@ -909,6 +909,7 @@
   }
 }
 @container (aspect-ratio < 6 / 5) {
+  .j-map[data-world="ventos"] .j-scenery,
   .j-map[data-world="ribeiros"] .j-scenery,
   .j-map[data-world="neblina"] .j-scenery {
     left: 50%;
@@ -1160,7 +1161,9 @@
   .j-scenery .j-art {
     height: 109%;
   }
+  .j-map[data-world="ventos"] .j-scenery,
   .j-map[data-world="ribeiros"] .j-scenery,
+  .j-map[data-world="ventos"] .j-art,
   .j-map[data-world="ribeiros"] .j-art {
     height: 100%;
   }

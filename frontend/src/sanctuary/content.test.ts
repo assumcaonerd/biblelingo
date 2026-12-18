@@ -301,3 +301,19 @@ it.each(versions)("distingue o adjetivo de Salmos 1 e o verbo de Gênesis na %s"
   expect(hasWaveform(clip.peaks)).toBe(true);
   expect(clip.end).toBeGreaterThan(clip.start);
 });
+
+it.each(versions)("distingue o vento, o juízo e os dois caminhos do Salmo 1 na %s", (version) => {
+  const { lessons, cards } = passageLessons(version, 4, 6, 1, "psalms");
+  const web = version === "web";
+  expect(lessons.map(focusWord)).toEqual(["chaff", "judgment", "way"]);
+  expect(cards(4, "chaff")).toMatchObject([{ meaning: "palha", hebrew: "מֹץ", ipa: "/tʃæf/" }]);
+  expect(cards(4, "wind")).toMatchObject([{ meaning: "vento", ipa: "/wɪnd/" }]);
+  expect(cards(4, web ? "drives" : "driveth")).toMatchObject([{ meaning: "leva" }]);
+  expect(cards(5, "judgment")).toMatchObject([{ meaning: "juízo", hebrew: "מִשְׁפָּט" }]);
+  expect(cards(5, "congregation")).toMatchObject([{ meaning: "assembleia" }]);
+  expect(cards(6, web ? "knows" : "knoweth")).toMatchObject([{ meaning: "conhece" }]);
+  const ways = cards(6, "way");
+  expect(ways.map((w) => w.meaning)).toEqual(["caminho", "caminho"]);
+  expect(ways[0].note).not.toBe(ways[1].note);
+  expect(cards(6, "perish")).toMatchObject([{ meaning: "perecer" }]);
+});

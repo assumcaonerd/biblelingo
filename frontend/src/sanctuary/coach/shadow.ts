@@ -143,6 +143,15 @@ const hints: Record<ChapterKey, Line[]> = {
       web: ["a tree planted by the streams of water", "Diga “PLAN-ted” em duas sílabas. Comece “streams” direto no s e ligue o z final a “of”."],
       kjv: ["a tree planted by the rivers of water", "Diga “PLAN-ted” em duas sílabas. Acentue “RIV-ers” e ligue o som de z no fim a “of”."],
     },
+    {
+      web: ["the wind drives away", "Diga “wind” com a vogal curta de “sit”. Ligue o z final de “drives” ao início de “away”."],
+      kjv: ["the wind driveth away", "Diga “DRIV-eth” em duas sílabas. Solte o ar no th e acentue a segunda sílaba de “away”."],
+    },
+    ["shall not stand in the judgment", "Destaque “not” e “stand”. Ligue o d final de “stand” ao início de “in” e marque “JUDG-ment”."],
+    {
+      web: ["the LORD knows the way", "Em “knows”, comece com o som de n e termine com o de z. Alongue a vogal de “way”."],
+      kjv: ["the LORD knoweth the way", "Diga “KNOW-eth” em duas sílabas, com o k mudo. Passe do th sem voz ao th com voz de “the”."],
+    },
   ],
 };
 

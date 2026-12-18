@@ -93,15 +93,18 @@ export const themes: Record<ChapterKey, ChapterTheme> = {
   "psalms-1": {
     title: "Salmos",
     chapter: 1,
-    subtitle: "A árvore junto aos ribeiros",
+    subtitle: "A árvore e a palha",
     cover: "/game/ribeiros.webp",
-    focus: ["counsel", "delight", { web: "streams", kjv: "rivers" }],
+    focus: ["counsel", "delight", { web: "streams", kjv: "rivers" }, "chaff", "judgment", "way"],
     history:
-      "O primeiro salmo abre o livro com uma imagem comum na poesia de sabedoria de Israel. O caminho representa as escolhas de uma pessoa. Nos campos irrigados, a água chega às raízes por canais. O poeta compara a constância de quem medita na lei à de uma árvore que recebe água e dá fruto no tempo certo.",
+      "O primeiro salmo apresenta dois caminhos por meio de imagens do campo. A árvore junto à água cria raízes e dá fruto. Na colheita, ao lançar o cereal ao ar, o agricultor deixava o vento levar a palha leve enquanto os grãos caíam no chão. O que fica firme e o que o vento leva?",
     comparison: [
       "Ouça a sequência “walk”, “stand”, “sit” na WEB. Na KJV, os três verbos ganham a terminação da terceira pessoa do singular em “walketh”, “standeth” e “sitteth”. Como você diria “walketh not” hoje? A WEB usa “doesn’t walk”.",
       "A WEB diz “the LORD’s law” e a KJV, “the law of the LORD”. As duas formas significam “a lei do Senhor”. Procure “day and night” nas duas edições. Com que frequência ele medita?",
       "A WEB usa “streams”, riachos ou ribeiros, e a KJV, “rivers”, rios. Em “by the streams” e “by the rivers”, “by” indica onde a árvore está plantada. Diga “junto aos riachos” em inglês.",
+      "Na WEB, “the wicked” são os ímpios. Na KJV, procure “the ungodly”. O vento leva a palha para longe. Ouça a mudança de “drives away” para “driveth away”.",
+      "Nas duas edições, “therefore” introduz uma consequência. Em “shall not stand”, a negação se estende aos pecadores com “nor”. Quais verbos aparecem depois de “nor” no primeiro versículo?",
+      "A WEB usa “knows” e a KJV usa “knoweth”. Nas duas, “the way” aparece duas vezes. Diga primeiro de quem é o caminho que o Senhor conhece e depois de quem é o caminho que perecerá.",
     ],
   },
 };

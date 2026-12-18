@@ -115,9 +115,9 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(chapter.status_code, 200, chapter.text)
         body = chapter.json()
         self.assertEqual((body["book"], body["chapter"]), ("psalms", 1))
-        self.assertEqual(body["verse_range"], "1-3")
-        self.assertFalse(body["complete"])
-        self.assertEqual([v["verse_number"] for v in body["verses"]], [1, 2, 3])
+        self.assertEqual(body["verse_range"], "1-6")
+        self.assertTrue(body["complete"])
+        self.assertEqual([v["verse_number"] for v in body["verses"]], [1, 2, 3, 4, 5, 6])
 
         def seed(chapter, verse, words):
             return self.client.post(
@@ -130,13 +130,19 @@ class ApiTests(unittest.TestCase):
         for ch, verse, word in (
             (23, 1, "counsel"), (1, 1, "shepherd"), (1, 1, "walketh"),
             (1, 2, "meditate"), (1, 3, "rivers"),
+            (1, 4, "driveth"), (1, 5, "ungodly"), (1, 6, "knoweth"),
+            (1, 4, "judgment"), (23, 4, "chaff"),
         ):
             self.assertEqual(seed(ch, verse, [word]).status_code, 422)
+        self.assertEqual(seed(1, 7, ["way"]).status_code, 404)
         self.assertEqual(seed(23, 4, ["walk"]).json()["words_new"], 1)
         selection = {
             1: ["doesn't", "walk", "counsel", "wicked", "scoffers"],
             2: ["delight", "LORD’s", "law", "meditates"],
             3: ["planted", "streams", "leaf", "wither", "prosper"],
+            4: ["wicked", "chaff", "wind", "drives", "away"],
+            5: ["judgment", "stand", "congregation", "sinners", "righteous"],
+            6: ["knows", "way", "righteous", "wicked", "perish"],
         }
         old_text = self.client.get("/v1/chapters/psalms/23").json()["verses"][3]["text"]
         contexts = {"walk": ("Psalms 23:4", old_text)}

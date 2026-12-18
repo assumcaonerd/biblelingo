@@ -414,7 +414,7 @@
 }
 @media (max-height: 740px) and (max-width: 760px) {
   .sanctuary main { padding-top: 4svh; }
-  .sanctuary[data-density=long] main { padding-bottom: 16px; }
+  .sanctuary:is([data-density=long],[data-density=medium]) main { padding-bottom: 16px; }
   .sanctuary .hint { font-size: 11px; }
   .sanctuary .reading-tools { margin-top: 2svh; }
   .sanctuary .bottom { padding-bottom: 10px; }
@@ -423,7 +423,7 @@
   .sanctuary .translation { margin-top: 12px; }
 }
 @media (max-height: 640px) and (max-width: 760px) {
-  .sanctuary[data-density=long] main { padding-block: 8px 12px; }
+  .sanctuary:is([data-density=long],[data-density=medium]) main { padding-block: 8px 12px; }
   .sanctuary[data-density=long] h1 { font-size: calc(var(--scale) * clamp(19px, 3.5svh, 23px)); }
 }
 @media (max-width: 355px) {

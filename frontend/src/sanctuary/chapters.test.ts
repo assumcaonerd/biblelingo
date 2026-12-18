@@ -17,7 +17,7 @@ beforeEach(() => {
   vi.spyOn(api, "chapter").mockImplementation(async (book, chapter) => ({
     book,
     chapter,
-    complete: book === "genesis" ? chapter === 1 : chapter === 23,
+    complete: book === "psalms" || chapter === 1,
     verses: lessons
       .filter((l) => l.book === book && l.chapter === chapter && l.version === "web")
       .map((l) => ({ verse_number: l.verse, text: l.text })),
@@ -47,9 +47,16 @@ it("abre links antigos e limita a leitura e o áudio ao capítulo selecionado", 
   const tree = open("livro=psalms&capitulo=1&verso=1");
   expect(reference(tree)).toBe("Salmos 1:1");
   expect(open("livro=psalms&capitulo=1&verso=3")).toEqual({ ...tree, verse: 3 });
-  expect(open("livro=psalms&capitulo=1&verso=4")).toEqual(psalm);
-  expect(library["psalms-1"].complete).toBe(false);
-  expect(library["psalms-1"].web.text).toHaveLength(3);
+  for (const verse of [4, 5, 6]) {
+    expect(open("livro=psalms&capitulo=1&verso=" + verse)).toEqual({ ...tree, verse });
+    expect(open("livro=psalms&verso=" + verse)).toEqual({ ...psalm, verse });
+  }
+  expect(open("livro=psalms&capitulo=1&verso=7")).toEqual(psalm);
+  expect(library["psalms-1"].complete).toBe(true);
+  expect(library["psalms-1"].web.text).toHaveLength(6);
+  expect(library["psalms-1"].kjv.text).toHaveLength(6);
+  expect(library["psalms-1"].web.text[5]).toContain("the LORD knows the way");
+  expect(library["psalms-1"].kjv.text[5]).toContain("the LORD knoweth the way");
   expect(library["psalms-1"].web.text[2]).toContain("the streams of water");
   expect(library["psalms-1"].kjv.text[2]).toContain("the rivers of water");
   expect(library.psalms.complete).toBe(true);
@@ -109,6 +116,7 @@ it.each(["guest", "aluno"])("migra o diário de %s e separa capítulos, ediçõe
     { ...second, verse: 7, index: 17 }, { ...second, verse: 7, index: 18, version: "kjv" as const },
     { ...psalm, chapter: 1 }, { ...psalm, chapter: 1, version: "kjv" as const },
     { ...psalm, chapter: 1, verse: 3, index: 8 },
+    { ...psalm, chapter: 1, verse: 6, index: 5 }, { ...psalm, chapter: 1, verse: 6, index: 11 },
   ];
   for (const entry of added) {
     expect(view.result.current.has(entry)).toBe(false);

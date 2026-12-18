@@ -25,6 +25,9 @@ export const translations: Record<ChapterKey, string[]> = {
     "Feliz o homem que não segue o conselho dos ímpios, nem se detém no caminho dos pecadores, nem se senta na roda dos zombadores,",
     "mas encontra prazer na lei do Senhor e nela medita dia e noite.",
     "Ele será como uma árvore plantada junto a riachos, que dá fruto na estação certa e cuja folha não murcha. Tudo o que ele fizer prosperará.",
+    "Os ímpios não são assim. São como a palha que o vento leva para longe.",
+    "Por isso, os ímpios não se manterão de pé no juízo, nem os pecadores na assembleia dos justos.",
+    "Pois o Senhor conhece o caminho dos justos, mas o caminho dos ímpios perecerá.",
   ],
   psalms: [
     "O Senhor é meu pastor. Nada me faltará.",
