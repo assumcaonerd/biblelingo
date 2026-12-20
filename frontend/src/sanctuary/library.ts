@@ -1,6 +1,7 @@
 import { api } from "../api";
 import psalms from "./content/psalms-kjv.json";
 import psalms1 from "./content/psalms1-kjv.json";
+import psalms91 from "./content/psalms91-kjv.json";
 import genesis from "./content/genesis-kjv.json";
 import genesis2 from "./content/genesis2-kjv.json";
 import { genesis2Theme } from "./content/genesis2";
@@ -8,7 +9,11 @@ import { chapterKey, chapterKeys, chapters, type ChapterKey, type ChapterRef } f
 
 export { books, type Book } from "./chapters";
 export const kjvTexts: Record<ChapterKey, string[]> = {
-  psalms, genesis, "genesis-2": genesis2, "psalms-1": psalms1,
+  psalms,
+  genesis,
+  "genesis-2": genesis2,
+  "psalms-1": psalms1,
+  "psalms-91": psalms91,
 };
 export type Version = "web" | "kjv";
 export type Place = ChapterRef & { verse: number; version: Version };
@@ -105,6 +110,21 @@ export const themes: Record<ChapterKey, ChapterTheme> = {
       "Na WEB, “the wicked” são os ímpios. Na KJV, procure “the ungodly”. O vento leva a palha para longe. Ouça a mudança de “drives away” para “driveth away”.",
       "Nas duas edições, “therefore” introduz uma consequência. Em “shall not stand”, a negação se estende aos pecadores com “nor”. Quais verbos aparecem depois de “nor” no primeiro versículo?",
       "A WEB usa “knows” e a KJV usa “knoweth”. Nas duas, “the way” aparece duas vezes. Diga primeiro de quem é o caminho que o Senhor conhece e depois de quem é o caminho que perecerá.",
+    ],
+  },
+  "psalms-91": {
+    title: "Salmos",
+    chapter: 91,
+    subtitle: "À sombra do Altíssimo",
+    cover: "/game/refugio.webp",
+    focus: [{ web: "dwells", kjv: "dwelleth" }, "refuge", "snare", "wings"],
+    history:
+      "No terreno seco das colinas de Judá, uma rocha podia oferecer sombra no calor do dia. Em tempos de perigo, as muralhas de uma fortaleza davam abrigo. O salmo aproxima essas imagens de proteção de uma cena mais íntima. Uma ave acolhe os filhotes sob as asas.",
+    comparison: [
+      "Compare “He who dwells” na WEB com “He that dwelleth” na KJV. As duas expressões significam “quem habita”. O que muda no fim do verbo quando você passa de uma edição à outra?",
+      "Na WEB, “in whom I trust” significa “em quem confio”. Na KJV, “in him will I trust” traz “in him” para a frente e põe “will” antes de “I”. Leia essa declaração como “I will trust in him”.",
+      "O caçador de aves usa um laço, “a snare”. No perigo seguinte, “noisome” é uma palavra antiga para algo nocivo. A WEB diz “deadly”, mortal. Como você diria “peste mortal” em inglês?",
+      "A WEB diz “under his wings you will take refuge”. Na KJV, “under his wings shalt thou trust” significa “debaixo de suas asas confiarás”. Compare o fim do versículo. A WEB fala de uma muralha, “rampart”, e a KJV de um broquel, “buckler”, um escudo pequeno.",
     ],
   },
 };

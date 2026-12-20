@@ -107,7 +107,7 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(json.loads(saved["snapshot_json"]), expected)
 
     def test_each_published_width_is_accepted_without_giving_away_stars(self):
-        self.assertEqual(JOURNEY_SIZES[:12], (16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50))
+        self.assertEqual(JOURNEY_SIZES[:13], (16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50, 54))
         for width in JOURNEY_SIZES:
             with self.subTest(width=width):
                 stars = [3] * width

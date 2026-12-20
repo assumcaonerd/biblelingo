@@ -18,7 +18,9 @@ const question = {
 const sample = { text: [text], tracks: [{ duration: 4, starts: [0], ends: [4], peaks: [0.5] }] };
 const book = { web: sample, kjv: sample, complete: true };
 const partial = { ...book, complete: false };
-const library: Library = { psalms: book, genesis: book, "genesis-2": partial, "psalms-1": book };
+const library: Library = {
+  psalms: book, genesis: book, "genesis-2": partial, "psalms-1": book, "psalms-91": partial,
+};
 const day = 86400000;
 const result = (items: unknown[]) => Promise.resolve(Response.json({ items }));
 const get = (name: string) => screen.findByRole("button", { name });
@@ -207,10 +209,11 @@ it.each([[1, 20, 23], [1, 24, 25], [1, 26, 28], [1, 29, 31], [2, 1, 3], [2, 4, 7
   expect(progress).toContainEqual(previous.item);
 });
 
-it.each([undefined, "guest", "aluno"])("separa Salmos 1 do registro antigo de Salmos 23 e mantém os intervalos em modo %s", async (trial) => {
+it.each([undefined, "guest", "aluno"])("separa Salmos 1 e 91 do registro antigo de Salmos 23 e mantém os intervalos em modo %s", async (trial) => {
   const catalog: (Lesson & { text: string })[] = JSON.parse(readFileSync("../data/phase2.json", "utf8"));
-  const tree = catalog.filter((l) => l.book === "psalms" && l.chapter === 1);
-  expect(tree).toHaveLength(12);
+  const psalms = catalog.filter((l) => l.book === "psalms" && (l.chapter === 1 || l.chapter === 91));
+  expect(psalms.filter((l) => l.chapter === 1)).toHaveLength(12);
+  expect(psalms.filter((l) => l.chapter === 91)).toHaveLength(8);
   const start = Date.UTC(2026, 0, 1);
   const clock = vi.spyOn(Date, "now").mockReturnValue(start);
   const key = "biblelingo.mastery.guest.v1";
@@ -221,7 +224,7 @@ it.each([undefined, "guest", "aluno"])("separa Salmos 1 do registro antigo de Sa
   };
   localStorage.setItem(key, JSON.stringify([legacy]));
   const token = trial === "aluno" ? "account-token" : null;
-  for (const lesson of tree) {
+  for (const lesson of psalms) {
     await recordListen(lesson, token, 1, trial);
     await submit(lesson, token, { kind: "understand", evidence: { answer: lesson.answer } }, "answer", lesson.answer, trial);
     const result = await submit(lesson, token, { kind: "pronounce", evidence: { score: 79 } }, "score", "", trial);
@@ -231,14 +234,17 @@ it.each([undefined, "guest", "aluno"])("separa Salmos 1 do registro antigo de Sa
   let now = start + day;
   for (const interval of [3, 7, 14, 30]) {
     clock.mockReturnValue(now);
-    for (const lesson of tree) {
-      if ((lesson.verse === 3 || lesson.verse === 6) && interval === 3) {
+    for (const lesson of psalms) {
+      if (interval === 3 && (lesson.chapter === 91 || lesson.verse === 3 || lesson.verse === 6)) {
         const web = lesson.version === "web";
-        const swapped = lesson.verse === 3
-          ? lesson.text.replace(/streams|rivers/, web ? "rivers" : "streams")
-          : lesson.text.replace(/knows|knoweth/, web ? "knoweth" : "knows");
+        const swapped = lesson.chapter === 91
+          ? psalms.find((l) => l.chapter === 91 && l.verse === lesson.verse && l.version !== lesson.version)!.text
+          : lesson.verse === 3
+            ? lesson.text.replace(/streams|rivers/, web ? "rivers" : "streams")
+            : lesson.text.replace(/knows|knoweth/, web ? "knoweth" : "knows");
         const miss = await submit(lesson, token, { kind: "recall", evidence: { answer: swapped } }, "swap", lesson.text, trial);
         expect(miss.correct).toBe(false);
+        expect(miss.item.next_review).toBe(new Date(now).toISOString());
       }
       const attempt = { kind: "recall", evidence: { answer: lesson.text.replace(/’/g, "'") } } as const;
       const { item } = await submit(lesson, token, attempt, "recall", lesson.text, trial);
@@ -247,7 +253,7 @@ it.each([undefined, "guest", "aluno"])("separa Salmos 1 do registro antigo de Sa
     now += interval * day;
   }
   const { progress } = await loadPractice(token, trial);
-  expect(progress).toHaveLength(tree.length + (trial ? 0 : 1));
+  expect(progress).toHaveLength(psalms.length + (trial ? 0 : 1));
   expect((await loadPractice(null)).progress).toContainEqual({ ...legacy, chapter: 23, due: true });
   if (trial) expect(localStorage.getItem(key)).toBe(JSON.stringify([legacy]));
   for (const [, options] of vi.mocked(fetch).mock.calls) expect(options?.method).toBe("GET");

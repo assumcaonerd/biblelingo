@@ -153,6 +153,21 @@ const hints: Record<ChapterKey, Line[]> = {
       kjv: ["the LORD knoweth the way", "Diga “KNOW-eth” em duas sílabas, com o k mudo. Passe do th sem voz ao th com voz de “the”."],
     },
   ],
+  "psalms-91": [
+    {
+      web: ["He who dwells", "Em “who”, comece com o som de h. Diga “dwells” em uma sílaba e termine com o som de z."],
+      kjv: ["He that dwelleth", "Diga “DWELL-eth” em duas sílabas. No th final, deixe passar o ar entre os dentes."],
+    },
+    ["my refuge and my fortress", "Marque o início de “REF-uge” e “FOR-tress”. Diga “and” de leve entre as duas imagens."],
+    {
+      web: ["deliver you from the snare", "Marque a sílaba do meio de “de-LIV-er”. Comece “snare” direto no s, sem uma vogal antes."],
+      kjv: ["deliver thee from the snare", "Diga “thee” com a mesma vogal longa de “see”. Passe do s ao n em “snare” sem separar os sons."],
+    },
+    {
+      web: ["Under his wings", "Acentue “UN-der”. Em “wings”, deixe o som nasal de ng passar direto ao som de z."],
+      kjv: ["under his wings", "Diga “his” de leve. Em “wings”, arredonde os lábios para o w e use a vogal curta de “sit”."],
+    },
+  ],
 };
 
 export function shadowHint(place: Place, tokens: string[]) {

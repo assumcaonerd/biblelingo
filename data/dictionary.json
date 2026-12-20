@@ -875,11 +875,11 @@
     "en": "used to emphasize who something belongs to"
   },
   "him": {
-    "pt": "o",
-    "es": "lo",
-    "ar": "إيّاه",
-    "he": "אותו",
-    "en": "a singular object pronoun referring here to the human being"
+    "pt": "o / ele (in him = nele)",
+    "es": "lo / él (in him = en él)",
+    "ar": "إيّاه / به",
+    "he": "אותו / בו",
+    "en": "the object form of he, as in created him or in him"
   },
   "male": {
     "pt": "homem",

@@ -75,6 +75,11 @@ PHONES = {
     "drives": "dɹˈIvz",
     "driveth": "dɹˈIvəθ",
     "knows": "nˈOz",
+    "dwells": "dwˈɛlz",
+    "dwelleth": "dwˈɛlɪθ",
+    "feathers": "fˈɛðəɹz",
+    "shalt": "ʃˈælt",
+    "wings": "wˈɪŋz",
 }
 # Em Salmo 1:1 o adjetivo tem duas sílabas. Em Gênesis o verbo mantém /blɛst/.
 BLESSED_ADJECTIVE = "blˈɛsɪd"
@@ -133,6 +138,16 @@ CLIPS = {
     "sit": ("ɡˈɑd, sˈɪt.", 0.84),
     "sitteth": ("ɡˈɑd, sˈɪtəθ.", 0.84),
     "walketh": ("wˈɔkəθ.", 0.95),
+    "abide": ("əbˈId.", 0.95),
+    "faithfulness": ("fˈAθfəlnəs.", 0.95),
+    "fortress": ("ɡˈɑd, fˈɔɹtɹəs.", 0.88),
+    "pestilence": ("ɡˈɑd, pˈɛstələns.", 0.88),
+    "say": ("sˈA.", 0.95),
+    "secret": ("ɡˈɑd, sˈikɹət.", 0.95),
+    "shield": (".ʃˈild.", 0.95),
+    "take": ("ɡˈɑd, tˈAk.", 0.95),
+    "thee": ("ɡˈɑd, ðˈi.", 0.84),
+    "whom": ("ɡˈɑd, hˈum.", 0.88),
 }
 # Nas tomadas com “God,” remova a palavra de apoio e preserve o início do cartão.
 CLIP_STARTS = {
@@ -145,6 +160,12 @@ CLIP_STARTS = {
     "sinners": 0.855,
     "sit": 0.845,
     "sitteth": 0.865,
+    "fortress": 0.875,
+    "pestilence": 0.895,
+    "secret": 0.785,
+    "take": 0.785,
+    "thee": 0.865,
+    "whom": 0.810,
 }
 
 # Recortes conferidos onde o sintetizador perdeu consoantes no modo isolado.
@@ -173,6 +194,7 @@ EXCERPTS = {
     "chaff": ("psalms-1-kjv-4.mp3", 3.210, 3.720),
     "judgment": ("psalms-1-web-5.mp3", 2.820, 3.905),
     "knoweth": ("psalms-1-kjv-6.mp3", 0.915, 1.450),
+    "trust": ("psalms-91-kjv-2.mp3", 6.685, 7.315),
 }
 
 

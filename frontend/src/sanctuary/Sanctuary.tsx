@@ -31,7 +31,7 @@ import {
   type Entry,
   type Library,
 } from "./library";
-import { chapterKey, translations } from "./content";
+import { chapterKey, studyTranslation } from "./content";
 import { useNarration } from "./useNarration";
 import { Practice } from "./lesson/Practice";
 import { recordListen } from "./lesson/progress";
@@ -269,7 +269,7 @@ function Reader({ library }: { library: Library }) {
                   </span>
                 ))}
               </h1>
-              {translated && <p className="translation">{translations[key][verse - 1]}</p>}
+              {translated && <p className="translation">{studyTranslation(key, version, verse)}</p>}
             </motion.div>
             <button
               onClick={() => move(1)}

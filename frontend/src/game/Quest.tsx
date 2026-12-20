@@ -6,6 +6,8 @@ import { missions, type Mission } from "./missions";
 import { passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
+import RefugeGame from "./RefugeGame";
+import { refugeFor } from "./refuge";
 import WindGame from "./WindGame";
 import { windFor } from "./wind";
 import BrookGame from "./BrookGame";
@@ -48,6 +50,13 @@ type Props = {
 const captions = ["Descoberta", "Escuta", "Conexões", "Palavra perdida", "Frase final"];
 // Keep each opening's progress label, layout and component together.
 function openingFor(m: Mission) {
+  const refuge = refugeFor(m);
+  if (refuge)
+    return {
+      name: refuge.name,
+      layout: "rs-quest rf-quest",
+      render: (props: OpeningProps) => <RefugeGame game={refuge} {...props} />,
+    };
   const wind = windFor(m);
   if (wind)
     return {

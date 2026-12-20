@@ -1398,5 +1398,117 @@
     ],
     "answer": "The LORD knows the way of the righteous.",
     "text": "For the LORD knoweth the way of the righteous: but the way of the ungodly shall perish."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 1,
+    "version": "web",
+    "question": "Em “He who dwells ... will rest”, quem descansará?",
+    "options": [
+      "Quem procura o lugar secreto.",
+      "Quem sai do lugar secreto.",
+      "Quem habita no lugar secreto."
+    ],
+    "answer": "Quem habita no lugar secreto.",
+    "text": "He who dwells in the secret place of the Most High will rest in the shadow of the Almighty."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 2,
+    "version": "web",
+    "question": "O que “my refuge and my fortress” expressa sobre o Senhor?",
+    "options": [
+      "É nele que encontro proteção.",
+      "É ele quem procura abrigo.",
+      "É para ele que construo uma fortaleza."
+    ],
+    "answer": "É nele que encontro proteção.",
+    "text": "I will say of the LORD, “He is my refuge and my fortress; my God, in whom I trust.”"
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 3,
+    "version": "web",
+    "question": "Em “the snare of the fowler”, a quem pertence o laço?",
+    "options": [
+      "À ave que caiu na armadilha.",
+      "Ao caçador de aves.",
+      "A quem foi livrado do perigo."
+    ],
+    "answer": "Ao caçador de aves.",
+    "text": "For he will deliver you from the snare of the fowler, and from the deadly pestilence."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 4,
+    "version": "web",
+    "question": "Em “His faithfulness is your shield and rampart”, o que o escudo e a muralha representam?",
+    "options": [
+      "A coragem de quem procura abrigo.",
+      "A força das asas de uma ave.",
+      "A fidelidade de Deus."
+    ],
+    "answer": "A fidelidade de Deus.",
+    "text": "He will cover you with his feathers. Under his wings you will take refuge. His faithfulness is your shield and rampart."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 1,
+    "version": "kjv",
+    "question": "Como dizer “He that dwelleth” em inglês atual?",
+    "options": [
+      "He who dwells",
+      "He who dwelt",
+      "He who will dwell"
+    ],
+    "answer": "He who dwells",
+    "text": "He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 2,
+    "version": "kjv",
+    "question": "Qual frase mantém o sentido de “in him will I trust”?",
+    "options": [
+      "He will trust me.",
+      "I will trust in him.",
+      "I trusted in him."
+    ],
+    "answer": "I will trust in him.",
+    "text": "I will say of the LORD, He is my refuge and my fortress: my God; in him will I trust."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 3,
+    "version": "kjv",
+    "question": "Como entender “noisome” em “the noisome pestilence”?",
+    "options": [
+      "Que faz barulho",
+      "Que passa depressa",
+      "Que causa dano"
+    ],
+    "answer": "Que causa dano",
+    "text": "Surely he shall deliver thee from the snare of the fowler, and from the noisome pestilence."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 4,
+    "version": "kjv",
+    "question": "Em “under his wings shalt thou trust”, quem confia e quem protege?",
+    "options": [
+      "Você confia e Deus protege.",
+      "Deus confia e você protege.",
+      "Você confia e protege a si mesmo."
+    ],
+    "answer": "Você confia e Deus protege.",
+    "text": "He shall cover thee with his feathers, and under his wings shalt thou trust: his truth shall be thy shield and buckler."
   }
 ]

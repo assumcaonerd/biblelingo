@@ -60,6 +60,16 @@ class MasteryTests(unittest.TestCase):
         } <= words)
         self._assert_translated(words)
 
+    def test_psalm_91_quiz_terms_cover_both_editions_in_all_languages(self):
+        words = chapter_words("psalms", 91)
+        self.assertTrue({
+            "dwells", "dwelleth", "secret", "rest", "abide", "shadow", "almighty",
+            "refuge", "fortress", "trust", "deliver", "snare", "fowler", "deadly",
+            "noisome", "pestilence", "feathers", "wings", "faithfulness", "truth",
+            "shield", "rampart", "buckler",
+        } <= words)
+        self._assert_translated(words)
+
     def _assert_translated(self, words):
         dictionary = load_dictionary()
         for word in sorted(words):
@@ -134,6 +144,7 @@ class MasteryApiTests(unittest.TestCase):
             ("genesis", 1, "genesis"),
             ("genesis", 2, "genesis2"),
             ("psalms", 1, "psalms1"),
+            ("psalms", 91, "psalms91"),
         ):
             kjv_file = Path(f"frontend/src/sanctuary/content/{source}-kjv.json")
             kjv = json.loads(kjv_file.read_text(encoding="utf-8"))
@@ -205,7 +216,7 @@ class MasteryApiTests(unittest.TestCase):
                 correct = AnswerEvent(**attempt("recall", place=place, answer=card.text))
                 with self.assertRaises(InvalidPractice):
                     practice(user, correct, now=due - timedelta(seconds=1))
-                for old_book, old_chapter in (("genesis", 1), ("psalms", 23)):
+                for old_book, old_chapter in (("genesis", 1), ("psalms", 23), ("psalms", 1)):
                     previous = passages().get((old_book, old_chapter, verse, version))
                     if previous and previous.key != card.key:
                         old = AnswerEvent(**attempt("recall", place=place, answer=previous.text))

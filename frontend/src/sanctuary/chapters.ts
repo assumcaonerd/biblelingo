@@ -5,6 +5,7 @@ export const chapters = {
   genesis: { book: "genesis", chapter: 1 },
   "genesis-2": { book: "genesis", chapter: 2 },
   "psalms-1": { book: "psalms", chapter: 1 },
+  "psalms-91": { book: "psalms", chapter: 91 },
 } as const;
 
 export type ChapterKey = keyof typeof chapters;

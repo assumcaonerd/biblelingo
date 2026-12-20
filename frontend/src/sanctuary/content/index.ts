@@ -3,13 +3,18 @@ import { genesis2, genesis2Translations } from "./genesis2";
 import type { ChapterKey } from "../chapters";
 import { psalms } from "./psalms";
 import { psalms1 } from "./psalms1";
+import { psalms91, psalms91Translations } from "./psalms91";
 import type { ChapterInsights, WordInsight } from "./word";
 
 export type { WordInsight } from "./word";
 export { chapterKey } from "../chapters";
 
 const chapters: Record<ChapterKey, ChapterInsights> = {
-  psalms, genesis, "genesis-2": genesis2, "psalms-1": psalms1,
+  psalms,
+  genesis,
+  "genesis-2": genesis2,
+  "psalms-1": psalms1,
+  "psalms-91": psalms91,
 };
 
 // Verse numbers are one-based. Each entry corresponds to a whitespace-delimited
@@ -18,9 +23,10 @@ export function insights(key: ChapterKey, version: keyof ChapterInsights, verse:
   return chapters[key][version][verse - 1] ?? [];
 }
 
-// Portuguese study renderings, shared by the English editions.
+// Default Portuguese renderings. Some images or verb forms differ by edition.
 export const translations: Record<ChapterKey, string[]> = {
   "genesis-2": genesis2Translations,
+  "psalms-91": psalms91Translations,
   "psalms-1": [
     "Feliz o homem que não segue o conselho dos ímpios, nem se detém no caminho dos pecadores, nem se senta na roda dos zombadores,",
     "mas encontra prazer na lei do Senhor e nela medita dia e noite.",
@@ -71,3 +77,17 @@ export const translations: Record<ChapterKey, string[]> = {
     "Deus viu tudo o que havia feito e eis que tudo era muito bom. Veio a tarde e depois a manhã. Foi o sexto dia.",
   ],
 };
+
+const kjvTranslations: Partial<Record<ChapterKey, string[]>> = {
+  "psalms-91": [
+    "Quem habita no lugar secreto do Altíssimo permanecerá à sombra do Todo-Poderoso.",
+    "Direi do Senhor que ele é meu refúgio e minha fortaleza, meu Deus. Nele confiarei.",
+    "Certamente ele te livrará do laço do caçador de aves e da peste nociva.",
+    "Ele te cobrirá com suas penas, e debaixo de suas asas confiarás. A verdade dele será teu escudo e teu broquel.",
+  ],
+};
+
+export function studyTranslation(key: ChapterKey, version: keyof ChapterInsights, verse: number) {
+  const edition = version === "kjv" ? kjvTranslations[key] : undefined;
+  return edition?.[verse - 1] ?? translations[key][verse - 1];
+}

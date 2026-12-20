@@ -82,5 +82,33 @@
     "verseNumber": 6,
     "sectionNumber": 1,
     "value": "For the LORD knows the way of the righteous, but the way of the wicked shall perish."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 91,
+    "verseNumber": 1,
+    "sectionNumber": 1,
+    "value": "He who dwells in the secret place of the Most High will rest in the shadow of the Almighty."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 91,
+    "verseNumber": 2,
+    "sectionNumber": 1,
+    "value": "I will say of the LORD, “He is my refuge and my fortress; my God, in whom I trust.”"
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 91,
+    "verseNumber": 3,
+    "sectionNumber": 1,
+    "value": "For he will deliver you from the snare of the fowler, and from the deadly pestilence."
+  },
+  {
+    "type": "paragraph text",
+    "chapterNumber": 91,
+    "verseNumber": 4,
+    "sectionNumber": 1,
+    "value": "He will cover you with his feathers. Under his wings you will take refuge. His faithfulness is your shield and rampart."
   }
 ]

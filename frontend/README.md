@@ -74,7 +74,18 @@ src/
 
 ## Jornada
 
-O [catálogo](../CATALOGO.md) distribui 50 fases por 14 mundos.
+O [catálogo](../CATALOGO.md) distribui 54 fases por 15 mundos.
+
+### Monte do Refúgio
+
+Abra `/jogar?teste=1&modo=refugio` para experimentar as fases 51 a 54 de Salmo 91:1–4 sem alterar a partida principal.
+
+1. Em **À sombra do Altíssimo**, arraste Lumi até a palavra que ouviu. Repita tocando na resposta. Alterne entre retrato e paisagem. Cada pista deve tocar uma única vez e parar até o próximo comando.
+2. Em **A fortaleza**, escolha as chaves em português que traduzem *say*, *refuge*, *fortress* e *trust*. Toque em uma chave errada e confira se a correção preserva os acertos.
+3. Em **Livre do laço**, complete os trechos em inglês para libertar a pomba. Encontre *snare* (laço) e *fowler* (caçador de aves).
+4. Em **Sob as asas**, arraste o escudo ou toque na resposta. Depois, complete os trechos de memória. As quatro cartas devem ficar nas mesmas posições até o fim do desafio.
+5. Saia do modo de teste e confira o progresso e as revisões originais. Em um navegador sem progresso, abra `/jogar?modo=refugio`. Os erros do treino devem ir para o Céu de Lumi, sem alterar estrelas, XP ou sequência de dias.
+6. Retome uma partida com 50 fases concluídas e 150 estrelas. A fase 51 deve estar aberta. A 151ª estrela libera **Lumi do Refúgio**. Complete as quatro fases sem errar, recarregue a página e confira as 162 estrelas, as conquistas e as datas de revisão. Na coleção, a carta 54 deve abrir Salmo 91:4.
 
 ### Colina dos Ventos
 
@@ -85,7 +96,7 @@ Abra `/jogar?teste=1&modo=ventos` no celular. O atalho permite testar as fases 4
 3. Em **Os dois caminhos**, siga as pistas de áudio. Em **Reconstrua o salmo**, escolha *counsel*, *delight*, *streams*, *chaff*, *judgment* e *way*, na ordem dos seis versículos. Confira se há uma pista visual suficiente para jogar também com o som desligado.
 4. Experimente as três fases em pé e na horizontal. Toque em **Sair do teste** e confirme que a partida principal mantém as estrelas, os dias e as datas de revisão.
 5. Em um navegador sem progresso, acesse `/jogar?modo=ventos`. Os erros do treino devem entrar no Céu de Lumi sem alterar estrelas, XP ou sequência de dias.
-6. Retome uma partida com 47 fases concluídas e 141 estrelas. A fase 48 deve estar aberta. A 142ª estrela libera **Lumi dos Ventos**. Complete as três fases sem errar, recarregue a página e confira as 150 estrelas, as conquistas anteriores e as revisões. Na coleção, a carta 50 deve abrir a narração de Salmo 1:6.
+6. Retome uma partida com 47 fases concluídas e 141 estrelas. A fase 48 deve estar aberta. A 142ª estrela libera **Lumi dos Ventos**. Complete as três fases sem errar, recarregue a página e confira as 150 estrelas, as conquistas anteriores, as revisões e a abertura da fase 51. Na coleção, a carta 50 deve abrir a narração de Salmo 1:6.
 
 ### Vale dos Riachos
 
@@ -160,11 +171,11 @@ Com 25 fases concluídas, o jogador entra na fase 26 da Jornada. Confira o desbl
 
 ### Testes da Jornada
 
-Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. O teste `src/game/progress.test.ts` compara os tamanhos dos registros antigos com o manifesto da API. Para verificar os jogos de Gênesis 2 e Salmo 1, as leituras e a compatibilidade entre capítulos, execute estes testes em `frontend/`.
+Com a API local em execução, instale o navegador de teste com `npx playwright install chromium` e execute `npm run test:e2e`. O teste `src/game/progress.test.ts` compara os tamanhos dos registros antigos com o manifesto da API. Para verificar os jogos de Gênesis 2 e dos Salmos 1 e 91, as leituras e a compatibilidade entre capítulos, execute estes testes em `frontend/`.
 
 ```bash
-npm test -- src/game/wind.test.ts src/game/brook.test.ts src/game/sky.test.ts src/game/rest.test.ts src/game/progress.test.ts src/sanctuary/chapters.test.ts src/sanctuary/content.test.ts src/sanctuary/coach/shadow.test.ts
-npx playwright test e2e/wind.spec.ts e2e/brook.spec.ts e2e/rest.spec.ts e2e/mist.spec.ts e2e/word-audio.spec.ts e2e/sanctuary.spec.ts
+npm test -- src/game/refuge.test.ts src/game/wind.test.ts src/game/brook.test.ts src/game/sky.test.ts src/game/rest.test.ts src/game/progress.test.ts src/sanctuary/chapters.test.ts src/sanctuary/content.test.ts src/sanctuary/coach/shadow.test.ts
+npx playwright test e2e/refuge.spec.ts e2e/wind.spec.ts e2e/brook.spec.ts e2e/rest.spec.ts e2e/mist.spec.ts e2e/word-audio.spec.ts e2e/sanctuary.spec.ts
 ```
 
 ## Santuário · protótipo de leitura imersiva
@@ -189,6 +200,8 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 16. Em Salmo 1:2, ensaie *day and night*. Em 1:3, compare *streams* na WEB com *rivers* na KJV. Com a repetição desligada, deixe a narração passar de 1:3 a 1:4 em cada edição. Na **Biblioteca**, verifique se o Salmo 1 tem seis versículos e aparece como capítulo completo.
 17. Abra `/santuario?livro=psalms&capitulo=1&verso=4`. Toque em *chaff* e compare *the wind drives away* com *the wind driveth away*. Em 1:5, abra *judgment* e pratique *shall not stand in the judgment*. Em 1:6, toque nas duas ocorrências de *way* e compare *knows* com *knoweth*.
 18. Nas duas edições, confira o aviso **Salmo concluído** ao fim de 1:6 e o botão **Próximo versículo** desativado. Reinicie a narração e verifique se ela volta a 1:1 na mesma edição. Salve palavras do Salmo 1 e do Salmo 23 e retome cada uma pelo diário.
+19. Abra `/santuario?livro=psalms&capitulo=91&verso=1`. Compare *dwells* e *dwelleth*. Em 91:2, ensaie *my refuge and my fortress*. Em 91:3, repita *deliver you from the snare* na WEB e troque *you* por *thee* na KJV.
+20. Em 91:4, toque em *wings*, salve o cartão e confirme a edição e a passagem ao reabrir o diário. Com a repetição desligada, a narração deve parar em 91:4 e exibir **Amostra concluída**. Reinicie a narração e confira 91:1 na mesma edição. Verifique os links anteriores dos Salmos 1 e 23.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 
@@ -197,7 +210,7 @@ A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, va
 - O Santuário obtém a WEB em `GET /v1/chapters/{book}/{chapter}`. Os textos da KJV e os cartões editoriais ficam em `src/sanctuary/content/`. As notas em português são de estudo. O hebraico mostra um lema, uma forma ou uma expressão do texto de origem. Nem toda palavra gramatical inglesa possui equivalente isolado.
 - O áudio e suas marcações são locais. Consulte o [contrato das faixas](public/sanctuary/audio/README.md). Ao editar uma edição, confira a ordem das palavras, revise os cartões e gere o áudio e os tempos novamente. O teste `content.test.ts` confere a estrutura com os textos de `../data`.
 - O diário guarda no navegador o livro, o capítulo, o versículo, a edição e, para cada cartão, a posição da palavra. Há listas separadas para o visitante e para cada conta. A remoção afeta só o diário local. Uma palavra WEB salva com login também entra no vocabulário via `/v1/vocabulary/seed`. A API preserva o primeiro contexto existente e só cria perguntas para palavras com tradução no dicionário. A KJV fica no dispositivo.
-- O registro `src/sanctuary/chapters.ts` associa cada capítulo à chave usada nos textos, cartões, ensaios e prefixos de áudio. As faixas WEB de Gênesis 2:1 e Salmo 1:1 são `genesis-2-web-1.mp3` e `psalms-1-web-1.mp3`. Os prefixos `genesis` e `psalms` continuam reservados para Gênesis 1 e Salmo 23. Veja as [regras de compatibilidade](../CATALOGO.md#compatibilidade-entre-capítulos).
+- O registro `src/sanctuary/chapters.ts` associa cada capítulo à chave usada nos textos, cartões, ensaios e prefixos de áudio. As faixas WEB de Gênesis 2:1, Salmo 1:1 e Salmo 91:1 são `genesis-2-web-1.mp3`, `psalms-1-web-1.mp3` e `psalms-91-web-1.mp3`. Os prefixos `genesis` e `psalms` continuam reservados para Gênesis 1 e Salmo 23. Veja as [regras de compatibilidade](../CATALOGO.md#compatibilidade-entre-capítulos).
 - Faltam a escuta humana das narrações e a validação em iPhone físico, inclusive com o microfone. Antes da oferta comercial, valide hebraico, IPA e sincronização com revisores e confira os direitos territoriais de distribuição da KJV, especialmente no Reino Unido.
 
 ### Decisão de produto

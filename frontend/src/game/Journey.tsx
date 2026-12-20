@@ -125,6 +125,19 @@ const shortPath = {
 const illustratedPaths: Partial<Record<string, typeof mainPath>> = {
   arquipelago: islandPath,
   savana: savannaPath,
+  refugio: {
+    stops: [
+      [50, 74],
+      [28, 60],
+      [63, 44.5],
+      [52, 28.5],
+    ],
+    curves: [
+      "M50 74 C46 67 28 67 28 60",
+      "M28 60 C28 47 63 52 63 44.5",
+      "M63 44.5 C63 38.5 39 38 39 34.5 C39 30.5 52 30.5 52 28.5",
+    ],
+  },
   ventos: {
     stops: [
       [50, 74],
@@ -251,6 +264,12 @@ const variants = [
     cost: practiceWorld("ventos")!.first * 3 + 1,
     filter:
       "sepia(.6) hue-rotate(-31deg) saturate(1.55) brightness(1.19) drop-shadow(0 0 6px #fffbb4) drop-shadow(0 0 16px #ffae67)",
+  },
+  {
+    name: "Lumi do Refúgio",
+    cost: practiceWorld("refugio")!.first * 3 + 1,
+    filter:
+      "hue-rotate(184deg) saturate(1.5) drop-shadow(0 0 5px #defaff) drop-shadow(0 0 13px #6dc4ff)",
   },
 ];
 function sheet(title: string, content: ReactNode, onClose: () => void) {

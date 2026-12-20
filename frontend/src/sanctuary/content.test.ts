@@ -1,6 +1,6 @@
 import { readFileSync, statSync } from "node:fs";
 import { expect, it } from "vitest";
-import { insights, translations } from "./content";
+import { insights, studyTranslation, translations } from "./content";
 import { chapterKey, chapters, chapterKeys } from "./chapters";
 import { audioRoot, kjvTexts, focusWord, plain, themes, versions, wordAudio, wordRecording, type Track, type Version } from "./library";
 import type { Lesson } from "./lesson/progress";
@@ -64,7 +64,7 @@ it("alinha cada palavra WEB e KJV ao cartão, à narração e ao áudio isolado"
         const url = trackUrl({ book, chapter, version, verse });
         expect(statSync(`public${url}`).size, ref).toBeGreaterThan(0);
         expect(hasWaveform(peaks), ref).toBe(true);
-        expect(translations[key][i], ref).toMatch(/\S/);
+        expect(studyTranslation(key, version, verse), ref).toMatch(/\S/);
         expect(themes[key].comparison[i], ref).toMatch(/\S/);
         for (const list of [cards, starts, ends]) expect(list, ref).toHaveLength(tokens.length);
         tokens.forEach((token, j) => {
@@ -316,4 +316,24 @@ it.each(versions)("distingue o vento, o juízo e os dois caminhos do Salmo 1 na 
   expect(ways.map((w) => w.meaning)).toEqual(["caminho", "caminho"]);
   expect(ways[0].note).not.toBe(ways[1].note);
   expect(cards(6, "perish")).toMatchObject([{ meaning: "perecer" }]);
+});
+
+it.each(versions)("liga as imagens de proteção de Salmos 91:1–4 às pistas da %s", (version) => {
+  const { lessons, cards } = passageLessons(version, 1, 4, 91, "psalms");
+  const web = version === "web";
+  const dwells = web ? "dwells" : "dwelleth";
+  const study = lessons.map((l) => studyTranslation("psalms-91", version, l.verse));
+  expect(study[0]).toContain(web ? "descansará" : "permanecerá");
+  expect(study[1]).toContain(web ? "em quem confio" : "Nele confiarei");
+  expect(study[2]).toContain(web ? "peste mortal" : "peste nociva");
+  expect(study[3]).toContain(web ? "muralha" : "broquel");
+  expect(lessons.map(focusWord)).toEqual([dwells, "refuge", "snare", "wings"]);
+  expect(cards(1, dwells)).toMatchObject([{ meaning: "habita", ipa: web ? "/dwɛlz/" : "/ˈdwɛlɪθ/" }]);
+  expect(cards(1, "shadow")).toMatchObject([{ meaning: "sombra" }]);
+  expect(cards(2, "refuge")).toMatchObject([{ meaning: "refúgio", hebrew: "מַחֲסֶה" }]);
+  expect(cards(2, "fortress")).toMatchObject([{ meaning: "fortaleza" }]);
+  expect(cards(3, "snare")).toMatchObject([{ meaning: "laço", hebrew: "פַּח" }]);
+  expect(cards(4, "wings")).toMatchObject([{ meaning: "asas", ipa: "/wɪŋz/" }]);
+  expect(cards(4, "shield")).toMatchObject([{ meaning: "escudo" }]);
+  expect(cards(4, web ? "rampart" : "buckler")).toMatchObject([{ meaning: web ? "muralha" : "escudo pequeno" }]);
 });

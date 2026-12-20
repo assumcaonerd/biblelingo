@@ -257,8 +257,7 @@
 .wd-beam[data-tilt="right"] span:nth-child(2) {
   background: #9d1747;
 }
-.wd-weights,
-.wd-recap {
+.wd-weights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, 1fr);
@@ -284,49 +283,6 @@
   background: #036651;
   width: 18px;
   height: 18px;
-}
-.wd-recap {
-  background:
-    linear-gradient(#13356baf, #22143ecf),
-    url("/game/ventos.webp") center / cover;
-  gap: 2.5cqh 2cqw;
-  padding: 3%;
-}
-.wd-recap button {
-  position: relative;
-  border-radius: 14px;
-  align-items: flex-end;
-  overflow: hidden;
-  isolation: isolate;
-  font-size: clamp(13px, min(4.25cqw, 6.5cqh), 24px);
-}
-.wd-recap button:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--picture) center/cover;
-}
-.wd-recap button span {
-  background: #171741f5;
-  padding: 0.54em 0;
-  width: 100%;
-}
-.wd-recap button b {
-  position: absolute;
-  inset: 6px auto auto 6px;
-  color: #fff;
-  background: #006253;
-  border: 1.5px solid #b2ffe2;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  border-radius: 20px;
-  padding: 3px 7px;
-}
-.wd-recap button b svg {
-  height: 1em;
-  width: 1em;
 }
 .wd-quest :is(.rs-board button.lit, .wd-recap button.lit span) {
   background: linear-gradient(#087460, #035053);

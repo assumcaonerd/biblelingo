@@ -366,6 +366,11 @@
   background-size: cover;
   background-position: center;
 }
+.sanctuary[data-chapter="psalms-91"] .landscape {
+  background-image: linear-gradient(#1113288c, #10152bd9 36%, #0b1739cf 65%, #24193952), url(/game/refugio.webp);
+  background-size: cover;
+  background-position: center;
+}
 @media (max-width: 760px) {
   .sanctuary { --bar: 110px; }
   .sanctuary header {

@@ -1,10 +1,9 @@
-import { useCallback, useState, type CSSProperties, type PointerEvent } from "react";
+import { useCallback, useState, type PointerEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, Feather, Footprints, Scale, Star, Wheat } from "lucide-react";
 import type { OpeningProps } from "./opening";
 import PsalmRounds, { type Board } from "./PsalmRounds";
 import { deal, finale, gustLane, type Wind } from "./wind";
-import { missions } from "./missions";
-import { story } from "./progress";
+import PsalmMemory from "./PsalmMemory";
 import "./wind.css";
 
 function Gust({ rounds, index, count, locked, pick, miss }: Board) {
@@ -135,38 +134,6 @@ function Roads({ rounds, index, miss, pick, count, locked, outfit }: Board & { o
   );
 }
 
-const psalm = missions.findIndex((m) => m.book === "psalms" && m.chapter === 1 && m.verse === 1);
-
-function Recall({ rounds, index, count, miss, pick, locked }: Board) {
-  return (
-    <div className="rs-board wd-recap">
-      {rounds[index].options.map((choice) => {
-        const n = rounds.findIndex((c) => c.word === choice);
-        const found = n < count;
-        return (
-          <button
-            key={choice}
-            aria-label={choice}
-            lang="en"
-            disabled={locked || found}
-            className={found ? "lit" : miss === choice ? "miss" : ""}
-            style={{ "--picture": "url(" + story(psalm + n) + ")" } as CSSProperties}
-            onClick={() => pick(choice)}
-          >
-            {found && (
-              <b>
-                {n + 1}
-                <Check />
-              </b>
-            )}
-            <span>{choice}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 export default function WindGame({ game, ...props }: OpeningProps & { game: Wind }) {
   const [remember, setRemember] = useState(false);
   const startRecall = useCallback(() => setRemember(true), []);
@@ -199,7 +166,7 @@ export default function WindGame({ game, ...props }: OpeningProps & { game: Wind
         ) : kind === "ways" ? (
           <Roads {...board} outfit={props.outfit} />
         ) : (
-          <Recall {...board} />
+          <PsalmMemory {...board} chapter={1} className="wd-recap" />
         )
       }
     </PsalmRounds>

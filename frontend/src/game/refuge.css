@@ -1,0 +1,314 @@
+.quest.rf-quest {
+  --edge: #ffea9d;
+  background:
+    linear-gradient(#20165dba, #1e176420 46%, #1312479c),
+    var(--biome) center/cover;
+}
+.rf-quest .rs-cue {
+  padding-inline: 8px;
+  gap: 6px;
+}
+.rf-quest .rs-guide {
+  text-wrap: balance;
+}
+.rf-quest .rs-cue button {
+  width: 44px;
+  height: 44px;
+}
+.rf-quest .rs-board {
+  background-size: 100% 100%;
+}
+.rf-quest .rs-board button {
+  min-height: 44px;
+  border: 2px solid #ffe393;
+  color: #fff;
+  text-shadow: 0 2px #0b193b8c;
+  box-shadow:
+    inset 0 3px #fff3,
+    0 4px #29163f,
+    0 6px 10px #0c0b3259;
+}
+.rf-shade,
+.rf-shield {
+  touch-action: none;
+  cursor: grab;
+}
+.rf-shade {
+  background-image: linear-gradient(#140a4f11, #21095144), url("/game/story-50.webp");
+}
+.rf-shield {
+  background-image: linear-gradient(#220e480f, #26035766), url("/game/story-53.webp");
+}
+.rf-lanes {
+  position: absolute;
+  inset: 9% 0 auto;
+  display: flex;
+  justify-content: space-around;
+}
+.rf-lanes button,
+.rf-options button {
+  flex-direction: column;
+  gap: 0.6cqh;
+  position: relative;
+  background: linear-gradient(#4a388d, #221659);
+}
+.rf-lanes button {
+  width: 31%;
+  height: clamp(54px, 26cqh, 124px);
+  border-radius: 50% 50% 15px 15px;
+  background: radial-gradient(ellipse at 50% 10%, #25679d, #14173f 85%);
+  font-size: clamp(14px, 4.8cqw, 24px);
+}
+.rf-shield button {
+  width: 44%;
+  font-size: clamp(15px, 5.5cqw, 28px);
+  border-radius: 24px;
+  background: linear-gradient(#753793, #311762);
+}
+.rf-lanes button svg,
+.rf-options button svg {
+  width: auto;
+  height: clamp(16px, 8cqh, 40px);
+  color: #ffdf67;
+  filter: drop-shadow(0 2px 2px #30165e);
+}
+.rf-lanes button.aim {
+  border-color: white;
+  background: #316386;
+  box-shadow: 0 0 24px 6px #ffdc5b;
+  scale: 1.04;
+}
+.rf-lanes button:after {
+  content: "";
+  position: absolute;
+  top: 120%;
+  width: 80%;
+  height: 4cqh;
+  z-index: -1;
+  border-radius: 50%;
+  background: #170e43b3;
+  box-shadow: 0 0 15px #15143c;
+}
+.rf-shade > svg > path,
+.rf-shield > svg > path {
+  stroke: white;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 0.05 0.09;
+  fill: none;
+  filter: drop-shadow(0 1px 1px #21113a);
+}
+.rf-shade > svg > path.glow,
+.rf-shield > svg > path.glow {
+  stroke: #ffeb72;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  animation: rs-line 0.3s both;
+}
+.rf-piece {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  translate: -50% -50%;
+  width: min(30cqw, 36cqh);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 4px 5px #080a3299) drop-shadow(0 0 6px #fff496);
+  transition:
+    left 0.4s,
+    top 0.4s,
+    scale 0.4s;
+}
+.rf-piece[data-drag="true"] {
+  transition: none;
+  scale: 0.82;
+}
+.rf-piece[data-won="true"] {
+  scale: 0.65;
+  filter: drop-shadow(0 0 9px #67fff3);
+}
+.rf-piece img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: var(--lumi-effect);
+  -webkit-user-drag: none;
+}
+.rf-piece svg {
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  color: #ffefac;
+  fill: #d49043;
+}
+.rf-piece svg:first-child {
+  width: 65%;
+  height: 65%;
+  fill: #182457;
+  stroke: #ffe494;
+  stroke-width: 1.65;
+}
+.rf-piece svg:last-child {
+  width: 29%;
+  height: 29%;
+  fill: #ffc53a;
+}
+.rf-piece svg:not(:first-child, :last-child) {
+  opacity: 0.55;
+  fill: #171347;
+}
+.rf-piece svg.set:not(:first-child, :last-child) {
+  opacity: 1;
+  fill: #ffba25;
+  filter: drop-shadow(0 0 6px gold);
+}
+.rf-gate {
+  background-image: linear-gradient(#45225911, #20083955), url("/game/story-51.webp");
+}
+.rf-gate:before,
+.rf-lock,
+.rf-bird {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.rf-gate:before {
+  content: "";
+  width: 50%;
+  aspect-ratio: 1;
+  opacity: 0;
+  background: radial-gradient(white, #ffed91b8, transparent 70%);
+  transition:
+    opacity 0.5s,
+    scale 1s;
+}
+.rf-gate[data-done="true"]:before {
+  opacity: 1;
+  scale: 3;
+}
+.rf-lock,
+.rf-bird {
+  display: grid;
+  place-items: center;
+  border: 3px solid #ffdf7d;
+  box-shadow:
+    inset 0 0 0 3px #8a461b,
+    0 4px #432031,
+    0 0 22px #fff092;
+  border-radius: 50%;
+  width: min(29cqw, 36cqh);
+  aspect-ratio: 1;
+  background: radial-gradient(#7f371f, #3f193a 70%);
+}
+.rf-lock svg,
+.rf-bird svg {
+  width: 56%;
+  height: 56%;
+  color: #ffdf7d;
+}
+.rf-lock i {
+  position: absolute;
+  width: 12%;
+  aspect-ratio: 1;
+  background: #261036;
+  border: 1px solid #ffdb8b;
+  border-radius: 50%;
+}
+.rf-lock i.set {
+  background: #95fff6;
+  box-shadow: 0 0 8px #72ffff;
+}
+.rf-gate[data-done="true"] .rf-lock {
+  background: #025861;
+  animation: rf-open 0.8s both;
+}
+.rf-options {
+  position: absolute;
+  inset: 4% 2% 5%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 6% 32%;
+}
+.rf-options button {
+  border-radius: 18px;
+  background: linear-gradient(#91401e, #591939);
+  font-size: clamp(13px, 4.25cqw, 22px);
+}
+.rf-options button svg {
+  height: clamp(16px, 7cqh, 32px);
+}
+.rf-snare {
+  background-image: linear-gradient(#03417b22, #13185322), url("/game/story-52.webp");
+}
+.rf-snare button {
+  background: linear-gradient(#244a85, #142551);
+  font-size: clamp(13px, 4.1cqw, 23px);
+}
+.rf-snare > svg > path {
+  stroke: #ffbc5c;
+  stroke-width: 1.6;
+  fill: none;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0.6px 0.3px #5f2700);
+  transition: stroke-dashoffset 0.48s;
+}
+.rf-snare > svg > path.cut {
+  stroke-dashoffset: 1;
+}
+.rf-bird {
+  background: linear-gradient(#5e93bf, #0d3769);
+  width: min(22cqw, 28cqh);
+  box-shadow:
+    0 3px #3c1648,
+    0 0 18px #fff;
+}
+.rf-bird svg {
+  width: 68%;
+  height: 68%;
+  color: #fffbdd;
+  fill: #fff6;
+}
+.rf-snare[data-done="true"] .rf-bird {
+  animation: rf-fly 1.9s 0.24s both;
+}
+.rf-quest .rf-memory {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rf-quest :is(.rs-board button.lit, .rf-memory button.lit span) {
+  background: linear-gradient(#087c76, #064b51);
+  border-color: #98ffea;
+  box-shadow:
+    0 4px #143245,
+    0 0 17px #78ffe6;
+}
+.rf-quest :is(.rs-board button.miss, .rf-memory button.miss span) {
+  background: linear-gradient(#bf2448, #731d46);
+  border-color: #ffc6c6;
+  animation: rs-bump 0.3s;
+}
+@keyframes rf-open {
+  50% {
+    scale: 1.25;
+    rotate: -10deg;
+  }
+}
+@keyframes rf-fly {
+  35% {
+    translate: -48% -68%;
+    rotate: -18deg;
+  }
+  to {
+    translate: 100% -470%;
+    scale: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rf-quest .rs-board *,
+  .rf-gate:before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

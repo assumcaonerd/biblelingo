@@ -4,7 +4,7 @@ Protótipo com voz sintética em inglês americano, sem gravações comerciais o
 
 ## Fontes e preparação
 
-- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O catálogo cobre Gênesis 1, Gênesis 2:1–7, Salmo 1 e Salmo 23 nas duas edições.
+- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O catálogo cobre Gênesis 1, Gênesis 2:1–7, os Salmos 1 e 23 e Salmo 91:1–4 nas duas edições.
 - Modelo [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0), arquivos [kokoro-v1.0.onnx e voices-v1.0.bin](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0), kokoro-onnx 0.6.1, ONNX Runtime 1.32.0. O estilo mistura os vetores de am_michael (70%) e am_onyx (30%).
 - Pronúncia com o léxico americano [Misaki](https://github.com/hexgrad/misaki) 0.9.4 e ajustes manuais de ênfase, flexão e palavras ausentes. O texto para síntese trata LORD como Lord e preserva uma unidade por palavra. Velocidade padrão de 0,80 nos versículos e 0,87 nas palavras isoladas. Na expansão, algumas palavras usam velocidades de 0,84 a 1,00. A tomada de “whose” usa apenas am_michael. Alguns períodos usam tomadas por frase a 0,79 para alongar as pausas.
 - Para obter os tempos no modelo ONNX indicado, exponha `/encoder/Gather_output_0` como segunda saída `duration` via Identity (int64). Use `create_timed` com fonemas, sem corte ou pausas adicionais. Agrupe os intervalos dos fonemas por palavra, antecipe a transição visual interna em cerca de 90 ms e compense os cortes de silêncio e a junção de frases. Confira se cada intervalo contém sinal. A nova síntese exige novos tempos e picos.
@@ -14,10 +14,10 @@ Protótipo com voz sintética em inglês americano, sem gravações comerciais o
 
 Mantenha o gerador fora da API. No ambiente de áudio, use Python 3.12 com NumPy, kokoro-onnx, ONNX Runtime e FFmpeg. Prepare uma pasta com o modelo `timed.onnx` descrito acima, as vozes em `voices.bin` e o léxico americano de Misaki em `gold.json`. Conserve a pasta local `dict/` com as tomadas PCM originais para evitar recompressão do material antigo. Quando faltam matrizes, o gerador copia os quadros MP3 do banco publicado até o início de um quadro de 24 ms dentro da pausa final de 350 ms. O FFmpeg une esse trecho às novas pronúncias sem recomprimir as antigas. O gerador confere se as amostras de cada lado desse corte permanecem idênticas.
 
-Após inserir as duas edições do novo trecho **no fim** das respectivas listas, execute os comandos abaixo na raiz do projeto. Para o Salmo 1, o gerador seleciona os registros WEB com `chapterNumber` igual a 1 e usa o arquivo KJV `frontend/src/sanctuary/content/psalms1-kjv.json`. Em ambas as edições, a lista do capítulo começa no versículo 1. Para Gênesis 2, use `--book genesis --chapter 2`.
+Após inserir as duas edições do novo trecho **no fim** das respectivas listas, execute os comandos abaixo na raiz do projeto. Para o Salmo 91, o gerador seleciona os registros WEB com `chapterNumber` igual a 91 e usa o arquivo KJV `frontend/src/sanctuary/content/psalms91-kjv.json`. Em ambas as edições, a lista do capítulo começa no versículo 1. Para Gênesis 2, use `--book genesis --chapter 2`.
 
 ```sh
-python scripts/expand_audio.py --assets /caminho/dos/modelos --book psalms --chapter 1
+python scripts/expand_audio.py --assets /caminho/dos/modelos --book psalms --chapter 91
 python scripts/split_words.py
 cd frontend
 npm test -- src/sanctuary/content.test.ts
@@ -74,3 +74,9 @@ Ao regenerar Salmo 1, confira em `EXCERPTS` os cortes de *standeth* (KJV, 1:1), 
 Salmo 1:4–6 conclui o capítulo com seis leituras e mais 98 marcadores, 49 em cada edição. Com as 12 novas pronúncias, o banco contém 350 palavras. O catálogo tem 100 narrações e 2.373 marcações nas duas edições. Use *wind* /wɪnd/ como substantivo em 1:4. Compare *drives* e *knows* na WEB com *driveth* e *knoweth* na KJV.
 
 Os cartões de *chaff* (KJV, 1:4), *judgment* (WEB, 1:5) e *knoweth* (KJV, 1:6) usam recortes de `EXCERPTS`. Ao refazer as narrações, preserve o /tʃ/ de *chaff*, o /t/ final de *judgment* e o /θ/ de *knoweth*. Confira a passagem contínua de 1:3 para 1:4 e a pausa em 1:6 com a repetição desligada.
+
+Salmo 91:1–4 acrescenta oito narrações e 152 marcadores, 75 na WEB e 77 na KJV. O catálogo passa a 108 leituras e 2.525 marcações. As 30 pronúncias novas completam 380 clipes no banco, além do adjetivo *blessed*. Na WEB, as aspas de 91:2 delimitam a fala e não criam marcadores. Em 91:4, as três frases da WEB pertencem à mesma faixa.
+
+Em 91:1, confira a diferença entre a sílaba única de *dwells* /dwɛlz/ na WEB e as duas de *dwelleth* /ˈdwɛlɪθ/ na KJV. Em 91:4, verifique o /ð/ de *feathers*, o /z/ final de *wings* e o /t/ de *shalt* antes de *thou* na KJV. A entrada de cada forma em `PHONES` atende à narração e à pronúncia isolada.
+
+O cartão de *trust* usa o fim da leitura de 91:2 na KJV. Se alterar a faixa, ajuste `EXCERPTS` para excluir o *I* que a precede. Os clipes de *fortress*, *pestilence*, *secret*, *take*, *thee* e *whom* usam a palavra de apoio *God*. Confira o início da consoante de cada cartão após os cortes de `CLIP_STARTS`.

@@ -135,6 +135,7 @@ type Passage = PassageCard & {
   extraCard?: PassageCard;
   playWord?: boolean;
   translation: string;
+  kjvTranslation?: string;
   web: string;
   kjv: string;
 };
@@ -155,7 +156,8 @@ async function checkPassage(page: Page, passages: Passage[], chapter = 1, book =
       const src = `/sanctuary/audio/${prefix}${version}-${passage.verse}.mp3`;
       await expect(track).toHaveAttribute("src", src);
       await expect(page.locator(".passage h1")).toContainText(passage[version]);
-      await expect(page.locator(".translation")).toContainText(passage.translation);
+      const translation = version === "kjv" ? passage.kjvTranslation ?? passage.translation : passage.translation;
+      await expect(page.locator(".translation")).toContainText(translation);
       await expect(page.locator(".passage button[data-focus=true]")).toHaveAttribute("aria-label", passage.focus ?? card.word);
       await button(page, "Ouvir narração").click();
       await expect(page.locator(".passage button[data-lit=true]")).toBeVisible();
@@ -694,3 +696,116 @@ for (const [version, edition] of [["web", "World English Bible"], ["kjv", "King 
     await button(page, "Pausar").click();
   });
 }
+
+test("Salmos 91:1–4 abre oito leituras com cartões, áudio e prática da edição escolhida", async ({ page }) => {
+  await checkPassage(page, [
+    {
+      verse: 1, word: "dwells", pt: "habita",
+      kjvCard: { word: "dwelleth", pt: "habita" },
+      extraCard: { word: "shadow", pt: "sombra" },
+      playWord: true,
+      translation: "descansará à sombra do Todo-Poderoso",
+      kjvTranslation: "permanecerá à sombra do Todo-Poderoso",
+      web: "He who dwells in the secret place",
+      kjv: "He that dwelleth in the secret place",
+    },
+    {
+      verse: 2, word: "refuge", pt: "refúgio",
+      extraCard: { word: "fortress", pt: "fortaleza" },
+      translation: "em quem confio",
+      kjvTranslation: "Nele confiarei",
+      web: "in whom I trust",
+      kjv: "in him will I trust",
+    },
+    {
+      verse: 3, word: "snare", pt: "laço",
+      translation: "da peste mortal",
+      kjvTranslation: "da peste nociva",
+      web: "he will deliver you from the snare",
+      kjv: "he shall deliver thee from the snare",
+    },
+    {
+      verse: 4, word: "wings", pt: "asas",
+      extraCard: { word: "shield", pt: "escudo" },
+      playWord: true,
+      translation: "seu escudo e sua muralha",
+      kjvTranslation: "teu escudo e teu broquel",
+      web: "your shield and rampart",
+      kjv: "thy shield and buckler",
+    },
+  ], 91, "psalms");
+  await button(page, "Notas de leitura").click();
+  const note = page.getByRole("dialog").locator("p").first();
+  await expect(note).toContainText("rampart");
+  await expect(note).toContainText("buckler");
+});
+
+test("a amostra de Salmos 91 para no verso 4 e preserva os links e favoritos dos Salmos 1 e 23", async ({ page }) => {
+  test.setTimeout(80000);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/santuario?livro=psalms&verso=4");
+  const audio = page.locator("footer audio");
+  const panel = page.getByRole("dialog");
+  await expect(audio).toHaveAttribute("src", "/sanctuary/audio/psalms-web-4.mp3");
+  await button(page, "Marcar versículo").click();
+  await button(page, "Biblioteca").click();
+  await button(page, "Salmos 1:4").click();
+  await expect(button(page, "Marcar versículo")).toHaveAttribute("aria-pressed", "false");
+  await button(page, "Marcar versículo").click();
+  await button(page, "KJV").click();
+  await button(page, "Biblioteca").click();
+  const sample = panel.locator(".collection").filter({ has: button(page, "Salmos 91:1") });
+  await expect(sample).toContainText("Amostra 1–4");
+  await expect(sample.getByRole("button", { name: /^Salmos 91:\d+$/ })).toHaveCount(4);
+  await button(page, "Salmos 91:4").click();
+  await expect(audio).toHaveAttribute("src", "/sanctuary/audio/psalms-91-kjv-4.mp3");
+  await expect(button(page, "Marcar versículo")).toHaveAttribute("aria-pressed", "false");
+  await button(page, "Marcar versículo").click();
+  for (const [version, name] of [["kjv", "King James Version"], ["web", "World English Bible"]]) {
+    await button(page, version.toUpperCase()).click();
+    await expect(button(page, "Próximo versículo")).toBeDisabled();
+    await expect(audio).toHaveAttribute("src", `/sanctuary/audio/psalms-91-${version}-4.mp3`);
+    await expect(button(page, "Ouvir narração")).toBeInViewport({ ratio: 0.99 });
+    await button(page, "Ouvir narração").click();
+    await expect(page.getByRole("status")).toHaveText("Amostra concluída · " + name, { timeout: 22000 });
+    await expect(audio).toHaveJSProperty("ended", true);
+    await expect(audio).toHaveJSProperty("paused", true);
+  }
+  await page.reload();
+  await button(page, "Diário").click();
+  await expect(panel.locator("article.entry")).toHaveCount(3);
+  for (const file of ["psalms-web-4", "psalms-1-web-4", "psalms-91-kjv-4"]) {
+    await expect(panel.locator(`article.entry audio[src="/sanctuary/audio/${file}.mp3"]`)).toHaveCount(1);
+  }
+});
+
+test("a conta retoma a voz de Salmos 91:2 sem antecipar a prática da outra edição", async ({ page }) => {
+  await createAccount(page);
+  await page.goto("/santuario?livro=psalms&capitulo=91&verso=2");
+  const save = page.waitForRequest((req) => req.url().endsWith("/v1/vocabulary/seed") && req.method() === "POST");
+  await button(page, "fortress").click();
+  await button(page, "Salvar no diário").click();
+  expect((await save).postDataJSON()).toMatchObject({
+    book: "psalms", chapter: 91, verse_number: 2, words: ["fortress"],
+  });
+  await expect(button(page, "Salva no diário")).toBeVisible();
+  await button(page, "Fechar").click();
+  await button(page, "Prática").click();
+  await button(page, "Ouvir versículo").click();
+  const attempt = page.waitForRequest((req) =>
+    req.url().endsWith("/v1/mastery") && req.method() === "POST" && req.postDataJSON().kind === "understand",
+  );
+  await button(page, "É nele que encontro proteção.").click();
+  expect((await attempt).postDataJSON()).toMatchObject({
+    book: "psalms", chapter: 91, verse: 2, version: "web", kind: "understand",
+  });
+  await expect(button(page, "Praticar a pronúncia")).toBeVisible();
+  await page.reload();
+  await button(page, "Prática").click();
+  await button(page, "Ensaiar trecho: my refuge and my fortress").click();
+  await expect(page.locator(".coach-graph")).toBeVisible();
+  await button(page, "Fechar").click();
+  await button(page, "KJV").click();
+  await button(page, "Prática").click();
+  await expect(page.getByRole("heading", { name: "Escuta atenta" })).toBeVisible();
+});

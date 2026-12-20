@@ -113,6 +113,13 @@ it("mantém o treino de cada mundo nas suas próprias fases", () => {
     expect(linkTo(47 + i)).toBe("/santuario?livro=psalms&capitulo=1&verso=" + (i + 4));
     expect(linkTo(i + 3)).toBe("/santuario?livro=psalms&verso=" + (i + 4));
   }
+  const refuge = practiceWorld("refugio");
+  expect(refuge).toMatchObject({ first: 50, size: 4, name: "Monte do Refúgio" });
+  for (let i = 0; i < 4; i++) {
+    expect(worlds[region(50 + i)]).toBe(refuge);
+    expect(passage(50 + i)).toBe("Salmos 91:" + (i + 1));
+    expect(linkTo(50 + i)).toBe("/santuario?livro=psalms&capitulo=91&verso=" + (i + 1));
+  }
   for (const mode of [null, "", "mar", "estrelas", "corrida", "inexistente"]) {
     expect(practiceWorld(mode)).toBeUndefined();
   }
@@ -127,7 +134,7 @@ it("aceita os mesmos tamanhos históricos do manifesto da API, sem aceitar lista
   }
 });
 
-it.each([16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47])(
+it.each([16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50])(
   "migra os %i resultados locais sem tocar nos recordes, revisões e dias do visitante",
   (size) => {
     const legacy = {
@@ -157,7 +164,7 @@ it.each([16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47])(
   },
 );
 
-it.each([16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47])(
+it.each([16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50])(
   "sincroniza uma conta de %i fases sem sobrescrever novas estrelas com respostas antigas",
   async (size) => {
     const previous = { ...empty(), stars: Array(size).fill(2) };
