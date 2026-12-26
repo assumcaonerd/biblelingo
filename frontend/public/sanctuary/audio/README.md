@@ -4,7 +4,7 @@ Protótipo com voz sintética em inglês americano, sem gravações comerciais o
 
 ## Fontes e preparação
 
-- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O catálogo cobre Gênesis 1, Gênesis 2:1–7, os Salmos 1 e 23 e Salmo 91:1–4 nas duas edições.
+- Os textos WEB vêm de `data/psalms_sample.json` e `data/genesis_sample.json`. As leituras KJV usam as listas em `frontend/src/sanctuary/content/*-kjv.json`. O catálogo cobre Gênesis 1, Gênesis 2:1–7, os Salmos 1 e 23 e Salmo 91:1–8 nas duas edições.
 - Modelo [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0), arquivos [kokoro-v1.0.onnx e voices-v1.0.bin](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0), kokoro-onnx 0.6.1, ONNX Runtime 1.32.0. O estilo mistura os vetores de am_michael (70%) e am_onyx (30%).
 - Pronúncia com o léxico americano [Misaki](https://github.com/hexgrad/misaki) 0.9.4 e ajustes manuais de ênfase, flexão e palavras ausentes. O texto para síntese trata LORD como Lord e preserva uma unidade por palavra. Velocidade padrão de 0,80 nos versículos e 0,87 nas palavras isoladas. Na expansão, algumas palavras usam velocidades de 0,84 a 1,00. A tomada de “whose” usa apenas am_michael. Alguns períodos usam tomadas por frase a 0,79 para alongar as pausas.
 - Para obter os tempos no modelo ONNX indicado, exponha `/encoder/Gather_output_0` como segunda saída `duration` via Identity (int64). Use `create_timed` com fonemas, sem corte ou pausas adicionais. Agrupe os intervalos dos fonemas por palavra, antecipe a transição visual interna em cerca de 90 ms e compense os cortes de silêncio e a junção de frases. Confira se cada intervalo contém sinal. A nova síntese exige novos tempos e picos.
@@ -80,3 +80,7 @@ Salmo 91:1–4 acrescenta oito narrações e 152 marcadores, 75 na WEB e 77 na K
 Em 91:1, confira a diferença entre a sílaba única de *dwells* /dwɛlz/ na WEB e as duas de *dwelleth* /ˈdwɛlɪθ/ na KJV. Em 91:4, verifique o /ð/ de *feathers*, o /z/ final de *wings* e o /t/ de *shalt* antes de *thou* na KJV. A entrada de cada forma em `PHONES` atende à narração e à pronúncia isolada.
 
 O cartão de *trust* usa o fim da leitura de 91:2 na KJV. Se alterar a faixa, ajuste `EXCERPTS` para excluir o *I* que a precede. Os clipes de *fortress*, *pestilence*, *secret*, *take*, *thee* e *whom* usam a palavra de apoio *God*. Confira o início da consoante de cada cartão após os cortes de `CLIP_STARTS`.
+
+Salmo 91:5–8 acrescenta oito narrações e 138 marcadores, 69 por edição. O catálogo chega a 116 leituras e 2.663 marcações. As 27 novas pronúncias completam 407 clipes no banco, além do adjetivo *blessed*. Em 91:7, *ten thousand* tem dois marcadores em ambas as edições. Em 91:8, *eyes* /aɪz/ recebe um só marcador desde o início do ditongo.
+
+Compare os finais de *flies*, *walks* e *wastes* na WEB com a sílaba extra de *flieth*, *walketh* e *wasteth* na KJV. Nos cartões de *arrow*, *at*, *eyes*, *fall*, *flieth*, *see*, *terror*, *thine*, *wastes* e *wasteth*, `CLIPS` inclui uma pausa longa depois de *God*. Ao regenerar essas tomadas, confira os cortes em `CLIP_STARTS` para que só a palavra do cartão seja ouvida. Preserve o /t/ de *at* e o /s/ final de *wastes*.

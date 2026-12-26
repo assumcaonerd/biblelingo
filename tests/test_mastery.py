@@ -66,7 +66,10 @@ class MasteryTests(unittest.TestCase):
             "dwells", "dwelleth", "secret", "rest", "abide", "shadow", "almighty",
             "refuge", "fortress", "trust", "deliver", "snare", "fowler", "deadly",
             "noisome", "pestilence", "feathers", "wings", "faithfulness", "truth",
-            "shield", "rampart", "buckler",
+            "shield", "rampart", "buckler", "afraid", "terror", "night", "arrow",
+            "flies", "flieth", "walks", "walketh", "darkness", "destruction", "wastes",
+            "wasteth", "noonday", "thousand", "fall", "side", "right", "near", "nigh",
+            "eyes", "behold", "recompense", "reward", "wicked",
         } <= words)
         self._assert_translated(words)
 

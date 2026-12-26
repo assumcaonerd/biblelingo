@@ -9,7 +9,7 @@ const LESSONS = [
   { book: "genesis", chapter: 2, label: "Gênesis 2:1–7" },
   { book: "psalms", chapter: 1, label: "Salmos 1" },
   { book: "psalms", chapter: 23, label: "Salmos 23" },
-  { book: "psalms", chapter: 91, label: "Salmos 91:1–4" },
+  { book: "psalms", chapter: 91, label: "Salmos 91:1–8" },
 ] as const;
 
 type Lesson = (typeof LESSONS)[number];

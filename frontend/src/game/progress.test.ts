@@ -120,6 +120,13 @@ it("mantém o treino de cada mundo nas suas próprias fases", () => {
     expect(passage(50 + i)).toBe("Salmos 91:" + (i + 1));
     expect(linkTo(50 + i)).toBe("/santuario?livro=psalms&capitulo=91&verso=" + (i + 1));
   }
+  const watch = practiceWorld("vigilia");
+  expect(watch).toMatchObject({ first: 54, size: 4, name: "Torre da Vigília" });
+  for (let i = 0; i < 4; i++) {
+    expect(worlds[region(54 + i)]).toBe(watch);
+    expect(passage(54 + i)).toBe("Salmos 91:" + (i + 5));
+    expect(linkTo(54 + i)).toBe("/santuario?livro=psalms&capitulo=91&verso=" + (i + 5));
+  }
   for (const mode of [null, "", "mar", "estrelas", "corrida", "inexistente"]) {
     expect(practiceWorld(mode)).toBeUndefined();
   }
@@ -134,7 +141,7 @@ it("aceita os mesmos tamanhos históricos do manifesto da API, sem aceitar lista
   }
 });
 
-it.each([16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50])(
+it.each([16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50, 54])(
   "migra os %i resultados locais sem tocar nos recordes, revisões e dias do visitante",
   (size) => {
     const legacy = {
@@ -164,7 +171,7 @@ it.each([16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50])(
   },
 );
 
-it.each([16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50])(
+it.each([16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50, 54])(
   "sincroniza uma conta de %i fases sem sobrescrever novas estrelas com respostas antigas",
   async (size) => {
     const previous = { ...empty(), stars: Array(size).fill(2) };

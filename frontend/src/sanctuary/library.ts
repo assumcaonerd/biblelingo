@@ -117,7 +117,10 @@ export const themes: Record<ChapterKey, ChapterTheme> = {
     chapter: 91,
     subtitle: "À sombra do Altíssimo",
     cover: "/game/refugio.webp",
-    focus: [{ web: "dwells", kjv: "dwelleth" }, "refuge", "snare", "wings"],
+    focus: [
+      { web: "dwells", kjv: "dwelleth" }, "refuge", "snare", "wings",
+      "arrow", "noonday", { web: "near", kjv: "nigh" }, { web: "recompense", kjv: "reward" },
+    ],
     history:
       "No terreno seco das colinas de Judá, uma rocha podia oferecer sombra no calor do dia. Em tempos de perigo, as muralhas de uma fortaleza davam abrigo. O salmo aproxima essas imagens de proteção de uma cena mais íntima. Uma ave acolhe os filhotes sob as asas.",
     comparison: [
@@ -125,6 +128,10 @@ export const themes: Record<ChapterKey, ChapterTheme> = {
       "Na WEB, “in whom I trust” significa “em quem confio”. Na KJV, “in him will I trust” traz “in him” para a frente e põe “will” antes de “I”. Leia essa declaração como “I will trust in him”.",
       "O caçador de aves usa um laço, “a snare”. No perigo seguinte, “noisome” é uma palavra antiga para algo nocivo. A WEB diz “deadly”, mortal. Como você diria “peste mortal” em inglês?",
       "A WEB diz “under his wings you will take refuge”. Na KJV, “under his wings shalt thou trust” significa “debaixo de suas asas confiarás”. Compare o fim do versículo. A WEB fala de uma muralha, “rampart”, e a KJV de um broquel, “buckler”, um escudo pequeno.",
+      "Compare “afraid of” na WEB com “afraid for” na KJV. Ouça a passagem da noite para o dia nas duas edições. O que voa de dia? Diga “the arrow that flieth” com o verbo da WEB.",
+      "A imagem da noite e do dia volta nas palavras “darkness” e “noonday”. Na KJV, ouça “walketh” e “wasteth”. Na WEB, as formas “walks” e “wastes” têm uma sílaba só.",
+      "A WEB apresenta uma possibilidade com “may fall”. A KJV usa o futuro “shall fall”. O final das duas versões expressa a mesma certeza. Compare “near you” com “nigh thee”.",
+      "“Thine eyes” na KJV corresponde a “your eyes” na WEB. Em geral, “reward” é uma recompensa. Aqui o poeta fala da retribuição que os ímpios recebem por seus atos. A WEB usa “recompense”.",
     ],
   },
 };

@@ -84,6 +84,10 @@ const kjvTranslations: Partial<Record<ChapterKey, string[]>> = {
     "Direi do Senhor que ele é meu refúgio e minha fortaleza, meu Deus. Nele confiarei.",
     "Certamente ele te livrará do laço do caçador de aves e da peste nociva.",
     "Ele te cobrirá com suas penas, e debaixo de suas asas confiarás. A verdade dele será teu escudo e teu broquel.",
+    "Não terás medo do terror da noite, nem da flecha que voa de dia,",
+    "nem da peste que anda na escuridão, nem da destruição que devasta ao meio-dia.",
+    "Mil cairão ao teu lado e dez mil à tua direita, mas o perigo não chegará perto de ti.",
+    "Apenas com teus olhos contemplarás e verás a retribuição dos ímpios.",
   ],
 };
 

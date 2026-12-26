@@ -1,6 +1,6 @@
 # Evolução dos versículos do BibleLingo
 
-Registro de 20 de dezembro de 2026. Gênesis 1 e os Salmos 1 e 23 estão completos. As amostras cobrem Gênesis 2:1–7 e Salmo 91:1–4. A Jornada reúne 54 passagens em 15 mundos, com até 162 estrelas. Cada passagem tem uma fase, uma ilustração e duas lições narradas. O Santuário oferece 108 leituras com tradução de estudo, explicações por palavra e prática de escuta, compreensão, voz e memória. A maestria de cada versículo é independente por edição.
+Registro de 26 de dezembro de 2026. Gênesis 1 e os Salmos 1 e 23 estão completos. As amostras cobrem Gênesis 2:1–7 e Salmo 91:1–8. A Jornada reúne 58 passagens em 16 mundos, com até 174 estrelas. Cada passagem tem uma fase, uma ilustração e duas lições narradas. O Santuário oferece 116 leituras com tradução de estudo, explicações por palavra e prática de escuta, compreensão, voz e memória. A maestria de cada versículo é independente por edição.
 
 | Fases | Mundo | Passagens | Leituras WEB e KJV |
 | --- | --- | --- | ---: |
@@ -19,6 +19,20 @@ Registro de 20 de dezembro de 2026. Gênesis 1 e os Salmos 1 e 23 estão complet
 | 45–47 | Vale dos Riachos | Salmo 1:1–3 | 6 |
 | 48–50 | Colina dos Ventos | Salmo 1:4–6 | 6 |
 | 51–54 | Monte do Refúgio | Salmo 91:1–4 | 8 |
+| 55–58 | Torre da Vigília | Salmo 91:5–8 | 8 |
+
+## Torre da Vigília
+
+Na [Torre da Vigília](https://biblelingo-production.up.railway.app/jogar?modo=vigilia), a fase 55 abre após a 54. Antes disso, o treino registra erros para revisão e mantém as estrelas e o XP. Para experimentar as quatro fases sem mexer nas revisões da partida principal, abra o [modo de teste](https://biblelingo-production.up.railway.app/jogar?teste=1&modo=vigilia). A 163ª estrela libera **Lumi da Vigília**.
+
+| Passagem | Desafio de inglês | Prática de voz na WEB e na KJV |
+| --- | --- | --- |
+| [Salmo 91:5](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=91&verso=5) | Arraste a flecha de luz ou toque no alvo. Complete *by night* e *by day*. | *the arrow that flies by day* e *the arrow that flieth by day* |
+| [Salmo 91:6](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=91&verso=6) | Gire o ponteiro até a tradução certa e ilumine a paisagem. | *that wastes at noonday* e *that wasteth at noonday* |
+| [Salmo 91:7](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=91&verso=7) | Ligue as estrelas ao redor de Lumi. Distinga *a thousand* de *ten thousand* e *side* de *right*. | *will not come near you* e *shall not come nigh thee* |
+| [Salmo 91:8](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=91&verso=8) | Ajuste o foco da luneta. Depois, complete os quatro trechos de memória com *arrow*, *noonday*, *right* e *eyes*. | *see the recompense of the wicked* e *see the reward of the wicked* |
+
+As oito leituras acrescentam 138 cartões sincronizados, 69 em cada edição. O catálogo chega a 2.663 marcações, 116 narrações e 407 pronúncias individuais, além da gravação contextual de *blessed*. Com 26 verbetes novos, os 74 termos dos exercícios do Salmo 91 têm tradução nos cinco idiomas de apoio. Em reprodução contínua sem repetição, a leitura passa de 91:4 para 91:5 e termina em 91:8 com **Amostra concluída**.
 
 ## Monte do Refúgio
 
@@ -31,9 +45,9 @@ O [Monte do Refúgio](https://biblelingo-production.up.railway.app/jogar?modo=re
 | [Salmo 91:3](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=91&verso=3) | Cortar as cordas certas para libertar a pomba | Ligar *snare* (laço) a *fowler* (caçador de aves). Comparar *deadly* na WEB com *noisome* na KJV. |
 | [Salmo 91:4](https://biblelingo-production.up.railway.app/santuario?livro=psalms&capitulo=91&verso=4) | Completar o escudo por toque ou arraste e recordar uma palavra de cada versículo | Distinguir *feathers* (penas) de *wings* (asas) e reconhecer *shield* (escudo) e *rampart* (muralha). |
 
-As oito leituras acrescentam 152 cartões com marcações de áudio, 75 na WEB e 77 na KJV. O catálogo soma 2.525 ocorrências sincronizadas. As 30 novas pronúncias elevam o total para 380 clipes individuais, além da gravação contextual de *blessed*. O dicionário ganhou 32 entradas. Os 40 termos dos exercícios deste lote têm explicações nos cinco idiomas de apoio.
+As oito leituras acrescentam 152 cartões com marcações de áudio, 75 na WEB e 77 na KJV. O lote acrescentou 30 pronúncias individuais. O dicionário ganhou 32 entradas. Os 40 termos dos exercícios deste lote têm explicações nos cinco idiomas de apoio.
 
-Na prática de voz, compare *He who dwells* com *He that dwelleth* em 91:1. Em 91:2, repita *my refuge and my fortress*. Em 91:3, troque *you* por *thee* em *deliver you from the snare*. Em 91:4, ensaie *under his wings*. Com a repetição desligada, a narração termina em 91:4 com o aviso **Amostra concluída**.
+Na prática de voz, compare *He who dwells* com *He that dwelleth* em 91:1. Em 91:2, repita *my refuge and my fortress*. Em 91:3, troque *you* por *thee* em *deliver you from the snare*. Em 91:4, ensaie *under his wings*.
 
 ## Colina dos Ventos
 
@@ -184,7 +198,7 @@ Acesse o [Jardim](https://biblelingo-production.up.railway.app/jogar?modo=jardim
 
 ## Fontes e pendências
 
-Os quatro primeiros versículos do Salmo 91 foram conferidos com a [WEB](https://ebible.org/engwebp/PSA091.htm), a [KJV](https://ebible.org/eng-kjv/PSA091.htm) e o [texto hebraico](https://ebible.org/hbo/PSA091.htm) do eBible.
+Os oito primeiros versículos do Salmo 91 foram conferidos com a [WEB](https://ebible.org/engwebp/PSA091.htm), a [KJV](https://ebible.org/eng-kjv/PSA091.htm) e o [texto hebraico](https://ebible.org/hbo/PSA091.htm) do eBible.
 
 Os seis versículos do Salmo 1 foram conferidos com a [WEB](https://ebible.org/engwebp/PSA001.htm) e a [KJV](https://ebible.org/eng-kjv/PSA001.htm) do eBible. As notas dos cartões também usam o [texto hebraico](https://ebible.org/hbo/PSA001.htm).
 
@@ -194,17 +208,18 @@ Os 31 versículos de Gênesis 1 foram conferidos com a [World English Bible](htt
 
 A rotina a cada dois dias deve comparar a versão publicada com este registro e retomar o primeiro lote incompleto. A frequência de revisão de conteúdo é independente dos intervalos de revisão de cada aluno, que seguem em 1, 3, 7, 14 e 30 dias.
 
-O próximo lote é **Salmo 91:5–8**, com o contraste entre noite e dia, trevas e meio-dia. Amplie a amostra até o versículo 8 e mantenha a numeração das fases já publicadas. Depois, conclua o Salmo 91 e avance para João 1 em grupos de dois a quatro versículos.
+O próximo lote é **Salmo 91:9–12**. Retome *refuge* e *near*, compare *dwelling place* com *habitation* e pratique a ideia de proteção em *guard you in all your ways*. Depois, complete o Salmo 91 com os versículos 13–16 e avance para João 1 em grupos de dois a quatro versículos.
 
 ## Compatibilidade entre capítulos
 
-O Santuário identifica cada leitura por livro, capítulo, versículo e edição. Para um cartão, inclui também a posição da palavra. Assim, o diário, os favoritos, a maestria e as faixas de áudio distinguem Salmo 1:1, Salmo 23:1 e Salmo 91:1, assim como Gênesis 1:1 e 2:1. Links e registros antigos sem capítulo continuam apontando para Gênesis 1 ou Salmo 23. No Céu de Lumi, *walk* em Salmo 1:1 mantém o histórico de Salmo 23:4, e *fruit* em Salmo 1:3 mantém o de Gênesis 1:12. Em Salmo 1:5, *stand* conserva o cartão de 1:1. Em Salmo 91:1, *shadow* retoma o cartão de Salmo 23:4. As pistas para *path* e *way* distinguem as duas palavras traduzidas por “caminho”.
+O Santuário identifica cada leitura por livro, capítulo, versículo e edição. Para um cartão, inclui também a posição da palavra. Assim, o diário, os favoritos, a maestria e as faixas de áudio distinguem Salmo 1:1, Salmo 23:1 e Salmo 91:1, assim como Gênesis 1:1 e 2:1. Links e registros antigos sem capítulo continuam apontando para Gênesis 1 ou Salmo 23. No Céu de Lumi, *walk* em Salmo 1:1 mantém o histórico de Salmo 23:4, e *fruit* em Salmo 1:3 mantém o de Gênesis 1:12. Em Salmo 1:5, *stand* conserva o cartão de 1:1. Em Salmo 91:1, *shadow* retoma o cartão de Salmo 23:4. Em Salmo 91:5–8, *day*, *night*, *darkness* e *wicked* mantêm seus cartões de Gênesis 1 e do Salmo 1. As pistas para *path* e *way* distinguem as duas palavras traduzidas por “caminho”.
 
 - `frontend/e2e/rest.spec.ts` cobre os três jogos por toque, a pronúncia isolada no barco e a abertura da fase 38 em um registro de 37 fases.
 - `frontend/e2e/mist.spec.ts` cobre os quatro desafios do Vale da Neblina por toque e arraste, os erros de treino, a passagem de 40 para 44 fases e o acesso à narração de 2:7 pela coleção.
 - `frontend/e2e/brook.spec.ts` cobre os três desafios do Vale dos Riachos e a passagem de 44 para 47 fases.
 - `frontend/e2e/wind.spec.ts` cobre os três jogos da Colina dos Ventos e a passagem de 47 para 50 fases.
 - `frontend/e2e/refuge.spec.ts` cobre os quatro jogos do Monte do Refúgio e a passagem de 50 para 54 fases.
+- `frontend/e2e/watch.spec.ts` verifica o treino, o modo de teste, o acesso por toque à fase 56, a memória das quatro cenas e a preservação das conquistas ao passar de 54 para 58 fases.
 - `frontend/e2e/word-audio.spec.ts` verifica a pausa após cada pista, o avanço com o som desligado e os clipes individuais de *breathed* e *breath*, a diferença entre *sit* e *seat* e o isolamento da revisão no atalho de teste do Salmo 1.
 - `frontend/src/sanctuary/chapters.test.ts` cobre links antigos, seleção de áudio e migração do diário de visitantes e contas. `frontend/e2e/sanctuary.spec.ts` verifica a troca de capítulo, o fim das amostras de Gênesis 2 e Salmo 91, a conclusão do Salmo 1 e a retomada de palavras salvas.
 - `tests/test_mastery.py` verifica a maestria por capítulo e edição. `tests/test_api.py` confere o contexto das palavras salvas. `tests/test_postgres.py` cobre a sincronização de registros antigos após a conquista de novas estrelas.
@@ -212,8 +227,8 @@ O Santuário identifica cada leitura por livro, capítulo, versículo e edição
 ## Como ampliar o catálogo com segurança
 
 1. Registre as passagens nas listas WEB e KJV do capítulo correspondente. Mantenha `psalms-1` para o Salmo 1, `psalms` para o Salmo 23 e `psalms-91` para o Salmo 91. Ao abrir outro capítulo, acrescente a chave ao fim de `frontend/src/sanctuary/chapters.ts` e use-a também no prefixo de áudio. Confira a ordem em `missions.test.ts`. Atualize o intervalo e o estado de conclusão do capítulo em `data/content_manifest.json`, o dicionário e as duas lições por versículo em `data/phase2.json`. A API calcula o total de fases a partir das referências únicas presentes nas duas edições e rejeita duplicatas e pares incompletos.
-2. Registre o tamanho publicado anterior em `journey_legacy_sizes`. Na próxima expansão, acrescente `54` ao fim da lista. O servidor completa com zeros as novas posições e guarda a melhor nota por fase. O navegador reconhece os mesmos tamanhos pelas fronteiras dos mundos. A verificação em `progress.test.ts` compara os dois conjuntos.
-3. Acrescente um mundo de até seis fases em `frontend/src/game/progress.ts`. Como a contagem dos índices começa em zero, use o índice 54 para a fase 55. Preserve os índices de `missions.ts`, os arquivos `story-N.webp` já publicados e as chaves das palavras do Céu. Inclua arte e atividade próprias para o novo lote. O mapa calcula a extensão de cada mundo e o total de estrelas. Ao incluir palavras extras em `review`, confira se o vocabulário do Céu cabe no limite da API. Hoje, os 188 cartões distintos cabem no limite de 234 em `api/schemas/journey.py`. O cálculo reserva espaço para os três pares e uma palavra extra por fase, em média, mais 18 termos dos Guardiões.
+2. Registre o tamanho publicado anterior em `journey_legacy_sizes`. Na próxima expansão, acrescente `58` ao fim da lista. O servidor completa com zeros as novas posições e guarda a melhor nota por fase. O navegador reconhece os mesmos tamanhos pelas fronteiras dos mundos. A verificação em `progress.test.ts` compara os dois conjuntos.
+3. Acrescente um mundo de até seis fases em `frontend/src/game/progress.ts`. Como a contagem dos índices começa em zero, use o índice 58 para a fase 59. Preserve os índices de `missions.ts`, os arquivos `story-N.webp` já publicados e as chaves das palavras do Céu. Inclua arte e atividade próprias para o novo lote. O mapa calcula a extensão de cada mundo e o total de estrelas. Ao incluir palavras extras em `review`, confira se o vocabulário do Céu cabe no limite da API. Hoje, os 202 cartões distintos cabem no limite de 250 em `api/schemas/journey.py`. O cálculo reserva espaço para os três pares e uma palavra extra por fase, em média, mais 18 termos dos Guardiões.
 4. Confira os cartões contextuais, a tradução, os focos, as comparações e a prática de voz. Siga as [instruções de geração de áudio](frontend/public/sanctuary/audio/README.md). Confira os tempos por palavra, a pronúncia e a sincronia nas duas edições. Depois de ampliar o banco de pronúncias, gere e confira os MP3s individuais com `scripts/split_words.py`. O jogo e os cartões usam um arquivo por palavra para que a fala termine sozinha mesmo quando o navegador ignora saltos no áudio.
 5. Valide as duas bases de dados, a migração de visitantes e contas, as respostas de clientes antigos e o jogo em tela pequena. Execute as verificações de código, os testes de unidade e as partidas de ponta a ponta do [fluxo de integração contínua](.github/workflows/ci.yml).
 6. Confira em produção o commit no Railway, a conexão com PostgreSQL em `/health/ready`, as lições em `/api/v1/mastery/lessons`, a primeira e a última fase do lote e os áudios. Atualize a cobertura e registre as pendências de revisão.

@@ -6,6 +6,8 @@ import { missions, type Mission } from "./missions";
 import { passage, ranking, region, reward, story, xp, type Save } from "./progress";
 import { chime } from "./sound";
 import { useVoice } from "./useVoice";
+import WatchGame from "./WatchGame";
+import { watchFor } from "./watch";
 import RefugeGame from "./RefugeGame";
 import { refugeFor } from "./refuge";
 import WindGame from "./WindGame";
@@ -50,6 +52,13 @@ type Props = {
 const captions = ["Descoberta", "Escuta", "Conexões", "Palavra perdida", "Frase final"];
 // Keep each opening's progress label, layout and component together.
 function openingFor(m: Mission) {
+  const watch = watchFor(m);
+  if (watch)
+    return {
+      name: watch.name,
+      layout: "rs-quest wt-quest",
+      render: (props: OpeningProps) => <WatchGame game={watch} {...props} />,
+    };
   const refuge = refugeFor(m);
   if (refuge)
     return {

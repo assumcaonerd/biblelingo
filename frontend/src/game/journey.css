@@ -503,6 +503,14 @@
     top: 54%;
   }
 }
+/* In the tower the road bends to the right at stage 56. Keep both portals above that bend. */
+@container (width < 700px) and (height > 365px) {
+  .j-map[data-world="vigilia"] .j-portal.j-river {
+    left: 7px;
+    right: auto;
+    top: max(80px, 20%);
+  }
+}
 .j-start {
   bottom: clamp(14px, 2.5cqh, 32px);
   left: 50%;
@@ -910,6 +918,7 @@
 }
 @container (aspect-ratio < 6 / 5) {
   .j-map[data-world="refugio"] .j-scenery,
+  .j-map[data-world="vigilia"] .j-scenery,
   .j-map[data-world="ventos"] .j-scenery,
   .j-map[data-world="ribeiros"] .j-scenery,
   .j-map[data-world="neblina"] .j-scenery {
@@ -1163,9 +1172,11 @@
     height: 109%;
   }
   .j-map[data-world="refugio"] .j-scenery,
+  .j-map[data-world="vigilia"] .j-scenery,
   .j-map[data-world="ventos"] .j-scenery,
   .j-map[data-world="ribeiros"] .j-scenery,
   .j-map[data-world="refugio"] .j-art,
+  .j-map[data-world="vigilia"] .j-art,
   .j-map[data-world="ventos"] .j-art,
   .j-map[data-world="ribeiros"] .j-art {
     height: 100%;

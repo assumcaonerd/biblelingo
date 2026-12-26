@@ -740,7 +740,51 @@ test("Salmos 91:1–4 abre oito leituras com cartões, áudio e prática da edi�
   await expect(note).toContainText("buckler");
 });
 
-test("a amostra de Salmos 91 para no verso 4 e preserva os links e favoritos dos Salmos 1 e 23", async ({ page }) => {
+test("Salmos 91:5–8 alterna os cartões e a pronúncia em oito leituras", async ({ page }) => {
+  await checkPassage(page, [
+    {
+      verse: 5, word: "arrow", pt: "flecha",
+      extraCard: { word: "night", pt: "noite" },
+      playWord: true,
+      translation: "Você não terá medo",
+      kjvTranslation: "Não terás medo",
+      web: "the arrow that flies by day",
+      kjv: "the arrow that flieth by day",
+    },
+    {
+      verse: 6, word: "noonday", pt: "meio-dia",
+      extraCard: { word: "darkness", pt: "escuridão" },
+      translation: "que devasta ao meio-dia",
+      web: "destruction that wastes at noonday",
+      kjv: "destruction that wasteth at noonday",
+    },
+    {
+      verse: 7, word: "near", pt: "perto",
+      kjvCard: { word: "nigh", pt: "perto" },
+      extraCard: { word: "thousand", pt: "mil", occurrences: 2 },
+      translation: "Mil podem cair ao seu lado",
+      kjvTranslation: "Mil cairão ao teu lado",
+      web: "will not come near you",
+      kjv: "shall not come nigh thee",
+    },
+    {
+      verse: 8, word: "recompense", pt: "retribuição",
+      kjvCard: { word: "reward", pt: "retribuição" },
+      extraCard: { word: "eyes", pt: "olhos" },
+      playWord: true,
+      translation: "com seus olhos",
+      kjvTranslation: "com teus olhos",
+      web: "see the recompense of the wicked",
+      kjv: "see the reward of the wicked",
+    },
+  ], 91, "psalms");
+  await button(page, "Notas de leitura").click();
+  const note = page.getByRole("dialog").locator("p").first();
+  await expect(note).toContainText("recompense");
+  await expect(note).toContainText("reward");
+});
+
+test("a amostra de Salmos 91 para no verso 8 e preserva os links e favoritos dos Salmos 1 e 23", async ({ page }) => {
   test.setTimeout(80000);
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/santuario?livro=psalms&verso=4");
@@ -755,16 +799,21 @@ test("a amostra de Salmos 91 para no verso 4 e preserva os links e favoritos dos
   await button(page, "KJV").click();
   await button(page, "Biblioteca").click();
   const sample = panel.locator(".collection").filter({ has: button(page, "Salmos 91:1") });
-  await expect(sample).toContainText("Amostra 1–4");
-  await expect(sample.getByRole("button", { name: /^Salmos 91:\d+$/ })).toHaveCount(4);
+  await expect(sample).toContainText("Amostra 1–8");
+  await expect(sample.getByRole("button", { name: /^Salmos 91:\d+$/ })).toHaveCount(8);
   await button(page, "Salmos 91:4").click();
   await expect(audio).toHaveAttribute("src", "/sanctuary/audio/psalms-91-kjv-4.mp3");
   await expect(button(page, "Marcar versículo")).toHaveAttribute("aria-pressed", "false");
   await button(page, "Marcar versículo").click();
+  await button(page, "Próximo versículo").click();
+  await expect(audio).toHaveAttribute("src", "/sanctuary/audio/psalms-91-kjv-5.mp3");
+  await button(page, "Biblioteca").click();
+  await button(page, "Salmos 91:8").click();
+  await button(page, "Marcar versículo").click();
   for (const [version, name] of [["kjv", "King James Version"], ["web", "World English Bible"]]) {
     await button(page, version.toUpperCase()).click();
     await expect(button(page, "Próximo versículo")).toBeDisabled();
-    await expect(audio).toHaveAttribute("src", `/sanctuary/audio/psalms-91-${version}-4.mp3`);
+    await expect(audio).toHaveAttribute("src", `/sanctuary/audio/psalms-91-${version}-8.mp3`);
     await expect(button(page, "Ouvir narração")).toBeInViewport({ ratio: 0.99 });
     await button(page, "Ouvir narração").click();
     await expect(page.getByRole("status")).toHaveText("Amostra concluída · " + name, { timeout: 22000 });
@@ -773,8 +822,8 @@ test("a amostra de Salmos 91 para no verso 4 e preserva os links e favoritos dos
   }
   await page.reload();
   await button(page, "Diário").click();
-  await expect(panel.locator("article.entry")).toHaveCount(3);
-  for (const file of ["psalms-web-4", "psalms-1-web-4", "psalms-91-kjv-4"]) {
+  await expect(panel.locator("article.entry")).toHaveCount(4);
+  for (const file of ["psalms-web-4", "psalms-1-web-4", "psalms-91-kjv-4", "psalms-91-kjv-8"]) {
     await expect(panel.locator(`article.entry audio[src="/sanctuary/audio/${file}.mp3"]`)).toHaveCount(1);
   }
 });

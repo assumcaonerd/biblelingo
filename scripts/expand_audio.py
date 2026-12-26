@@ -80,6 +80,11 @@ PHONES = {
     "feathers": "fˈɛðəɹz",
     "shalt": "ʃˈælt",
     "wings": "wˈɪŋz",
+    "eyes": "ˈIz",
+    "flieth": "flˈIɪθ",
+    "walks": "wˈɔks",
+    "wastes": "wˈAsts",
+    "wasteth": "wˈAstɪθ",
 }
 # Em Salmo 1:1 o adjetivo tem duas sílabas. Em Gênesis o verbo mantém /blɛst/.
 BLESSED_ADJECTIVE = "blˈɛsɪd"
@@ -148,8 +153,19 @@ CLIPS = {
     "take": ("ɡˈɑd, tˈAk.", 0.95),
     "thee": ("ɡˈɑd, ðˈi.", 0.84),
     "whom": ("ɡˈɑd, hˈum.", 0.88),
+    # Uma pausa longa evita ligar o /d/ de apoio à vogal inicial do cartão.
+    "arrow": ("ɡˈɑd. ˈɛɹO.", 0.95),
+    "at": ("ɡˈɑd. ˈætt.", 0.95),
+    "eyes": ("ɡˈɑd. ˈIz.", 0.90),
+    "fall": ("ɡˈɑd. fˈɔl.", 0.95),
+    "flieth": ("ɡˈɑd. flˈIɪθ.", 0.84),
+    "see": ("ɡˈɑd. sˈi.", 0.84),
+    "terror": ("ɡˈɑd. tˈɛɹəɹ.", 0.95),
+    "thine": ("ɡˈɑd. ðˈIn.", 0.84),
+    "wastes": ("ɡˈɑd. wˈAsts.", 0.84),
+    "wasteth": ("ɡˈɑd. wˈAstɪθ.", 0.84),
 }
-# Nas tomadas com “God,” remova a palavra de apoio e preserve o início do cartão.
+# Nas tomadas com “God” remova a palavra de apoio e preserve o início do cartão.
 CLIP_STARTS = {
     "set": 0.840,
     "let’s": 0.835,
@@ -166,6 +182,16 @@ CLIP_STARTS = {
     "take": 0.785,
     "thee": 0.865,
     "whom": 0.810,
+    "arrow": 0.795,
+    "at": 0.795,
+    "eyes": 0.870,
+    "fall": 0.795,
+    "flieth": 0.920,
+    "see": 0.920,
+    "terror": 0.795,
+    "thine": 0.920,
+    "wastes": 0.895,
+    "wasteth": 0.895,
 }
 
 # Recortes conferidos onde o sintetizador perdeu consoantes no modo isolado.

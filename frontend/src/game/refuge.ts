@@ -182,9 +182,3 @@ export function deal({ kind, steps }: Refuge | typeof recall) {
     answer: kind === "gate" ? step.meaning : step.word,
   }));
 }
-
-// Dropping anywhere in a lane is easier than aiming at the text on a small screen.
-export function dropLane(x: number, y: number, lanes: number) {
-  if (x < 0 || x > 1 || y < 0 || y > 0.6) return -1;
-  return Math.min(lanes - 1, Math.floor(x * lanes));
-}

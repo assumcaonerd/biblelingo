@@ -213,7 +213,7 @@ it.each([undefined, "guest", "aluno"])("separa Salmos 1 e 91 do registro antigo 
   const catalog: (Lesson & { text: string })[] = JSON.parse(readFileSync("../data/phase2.json", "utf8"));
   const psalms = catalog.filter((l) => l.book === "psalms" && (l.chapter === 1 || l.chapter === 91));
   expect(psalms.filter((l) => l.chapter === 1)).toHaveLength(12);
-  expect(psalms.filter((l) => l.chapter === 91)).toHaveLength(8);
+  expect(psalms.filter((l) => l.chapter === 91)).toHaveLength(16);
   const start = Date.UTC(2026, 0, 1);
   const clock = vi.spyOn(Date, "now").mockReturnValue(start);
   const key = "biblelingo.mastery.guest.v1";

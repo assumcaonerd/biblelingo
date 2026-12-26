@@ -167,6 +167,22 @@ const hints: Record<ChapterKey, Line[]> = {
       web: ["Under his wings", "Acentue “UN-der”. Em “wings”, deixe o som nasal de ng passar direto ao som de z."],
       kjv: ["under his wings", "Diga “his” de leve. Em “wings”, arredonde os lábios para o w e use a vogal curta de “sit”."],
     },
+    {
+      web: ["the arrow that flies by day", "Destaque “AR-row” e faça o som de z no fim de “flies”. Ligue “by” a “day”."],
+      kjv: ["the arrow that flieth by day", "Marque “AR-row” e “FLI-eth”. Diga “flieth” em duas sílabas e solte o ar entre os dentes no final."],
+    },
+    {
+      web: ["that wastes at noonday", "Ligue o último s de “wastes” à vogal de “at”. Alongue a primeira vogal de “NOON-day”."],
+      kjv: ["that wasteth at noonday", "Faça duas sílabas em “WAST-eth” e passe do th à vogal de “at”. Marque “NOON-day”."],
+    },
+    {
+      web: ["will not come near you", "Dê força a “not”. Em “near”, passe do som de n à vogal de “ear” e emende “you”."],
+      kjv: ["shall not come nigh thee", "Diga “nigh” como “night” sem o t. Em “thee”, encoste a língua nos dentes e use a voz."],
+    },
+    {
+      web: ["see the recompense of the wicked", "Alongue a vogal de “see”. Acentue o início de “REC-om-pense” e “WICK-ed”."],
+      kjv: ["see the reward of the wicked", "Destaque a segunda sílaba de “re-WARD” e a primeira de “WICK-ed”. Diga “of the” de leve."],
+    },
   ],
 };
 

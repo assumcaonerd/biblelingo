@@ -5,6 +5,10 @@ export const psalms91Translations = [
   "Direi do Senhor que ele é meu refúgio e minha fortaleza, meu Deus, em quem confio.",
   "Pois ele livrará você do laço do caçador de aves e da peste mortal.",
   "Ele cobrirá você com suas penas. Debaixo de suas asas você encontrará refúgio. A fidelidade dele é seu escudo e sua muralha.",
+  "Você não terá medo do terror da noite, nem da flecha que voa de dia,",
+  "nem da peste que anda na escuridão, nem da destruição que devasta ao meio-dia.",
+  "Mil podem cair ao seu lado e dez mil à sua direita, mas o perigo não chegará perto de você.",
+  "Você apenas olhará com seus olhos e verá a retribuição dos ímpios.",
 ];
 
 // Salmo 91:1
@@ -86,6 +90,99 @@ const shield = word("escudo", "Um “shield” protege o corpo. Para dizer a pal
 const and = grammar("e", "“And” liga as duas imagens de defesa que fecham o versículo.", "/ænd/");
 const rampart = word("muralha", "“Rampart” é uma barreira construída para defender um lugar. A KJV usa “buckler”, um escudo pequeno, como segunda imagem de proteção.", "סֹחֵרָה", "socherah", "defesa que cerca, proteção", "/ˈræmpɑrt/");
 
+// Salmo 91:5
+const fear = [
+  word("não", "A negação aparece uma vez antes de “be afraid”. Cada “nor” prolonga essa negação até o fim do versículo 6.", "לֹא", "lo", "não", "/nɑt/"),
+  grammar("estar", "Para dizer “ter medo”, o inglês usa “be afraid”. Experimente dizer “I am afraid” no presente.", "/biː/"),
+  word("com medo", "A sílaba forte de “afraid” rima com “made”. Aprenda “be afraid of” como “ter medo de”. A KJV usa “for” neste trecho.", "יָרֵא", "yare", "temer", "/əˈfreɪd/"),
+];
+const night = [
+  grammar("o", "Em “the terror”, o primeiro som de “terror” é uma consoante. Ouça a vogal breve do artigo.", "/ðə/"),
+  word("terror", "“Terror” é um medo intenso ou aquilo que o provoca. Em inglês, acentue a primeira sílaba.", "פַּחַד", "pachad", "pavor, terror", "/ˈtɛrɚ/"),
+  grammar("à", "“By night” indica quando algo acontece. Em português, diga “à noite”. A expressão “at night” também é comum.", "/baɪ/"),
+  word("noite", "“Night” tem uma sílaba. As letras gh são mudas, como em “light”. Que palavra aparece depois do próximo “by”?", "לַיְלָה", "laylah", "noite", "/naɪt/"),
+  grammar("nem", "“Nor” acrescenta um segundo perigo ao primeiro. Ao ler o trecho, retome a ideia de não ter medo antes de mencionar a flecha.", "/nɔr/"),
+];
+const arrow = [
+  grammar("a", "Antes do som inicial de “arrow”, o artigo “the” costuma terminar com a vogal de “see”.", "/ðiː/"),
+  word("flecha", "Um arco é “a bow” e uma flecha é “an arrow”. Em “arrow”, destaque a primeira sílaba e arredonde os lábios no final.", "חֵץ", "chets", "flecha", "/ˈæroʊ/"),
+  grammar("que", "“That” retoma “the arrow” e introduz o que a flecha faz. É ela que voa.", "/ðæt/"),
+];
+const flies = word("voa", "Do verbo “fly” vem “flies”. Troque y por ies ao falar de uma só flecha. A palavra continua com uma sílaba e termina com som de z.", "עוּף", "uf", "voar", "/flaɪz/");
+const byDay = [
+  grammar("de", "Compare “by night”, à noite, com “by day”, de dia. O inglês repete a mesma preposição nas duas expressões.", "/baɪ/"),
+  word("dia", "“By day” descreve o período em que há luz. Na linha seguinte, procure a palavra para o meio do dia.", "יוֹמָם", "yomam", "de dia", "/deɪ/"),
+];
+
+// Salmo 91:6
+const norPlague = grammar("nem", "Este versículo continua a lista iniciada em “not be afraid”. O que aparece agora depois de “nor”?", "/nɔr/");
+const plagueAtNight = [
+  grammar("a", "O artigo acompanha “pestilence”. O trecho que começa com “that” descreve essa peste.", "/ðə/"),
+  { ...plague, note: "Você já encontrou “pestilence” no versículo 3. Aqui o poeta apresenta a doença como alguém que anda no escuro." },
+  grammar("que", "“That” faz a ponte entre “pestilence” e o verbo que descreve como a doença se move.", "/ðæt/"),
+];
+const walks = word("anda", "Em “walks”, o l é mudo. Termine com os sons de k e s juntos. Compare “I walk” com “it walks”.", "הָלַךְ", "halakh", "andar, caminhar", "/wɔks/");
+const darkness = [
+  grammar("em", "“In darkness” indica em que ambiente a peste anda. O inglês omite o artigo e em português dizemos “na escuridão”.", "/ɪn/"),
+  word("escuridão", "O adjetivo “dark”, escuro, ganha o final “-ness” e vira um nome. Compare “darkness” aqui e em Gênesis 1.", "אֹפֶל", "ofel", "trevas, escuridão", "/ˈdɑrknəs/"),
+  grammar("nem", "Este último “nor” introduz a quarta ameaça. Compare as duas metades do versículo e ouça o que muda de uma para a outra.", "/nɔr/"),
+];
+const destruction = [
+  grammar("a", "“The” agora acompanha “destruction”. Em português a expressão inteira começa com “da destruição”.", "/ðə/"),
+  word("destruição", "Em “destruction”, marque a sílaba do meio. O final “-tion” soa como o de “creation”.", "קֶטֶב", "qetev", "destruição, flagelo", "/dɪˈstrʌkʃən/"),
+  grammar("que", "Desta vez “that” retoma “the destruction”. Leia o que vem depois para descobrir quando ela devasta.", "/ðæt/"),
+];
+const wastes = word("devasta", "Aqui “wastes” descreve algo que causa danos graves. Em “wastes time”, o mesmo verbo significa “desperdiça tempo”.", "שׁוּד", "shud", "devastar", "/weɪsts/");
+const noon = [
+  grammar("ao", "Use “at” para marcar a hora. Compare “at noon”, ao meio-dia, e “at six”, às seis.", "/æt/"),
+  word("meio-dia", "Junte “noon” e “day”. O salmo contrapõe a escuridão à plena luz do meio-dia. Na conversa, é comum dizer apenas “noon”.", "צָהֳרַיִם", "tsohorayim", "meio-dia", "/ˈnuːndeɪ/"),
+];
+
+// Salmo 91:7
+const aThousand = [
+  grammar("um", "“A thousand” e “one thousand” indicam a mesma quantidade. Em português, basta dizer “mil”.", "/ə/"),
+  word("mil", "Para dizer “thousand”, solte o ar entre a língua e os dentes. Depois use o som de “ow” em “now”.", "אֶלֶף", "elef", "mil", "/ˈθaʊzənd/"),
+];
+const falling = [
+  word("cair", "O verbo “fall” vale também para o grupo de dez mil que aparece a seguir. O poeta deixa que você complete essa segunda parte.", "נָפַל", "nafal", "cair", "/fɔl/"),
+  grammar("ao", "Depois de “fall”, a preposição “at” indica o lugar da queda. No versículo anterior, ela indicava a hora.", "/æt/"),
+];
+const numbers = [
+  word("lado", "Em “at your side” ou “at thy side”, imagine alguém ao seu lado. “Side” rima com “hide”.", "צַד", "tsad", "lado", "/saɪd/"),
+  grammar("e", "“And” liga os dois grupos. O segundo número é quantas vezes maior que o primeiro?", "/ænd/"),
+  word("dez", "Em “ten thousand”, multiplique mil por dez. O hebraico usa uma só palavra para essa quantidade.", "רְבָבָה", "revavah", "dez mil", "/tɛn/"),
+  word("mil", "Mesmo depois de “ten”, diga “thousand” sem s. Para uma quantidade indefinida, use “thousands of”, milhares de.", "רְבָבָה", "revavah", "dez mil", "/ˈθaʊzənd/"),
+  grammar("à", "O segundo “at” aponta para um lado específico. Leia até “hand” e diga em que lado o poeta situa os dez mil.", "/æt/"),
+];
+const rightHand = [
+  word("direita", "Aqui “right” indica o lado oposto a “left”, esquerda. Em “right” e “night”, as letras gh são mudas.", "יָמִין", "yamin", "direita, mão direita", "/raɪt/"),
+  word("mão", "Em inglês, “right” vem antes de “hand”. Em português, dizemos “mão direita”. A expressão inteira indica a posição à direita de alguém.", "יָמִין", "yamin", "direita, mão direita", "/hænd/"),
+  grammar("mas", "“But” marca a virada do versículo. Compare o que acontece ao redor com o que o poeta diz sobre você.", "/bʌt/"),
+  grammar("isso", "O pronome “it” retoma o perigo descrito no salmo. Em português, podemos dizer “isso” ou repetir “o perigo”.", "/ɪt/"),
+];
+const keepAway = [
+  word("não", "“Not” vem entre o auxiliar de futuro e o verbo “come”. Que parte do versículo essa palavra nega?", "לֹא", "lo", "não", "/nɑt/"),
+  word("vir", "Diga “come” com a vogal de “love”. Junto da palavra seguinte, o verbo expressa a ideia de se aproximar.", "נָגַשׁ", "nagash", "aproximar-se", "/kʌm/"),
+];
+const near = word("perto", "“Come near you” significa “chegar perto de você”. Em inglês “near” pode vir diretamente antes de “you”.", "נָגַשׁ", "nagash", "aproximar-se", "/nɪr/");
+
+// Salmo 91:8
+const only = word("apenas", "“Only” limita o papel de quem observa a cena. A WEB o coloca depois de “will”. Na KJV, ele abre o versículo.", "רַק", "raq", "somente, apenas", "/ˈoʊnli/");
+const look = word("olhar", "“Look” é dirigir o olhar. Experimente “look at the sky”, olhar para o céu. Compare com o verbo “see” mais adiante.", "נָבַט", "navat", "olhar, observar", "/lʊk/");
+const withEyes = grammar("com", "Em “with … eyes”, a preposição indica o meio usado para observar. Compare “with my eyes” e “with my ears”.", "/wɪð/");
+const eyes = word("olhos", "Uma palavra curta com dois sons. Para formar o plural de “eye”, acrescente o som de z. “Eyes” rima com “flies”.", "עַיִן", "ayin", "olho", "/aɪz/");
+const seeing = [
+  grammar("e", "“And” liga as ações de observar e ver. O mesmo sujeito realiza as duas.", "/ænd/"),
+  word("ver", "“See” descreve o que você percebe com os olhos. Diga “I look at the sky. I see a bird.” O que você vê no salmo?", "רָאָה", "raah", "ver", "/siː/"),
+  grammar("a", "O primeiro “the” acompanha aquilo que a pessoa verá. Quem recebe essa retribuição?", "/ðə/"),
+];
+const recompense = word("retribuição", "“Recompense” aqui é o que alguém recebe pelo que fez. Como substantivo, tem a primeira sílaba forte. O final soa como “pence”.", "שִׁלֻּמַת", "shillumat", "retribuição de", "/ˈrɛkəmpɛns/");
+const wicked = [
+  grammar("de", "A expressão que começa com “of” identifica quem recebe a retribuição. Em português, junte “de” e “os” para dizer “dos”.", "/əv/"),
+  grammar("os", "Em “the wicked”, o artigo transforma o adjetivo em nome de um grupo. O mesmo acontece em “the rich”, os ricos.", "/ðə/"),
+  word("ímpios", "“The wicked” são os que praticam o mal. Volte ao Salmo 1 e procure a mesma expressão na WEB. Diga “wicked” em duas sílabas.", "רְשָׁעִים", "reshaim", "ímpios, malfeitores", "/ˈwɪkɪd/"),
+];
+
 export const psalms91: ChapterInsights = {
   web: [
     [
@@ -132,6 +229,53 @@ export const psalms91: ChapterInsights = {
       shield,
       and,
       rampart,
+    ],
+    [
+      grammar("você", "O salmista continua falando diretamente com quem busca refúgio. É a mesma pessoa de “you will take refuge”.", "/juː/"),
+      grammar("marca de futuro", "“You shall not be afraid” expressa confiança no que virá. Você também pode dizer “you will not be afraid”.", "/ʃæl/"),
+      ...fear,
+      grammar("de", "Em “afraid of”, a preposição apresenta o que causa medo. O primeiro exemplo é o terror da noite.", "/əv/"),
+      ...night,
+      grammar("de", "O segundo “of” ainda depende de “afraid”. Leia “nor of the arrow” como “nem da flecha”.", "/əv/"),
+      ...arrow,
+      flies,
+      ...byDay,
+    ],
+    [
+      norPlague,
+      grammar("de", "Retome “afraid of” do versículo anterior. Desta vez a expressão introduz uma doença.", "/əv/"),
+      ...plagueAtNight,
+      walks,
+      ...darkness,
+      grammar("de", "Qual é o último nome que acompanha “afraid of”? Leia “nor of the destruction” como “nem da destruição”.", "/əv/"),
+      ...destruction,
+      wastes,
+      ...noon,
+    ],
+    [
+      ...aThousand,
+      grammar("podem", "Aqui “may” indica possibilidade. Em “A thousand may fall”, o salmista imagina o que pode acontecer.", "/meɪ/"),
+      ...falling,
+      word("seu", "O primeiro “your” acompanha “side”. Leia “at your side” como “ao seu lado”.", "מִצִּדְּךָ", "mitsidekha", "ao seu lado", "/jʊr/"),
+      ...numbers,
+      word("sua", "Em “your right hand”, o possessivo vem antes do adjetivo. “At your right hand” significa “à sua direita”.", "מִימִינֶךָ", "miminekha", "à sua direita", "/jʊr/"),
+      ...rightHand,
+      grammar("marca de futuro", "Compare “may fall”, podem cair, com “will not come”, não virá. O primeiro expressa possibilidade e o segundo, certeza.", "/wɪl/"),
+      ...keepAway,
+      near,
+      word("você", "Aqui “you” encerra a frase e indica de quem o perigo não chegará perto. No versículo seguinte, “you” assume outro papel.", "אֵלֶיךָ", "elekha", "em sua direção", "/juː/"),
+    ],
+    [
+      grammar("você", "Agora “You” é o sujeito de dois verbos. Quais ações você realizará com os olhos?", "/juː/"),
+      grammar("marca de futuro", "O auxiliar “will” vale para “look” e “see”. Em português, diga “olhará” e “verá”.", "/wɪl/"),
+      only,
+      look,
+      withEyes,
+      word("seus", "O possessivo “your” acompanha o plural “eyes”. Compare com “your side” no singular. O inglês mantém a mesma forma.", "בְּעֵינֶיךָ", "be'einekha", "com seus olhos", "/jʊr/"),
+      eyes,
+      ...seeing,
+      recompense,
+      ...wicked,
     ],
   ],
   kjv: [
@@ -181,6 +325,53 @@ export const psalms91: ChapterInsights = {
       shield,
       and,
       { ...rampart, meaning: "escudo pequeno", ipa: "/ˈbʌklɚ/", note: "“Buckler” é um escudo pequeno que se segura com uma mão. Compare a dupla “shield and buckler” com “shield and rampart” na WEB." },
+    ],
+    [
+      grammar("tu", "“Thou” é o sujeito da frase. A WEB usa “you” para a mesma pessoa.", "/ðaʊ/"),
+      grammar("marca de futuro", "Leia “thou shalt” como uma unidade. Na WEB, “you shall” perde o t final de “shalt”.", "/ʃælt/"),
+      ...fear,
+      grammar("de", "Na KJV, “afraid for” apresenta o que causa medo. Hoje “afraid for someone” costuma expressar preocupação com alguém.", "/fɔr/"),
+      ...night,
+      grammar("de", "O segundo “for” liga a flecha à expressão “afraid”. A WEB usa “of” nas duas vezes.", "/fɔr/"),
+      ...arrow,
+      { ...flies, ipa: "/ˈflaɪɪθ/", note: "“Flieth” é a forma antiga de “flies”. Ouça as duas sílabas. Faça o som de “fly” e solte o ar entre os dentes no fim da segunda." },
+      ...byDay,
+    ],
+    [
+      norPlague,
+      grammar("de", "Volte a “afraid for” na KJV do versículo 5. “For” apresenta o terceiro perigo da lista.", "/fɔr/"),
+      ...plagueAtNight,
+      { ...walks, ipa: "/ˈwɔkɪθ/", note: "O final “-eth” marca a terceira pessoa do singular. No Salmo 1, “walketh” descreve o que um homem faz. Aqui, quem anda?" },
+      ...darkness,
+      grammar("de", "Para passar à WEB, troque o grupo “nor for” por “nor of”. A ideia continua sendo “nem da”.", "/fɔr/"),
+      ...destruction,
+      { ...wastes, ipa: "/ˈweɪstɪθ/", note: "Assim como “walketh” vira “walks”, “wasteth” vira “wastes”. A KJV pronuncia uma sílaba a mais no final do verbo." },
+      ...noon,
+    ],
+    [
+      ...aThousand,
+      grammar("marca de futuro", "Na KJV, “shall fall” anuncia uma queda futura. Compare com o sentido de possibilidade de “may fall” na WEB.", "/ʃæl/"),
+      ...falling,
+      word("teu", "“Thy” é a forma possessiva de “thou”. Procure o nome que acompanha esse primeiro “thy”.", "מִצִּדְּךָ", "mitsidekha", "ao teu lado", "/ðaɪ/"),
+      ...numbers,
+      word("tua", "Antes de “right hand”, “thy” equivale a “tua”. O possessivo fica igual ao de “thy side”.", "מִימִינֶךָ", "miminekha", "à tua direita", "/ðaɪ/"),
+      ...rightHand,
+      grammar("marca de futuro", "Leia as duas ocorrências de “shall”. A primeira vem antes de “fall”. Aqui a negação entra antes de “come”.", "/ʃæl/"),
+      ...keepAway,
+      { ...near, ipa: "/naɪ/", note: "“Nigh” é uma palavra antiga para “near”, perto. Pronuncie como “night” sem o som de t no final." },
+      word("ti", "Em “nigh thee”, “thee” é quem fica a salvo do perigo. Em português, diga “perto de ti”.", "אֵלֶיךָ", "elekha", "em tua direção", "/ðiː/"),
+    ],
+    [
+      only,
+      withEyes,
+      word("teus", "Na KJV, o possessivo pode virar “thine” antes de um som de vogal. Compare “thy side” e “thine eyes”.", "בְּעֵינֶיךָ", "be'einekha", "com teus olhos", "/ðaɪn/"),
+      eyes,
+      grammar("marca de futuro", "Embora “shalt” venha antes do sujeito, esta é uma afirmação. Na ordem direta da KJV, “thou shalt behold”.", "/ʃælt/"),
+      grammar("tu", "“Thou” indica quem vai observar a cena. O poeta já apresentou os olhos dessa pessoa em “thine eyes”.", "/ðaʊ/"),
+      { ...look, meaning: "contemplar", ipa: "/bɪˈhoʊld/", note: "“Behold” significa observar com atenção. Aqui ele vem depois de “shalt thou”. Em Gênesis 1, também aparece como um convite para olhar." },
+      ...seeing,
+      { ...recompense, ipa: "/rɪˈwɔrd/", note: "“Reward” costuma ser um prêmio. Em “the reward of the wicked”, o contexto aponta para a consequência dos atos dos ímpios." },
+      ...wicked,
     ],
   ],
 };

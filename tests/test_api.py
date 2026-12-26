@@ -165,9 +165,9 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(chapter.status_code, 200, chapter.text)
         body = chapter.json()
         self.assertEqual((body["book"], body["chapter"]), ("psalms", 91))
-        self.assertEqual(body["verse_range"], "1-4")
+        self.assertEqual(body["verse_range"], "1-8")
         self.assertFalse(body["complete"])
-        self.assertEqual([v["verse_number"] for v in body["verses"]], [1, 2, 3, 4])
+        self.assertEqual([v["verse_number"] for v in body["verses"]], list(range(1, 9)))
 
         headers = self._auth_header(self._register("refuge@example.com")["access_token"])
 
@@ -180,10 +180,11 @@ class ApiTests(unittest.TestCase):
 
         for psalm, verse, word in (
             (91, 1, "dwelleth"), (91, 3, "noisome"), (91, 4, "buckler"),
+            (91, 5, "flieth"), (91, 6, "walketh"), (91, 7, "nigh"), (91, 8, "reward"),
             (91, 1, "refuge"), (1, 2, "fortress"), (23, 4, "shield"),
         ):
             self.assertEqual(seed(psalm, verse, [word]).status_code, 422)
-        self.assertEqual(seed(91, 5, ["terror"]).status_code, 404)
+        self.assertEqual(seed(91, 9, ["refuge"]).status_code, 404)
         self.assertEqual(seed(23, 4, ["shadow"]).json()["words_new"], 1)
         shadow = self.client.get("/v1/chapters/psalms/23").json()["verses"][3]["text"]
         contexts = {"shadow": ("Psalms 23:4", shadow)}
@@ -192,6 +193,10 @@ class ApiTests(unittest.TestCase):
             2: ["refuge", "fortress", "trust"],
             3: ["deliver", "snare", "fowler", "deadly", "pestilence"],
             4: ["cover", "feathers", "wings", "refuge", "faithfulness", "shield", "rampart"],
+            5: ["terror", "night", "arrow", "flies", "day"],
+            6: ["pestilence", "walks", "darkness", "destruction", "wastes", "noonday"],
+            7: ["thousand", "side", "ten", "right", "near"],
+            8: ["look", "eyes", "recompense", "wicked"],
         }
         for verse, words in selection.items():
             seeded = seed(91, verse, words)

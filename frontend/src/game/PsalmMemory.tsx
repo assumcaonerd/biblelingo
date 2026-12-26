@@ -13,9 +13,12 @@ export default function PsalmMemory({
   pick,
   locked,
   chapter,
+  firstVerse = 1,
   className,
-}: Board & { chapter: number; className: string }) {
-  const first = missions.findIndex((m) => m.book === "psalms" && m.chapter === chapter && m.verse === 1);
+}: Board & { chapter: number; firstVerse?: number; className: string }) {
+  const first = missions.findIndex(
+    (m) => m.book === "psalms" && m.chapter === chapter && m.verse === firstVerse,
+  );
   return (
     <div className={"rs-board psalm-cards " + className}>
       {rounds[index].options.map((choice) => {
@@ -33,7 +36,7 @@ export default function PsalmMemory({
           >
             {found && (
               <b>
-                {n + 1}
+                {n + firstVerse}
                 <Check />
               </b>
             )}

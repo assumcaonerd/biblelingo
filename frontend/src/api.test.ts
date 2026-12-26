@@ -50,6 +50,7 @@ describe("api client", () => {
     { book: "psalms", chapter: 1, label: "Salmos 1", verse_range: "1-6", complete: true },
     { book: "psalms", chapter: 1, label: "Salmos 1:1-3 (amostra)", verse_range: "1-3", complete: false },
     { book: "psalms", chapter: 23, label: "Salmos 23", verse_range: "1-6", complete: true },
+    { book: "psalms", chapter: 91, label: "Salmos 91:1-8 (amostra)", verse_range: "1-8", complete: false },
     { book: "psalms", chapter: 91, label: "Salmos 91:1-4 (amostra)", verse_range: "1-4", complete: false },
   ])("chapter preserva o intervalo e a conclusão de $label", async (metadata) => {
     fetchMock.mockResolvedValueOnce(jsonResponse({ ...mockChapter, ...metadata }));

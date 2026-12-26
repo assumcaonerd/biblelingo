@@ -50,12 +50,14 @@ test("registrar, ver dashboard e abrir leitor", async ({ page }) => {
   await expect(page.locator(".verse-list .verse")).toHaveCount(6);
   await expect(page.locator(".verse-list .verse").first()).toContainText("Yahweh is my shepherd");
   await expect(page.getByText(/amostra parcial/)).toHaveCount(0);
-  await expect(lessons.locator('option[value="psalms:91"]')).toHaveText("Salmos 91:1–4");
+  await expect(lessons.locator('option[value="psalms:91"]')).toHaveText("Salmos 91:1–8");
   await lessons.selectOption("psalms:91");
-  await expect(page.getByRole("heading", { name: "Salmos 91:1-4 (amostra)" })).toBeVisible();
-  await expect(page.locator(".verse-list .verse")).toHaveCount(4);
+  await expect(page.getByRole("heading", { name: "Salmos 91:1-8 (amostra)" })).toBeVisible();
+  await expect(page.locator(".verse-list .verse")).toHaveCount(8);
   await expect(page.locator(".verse-list .verse").first()).toContainText("the secret place of the Most High");
-  await expect(page.locator(".verse-list .verse").last()).toContainText("your shield and rampart");
+  await expect(page.locator(".verse-list .verse").nth(3)).toContainText("your shield and rampart");
+  await expect(page.locator(".verse-list .verse").nth(4)).toContainText("the arrow that flies by day");
+  await expect(page.locator(".verse-list .verse").last()).toContainText("the recompense of the wicked");
   await expect(page.getByText(/amostra parcial/)).toBeVisible();
 });
 

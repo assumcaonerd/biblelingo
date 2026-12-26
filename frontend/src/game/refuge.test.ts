@@ -5,7 +5,8 @@ import { plain } from "../sanctuary/library";
 import { missions } from "./missions";
 import { empty } from "./progress";
 import { lookup, remember } from "./sky";
-import { deal, dropLane, recall, refugeFor } from "./refuge";
+import { dropLane } from "./opening";
+import { deal, recall, refugeFor } from "./refuge";
 
 const levels = missions.filter((m) => refugeFor(m));
 const verses = JSON.parse(readFileSync("../data/psalms_sample.json", "utf8")) as {

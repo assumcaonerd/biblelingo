@@ -12,10 +12,10 @@ import {
   Star,
   Trees,
 } from "lucide-react";
-import type { OpeningProps } from "./opening";
 import PsalmRounds, { type Board } from "./PsalmRounds";
 import PsalmMemory from "./PsalmMemory";
-import { deal, dropLane, recall, type Refuge } from "./refuge";
+import { dropLane, type OpeningProps } from "./opening";
+import { deal, recall, type Refuge } from "./refuge";
 import "./refuge.css";
 
 const icons = { shade: Trees, gate: KeyRound, snare: Bird, shield: Feather, memory: Star };

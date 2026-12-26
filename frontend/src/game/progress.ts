@@ -103,6 +103,13 @@ export const worlds = [
     first: 50,
     practice: "Treinar no Monte do Refúgio",
   },
+  {
+    name: "Torre da Vigília",
+    image: "vigilia",
+    chapter: "Salmos 91",
+    first: 54,
+    practice: "Treinar na Torre da Vigília",
+  },
 ].map((area, i, list) => ({ ...area, size: (list[i + 1]?.first ?? missions.length) - area.first }));
 // Only worlds with a practice button allow guest entry ahead of the unlocked path.
 export const practiceWorld = (mode: string | null) => worlds.find((w) => w.practice && w.image === mode);

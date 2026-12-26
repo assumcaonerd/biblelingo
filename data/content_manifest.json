@@ -1,7 +1,7 @@
 {
   "translation": "WEB",
   "edition": "sample-dev",
-  "journey_legacy_sizes": [16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50],
+  "journey_legacy_sizes": [16, 19, 22, 25, 29, 31, 34, 37, 40, 44, 47, 50, 54],
   "license": "public-domain",
   "note": "World English Bible text is public domain; samples may be partial chapters.",
   "books": [
@@ -43,9 +43,9 @@
         },
         {
           "number": 91,
-          "verse_range": "1-4",
+          "verse_range": "1-8",
           "complete": false,
-          "label": "Salmos 91:1-4 (amostra)"
+          "label": "Salmos 91:1-8 (amostra)"
         }
       ]
     }

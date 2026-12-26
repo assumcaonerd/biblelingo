@@ -1510,5 +1510,117 @@
     ],
     "answer": "Você confia e Deus protege.",
     "text": "He shall cover thee with his feathers, and under his wings shalt thou trust: his truth shall be thy shield and buckler."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 5,
+    "version": "web",
+    "question": "O que o salmista liga a “by night” e a “by day”, nessa ordem?",
+    "options": [
+      "A flecha e o terror.",
+      "O terror e a flecha.",
+      "A flecha e a peste."
+    ],
+    "answer": "O terror e a flecha.",
+    "text": "You shall not be afraid of the terror by night, nor of the arrow that flies by day,"
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 6,
+    "version": "web",
+    "question": "Na frase iniciada por “You shall not be afraid”, o que “nor” faz aqui?",
+    "options": [
+      "Acrescenta perigos que você também não temerá.",
+      "Apresenta o motivo para ter medo.",
+      "Limita a proteção ao meio-dia."
+    ],
+    "answer": "Acrescenta perigos que você também não temerá.",
+    "text": "nor of the pestilence that walks in darkness, nor of the destruction that wastes at noonday."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 7,
+    "version": "web",
+    "question": "Quem pode cair “at your right hand”?",
+    "options": [
+      "Mil pessoas.",
+      "Dez pessoas.",
+      "Dez mil pessoas."
+    ],
+    "answer": "Dez mil pessoas.",
+    "text": "A thousand may fall at your side, and ten thousand at your right hand; but it will not come near you."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 8,
+    "version": "web",
+    "question": "O que você verá “with your eyes”?",
+    "options": [
+      "A proteção que os ímpios oferecem.",
+      "A retribuição que os ímpios recebem.",
+      "A retribuição que os ímpios dão."
+    ],
+    "answer": "A retribuição que os ímpios recebem.",
+    "text": "You will only look with your eyes, and see the recompense of the wicked."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 5,
+    "version": "kjv",
+    "question": "Como dizer “the arrow that flieth by day” em inglês atual?",
+    "options": [
+      "The arrow that flew by day.",
+      "The arrow that flies by night.",
+      "The arrow that flies by day."
+    ],
+    "answer": "The arrow that flies by day.",
+    "text": "Thou shalt not be afraid for the terror by night; nor for the arrow that flieth by day;"
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 6,
+    "version": "kjv",
+    "question": "Qual perigo é descrito por “that wasteth at noonday”?",
+    "options": [
+      "The pestilence",
+      "The destruction",
+      "The terror"
+    ],
+    "answer": "The destruction",
+    "text": "Nor for the pestilence that walketh in darkness; nor for the destruction that wasteth at noonday."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 7,
+    "version": "kjv",
+    "question": "Como dizer “it shall not come nigh thee” em inglês atual?",
+    "options": [
+      "It will not come near you.",
+      "You will not come near it.",
+      "It will come near you."
+    ],
+    "answer": "It will not come near you.",
+    "text": "A thousand shall fall at thy side, and ten thousand at thy right hand; but it shall not come nigh thee."
+  },
+  {
+    "book": "psalms",
+    "chapter": 91,
+    "verse": 8,
+    "version": "kjv",
+    "question": "Na ordem direta de hoje, como começa “Only with thine eyes shalt thou behold”?",
+    "options": [
+      "Only my eyes will see you.",
+      "You will look only with your eyes.",
+      "You will look only at your eyes."
+    ],
+    "answer": "You will look only with your eyes.",
+    "text": "Only with thine eyes shalt thou behold and see the reward of the wicked."
   }
 ]

@@ -74,7 +74,18 @@ src/
 
 ## Jornada
 
-O [catálogo](../CATALOGO.md) distribui 54 fases por 15 mundos.
+O [catálogo](../CATALOGO.md) distribui 58 fases por 16 mundos.
+
+### Torre da Vigília
+
+Abra `/jogar?teste=1&modo=vigilia` para experimentar Salmo 91:5–8 sem alterar as conquistas e revisões da partida principal.
+
+1. Em **De noite e de dia**, ouça *night*, aguarde o fim da pista e arraste a flecha até a resposta. Na próxima rodada, toque diretamente no alvo. Teste também com o som desligado.
+2. Em **Ao meio-dia**, toque na tradução correta. Verifique o giro do ponteiro e a passagem da sombra para a luz.
+3. Em **À sua direita**, ligue *thousand*, *side*, *ten*, *right* e *near*. Uma resposta errada mantém as estrelas já acesas.
+4. Em **Com seus olhos**, complete quatro expressões para ajustar o foco. Na memória, as cartas devem ficar nas mesmas posições e revelar os números de 5 a 8.
+5. Saia do teste. Confira o histórico original. Como visitante sem progresso, abra `/jogar?modo=vigilia` e confira se os erros do treino alimentam o Céu sem conceder XP ou estrelas.
+6. Retome um registro com 162 estrelas. Abra a fase 55 e confira se a estrela seguinte libera **Lumi da Vigília**. Verifique se o barco deixa o botão da fase 56 acessível por toque. Ao alcançar 174 estrelas, recarregue a página e abra Salmo 91:8 pela carta 58.
 
 ### Monte do Refúgio
 
@@ -201,7 +212,8 @@ Abra `/santuario` com a API em execução. Funciona sem login. A entrada também
 17. Abra `/santuario?livro=psalms&capitulo=1&verso=4`. Toque em *chaff* e compare *the wind drives away* com *the wind driveth away*. Em 1:5, abra *judgment* e pratique *shall not stand in the judgment*. Em 1:6, toque nas duas ocorrências de *way* e compare *knows* com *knoweth*.
 18. Nas duas edições, confira o aviso **Salmo concluído** ao fim de 1:6 e o botão **Próximo versículo** desativado. Reinicie a narração e verifique se ela volta a 1:1 na mesma edição. Salve palavras do Salmo 1 e do Salmo 23 e retome cada uma pelo diário.
 19. Abra `/santuario?livro=psalms&capitulo=91&verso=1`. Compare *dwells* e *dwelleth*. Em 91:2, ensaie *my refuge and my fortress*. Em 91:3, repita *deliver you from the snare* na WEB e troque *you* por *thee* na KJV.
-20. Em 91:4, toque em *wings*, salve o cartão e confirme a edição e a passagem ao reabrir o diário. Com a repetição desligada, a narração deve parar em 91:4 e exibir **Amostra concluída**. Reinicie a narração e confira 91:1 na mesma edição. Verifique os links anteriores dos Salmos 1 e 23.
+20. Em 91:4, toque em *wings*, salve o cartão e confirme a edição e a passagem ao reabrir o diário. Deixe o áudio avançar para 91:5 e compare *flies* e *flieth*.
+21. Em 91:6, confira *noonday*. Em 91:7, alterne entre *near* e *nigh*. Em 91:8, abra *recompense* e compare com *reward*. Com a repetição desligada, a narração deve parar em 91:8 e exibir **Amostra concluída**. Reinicie a narração e confira 91:1 na mesma edição. Verifique os links anteriores dos Salmos 1 e 23.
 
 A rota é carregada sob demanda. Ela usa Tailwind CSS 4 sem Preflight global, variáveis por livro, Framer Motion, Lucide, DM Sans e Source Serif 4. As fontes são locais. As imagens de ambientação são ilustrações geradas para o protótipo. A tela cheia depende da Fullscreen API. Os sons de vento, chuva e harpa são sintetizados no dispositivo e começam desligados.
 

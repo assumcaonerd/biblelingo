@@ -63,16 +63,16 @@ it("abre links antigos e limita a leitura e o áudio ao capítulo selecionado", 
   const shelter = open("livro=psalms&capitulo=91&verso=1");
   expect(reference(shelter)).toBe("Salmos 91:1");
   expect(library["psalms-91"].complete).toBe(false);
-  expect(library["psalms-91"].web.text).toHaveLength(4);
-  expect(library["psalms-91"].kjv.text).toHaveLength(4);
-  for (const verse of [1, 2, 3, 4]) {
+  expect(library["psalms-91"].web.text).toHaveLength(8);
+  expect(library["psalms-91"].kjv.text).toHaveLength(8);
+  for (const verse of [1, 2, 3, 4, 5, 6, 7, 8]) {
     const place = open("livro=psalms&capitulo=91&verso=" + verse);
     expect(place).toEqual({ ...shelter, verse });
     for (const version of ["web", "kjv"] as const) {
       expect(trackUrl({ ...place, version })).toBe(`/sanctuary/audio/psalms-91-${version}-${verse}.mp3`);
     }
   }
-  expect(open("livro=psalms&capitulo=91&verso=5")).toEqual(psalm);
+  expect(open("livro=psalms&capitulo=91&verso=9")).toEqual(psalm);
   expect(trackUrl(tree)).toBe("/sanctuary/audio/psalms-1-web-1.mp3");
   expect(trackUrl({ ...tree, version: "kjv", verse: 3 })).toBe("/sanctuary/audio/psalms-1-kjv-3.mp3");
   expect(open("livro=genesis&capitulo=2&verso=3")).toEqual({ ...second, verse: 3 });
@@ -132,6 +132,8 @@ it.each(["guest", "aluno"])("migra o diário de %s e separa capítulos, ediçõe
     { ...psalm, chapter: 1, verse: 6, index: 5 }, { ...psalm, chapter: 1, verse: 6, index: 11 },
     { ...psalm, chapter: 91 }, { ...psalm, chapter: 91, version: "kjv" as const },
     { ...psalm, chapter: 91, verse: 4, index: 5 }, { ...psalm, chapter: 91, verse: 4, index: 7 },
+    { ...psalm, chapter: 91, verse: 7, index: 1 }, { ...psalm, chapter: 91, verse: 7, index: 9 },
+    { ...psalm, chapter: 91, verse: 8, index: 10 }, { ...psalm, chapter: 91, verse: 8, index: 10, version: "kjv" as const },
   ];
   for (const entry of added) {
     expect(view.result.current.has(entry)).toBe(false);

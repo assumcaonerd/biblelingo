@@ -1,0 +1,273 @@
+.quest.wt-quest {
+  --edge: #ffe69d;
+  background:
+    linear-gradient(#180e53a6, #24145e2a 52%, #0b164dba),
+    var(--biome) center/cover;
+}
+.wt-quest .rs-cue {
+  padding-inline: 8px;
+  gap: 6px;
+}
+.wt-quest .rs-guide {
+  text-wrap: balance;
+}
+.wt-quest .rs-cue button {
+  width: 44px;
+  height: 44px;
+}
+.wt-quest .rs-board button {
+  min-height: 44px;
+  border: 2px solid var(--edge);
+  box-shadow:
+    inset 0 3px #fff3,
+    0 4px #24154c,
+    0 6px 14px #110b3c75;
+  background: linear-gradient(#4946a0, #211751);
+  color: white;
+  text-shadow: 0 2px #150f4f85;
+}
+.wt-quest .rs-board:not(.wt-memory) button {
+  border-radius: 30px;
+}
+.wt-quest :is(.wt-dial, .wt-bow, .wt-stars) button {
+  position: absolute;
+  translate: -50% -50%;
+}
+.wt-bow {
+  background:
+    linear-gradient(#14216d33, #1b0e603d 56%, #170e578c),
+    url("/game/story-54.webp") center/cover;
+  cursor: grab;
+  touch-action: none;
+}
+.wt-bow button {
+  top: 29%;
+  flex-direction: column;
+  width: 38%;
+  height: 32%;
+  gap: 4px;
+  font-size: clamp(17px, min(6cqw, 7.2cqh), 30px);
+}
+.wt-bow button svg {
+  width: min(15cqw, 17cqh);
+  height: min(15cqw, 17cqh);
+  color: #ffdf79;
+  fill: #ff7a6355;
+}
+.wt-bow button.aim {
+  scale: 1.06;
+  border-color: #fff;
+  box-shadow: 0 0 32px 8px #ffde65;
+}
+.wt-bow > svg:first-child > path {
+  stroke: #fff5b1;
+  stroke-width: 0.7;
+  stroke-dasharray: 0.04;
+  opacity: 0.78;
+}
+.wt-bow > svg:first-child > path:is(.aim, .hit) {
+  stroke-dasharray: 1;
+  stroke-width: 1.5;
+  opacity: 1;
+  filter: drop-shadow(0 0 1px #ff9100);
+}
+.wt-bow > svg:first-child > path.hit {
+  animation: rs-line 0.32s ease-out both;
+}
+.wt-bow .wt-arch {
+  width: min(44cqw, 44cqh);
+  height: min(42cqw, 41cqh);
+  inset: 76% auto auto 50%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 7px #ffc040);
+  transition: rotate 0.15s;
+}
+.wt-bow .wt-spark {
+  position: absolute;
+  left: 50%;
+  top: 78%;
+  translate: -50% -50%;
+  width: 5cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 0 10px 5px #ffec8b,
+    0 0 22px 9px #ffb441;
+  animation: wt-flight 0.4s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes wt-flight {
+  to {
+    top: 29%;
+    left: var(--target);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wt-spark {
+    display: none;
+  }
+}
+.wt-dial {
+  background: url("/game/story-55.webp") center/cover;
+}
+.wt-dusk {
+  position: absolute;
+  inset: 0;
+  background: #130c4eab;
+  transition: opacity 0.7s;
+}
+.wt-clock {
+  position: absolute;
+  width: min(76cqw, 77cqh);
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border: 4px solid #ffe799;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffde80 0 1deg, transparent 1deg 6deg), #281762b3;
+  box-shadow:
+    0 0 0 4px #653065,
+    0 0 20px #ffdb55ab;
+}
+.wt-clock:before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: radial-gradient(#4652a8, #200c45);
+}
+.wt-clock svg {
+  position: absolute;
+  inset: 37%;
+  width: 26%;
+  height: 26%;
+  background: #6e284e;
+  color: #fff9bd;
+  fill: #ffb632;
+  border: 2px solid #ffdb6c;
+  border-radius: 50%;
+  padding: 3%;
+  box-shadow: 0 0 22px #ffb135;
+  animation: rs-flash 0.6s;
+}
+.wt-clock i {
+  position: absolute;
+  bottom: 50%;
+  height: 45%;
+  left: 43%;
+  width: 14%;
+  background: linear-gradient(90deg, #ffae43 50%, #fff09b 50%);
+  clip-path: polygon(50% 0, 100% 32%, 72% 30%, 72% 100%, 28% 100%, 28% 30%, 0 32%);
+  transform-origin: 50% 100%;
+  transition: rotate 0.42s cubic-bezier(0.2, 0.86, 0.3, 1.24);
+}
+.wt-dial button {
+  width: 37%;
+  height: 17%;
+  font-size: clamp(14px, min(4.75cqw, 6.6cqh), 23px);
+}
+.wt-stars {
+  background:
+    linear-gradient(#0e154f5c, #19134a55),
+    url("/game/story-56.webp") center/cover;
+}
+.wt-stars button {
+  flex-direction: column;
+  width: 34%;
+  height: 21%;
+  gap: 1px;
+  font-size: clamp(14px, min(5cqw, 6.8cqh), 23px);
+}
+.wt-stars button svg {
+  width: min(9cqw, 8cqh);
+  height: min(9cqw, 8cqh);
+  color: #ffe07b;
+  fill: #eba537;
+}
+.wt-stars img {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  translate: -50% -50%;
+  width: min(23cqw, 33cqh);
+  pointer-events: none;
+  filter: var(--lumi-effect) drop-shadow(0 0 10px #ffed91);
+  animation: rs-bob 3s ease-in-out infinite;
+}
+.wt-stars[data-done="true"] img {
+  animation: rs-flash 0.68s both;
+}
+.wt-lens {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  background:
+    radial-gradient(#62375e61, #0f1148b3),
+    url("/game/story-57.webp") center/cover;
+}
+.wt-view {
+  position: relative;
+  max-width: 51cqh;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: clamp(3px, 1cqw, 6px) solid #ffe786;
+  box-shadow:
+    0 0 0 5px #924127,
+    0 0 0 7px #ffcd5f,
+    0 0 32px #ffda61;
+  overflow: hidden;
+  transition: width 0.7s;
+}
+.wt-view > div {
+  position: absolute;
+  inset: -6%;
+  background: url("/game/story-57.webp") center/cover;
+  transition: filter 0.7s;
+}
+.wt-view svg {
+  position: absolute;
+  width: 34%;
+  height: 34%;
+  top: 33%;
+  left: 33%;
+  color: #fffac0;
+  filter: drop-shadow(0 2px 3px #431353);
+}
+.wt-focus {
+  width: 97%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(8px, 2cqh, 14px);
+}
+.wt-focus button {
+  min-width: 34%;
+  height: 15cqh;
+  padding-inline: 4%;
+  font-size: clamp(15px, min(5cqw, 6.8cqh), 24px);
+}
+.wt-quest .wt-memory {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wt-quest :is(.rs-board button.lit, .wt-memory button.lit span) {
+  background: linear-gradient(#098070, #054253);
+  border-color: #94ffe2;
+  box-shadow:
+    0 4px #10354b,
+    0 0 21px #6dffe6;
+}
+.wt-quest :is(.rs-board button.miss, .wt-memory button.miss span) {
+  background: linear-gradient(#b62554, #791a4a);
+  border-color: #ffc6c6;
+  animation: rs-bump 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wt-quest .rs-board * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

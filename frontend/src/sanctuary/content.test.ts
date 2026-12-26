@@ -337,3 +337,26 @@ it.each(versions)("liga as imagens de proteção de Salmos 91:1–4 às pistas d
   expect(cards(4, "shield")).toMatchObject([{ meaning: "escudo" }]);
   expect(cards(4, web ? "rampart" : "buckler")).toMatchObject([{ meaning: web ? "muralha" : "escudo pequeno" }]);
 });
+
+it.each(versions)("associa os contrastes de Salmos 91:5–8 às ocorrências na %s", (version) => {
+  const { lessons, cards } = passageLessons(version, 5, 8, 91, "psalms");
+  const web = version === "web";
+  const study = lessons.map((l) => studyTranslation("psalms-91", version, l.verse));
+  const near = web ? "near" : "nigh";
+  const recompense = web ? "recompense" : "reward";
+  expect(lessons.map(focusWord)).toEqual(["arrow", "noonday", near, recompense]);
+  expect(study[0]).toContain(web ? "Você não terá medo" : "Não terás medo");
+  expect(study[1]).toContain("devasta ao meio-dia");
+  expect(study[2]).toContain(web ? "Mil podem cair" : "Mil cairão");
+  expect(study[3]).toContain(web ? "seus olhos" : "teus olhos");
+  expect(cards(5, "by").map((c) => c.meaning)).toEqual(["à", "de"]);
+  expect(cards(5, web ? "flies" : "flieth")).toMatchObject([{ meaning: "voa", ipa: web ? "/flaɪz/" : "/ˈflaɪɪθ/" }]);
+  expect(cards(6, web ? "walks" : "walketh")).toMatchObject([{ meaning: "anda" }]);
+  expect(cards(6, web ? "wastes" : "wasteth")).toMatchObject([{ meaning: "devasta" }]);
+  expect(cards(6, "noonday")).toMatchObject([{ meaning: "meio-dia", hebrew: "צָהֳרַיִם" }]);
+  expect(cards(7, "thousand").map((c) => c.sourceMeaning)).toEqual(["mil", "dez mil"]);
+  expect(cards(7, near)).toMatchObject([{ meaning: "perto", ipa: web ? "/nɪr/" : "/naɪ/" }]);
+  expect(cards(8, "eyes")).toMatchObject([{ meaning: "olhos" }]);
+  expect(cards(8, recompense)).toMatchObject([{ meaning: "retribuição" }]);
+  expect(cards(8, "wicked")).toMatchObject([{ meaning: "ímpios" }]);
+});
